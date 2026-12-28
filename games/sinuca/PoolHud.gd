@@ -1,0 +1,418 @@
+extends Control
+
+## HUD projetada pela câmera da mesa. Nenhum alvo das bolas é uma célula de UI.
+const Sheet := preload("res://core/telas/HubSheet.gd")
+const Table := preload("PoolTable.gd")
+const S := preload("res://shared/table/TableStyle.gd")
+const H := UIKit.TOQUE_MIN
+var game
+var table: Table
+var status := Label.new()
+var menu := Button.new()
+var spin := Button.new()
+var left := Button.new()
+var right := Button.new()
+var shoot := Button.new()
+var meter := Control.new()
+var sheet: Sheet
+var seat := TableSeat.new()
+var aiming := false
+var arrow := 0
+var held := 0.0
+var _portrait := true
+var _guide := {}
+var _pointer := -2
+var _prediction: Array[PackedVector2Array] = []
+var _forecast_pending := false
+var _racks: Array[Vector2] = []
+
+func build(owner_game, surface: Table) -> void:
+	game = owner_game
+	table = surface
+	name = "PoolHud"
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	set_meta("allow_overlay", true)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	status.name = "Turn"
+	status.mouse_filter = MOUSE_FILTER_IGNORE
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status.add_theme_font_size_override("font_size", 27)
+	status.add_theme_color_override("font_color", S.CREAM)
+	status.add_theme_stylebox_override("normal", S.plate(Color("10171bf5"), Color("85623e"), 22))
+	status.clip_text = true
+	add_child(status)
+	_button(menu, "POOL_TABLE", _open_menu)
+	_button(spin, "POOL_SPIN", _open_spin)
+	_button(shoot, "POOL_SHOOT", game.shoot, true)
+	for pair in [[left, -1, "POOL_FINE_L"], [right, 1, "POOL_FINE_R"]]:
+		var b: Button = pair[0]
+		_button(b, pair[2], Callable())
+		b.text = "‹" if b == left else "›"
+		b.add_theme_font_size_override("font_size", 51)
+		b.button_down.connect(_fine.bind(pair[1]))
+		b.button_up.connect(stop_fine)
+	meter.name = "Power"
+	meter.accessibility_name = tr("POOL_POWER")
+	meter.custom_minimum_size = Vector2.ONE * H
+	meter.draw.connect(_draw_meter)
+	meter.gui_input.connect(_power_input)
+	add_child(meter)
+	seat.hide()
+	add_child(seat)
+
+
+func _button(b: Button, key: String, action: Callable, primary := false) -> void:
+	b.name = key
+	b.text = tr(key)
+	b.accessibility_name = b.text
+	b.custom_minimum_size = Vector2(H, H)
+	S.style_button(b, primary)
+	b.add_theme_font_size_override("font_size", 28 if primary else 26)
+	if action.is_valid():
+		b.pressed.connect(action)
+	add_child(b)
+
+
+func _place(c: Control, x: float, y: float, w: float, h: float) -> void:
+	c.position = Vector2(x, y).round()
+	c.size = Vector2(w, h).round()
+
+
+func layout(area: Rect2) -> void:
+	if area.size.x < 200 or area.size.y < 200:
+		return
+	var center := area.get_center()
+	_portrait = area.size.y > area.size.x
+	var wide := area.size.x >= 1120 and not _portrait
+	var a := area.grow(-6)
+	var height := maxf(H, shoot.get_combined_minimum_size().y)
+	var plate_h := maxf(54, status.get_combined_minimum_size().y)
+	var grouped: bool = game.state.groups[0] != 0
+	var separate: bool = grouped and a.size.x < 1120
+	var w := minf(a.size.x - (452 if grouped and not separate else 0), 770)
+	_place(status, center.x - w * 0.5, a.position.y, w, plate_h)
+	var rack_y := a.position.y + (plate_h + 21 if separate else plate_h * 0.5)
+	var gap := 118.0 if separate else w * 0.5 + 113
+	_racks = [Vector2(center.x - gap, rack_y), Vector2(center.x + gap, rack_y)]
+	var band := plate_h + (46 if separate else 6)
+	a.position.y += band
+	a.size.y -= band
+	var narrow := _portrait and a.size.x - a.size.y / Table.SIZE.aspect() >= 230
+	if narrow:
+		# No tablet em pé os trilhos ficam ao lado, liberando altura para a mesa.
+		var col := clampf((a.size.x - a.size.y / Table.SIZE.aspect()) / 2, 110, 150)
+		var r := a.end.x - col
+		var l := a.position.x
+		seat.hide()
+		_place(menu, l, a.position.y, col, height)
+		_place(spin, l, a.end.y - height, col, height)
+		_place(left, l, a.end.y - 2 * height - 12, col, height)
+		_place(right, r, a.end.y - 2 * height - 12, col, height)
+		_place(shoot, r, a.end.y - height, col, height)
+		_place(meter, r, a.position.y, col, a.size.y - height * 2 - 24)
+		a = a.grow_individual(-col - 5, 0, -col - 5, 0)
+	elif wide:
+		var col := clampf((a.size.x - a.size.y * Table.SIZE.aspect()) / 2, 184, 238)
+		var l := a.position.x
+		var r := a.end.x - col
+		_place(menu, l, a.end.y - height, col, height)
+		_place(spin, l, a.end.y - 2 * height - 12, col, height)
+		_place(left, r, a.end.y - 2 * height - 12, col * 0.5 - 3, height)
+		_place(right, r + col * 0.5 + 3, a.end.y - 2 * height - 12, col * 0.5 - 3, height)
+		_place(shoot, r, a.end.y - height, col, height)
+		_place(meter, r, a.position.y, col, a.size.y - height * 2 - 24)
+		seat.visible = game.computer() and a.size.y > 424
+		_place(seat, l, a.position.y, col, a.size.y - height * 2 - 24)
+		a = a.grow_individual(-col - 7, 0, -col - 7, 0)
+	else:
+		seat.hide()
+		var y := a.end.y - height
+		var l := a.position.x
+		var r := a.end.x
+		var bw := maxf(108, spin.get_combined_minimum_size().x)
+		_place(menu, l, y, 100, height)
+		_place(spin, l + 107, y, bw, height)
+		_place(shoot, r - 115, y, 115, height)
+		_place(right, r - 122 - H, y, H, height)
+		_place(left, l + 114 + bw, y, H, height)
+		_place(meter, left.position.x + H + 6, y, right.position.x - left.position.x - H - 12, height)
+		a.size.y -= height + 6
+	table.frame(a, size, _portrait)
+	queue_redraw()
+
+
+func refresh(show_guide: bool) -> void:
+	aiming = show_guide
+	_guide = {}
+	if aiming:
+		_guide = JSON.parse_string(game.engine.guide(game.points[0], game.aim))
+	_prediction.clear()
+	# Agrupa os eventos de um arrasto em uma simulação por quadro.
+	_forecast_pending = aiming and game.training()
+	var can: bool = game.can_control()
+	for button in [left, right, spin, shoot]:
+		button.disabled = not can
+	shoot.disabled = not can or game.needs_call()
+	spin.text = tr("POOL_SPIN")
+	spin.modulate = S.GOLD if game.english.length() > 0.01 else Color.WHITE
+	menu.disabled = game.net_active() and game.busy()
+	seat.active = game.computer() and game.state.turn == 2
+	meter.queue_redraw()
+	queue_redraw()
+
+
+func _fine(signum: int) -> void:
+	arrow = signum
+	held = 0
+	game.adjust(arrow * 0.0018)
+
+
+func stop_fine() -> void:
+	arrow = 0
+	_pointer = -2
+
+
+func _process(delta: float) -> void:
+	if arrow != 0:
+		held += delta
+		if held > 0.23:
+			game.adjust(arrow * delta * minf(0.35, held * 0.09))
+	if _forecast_pending:
+		_forecast_pending = false
+		_prediction = game.engine.forecast(game.shot_command())
+		queue_redraw()
+
+
+func _power_input(event: InputEvent) -> void:
+	if not game.can_control() or event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	var finger: int = event.index if event is InputEventScreenTouch or event is InputEventScreenDrag else -1
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		if event.pressed and _pointer == -2:
+			_pointer = finger
+		elif not event.pressed and _pointer == finger:
+			_pointer = -2
+	if _pointer != finger or not (event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag):
+		return
+	var p: Vector2 = event.position
+	var vertical := meter.size.y > meter.size.x
+	var t := 1.0 - (p.y - 12) / (meter.size.y - 62) if vertical else (p.x - 12) / (meter.size.x - 24)
+	game.power = clampf(t, 0.035, 1.0)
+	game.preview()
+	meter.accept_event()
+
+
+func _draw_meter() -> void:
+	var box := Rect2(Vector2.ZERO, meter.size)
+	meter.draw_style_box(S.plate(Color("0c161a"), Color("88683e"), 18), box)
+	var vertical := box.size.y > box.size.x
+	var n := 28 if vertical else 18
+	var d := (box.size.y - 60 if vertical else box.size.x - 24) / n
+	for i in n:
+		var part := Rect2(0.26 * box.size.x, box.size.y - 46 - d * (i + 1), 0.48 * box.size.x, d - 2) if vertical else Rect2(12 + d * i, 13, d - 2, 23)
+		var color := Color("2bc3a4") if i < n * 0.55 else S.AMBER if i < n * 0.83 else Color("ff724e")
+		meter.draw_rect(part, color if i < n * game.power else Color("384349"))
+	meter.draw_string(get_theme_default_font(), Vector2(0, box.size.y - 13), "%d%%" % roundi(game.power * 100), HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 27, S.CREAM)
+
+
+func _draw() -> void:
+	if game == null or game.points.size() < 16 or table.px <= 1:
+		return
+	if game.state.groups[0] != 0 and _racks.size() == 2:
+		for side in 2:
+			var player: int = 1 - side if game.net_active() and game.net_side() == 2 else side
+			_draw_rack(_racks[side], int(game.state.groups[player]), game.state.turn == player + 1)
+	var r := table.px * table.radius
+	var cue := table.project(game.points[0])
+	if aiming and not _guide.is_empty():
+		var ghost := table.project(_vec(_guide.at))
+		var color := Color("e4fffb") if _guide.legal else Color("ff8271")
+		if _prediction.is_empty() and ghost.distance_to(cue) > 2 * r:
+			var dir := cue.direction_to(ghost)
+			draw_line(cue + dir * r, ghost - dir * r, Color(0,0,0,0.28), 5, true)
+			draw_line(cue + dir * r, ghost - dir * r, color, 2.2, true)
+		draw_arc(ghost, r, 0, TAU, 48, color, 2.5, true)
+		var target := table.project(game.points[int(_guide.hit)]) if _guide.hit else ghost
+		var out := table.project(_vec(_guide.out))
+		if not _prediction.is_empty():
+			_draw_prediction(_prediction[0], 0, Color("a8ffffff"), r)
+			_draw_prediction(_prediction[1], 1, S.GOLD, r)
+		elif target.distance_to(out) > r:
+			draw_dashed_line(target + target.direction_to(out) * r, out, S.GOLD if _guide.legal else color, 3, 9)
+		var white := table.project(_vec(_guide.white))
+		if _prediction.is_empty() and _guide.hit and white.distance_to(ghost) > r:
+			draw_line(ghost + ghost.direction_to(white) * r, white, color, 2, true)
+		if game.state.hand or game.training():
+			draw_arc(cue, r * 1.42, 0, TAU, 48, S.GOLD, 2.5, true)
+	if game.state.target == 8 and not game.busy() and not game.game_over:
+		for i in 6:
+			var p := table.project(table.pocket_center(game.state.pockets[i]))
+			draw_arc(p, r * 2, 0, TAU, 48, S.GOLD if game.called == i else S.CREAM, 7 if game.called == i else 2, true)
+	for i in range(1,16):
+		if game.points[i].x > 2:
+			continue
+		var p := table.project(game.points[i])
+		var radius := r * 0.49
+		draw_circle(p, radius, Color("fff9e9"), true, -1, true)
+		var font := get_theme_default_font()
+		var fs := maxi(9, roundi(r * (0.78 if i < 10 else 0.68)))
+		draw_string(font, p + Vector2(-r, font.get_ascent(fs) - font.get_height(fs) * 0.5), str(i), HORIZONTAL_ALIGNMENT_CENTER, 2 * r, fs, Color("0e1013"))
+
+
+# As duas fileiras seguem a ordem dos jogadores no placar. Os espaços
+# vazios ficam no lugar das bolas já encaçapadas.
+func _draw_rack(center: Vector2, group: int, active: bool) -> void:
+	var box := Rect2(center - Vector2(107, 18), Vector2(214, 36))
+	draw_style_box(S.plate(Color("10171bf5"), S.GOLD if active else Color("584331"), 18), box)
+	var font := get_theme_default_font()
+	for n in 7:
+		var id := n + 1 + 8 * (group - 1)
+		var p := center + Vector2((n - 3) * 28, 0)
+		if game.points[id].x > 2:
+			draw_circle(p, 9, Color("273339"), true, -1, true)
+			continue
+		var pigment := Color(Table.COLORS[n+1])
+		draw_circle(p, 12, pigment if group == 1 else Color.IVORY, true, -1, true)
+		if group == 2:
+			draw_line(p - Vector2(5, 0), p + Vector2(5, 0), pigment, 14, true)
+			draw_circle(p - Vector2(5, 0), 7, pigment, true, -1, true)
+			draw_circle(p + Vector2(5, 0), 7, pigment, true, -1, true)
+		draw_circle(p, 8, Color.IVORY, true, -1, true)
+		draw_string(font, p + Vector2(-13, 5), str(id), HORIZONTAL_ALIGNMENT_CENTER, 26, 14, Color("10171b"))
+
+
+func _draw_prediction(path: PackedVector2Array, index: int, color: Color, r: float) -> void:
+	if path.size() < 2:
+		return
+	var line := PackedVector2Array()
+	for p in path:
+		line.append(table.project(p))
+	var start := line[0]
+	var end := line[-1]
+	if line.size() < 3 and start.distance_to(end) < r:
+		return
+	line[0] = start.move_toward(line[1], r)
+	draw_polyline(line, Color(color, 0.77), 2.2, true)
+	draw_arc(end, r, 0, TAU, 44, color, 2.4, true)
+	draw_circle(end, 2.5 if index == 0 else 3.5, color, true, -1, true)
+
+
+func _vec(a: Array) -> Vector2:
+	return Vector2(a[0], a[1])
+
+
+func showing() -> bool:
+	return is_instance_valid(sheet) and sheet.visible
+
+
+func _show(title: String) -> void:
+	game.cancel_input()
+	sheet = Sheet.new()
+	sheet.title = title
+	sheet.closed.connect(game.preview)
+	sheet.footer.add_child(_option("POOL_RESUME", close, true))
+
+
+func close() -> void:
+	if showing():
+		sheet.close_sheet()
+
+
+func _option(key: String, action: Callable, primary := false) -> Button:
+	var b := Button.new()
+	b.text = tr(key)
+	b.size_flags_horizontal = SIZE_EXPAND_FILL
+	b.custom_minimum_size.y = H
+	S.style_button(b, primary)
+	b.add_theme_font_size_override("font_size", 26)
+	b.pressed.connect(action)
+	return b
+
+
+func _open_menu() -> void:
+	if showing():
+		return
+	_show(tr("POOL_TABLE"))
+	if not game.net_active():
+		for row in [["POOL_AI","POOL_LOCAL"],["POOL_PRACTICE","POOL_CUP"]]:
+			var line := UIKit.hbox(14)
+			for key in row:
+				var b := _option(key, _mode.bind(key))
+				if game.mode == key:
+					b.modulate = S.GOLD
+				line.add_child(b)
+			sheet.content.add_child(line)
+		if game.training() and game.state.shots > 0 and not game.busy():
+			sheet.content.add_child(_option("POOL_UNDO", _undo))
+		if game.recording.size() > 1 and not game.busy():
+			sheet.content.add_child(_option("POOL_REPLAY", _replay))
+	for group in [0, 1]:
+		var row := UIKit.hbox(14)
+		var label := UIKit.rotulo(tr("POOL_CLOTH" if group == 0 else "POOL_CUE"), 27)
+		label.custom_minimum_size.x = 138
+		row.add_child(label)
+		for i in 3:
+			var b := _option("", _style.bind(group, i))
+			b.text = "●"
+			b.accessibility_name = label.text + " " + str(i + 1)
+			b.add_theme_font_size_override("font_size", 50)
+			var color := Color(["20be9d","438ffb","ed5466"][i] if group == 0 else Table.SHAFTS[i])
+			for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+				b.add_theme_color_override(state, color)
+			row.add_child(b)
+		sheet.content.add_child(row)
+	if not game.net_active() or NetworkManager.is_host():
+		sheet.content.add_child(_option("POOL_RESTART", _mode.bind(game.mode)))
+	sheet.open(game)
+
+
+func _style(group: int, i: int) -> void:
+	game.change_style(group, i)
+	close()
+
+
+func _mode(next: String) -> void:
+	close()
+	game.request_mode(next)
+
+
+func _undo() -> void:
+	close()
+	game.undo()
+
+
+func _replay() -> void:
+	close()
+	game.replay()
+
+
+func _open_spin() -> void:
+	if not game.can_control():
+		return
+	_show(tr("POOL_SPIN_HINT"))
+	var pad := Control.new()
+	pad.custom_minimum_size.y = 306
+	pad.draw.connect(func() -> void:
+		var c := pad.size * 0.5
+		pad.draw_circle(c, 146, Color("f3eedf"), true, -1, true)
+		pad.draw_arc(c, 117, 0, TAU, 96, S.BRASS, 2.5, true)
+		for axis in [Vector2.UP,Vector2.LEFT]:
+			pad.draw_line(c - axis * 142, c + axis * 142, S.BRASS, 2.5, true)
+		pad.draw_circle(c + Vector2(game.english.x, -game.english.y) * 117, 18, Color("c12637"), true, -1, true)
+	)
+	pad.gui_input.connect(func(event: InputEvent) -> void:
+		if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed or event is InputEventScreenDrag or event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			var v: Vector2 = ((event.position - pad.size * 0.5) / 117).limit_length()
+			game.english = Vector2(v.x, -v.y)
+			pad.queue_redraw()
+			pad.accept_event()
+	)
+	sheet.content.add_child(pad)
+	sheet.content.add_child(_option("POOL_CENTER", func() -> void:
+		game.english = Vector2.ZERO
+		close()
+	))
+	sheet.open(game)

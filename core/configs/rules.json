@@ -1,6 +1,20 @@
 {
   "_doc": "Regras curtas por jogo. A ESTRUTURA fica aqui; o TEXTO fica em core/i18n/translations.csv, sob as chaves RULES_*, porque e o CSV que LocaleManager e test_i18n governam. Jogo sem entrada aqui simplesmente nao ganha o botao de ajuda -- e assim que se opta por nao ter.",
   "games": {
+    "sinuca": {
+      "goal": "RULES_SINUCA_GOAL",
+      "sections": [
+        {
+          "title": "RULES_SINUCA_S1",
+          "items": ["RULES_SINUCA_S1_1", "RULES_SINUCA_S1_2", "RULES_SINUCA_S1_3"]
+        },
+        {
+          "title": "RULES_SINUCA_S2",
+          "items": ["RULES_SINUCA_S2_1", "RULES_SINUCA_S2_2", "RULES_SINUCA_S2_3"]
+        }
+      ],
+      "tip": "RULES_SINUCA_TIP"
+    },
     "batalha_naval": {
       "goal": "RULES_BATALHA_NAVAL_GOAL",
       "sections": [

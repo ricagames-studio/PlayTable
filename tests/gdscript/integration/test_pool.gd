@@ -1,0 +1,214 @@
+extends GutTest
+
+const Scene := preload("res://games/sinuca/PoolGame.tscn")
+const Pointer := preload("res://tests/gdscript/integration/pointer_events.gd")
+
+func after_each() -> void:
+	NetworkManager.leave()
+
+
+func _game():
+	# A GUI do próprio runner fica no viewport raiz. Assim os botões
+	# recebem os mesmos eventos de ponteiro que na cena do aplicativo.
+	var screen := SubViewport.new()
+	screen.size = Vector2i(720, 1280)
+	screen.own_world_3d = true
+	add_child_autofree(screen)
+	var game = Scene.instantiate()
+	screen.add_child(game)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	return game
+
+
+func _rest(game) -> void:
+	for step in 240:
+		if not game.busy():
+			break
+		game._process(0.05)
+	assert_false(game.busy(), "a tacada deve chegar ao repouso")
+
+
+func test_ball_geometry_and_initial_guide() -> void:
+	var game = await _game()
+	assert_eq(game.points.size(), 16)
+	var camera: Camera3D = game.table.camera
+	assert_true(camera.is_current())
+	for p: Vector2 in game.points:
+		assert_true(game.table.field.has_point(game.table.project(p)))
+		assert_almost_eq(game.table.pick(game.table.project(p)), p, Vector2.ONE * 0.00001)
+	var guide: Dictionary = JSON.parse_string(game.engine.guide(game.points[0], game.aim))
+	assert_eq(int(guide.hit), 1)
+	assert_true(guide.legal)
+	assert_true(game.rules_panel.has_content())
+
+
+func test_touch_mouse_cancel_and_single_release() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	game.request_mode("POOL_LOCAL")
+	var cue: Vector2 = game.table.project(game.points[0])
+	var target: Vector2 = game.table.project(Vector2(0.1, 0.1))
+	Pointer.tap(vp, target, 1)
+	assert_gt(game.aim.y, 0.1)
+	Pointer.drag(vp, target, game.table.project(Vector2(0.5, 0)), -1)
+	assert_almost_eq(game.aim.y, 0.0, 0.001)
+	var pull: Vector2 = game.table.project(Vector2(-0.90, 0))
+	Pointer.drag(vp, cue, pull, 1, true)
+	assert_false(game.busy(), "cancelar não dispara")
+	Pointer.drag(vp, cue, pull, 1)
+	assert_true(game.busy())
+	Pointer.press(vp, cue, -1, true, false, true)
+	Pointer.press(vp, pull, -1, false, false, true)
+	_rest(game)
+	assert_eq(int(game.state.shots), 1, "mouse emulado não repete o toque")
+	assert_ne(game.points[1], Vector2(0.5,0))
+
+
+func test_practice_replay_undo_and_position() -> void:
+	var game = await _game()
+	game.request_mode("POOL_PRACTICE")
+	await get_tree().process_frame
+	var start: PackedVector2Array = game.points.duplicate()
+	var vp: Viewport = game.get_viewport()
+	var cue: Vector2 = game.table.project(game.points[0])
+	var p := Vector2(-0.24, 0.2)
+	Pointer.drag(vp, cue, game.table.project(p), -1)
+	assert_almost_eq(game.points[0], p, Vector2.ONE * 0.001)
+	Pointer.drag(vp, game.table.project(p), game.table.project(game.points[1]), 2, true)
+	assert_almost_eq(game.points[0], p, Vector2.ONE * 0.001)
+	start[0] = game.points[0]
+	game.english = Vector2(0.2,-0.3)
+	game.power = 0.54
+	game.preview()
+	game.hud._process(0.05)
+	assert_eq(game.hud._prediction.size(), 2)
+	var expected: Vector2 = game.hud._prediction[0][-1]
+	game.shoot()
+	_rest(game)
+	var end: PackedVector2Array = game.points
+	assert_ne(end, start)
+	assert_almost_eq(end[0], expected, Vector2.ONE * 0.0001)
+	game.replay()
+	assert_true(game.busy())
+	_rest(game)
+	assert_eq(game.points, end)
+	game.undo()
+	assert_eq(game.points, start)
+	assert_eq(game.english, Vector2(0.2,-0.3))
+	assert_eq(game.power, 0.54)
+	assert_eq(int(game.state.shots), 0)
+	assert_false(game._result_reported)
+
+
+func test_guest_rejects_invalid_shots_and_reproduces_host_break() -> void:
+	NetworkManager._test_activate("sinuca", 2)
+	var game = await _game()
+	game.shoot()
+	assert_false(game.busy())
+	for cmd in [[], [0], [-0.5,0.,1.,0.,23.,0.,0.,-1.], ["x",0.,1.,0.,1.,0.,0.,-1.]]:
+		NetworkManager._test_receive({"turn":0,"shot":cmd}, 1)
+		assert_false(game.busy())
+	var packet := {"turn":0,"shot":[-0.5,0.,1.,0.,0.88,0.,0.,-1.]}
+	NetworkManager._test_receive(packet, 1)
+	assert_true(game.net_busy())
+	_rest(game)
+	var host = ClassDB.instantiate("PlayTablePool")
+	assert_true(host.strike(PackedFloat64Array(packet.shot)))
+	while host.advance(7):
+		pass
+	assert_eq(game.points, host.positions())
+	assert_eq(game.state, JSON.parse_string(host.state()))
+	NetworkManager._test_receive(packet, 1)
+	assert_false(game.busy())
+
+
+func test_cpu_answers_default_break_and_yields() -> void:
+	var game = await _game()
+	game.shoot()
+	_rest(game)
+	assert_eq(int(game.state.turn), 2)
+	assert_gt(game._think, 0.0)
+	assert_eq(game._plan.size(), 8)
+	for i in 40:
+		game._process(0.05)
+	assert_true(game.busy())
+	_rest(game)
+	assert_gte(int(game.state.shots), 2)
+
+
+func test_zoom_and_recovery_from_interrupted_pull() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	var cue: Vector2 = game.table.project(game.points[0])
+	var before: float = game.power
+	Pointer.press(vp, cue, 1)
+	Pointer.move(vp, cue, game.table.project(Vector2(-0.9, 0)), 1)
+	game._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	assert_eq(game.power, before)
+	Pointer.press(vp, cue, 1, false)
+	assert_false(game.busy())
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.position = game.table.project(game.points[8])
+	touch.double_tap = true
+	vp.push_input(touch, true)
+	assert_true(game.table.zoomed)
+	var point: Vector2 = game.table.project(game.points[8])
+	assert_almost_eq(game.table.pick(point), game.points[8], Vector2.ONE * 0.0001)
+	game.shoot()
+	assert_false(game.table.zoomed)
+
+
+func test_force_bar_and_shoot_button() -> void:
+	var game = await _game()
+	var meter: Rect2 = game.hud.meter.get_global_rect()
+	var vp: Viewport = game.get_viewport()
+	Pointer.tap(vp, meter.get_center(), 2)
+	assert_between(game.power, 0.30, 0.65)
+	Pointer.tap(vp, game.hud.shoot.get_global_rect().get_center(), -1)
+	assert_true(game.busy())
+	_rest(game)
+	assert_eq(int(game.state.shots), 1)
+
+
+func test_local_round_requires_a_called_pocket_and_restarts() -> void:
+	var game = await _game()
+	game.request_mode("POOL_LOCAL")
+	await get_tree().process_frame
+	var called := false
+	for i in 70:
+		if game.game_over:
+			break
+		var cmd: PackedFloat64Array = game.engine.plan(10)
+		game.points[0] = Vector2(cmd[0], cmd[1])
+		game.aim = Vector2(cmd[2], cmd[3])
+		game.power = cmd[4]
+		if game.state.target == 8:
+			assert_true(game.hud.shoot.disabled)
+			game.shoot()
+			assert_false(game.busy())
+			var hole: Array = game.state.pockets[int(cmd[7])]
+			Pointer.tap(game.get_viewport(), game.table.project(game.table.pocket_center(hole)), 1)
+			assert_eq(game.called, int(cmd[7]))
+			called = true
+		game.shoot()
+		_rest(game)
+		await get_tree().process_frame
+	assert_true(called)
+	assert_true(game.game_over)
+	assert_true(game._result_reported)
+	game.restart_game()
+	assert_eq(int(game.state.shots), 0)
+	assert_true(game.can_control())
+
+
+func test_host_sends_only_one_command() -> void:
+	NetworkManager._test_activate("sinuca", 1)
+	var game = await _game()
+	assert_true(game.net_waiting_me())
+	game.shoot()
+	game.shoot()
+	assert_eq(NetworkManager.sent_moves.size(), 1)
+	assert_eq(NetworkManager.sent_moves[0].shot.size(), 8)
+	assert_false(game.net_waiting_me())

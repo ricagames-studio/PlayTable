@@ -1,29 +1,29 @@
 # PlayTable
 
-Bem-vindo ao repositório do **PlayTable** — um aplicativo unificado, gratuito, open source, internacionalizado (i18n) e 100% livre de anúncios que reúne uma coleção de **35 jogos de tabuleiro, cartas e festa**, mais 7 simuladores de cassino com moeda fictícia, em uma experiência polida para dispositivos móveis e desktop (Godot 4.7.2 Engine).
+Bem-vindo ao repositório do **PlayTable** — um aplicativo unificado, gratuito, open source, internacionalizado (i18n) e 100% livre de anúncios que reúne uma coleção de **36 jogos de tabuleiro, cartas e festa**, mais 7 simuladores de cassino com moeda fictícia, em uma experiência polida para dispositivos móveis e desktop (Godot 4.7.2 Engine).
 
 ---
 
 ## 🛡️ Nossos Princípios Fundamentais
 
 1. **100% Gratuito & Open Source:** Todo o código sob licença MIT. Livre para estudo, modificação e distribuição independente (F-Droid, GitHub Releases).
-2. **Offline First** — Os 35 jogos funcionam localmente. 27 deles também têm modo de rede opcional por código de sala.
+2. **Offline First** — Os 36 jogos funcionam localmente. 28 deles também têm modo de rede opcional por código de sala.
 3. **Internacionalização Nativa (i18n):** Suporte nativo a múltiplos idiomas (Português, Inglês, Espanhol) com troca dinâmica em tempo de execução.
 4. **Sem Anúncios (Zero Ads):** Zero propagandas, sem banners, sem intersticiais e sem SDKs de rastreamento.
 5. **Sem cadastro obrigatório.** Preferências e estatísticas dos clássicos ficam no aparelho. No teste interno das mesas compartilhadas, o servidor mantém a carteira e a atividade dos perfis provisionados.
-6. **Sem Compras no App (Zero IAP)** — Todos os 35 jogos fora do Cassino liberados desde o início, sem paywalls ou microtransações.
+6. **Sem Compras no App (Zero IAP)** — Todos os 36 jogos fora do Cassino liberados desde o início, sem paywalls ou microtransações.
 
 ---
 
 ## Cassino
 
-Os 35 jogos de Tabuleiro, Cartas e Festa concedem moedas PlayTable nas builds com a extensão nativa. A categoria é liberada com 10 moedas e exige o aceite do aviso. Ela reúne Roleta Americana, Keno, Baccarat, Caça-níqueis, Roda da Fortuna, Dragon Tiger e Video Poker, que usa as fichas da própria mesa. Para testar no editor, execute `scripts/build_casino.sh` e abra o projeto com Godot 4.7.2.
+Os 36 jogos de Tabuleiro, Cartas e Festa concedem moedas PlayTable nas builds com a extensão nativa. A categoria é liberada com 10 moedas e exige o aceite do aviso. Ela reúne Roleta Americana, Keno, Baccarat, Caça-níqueis, Roda da Fortuna, Dragon Tiger e Video Poker, que usa as fichas da própria mesa. Para testar no editor, execute `scripts/build_casino.sh` e abra o projeto com Godot 4.7.2.
 
 Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de até seis pessoas quando o serviço está configurado. A preparação dos pacotes, os testes e os requisitos de distribuição estão descritos no [guia do Cassino](docs/server/cassino.md).
 
-## 🎮 Catálogo dos 35 Jogos Implementados
+## 🎮 Catálogo dos 36 Jogos Implementados
 
-### 🎲 Jogos de Tabuleiro e Lógica (17 Jogos)
+### 🎲 Jogos de Tabuleiro e Lógica (18 Jogos)
 | Jogo | Complexidade | Destaques | Localização |
 | :--- | :--- | :--- | :--- |
 | **Jogo da Velha** | Muito Baixa | Grade 3x3, IA Minimax, placar e reinício | [`games/jogo_da_velha/`](games/jogo_da_velha/) |
@@ -37,6 +37,7 @@ Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de 
 | **Ludo Simplificado** | Média | 4 jogadores (Humano + 3 IAs), dado 1-6 animado e capturas | [`games/ludo/`](games/ludo/) |
 | **Reversi (Othello)** | Média | Tabuleiro 8x8 verde, viradas em 8 direções e matriz posicional | [`games/reversi/`](games/reversi/) |
 | **Mancala (Kalah)** | Baixa/Média | 12 covas + 2 depósitos, semeadura anti-horária, turnos extras e IA | [`games/mancala/`](games/mancala/) |
+| **Sinuca** | Alta | Bola 8, treino com replay, Copa, dois no aparelho e salas em rede | [`games/sinuca/`](games/sinuca/) |
 | **Gamão** | Média | Tabuleiro 3D, dados, capturas e arrasto | [`games/gamao/`](games/gamao/) |
 | **Sudoku** | Média | Grade 9x9, anotações e dificuldade progressiva | [`games/sudoku/`](games/sudoku/) |
 | **Caminho Numérico** | Média | Caminhos com obstáculos, portais e estrelas | [`games/caminho_numerico/`](games/caminho_numerico/) |
@@ -70,6 +71,18 @@ Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de 
 
 ---
 
+### Sinuca
+
+A mesa usa a extensão nativa do PlayTable. Execute `scripts/build_casino.sh` e abra `games/sinuca/PoolGame.tscn` no Godot. Também dá para entrar por **Tabuleiro → Sinuca**.
+
+- Toque ou arraste para mirar. As setas refinam o ângulo. Dois toques ampliam o ponto escolhido.
+- Regule a força na barra e toque em **Tacar**, ou puxe o taco para trás e solte. Volte ao ponto de partida para cancelar.
+- Em **Efeito**, escolha onde atingir a branca. Na jogada da 8, marque a caçapa antes de bater.
+- Em **Mesa**, escolha o treino livre, a partida local, o duelo com a máquina ou a Copa de três fases. No treino, as linhas mostram o percurso da branca e da primeira bola atingida com a força e o efeito escolhidos. Desfazer recupera a preparação da última tacada.
+- No teclado, use as setas para mirar e ajustar a força. A barra de espaço dispara.
+
+Para validar, rode `cargo test --locked --manifest-path rust/Cargo.toml --lib pool::`, `tools/test_only.sh test_pool` e `python3 tests/run_rooms_network.py --door lan sinuca` após a importação.
+
 ### Xadrez
 
 Na partida contra a máquina, toque no nível da IA no rodapé e escolha a cor e a dificuldade. Confirme em **Nova partida**. O nível 0 é para treino. O nível 10 usa até 3,5 segundos por lance e escolhe a melhor continuação encontrada na última busca completa. O PlayTable ajusta a dificuldade após cada vitória ou derrota. O botão **Desfazer** volta ao início do seu último turno.
@@ -82,7 +95,7 @@ Execute `scripts/build_casino.sh` antes de abrir o editor para usar o [motor de 
 /
 ├── core/                  # Sistemas comuns vitais do aplicativo
 │   ├── i18n/              # LocaleManager e catálogo de traduções (translations.csv)
-│   ├── telas/             # MainMenu, MenuTabuleiro (17 jogos), MenuCartas (13), festa (5) e cassino (7)
+│   ├── telas/             # MainMenu, MenuTabuleiro (18 jogos), MenuCartas (13), festa (5) e cassino (7)
 │   ├── navegacao/         # SceneManager: Transições suaves entre telas/cenas
 │   ├── configs/           # Temas (Claro/Escuro), volume de sons, etc.
 │   └── save/              # SaveManager: Armazenamento e persistência local JSON

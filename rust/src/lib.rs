@@ -4,6 +4,7 @@ use std::path::Path;
 mod chess;
 pub mod economy;
 mod engines;
+mod pool;
 pub mod ledger;
 pub mod roulette;
 pub mod social;

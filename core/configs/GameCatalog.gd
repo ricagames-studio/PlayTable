@@ -27,6 +27,8 @@ static func get_board_games() -> Array[GameDefinition]:
 			.tagged("GENRE_CLASSIC", IA | DUPLA).networked(),
 		GameDefinition.create("GAME_CHESS", "♞", "res://games/xadrez/ChessGame.tscn", &"board", "GAME_DESC_CHESS")
 			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
+		GameDefinition.create("GAME_POOL", "⑧", "res://games/sinuca/PoolGame.tscn", &"board", "GAME_DESC_POOL")
+			.tagged("GENRE_CLASSIC", SOLO | IA | DUPLA).networked(),
 		GameDefinition.create("GAME_BATTLESHIP", "🚢", "res://games/batalha_naval/BattleshipGame.tscn", &"board", "GAME_DESC_BATTLESHIP")
 			.tagged("GENRE_STRATEGY", IA).networked(),
 		GameDefinition.create("GAME_REVERSI", "⚫", "res://games/reversi/ReversiGame.tscn", &"board", "GAME_DESC_REVERSI")

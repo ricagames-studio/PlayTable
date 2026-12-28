@@ -9,6 +9,10 @@
 
 ## [Unreleased](https://github.com/ricagames-studio/PlayTable/compare/v0.14.0...develop)
 
+### Novidades
+
+- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e dispute a Copa em três fases.
+
 ---
 
 ## [v0.14.0 (2026-12-25)](https://github.com/ricagames-studio/PlayTable/compare/v0.13.0...v0.14.0)
