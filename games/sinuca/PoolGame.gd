@@ -43,9 +43,12 @@ var _old_power := 0.0
 var _cloth := 0
 var _shaft := 0
 var _orientation := -1
+var _canvas := Vector2i.ZERO
 
 
 func _ready() -> void:
+	if get_viewport() == get_window():
+		_canvas = get_window().content_scale_size
 	if OS.has_feature("mobile"):
 		_orientation = DisplayServer.screen_get_orientation()
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR)
@@ -72,13 +75,30 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	super()
+	if _canvas != Vector2i.ZERO:
+		get_window().content_scale_size = _canvas
 	if _orientation != -1:
 		DisplayServer.screen_set_orientation(_orientation as DisplayServer.ScreenOrientation)
+
+
+# Com o modo expand, uma janela deitada herdaria os 1280 pontos de
+# altura do menu em pé, reduzindo todos os alvos de toque pela metade.
+static func oriented_canvas(original: Vector2i, pixels: Vector2i) -> Vector2i:
+	if (pixels.x > pixels.y) != (original.x > original.y):
+		return Vector2i(original.y, original.x)
+	return original
 
 
 func _layout() -> void:
 	if not is_inside_tree():
 		return
+	if _canvas != Vector2i.ZERO:
+		var window := get_window()
+		var target := oriented_canvas(_canvas, window.size)
+		if target != window.content_scale_size:
+			window.content_scale_size = target
+			_layout.call_deferred()
+			return
 	cancel_input()
 	var metrics := get_mobile_hud_metrics()
 	var area := metrics.content_rect

@@ -29,6 +29,26 @@ func _rest(game) -> void:
 	assert_false(game.busy(), "a tacada deve chegar ao repouso")
 
 
+func test_rotating_preserves_the_aim_and_the_short_edge_scale() -> void:
+	var game = await _game()
+	var portrait := Vector2i(720, 1280)
+	var landscape := Vector2i(1280, 720)
+	assert_eq(game.oriented_canvas(portrait, Vector2i(540, 1200)), portrait)
+	assert_eq(game.oriented_canvas(portrait, Vector2i(1200, 540)), landscape)
+	assert_eq(game.oriented_canvas(portrait, Vector2i(1024, 768)), landscape)
+	assert_eq(game.oriented_canvas(landscape, Vector2i(768, 1024)), portrait)
+	game.adjust(0.21)
+	var aim: Vector2 = game.aim
+	var before: PackedVector2Array = game.points.duplicate()
+	for dims in [Vector2i(1600, 720), portrait]:
+		game.get_viewport().size = dims
+		await wait_process_frames(3)
+		assert_eq(game.aim, aim)
+		assert_eq(game.points, before)
+		assert_gte(game.hud.shoot.size.y, 88.0)
+		assert_almost_eq(game.table.pick(game.table.project(before[0])), before[0], Vector2.ONE * 0.00001)
+
+
 func test_ball_geometry_and_initial_guide() -> void:
 	var game = await _game()
 	assert_eq(game.points.size(), 16)
