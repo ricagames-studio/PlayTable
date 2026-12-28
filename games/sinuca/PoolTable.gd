@@ -21,6 +21,7 @@ var handle := StandardMaterial3D.new()
 var inlay := StandardMaterial3D.new()
 var backdrop := TextureRect.new()
 var stick := Node3D.new()
+var cue_length := 0.0
 var balls: Array[MeshInstance3D] = []
 var shadows: Array[MeshInstance3D] = []
 var radius := 0.0
@@ -93,6 +94,7 @@ func build(r: float) -> void:
 		piece.rotation.z = -PI / 2
 		piece.position.x = -length - cylinder.height / 2
 		length += cylinder.height
+	cue_length = length
 
 
 func _mesh(parent: Node, shape: Mesh, material: Material) -> MeshInstance3D:

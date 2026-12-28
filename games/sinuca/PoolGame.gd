@@ -8,6 +8,8 @@ const NAMES := ["Yumi", "Léo", "Clara", "Raul"]
 const ROUNDS := ["POOL_ROUND", "POOL_SEMI", "POOL_FINAL"]
 const KEYS := ["pool_cloth", "pool_cue"]
 const FREE := -2
+const MIN_PULL := 0.065
+const FULL_PULL := 0.38
 const RECORDS := ["pool_matches", "pool_wins", "pool_run", "pool_titles"]
 const GOALS := [1, 3, 1]
 
@@ -343,6 +345,8 @@ func _status() -> String:
 		return tr("POOL_REPLAY")
 	if busy():
 		return tr("POOL_PLAYING") % who
+	if _gesture == "pull" and not needs_call():
+		return tr("POOL_RELEASE" if power >= MIN_PULL else "POOL_MORE") % roundi(power * 100)
 	if table.zoomed:
 		return tr("POOL_ZOOM")
 	if training():
@@ -627,9 +631,8 @@ func voltar_do_aparelho() -> bool:
 
 
 func cancel_input() -> void:
-	if _gesture == "rotate":
+	if _gesture in ["rotate", "pull"]:
 		aim = _grab_aim
-	if _gesture == "pull":
 		power = _old_power
 	if _gesture == "place":
 		points[0] = _before
@@ -677,7 +680,7 @@ func _input(event: InputEvent) -> void:
 			return
 		_move(screen)
 	elif event.pressed:
-		if _finger != FREE or not table.field.has_point(screen):
+		if _finger != FREE or not (table.field.has_point(screen) or _on_exposed_cue(screen)):
 			return
 		if (mouse and event.double_click) or (not mouse and event.double_tap):
 			table.toggle_zoom(screen)
@@ -691,7 +694,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			_move(screen)
 			if _gesture == "pull":
-				if power >= 0.065:
+				if power >= MIN_PULL:
 					shoot()
 				else:
 					power = _old_power
@@ -701,6 +704,18 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _on_exposed_cue(screen: Vector2) -> bool:
+	# A extremidade do taco pode ultrapassar a borda da mesa.
+	if not table.stick.visible or not hud.get_global_rect().has_point(screen):
+		return false
+	for control: Control in [hud.status, hud.menu, hud.spin, hud.meter, hud.left, hud.right, hud.shoot, hud.seat]:
+		if control.visible and control.get_global_rect().has_point(screen):
+			return false
+	var tip := Vector2(table.stick.position.x, table.stick.position.z)
+	var offset := table.pick(screen) - tip
+	return offset.dot(aim) <= 0 and offset.dot(aim) >= -table.cue_length and absf(offset.cross(aim)) * table.px < 32
 
 
 func _press(screen: Vector2, finger: int) -> void:
@@ -718,7 +733,7 @@ func _press(screen: Vector2, finger: int) -> void:
 	_grab_aim = aim
 	var offset := _origin - _before
 	var near := offset.length() * table.px <= maxf(40, table.radius * table.px * 1.35)
-	if near and (state.hand or training()):
+	if (state.hand or training()) and offset.length() * table.px <= maxf(22, table.radius * table.px * 1.35):
 		_gesture = "place"
 	elif near or (offset.dot(aim) < 0 and absf(offset.cross(aim)) * table.px < 32):
 		_gesture = "grab"
@@ -729,30 +744,32 @@ func _press(screen: Vector2, finger: int) -> void:
 
 func _move(screen: Vector2) -> void:
 	var p := table.pick(screen)
-	if _gesture == "grab":
-		var delta := _origin - p
-		if delta.length() * table.px < 5.0:
-			return
-		# Só o movimento para trás arma a tacada. Um arco lateral fica
-		# travado em rotação, mesmo depois de atravessar o eixo original.
-		var back := delta.dot(_grab_aim)
-		_gesture = "pull" if back > absf(delta.cross(_grab_aim)) * 1.35 else "rotate"
 	match _gesture:
-		"rotate":
-			# Conservar o ângulo do ponto de pega evita saltos no celular.
+		"grab", "rotate", "pull":
+			var delta := p - _origin
+			if _gesture == "grab" and delta.length() * table.px < 5.0:
+				return
+			# Ângulo e distância são independentes em cada amostra. Conservar
+			# o desvio da pega evita que o taco salte para o centro do dedo.
 			var arm := _origin - _before
-			if arm.length() * table.px < 32:
-				arm = -_grab_aim * (64.0 / table.px)
-			var moved := arm + (p - _origin)
+			if arm.length() * table.px < 22:
+				arm = -_grab_aim * (56.0 / table.px)
+			var moved := arm + delta
 			if moved.length() * table.px > 6:
-				aim = _grab_aim.rotated(arm.angle_to(moved))
+				var angle := arm.angle_to(moved)
+				aim = _grab_aim if is_zero_approx(angle) else _grab_aim.rotated(angle)
+			var extension := moved.length() - arm.length()
+			if extension * table.px > 3.0:
+				_gesture = "pull"
+				power = clampf(extension / FULL_PULL, 0.0, 1.0)
+			else:
+				_gesture = "rotate"
+				power = _old_power
 		"place":
 			var next := _before + p - _origin
 			if engine.can_place(next):
 				points[0] = next
 				table.sync(points, false, state.pockets)
-		"pull":
-			power = clampf((_origin - p).dot(aim) / 0.38, 0.0, 1.0)
 		"aim":
 			if p.distance_to(points[0]) > 0.04:
 				aim = points[0].direction_to(p)
