@@ -1,7 +1,7 @@
-PlayTable bundelt 35 bord-, kaart- en partyspellen in één gratis app, zonder advertenties en zonder aankopen. Alle 35 spellen werken zonder internet en zijn vanaf het begin ontgrendeld.
+PlayTable bundelt 36 bord-, kaart- en partyspellen in één gratis app, zonder advertenties en zonder aankopen. Alle 36 spellen werken zonder internet en zijn vanaf het begin ontgrendeld.
 
-BORD EN PUZZEL (17)
-Dammen, Schaken, Zeeslag, Vier op een rij, Solitaire met pinnen, Mijnenveger, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Cijferpad, Senet, Torens van Hanoi, Nim en Boter-kaas-en-eieren.
+BORD EN PUZZEL (18)
+8-ballpool, Dammen, Schaken, Zeeslag, Vier op een rij, Solitaire met pinnen, Mijnenveger, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Cijferpad, Senet, Torens van Hanoi, Nim en Boter-kaas-en-eieren.
 
 KAARTEN (13)
 Klondike Patience, Spider Patience, Memory, Blackjack 21, Kleurenkaarten, Texas Hold'em Poker, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife en Zevenenhalf.
@@ -10,7 +10,7 @@ PARTY (5)
 Leugenaarsdobbelen, Dobbelgevecht, Purrinha, Waar is de Aas? en Stop.
 
 SPEEL MET ANDEREN
-• 27 spellen hebben netwerkpartijen, met 2 tot 6 apparaten.
+• 28 spellen hebben netwerkpartijen, met 2 tot 8 apparaten.
 • Op dezelfde wifi zonder internet, of overal vandaan met een kamercode, open kamer of snel spel.
 • Val je weg, dan keer je terug op dezelfde plek.
 • Vrienden (optioneel): voeg toe met een code, zie wie online is en nodig uit in een kamer.

@@ -1,11 +1,12 @@
 PlayTable reúne jogos de tabuleiro, cartas, lógica e festa em um só app, sem anúncios e com suporte a partidas offline.
 
-Jogue no seu ritmo, sem cadastro obrigatório e sem compras dentro do app. As configurações, estatísticas e recordes ficam no dispositivo. Em 27 jogos, você pode jogar pela rede Wi-Fi local ou pela internet usando uma sala.
+Jogue no seu ritmo, sem cadastro obrigatório e sem compras dentro do app. As configurações, estatísticas e recordes ficam no dispositivo. Em 28 jogos, você pode jogar pela rede Wi-Fi local ou pela internet usando uma sala.
 
 JOGOS DE TABULEIRO E LÓGICA
 • Damas, Batalha Naval, Campo Minado e Sudoku.
 • Dominó, Gamão, Reversi, Ludo e Quatro em Linha.
 • Jogo da Velha, Mancala, Senet, Resta Um e Torre de Hanói.
+• Sinuca com treino, partida local e Copa em rede para até 8 pessoas.
 • Nim e Caminho Numérico.
 
 JOGOS DE CARTAS
@@ -18,7 +19,7 @@ JOGOS DE FESTA
 
 DESTAQUES
 • Solo contra a inteligência artificial ou pass-and-play com amigos.
-• Partidas online em 27 jogos, com salas por código e convites de amigos.
+• Partidas online em 28 jogos, com salas por código e convites de amigos.
 • Adicione amigos por código, veja quem está online e convide para uma sala.
 • Busque jogos, marque favoritos e consulte seu histórico no perfil.
 • Interface adaptada para celulares e tablets.

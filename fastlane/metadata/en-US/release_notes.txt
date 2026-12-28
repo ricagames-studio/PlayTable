@@ -1,1 +1,1 @@
-Online play: who starts now alternates in rematches, the result stays on screen when someone leaves, and players who stop playing leave the table. Checkers now has draws, and Backgammon requires using both dice. Fixes for Casino tables. To play online, everyone in the room needs this version.
+Play 8-Ball Pool. Adjust aim and power in one drag and release to shoot. Preview ball paths in practice, unlock cues and compete in a cup with up to 8 players.

@@ -7,11 +7,15 @@
 - [ ] **Overlay de vitória de 3 s com o Veo** — só se o orçamento do APK sobreviver ao lote acima; senão vai para `fastlane/` com `.gdignore`
 - [ ] **Os 70 ids vazios em `core/configs/play_games_ids.json`** — só o Play Console resolve
 
-## [Unreleased](https://github.com/ricagames-studio/PlayTable/compare/v0.14.0...develop)
+## [Unreleased](https://github.com/ricagames-studio/PlayTable/compare/v0.15.0...develop)
+
+---
+
+## [v0.15.0 (2026-12-28)](https://github.com/ricagames-studio/PlayTable/compare/v0.14.0...v0.15.0)
 
 ### Novidades
 
-- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e escolha entre três salões. Dispute três fases contra a máquina ou entre em uma Copa com até oito pessoas em rede. Quem sai da disputa pode assistir às outras mesas. Cada partida tem uma nova montagem. A carreira registra sequências e libera três tacos por desempenho.
+- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Ajuste a mira e a força no mesmo arrasto e solte para tacar. Treine com replay, ajuste o efeito da branca e escolha entre três salões. Dispute três fases contra a máquina ou entre em uma Copa com até oito pessoas em rede. Quem sai da disputa pode assistir às outras mesas. Cada partida tem uma nova montagem. A carreira registra sequências e libera três tacos por desempenho.
 
 ---
 

@@ -1,7 +1,7 @@
-PlayTable reúne 35 juegos de tablero, cartas y fiesta en una sola app gratuita, sin anuncios ni compras. Los 35 juegos funcionan sin internet y están desbloqueados desde el principio.
+PlayTable reúne 36 juegos de tablero, cartas y fiesta en una sola app gratuita, sin anuncios ni compras. Los 36 juegos funcionan sin internet y están desbloqueados desde el principio.
 
-TABLERO Y LÓGICA (17)
-Damas, Ajedrez, Batalla Naval, Cuatro en Línea, Senku, Buscaminas, Dominó, Parchís (Ludo), Reversi, Mancala, Backgammon, Sudoku, Camino Numérico, Senet, Torres de Hanói, Nim y Tres en Raya.
+TABLERO Y LÓGICA (18)
+Billar de bola 8, Damas, Ajedrez, Batalla Naval, Cuatro en Línea, Senku, Buscaminas, Dominó, Parchís (Ludo), Reversi, Mancala, Backgammon, Sudoku, Camino Numérico, Senet, Torres de Hanói, Nim y Tres en Raya.
 
 CARTAS (13)
 Solitario Klondike, Solitario Spider, Juego de Memoria, Blackjack 21, Cartas de Colores, Póker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife y Siete y Medio.
@@ -10,7 +10,7 @@ FIESTA (5)
 Dados Mentirosos, Batalla de Dados, Purrinha, ¿Dónde está el As? y Stop.
 
 JUEGA CON OTRAS PERSONAS
-• 27 juegos tienen partidas en red, de 2 a 6 dispositivos.
+• 28 juegos tienen partidas en red, de 2 a 8 dispositivos.
 • En la misma Wi-Fi sin internet, o desde cualquier lugar con código, sala abierta o partida rápida.
 • Si pierdes la señal, vuelves al mismo lugar.
 • Amigos (opcional): añade por código, mira quién está conectado e invítalo a una sala.
