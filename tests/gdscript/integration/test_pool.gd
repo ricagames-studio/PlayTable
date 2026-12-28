@@ -7,6 +7,14 @@ func after_each() -> void:
 	NetworkManager.leave()
 
 
+func after_all() -> void:
+	# A suíte resolve uma Copa inteira antes que a vinheta da derrota acabe.
+	# Encerra os efeitos e deixa o mixer liberar a reprodução antes de sair.
+	for player in AudioManager.sfx_players:
+		player.stop()
+	await wait_physics_frames(3)
+
+
 func _game():
 	# A GUI do próprio runner fica no viewport raiz. Assim os botões
 	# recebem os mesmos eventos de ponteiro que na cena do aplicativo.
@@ -27,6 +35,21 @@ func _rest(game) -> void:
 			break
 		game._process(0.05)
 	assert_false(game.busy(), "a tacada deve chegar ao repouso")
+
+
+func test_mobile_cover_is_scoped_to_the_table_and_released_on_error_or_success() -> void:
+	var path := "res://games/sinuca/PoolGame.tscn"
+	SceneManager._show_cover("res://core/telas/MainMenu.tscn")
+	assert_null(SceneManager._cover)
+	for err in [OK, ERR_CANT_OPEN]:
+		SceneManager._show_cover(path)
+		var cover: Control = SceneManager._cover
+		assert_true(cover.is_visible_in_tree())
+		assert_eq(cover.get_parent(), SceneManager.overlay.veil)
+		await SceneManager._hide_cover(path, err)
+		assert_null(SceneManager._cover)
+		assert_true(cover.is_queued_for_deletion())
+		await get_tree().process_frame
 
 
 func test_rotating_preserves_the_aim_and_the_short_edge_scale() -> void:
@@ -134,6 +157,7 @@ func test_guest_rejects_invalid_shots_and_reproduces_host_break() -> void:
 	assert_true(game.net_busy())
 	_rest(game)
 	var host = ClassDB.instantiate("PlayTablePool")
+	host.new_rack(false, NetworkManager.round_seed)
 	assert_true(host.strike(PackedFloat64Array(packet.shot)))
 	while host.advance(7):
 		pass
@@ -145,6 +169,8 @@ func test_guest_rejects_invalid_shots_and_reproduces_host_break() -> void:
 
 func test_cpu_answers_default_break_and_yields() -> void:
 	var game = await _game()
+	game.engine.new_rack(false, 0)
+	game._sync_turn()
 	game.shoot()
 	_rest(game)
 	assert_eq(int(game.state.turn), 2)
@@ -195,6 +221,8 @@ func test_force_bar_and_shoot_button() -> void:
 func test_local_round_requires_a_called_pocket_and_restarts() -> void:
 	var game = await _game()
 	game.request_mode("POOL_LOCAL")
+	game.engine.new_rack(false, 0)
+	game._sync_turn()
 	await get_tree().process_frame
 	var called := false
 	for i in 70:
@@ -223,6 +251,67 @@ func test_local_round_requires_a_called_pocket_and_restarts() -> void:
 	assert_true(game.can_control())
 
 
+func test_career_only_counts_completed_competitive_games_and_reopens_the_selected_cue() -> void:
+	var game = await _game()
+	var old_stats := {}
+	for key in game.RECORDS:
+		if PlayerProfile.stats.has(key):
+			old_stats[key] = PlayerProfile.get_stat(key)
+		PlayerProfile.set_stat(key, 0)
+	var old_cue: int = game._shaft
+	game.change_style(1, 0)
+	game.change_style(1, 5)
+	assert_eq(game._shaft, 0)
+	for mode in ["POOL_PRACTICE", "POOL_LOCAL"]:
+		game.request_mode(mode)
+		assert_eq(game._career(true, true, 8), "")
+		assert_eq(PlayerProfile.get_stat("pool_matches"), 0)
+	game.request_mode("POOL_AI")
+	game.hud._open_menu()
+	game.hud.sheet.content.get_node("Career").pressed.emit()
+	await wait_process_frames(2)
+	assert_true(game.hud.sheet.content.get_node("POOL_JADE").disabled)
+	game.hud._back_to_menu()
+	assert_true(game.hud.sheet.content.has_node("Career"))
+	game.hud.close()
+	game.state.winner = 2
+	game.state.best = [2, 6]
+	game._finish()
+	assert_false(game.unlocked(4), "a sequência do adversário não conta")
+	assert_eq(PlayerProfile.get_stat("pool_run"), 2)
+	game.request_mode("POOL_CUP")
+	game.state.winner = 1
+	game.state.best = [3, 0]
+	game._finish()
+	assert_true(game.unlocked(3))
+	assert_true(game.unlocked(4))
+	assert_false(game.unlocked(5))
+	assert_eq(game._career(true, true, 7), "", "um resultado não pode ser pago duas vezes")
+	for i in [1, 2]:
+		game.restart_game()
+		assert_eq(game.stage, i)
+		game.state.winner = 1
+		game._finish()
+	assert_eq(PlayerProfile.get_stat("pool_matches"), 4)
+	assert_eq(PlayerProfile.get_stat("pool_run"), 3)
+	assert_eq(PlayerProfile.get_stat("pool_wins"), 3)
+	assert_eq(PlayerProfile.get_stat("pool_titles"), 1)
+	game.restart_game()
+	game.hud._open_menu()
+	game.hud._open_career()
+	var gold: Button = game.hud.sheet.content.get_node("POOL_CROWN_CUE")
+	assert_false(gold.disabled)
+	gold.pressed.emit()
+	assert_eq(game._shaft, 5)
+	assert_false(game.hud.showing())
+	var next = await _game()
+	assert_eq(next._shaft, 5)
+	game.change_style(1, old_cue)
+	for key in game.RECORDS:
+		PlayerProfile.stats.erase(key)
+	PlayerProfile.stats.merge(old_stats)
+
+
 func test_network_cup_completes_seven_tables_and_rejects_out_of_turn_shots() -> void:
 	NetworkManager._test_activate("sinuca", 4, 8)
 	var game = await _game()
@@ -231,6 +320,9 @@ func test_network_cup_completes_seven_tables_and_rejects_out_of_turn_shots() -> 
 	if cup == null:
 		return
 	assert_eq(cup.matches.size(), 4)
+	assert_ne(cup.boards[0].positions(), cup.boards[1].positions())
+	var start_matches := int(PlayerProfile.get_stat("pool_matches"))
+	var start_best := int(PlayerProfile.get_stat("pool_run"))
 	assert_ne(cup.side(), 0)
 	var index: int = cup.featured
 	var pair: Array = cup.matches[index].seats
@@ -279,6 +371,8 @@ func test_network_cup_completes_seven_tables_and_rejects_out_of_turn_shots() -> 
 	assert_gt(moves, 7)
 	assert_eq(cup.matches.size(), 7)
 	assert_eq(cup.champion, int(cup.matches[6].winner))
+	assert_eq(PlayerProfile.get_stat("pool_matches"), start_matches + 1)
+	assert_eq(PlayerProfile.get_stat("pool_run"), maxi(start_best, cup.best_run()))
 	assert_true(game._result_reported)
 
 

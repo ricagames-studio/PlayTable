@@ -79,7 +79,8 @@ A mesa usa a extensão nativa do PlayTable. Execute `scripts/build_casino.sh` e 
 - Regule a força na barra e toque em **Tacar**, ou puxe o taco para trás e solte. Volte ao ponto de partida para cancelar.
 - Em **Efeito**, escolha onde atingir a branca. Na jogada da 8, marque a caçapa antes de bater.
 - Em **Mesa**, escolha o treino livre, a partida local, o duelo com a máquina ou a Copa de três fases. No treino, as linhas mostram o percurso da branca e da primeira bola atingida com a força e o efeito escolhidos. Desfazer recupera a preparação da última tacada.
-- No mesmo menu, combine um dos três salões com seu taco favorito.
+- A posição das bolas varia entre partidas e é igual para todos os participantes da mesma mesa. No treino a montagem é fixa para comparar as tacadas.
+- Em **Mesa → Carreira e tacos**, escolha seu taco e acompanhe os resultados das partidas completas contra a máquina ou em rede. A primeira vitória libera o Jade, três tacadas seguidas com acerto liberam o Aurora e um título de Copa libera o Coroa. Todos têm a mesma física.
 - Em **Online → Novo jogo**, escolha Sinuca e defina o número de lugares. Com duas pessoas, o jogo é um duelo. Com três a oito, a Copa sorteia os confrontos e as mesas jogam ao mesmo tempo. Quem fica sem adversário passa à próxima fase. Quem está de folga ou foi eliminado pode escolher uma mesa ao vivo no botão **Copa**.
 - No teclado, use as setas para mirar e ajustar a força. A barra de espaço dispara.
 

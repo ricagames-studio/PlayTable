@@ -11,7 +11,7 @@
 
 ### Novidades
 
-- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e escolha entre três salões. Dispute três fases contra a máquina ou entre em uma Copa com até oito pessoas em rede. Quem sai da disputa pode assistir às outras mesas.
+- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e escolha entre três salões. Dispute três fases contra a máquina ou entre em uma Copa com até oito pessoas em rede. Quem sai da disputa pode assistir às outras mesas. Cada partida tem uma nova montagem. A carreira registra sequências e libera três tacos por desempenho.
 
 ---
 

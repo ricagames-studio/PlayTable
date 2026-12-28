@@ -364,7 +364,6 @@ func _open_menu() -> void:
 
 func _customization() -> void:
 	var rooms := UIKit.hbox(12)
-	var cues := UIKit.hbox(12)
 	for i in 3:
 		var id: String = ["POOL_CLUB", "POOL_HARBOR", "POOL_GARDEN"][i]
 		var place := _option("", _style.bind(0, i), i == game._cloth)
@@ -389,7 +388,36 @@ func _customization() -> void:
 		title.offset_top = -44
 		title.offset_bottom = -4
 		rooms.add_child(place)
-		var wood: String = ["POOL_MAPLE", "POOL_ICE", "POOL_RUBY"][i]
+	sheet.content.add_child(UIKit.rotulo(tr("POOL_CLOTH"), 26, S.GOLD))
+	sheet.content.add_child(rooms)
+	var link := _option("POOL_CAREER", _open_career)
+	link.name = "Career"
+	link.text += "   ·   " + tr(Table.CUES[game._shaft]) + "   ›"
+	sheet.content.add_child(link)
+
+
+func _open_career() -> void:
+	close()
+	_show(tr("POOL_CAREER"))
+	var back := _option("POOL_OPTIONS", _back_to_menu)
+	sheet.footer.add_child(back)
+	sheet.footer.move_child(back, 0)
+	var stats := UIKit.hbox(8)
+	var keys := ["POOL_MATCHES", "POOL_WINS", "POOL_STREAK", "POOL_CUPS"]
+	for i in keys.size():
+		var cell := UIKit.vbox(0)
+		cell.size_flags_horizontal = SIZE_EXPAND_FILL
+		var val := UIKit.rotulo(str(PlayerProfile.get_stat(game.RECORDS[i])), 40, S.GOLD)
+		var desc := UIKit.rotulo(tr(keys[i]), 23, S.CREAM)
+		for label in [val, desc]:
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			cell.add_child(label)
+		stats.add_child(cell)
+	sheet.content.add_child(stats)
+	sheet.content.add_child(UIKit.paragrafo(tr("POOL_CAREER_HELP"), 25, Color("c9c4ba")))
+	var cues := UIKit.hbox(12)
+	for i in 3:
+		var wood: String = Table.CUES[i]
 		var cue := _option(wood, _style.bind(1, i), i == game._shaft)
 		cue.accessibility_name = tr("POOL_CUE") + " " + tr(wood)
 		cue.text = ""
@@ -403,20 +431,60 @@ func _customization() -> void:
 		cue.add_theme_font_size_override("font_size", 25)
 		cue.draw.connect(_draw_shaft.bind(cue, i))
 		cues.add_child(cue)
-	sheet.content.add_child(UIKit.rotulo(tr("POOL_CLOTH"), 26, S.GOLD))
-	sheet.content.add_child(rooms)
 	sheet.content.add_child(UIKit.rotulo(tr("POOL_CUE"), 26, S.GOLD))
 	sheet.content.add_child(cues)
+	sheet.content.add_child(UIKit.rotulo(tr("POOL_SPECIAL"), 26, S.GOLD))
+	for i in range(3, Table.CUES.size()):
+		sheet.content.add_child(_reward_cue(i))
+	sheet.open(game)
+
+
+func _back_to_menu() -> void:
+	close()
+	_open_menu()
+
+
+func _reward_cue(i: int) -> Button:
+	var selected: bool = i == game._shaft
+	var cue := _option("", _style.bind(1, i), selected)
+	cue.name = Table.CUES[i]
+	cue.disabled = not game.unlocked(i)
+	cue.custom_minimum_size.y = 116
+	var title := tr(Table.CUES[i])
+	var hint := tr("POOL_EQUIPPED" if selected else "POOL_EQUIP")
+	var ink := S.DARK if selected else S.CREAM
+	if cue.disabled:
+		hint = tr(["POOL_UNLOCK_WIN", "POOL_UNLOCK_RUN", "POOL_UNLOCK_CUP"][i - 3])
+		if i == 4:
+			hint += "  %d/3" % int(PlayerProfile.get_stat(game.RECORDS[2]))
+	cue.accessibility_name = title + " · " + hint
+	cue.draw.connect(func() -> void:
+		var font := get_theme_default_font()
+		var color := ink if selected else Color(Table.SHAFTS[i])
+		cue.draw_string(font, Vector2(21, 40), title, HORIZONTAL_ALIGNMENT_LEFT, 145, 29, color)
+		_paint_cue(cue, i, Vector2(168, 31), Vector2(cue.size.x - 24, 31))
+		cue.draw_string(font, Vector2(21, 88), hint, HORIZONTAL_ALIGNMENT_LEFT, cue.size.x - 42, 26, ink)
+	)
+	return cue
 
 
 func _draw_shaft(button: Button, index: int) -> void:
-	var start := Vector2(21, 22)
-	var end := Vector2(button.size.x - 21, 22)
+	_paint_cue(button, index, Vector2(21, 22), Vector2(button.size.x - 21, 22))
+
+
+func _paint_cue(button: Button, index: int, start: Vector2, end: Vector2) -> void:
 	var grip := start.lerp(end, 0.67)
 	button.draw_line(start, end, Color("141419"), 13, true)
 	button.draw_line(start, grip, Color(Table.SHAFTS[index]), 7, true)
-	button.draw_line(grip, end, Color(["703528", "13649a", "b52e42"][index]), 10, true)
-	button.draw_line(grip, grip + Vector2(5, 0), Color.IVORY, 11, true)
+	var wrap := Color(Table.GRIPS[index])
+	var ring := Color(Table.RINGS[index])
+	button.draw_line(grip, end, wrap, 10, true)
+	button.draw_line(grip, grip + Vector2(5, 0), ring, 11, true)
+	if index >= 3:
+		for mark in 3:
+			var at := start.lerp(grip, 0.50 + 0.06 * mark)
+			button.draw_line(at, at + Vector2(7 if mark == 1 else 4, 0), wrap, 8, true)
+		button.draw_line(end - Vector2(7, 0), end, ring, 11, true)
 	button.draw_line(start, start + Vector2(4, 0), Color("27b2bd"), 8, true)
 
 

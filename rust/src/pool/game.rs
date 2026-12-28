@@ -6,6 +6,8 @@ pub struct Game {
     pub turn: usize,
     pub shots: u32,
     pub groups: [usize; 2],
+    pub run: u32,
+    pub best: [u32; 2],
     pub foul: &'static str,
     pub winner: usize,
     pub hand: bool,
@@ -18,6 +20,8 @@ impl Default for Game {
             turn: 1,
             shots: 0,
             groups: [0; 2],
+            run: 0,
+            best: [0; 2],
             foul: "",
             winner: 0,
             hand: false,
@@ -145,6 +149,14 @@ impl Game {
         paths
     }
 
+    // Conta tacadas consecutivas com acerto, independentemente do número
+    // de bolas encaçapadas em cada uma.
+    fn score_shot(&mut self) {
+        self.run += 1;
+        let record = &mut self.best[self.turn - 1];
+        *record = (*record).max(self.run);
+    }
+
     pub fn settle(&mut self, stroke: &Stroke, before: usize, call: i32) {
         let opening = self.shots == 0;
         self.shots += 1;
@@ -188,6 +200,7 @@ impl Game {
                     self.foul = "POOL_BAD_CALL"
                 }
                 self.winner = if self.foul.is_empty() {
+                    self.score_shot();
                     self.turn
                 } else {
                     3 - self.turn
@@ -215,7 +228,10 @@ impl Game {
                     .any(|&(i, _)| group(i) == self.groups[self.turn - 1] && i != 0)
             })
         {
+            self.run = 0;
             self.turn = 3 - self.turn
+        } else if !opening || stroke.sunk.iter().any(|&(id, _)| group(id) != 0) {
+            self.score_shot();
         }
     }
 }

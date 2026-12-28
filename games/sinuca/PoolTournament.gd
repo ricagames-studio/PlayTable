@@ -9,10 +9,12 @@ var featured := -1
 var champion := 0
 var pending := false
 var local := 0
+var _seed := 0
 
 
 func start(seats: PackedInt32Array, seed_value: int, seat: int) -> void:
 	local = seat
+	_seed = seed_value
 	draw.start(seats, seed_value)
 	refresh()
 
@@ -23,7 +25,7 @@ func refresh() -> void:
 	champion = int(state.champion)
 	while boards.size() < matches.size():
 		var table = ClassDB.instantiate("PlayTablePool")
-		table.new_rack(false)
+		table.new_rack(false, _seed + boards.size())
 		boards.append(table)
 	var mine: int = draw.table_for(local)
 	var previous := featured
@@ -105,6 +107,17 @@ func other_table(index: int, command: PackedFloat64Array) -> void:
 func withdraw(seat: int) -> void:
 	draw.withdraw(seat)
 	refresh()
+
+
+# Os lados da mesa podem mudar de uma fase para a seguinte.
+func best_run() -> int:
+	var best := 0
+	for i in matches.size():
+		for side_id in 2:
+			if matches[i].seats[side_id] == local:
+				var state: Dictionary = JSON.parse_string(boards[i].state())
+				best = maxi(best, int(state.best[side_id]))
+	return best
 
 
 func summary() -> Dictionary:

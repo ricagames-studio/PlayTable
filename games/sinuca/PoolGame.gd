@@ -8,6 +8,8 @@ const NAMES := ["Yumi", "Léo", "Clara", "Raul"]
 const ROUNDS := ["POOL_ROUND", "POOL_SEMI", "POOL_FINAL"]
 const KEYS := ["pool_cloth", "pool_cue"]
 const FREE := -2
+const RECORDS := ["pool_matches", "pool_wins", "pool_run", "pool_titles"]
+const GOALS := [1, 3, 1]
 
 var engine
 var cup: Tournament
@@ -43,6 +45,7 @@ var _old_power := 0.0
 var _cloth := 0
 var _shaft := 0
 var _orientation := -1
+var _msaa := -1
 var _canvas := Vector2i.ZERO
 
 
@@ -50,11 +53,19 @@ func _ready() -> void:
 	if get_viewport() == get_window():
 		_canvas = get_window().content_scale_size
 	if OS.has_feature("mobile"):
+		if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+			_msaa = get_viewport().msaa_3d
+			get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 		_orientation = DisplayServer.screen_get_orientation()
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR)
 	env_3d = $TabletopEnvironment3D
 	use_room(Color("11252b"))
 	env_3d.table_felt.hide()
+	# As bolas já têm sombras de contato, e o salão substitui o céu.
+	# O ambiente aqui é a cópia local criada por use_room.
+	env_3d.key_light.shadow_enabled = false
+	env_3d.world_env.environment.sky = null
+	env_3d.world_env.environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	engine = ClassDB.instantiate("PlayTablePool")
 	add_child(table)
 	state = JSON.parse_string(engine.state())
@@ -64,7 +75,9 @@ func _ready() -> void:
 	add_child(sounds)
 	status_label = hud.status
 	_cloth = clampi(int(SaveManager.get_setting(KEYS[0], 0)), 0, 2)
-	_shaft = clampi(int(SaveManager.get_setting(KEYS[1], 0)), 0, 2)
+	_shaft = int(SaveManager.get_setting(KEYS[1], 0))
+	if not unlocked(_shaft):
+		_shaft = 0
 	table.style(_cloth, _shaft)
 	top_bar.layout_changed.connect(func(_metrics): _layout.call_deferred())
 	resized.connect(_layout.call_deferred)
@@ -77,6 +90,8 @@ func _exit_tree() -> void:
 	super()
 	if _canvas != Vector2i.ZERO:
 		get_window().content_scale_size = _canvas
+	if _msaa != -1:
+		get_viewport().msaa_3d = _msaa as Viewport.MSAA
 	if _orientation != -1:
 		DisplayServer.screen_set_orientation(_orientation as DisplayServer.ScreenOrientation)
 
@@ -107,7 +122,15 @@ func _layout() -> void:
 	preview()
 
 
+func unlocked(cue: int) -> bool:
+	if cue < 0 or cue >= Table.CUES.size():
+		return false
+	return cue < 3 or int(PlayerProfile.get_stat(RECORDS[cue - 2])) >= GOALS[cue - 3]
+
+
 func change_style(group: int, value: int) -> void:
+	if group == 1 and not unlocked(value):
+		return
 	if group == 0:
 		_cloth = value
 	else:
@@ -153,7 +176,7 @@ func _start_new_game() -> void:
 		cup.start(seats, NetworkManager.round_seed, net_seat())
 		engine = cup.boards[cup.featured]
 	else:
-		engine.new_rack(training())
+		engine.new_rack(training(), NetworkManager.round_seed if net_active() else randi())
 	_sync_turn()
 	_layout.call_deferred()
 
@@ -263,11 +286,36 @@ func _who(side: int) -> String:
 	return tr("POOL_YOU") if side == 1 else hud.seat.title
 
 
+# Apenas partidas completas contra a máquina ou em rede. No mesmo
+# aparelho não há como atribuir o resultado a um perfil individual.
+func _career(won: bool, title: bool, best: int) -> String:
+	if _result_reported or (not net_active() and not computer()):
+		return ""
+	var locked_before: Array[int] = []
+	for i in range(3, Table.CUES.size()):
+		if not unlocked(i):
+			locked_before.append(i)
+	PlayerProfile.increment_stat(RECORDS[0])
+	if won:
+		PlayerProfile.increment_stat(RECORDS[1])
+		if title:
+			PlayerProfile.increment_stat(RECORDS[3])
+	PlayerProfile.record_max(RECORDS[2], best)
+	var rewards := PackedStringArray()
+	for i in locked_before:
+		if unlocked(i):
+			rewards.append(tr(Table.CUES[i]))
+	return "" if rewards.is_empty() else "\n" + tr("POOL_EARNED") % " · ".join(rewards)
+
+
 func _finish() -> void:
-	var won: bool = state.winner == (net_side() if net_active() else 1)
-	var message := tr("POOL_WON") % _who(int(state.winner))
+	var side := net_side() if net_active() else 1
+	var won: bool = state.winner == side
+	var personal := won and (net_active() or computer())
+	var message := tr("POOL_SELF_WIN") if personal else tr("POOL_WON") % _who(int(state.winner))
 	if state.foul:
 		message += " · " + tr(state.foul)
+	var reward := _career(won, mode == "POOL_CUP" and stage == 2, int(state.best[side - 1]))
 	if mode == "POOL_CUP":
 		if won and stage < 2:
 			stage += 1
@@ -278,7 +326,7 @@ func _finish() -> void:
 				message = tr("POOL_CHAMP")
 	hud.seat.winner = not won
 	var kind := "online" if net_active() else "solo" if computer() else "pass_play"
-	finish_game(message, won, {"mode":kind, "shots":int(state.shots)})
+	finish_game(message + reward, won, {"mode":kind, "shots":int(state.shots)})
 
 
 func _status() -> String:
@@ -437,6 +485,8 @@ func _update_cup() -> void:
 		_score()
 		var won := cup.champion == net_seat()
 		var title := tr("POOL_CROWN") % net_name(cup.champion) if cup.champion > 0 else tr("POOL_NO_PLAYERS")
+		if cup.champion > 0:
+			title += _career(won, true, cup.best_run())
 		finish_game(title, won, {"mode": "online", "cup": true, "players": net_seats()})
 		preview()
 		return

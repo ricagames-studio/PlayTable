@@ -11,6 +11,14 @@ use godot::prelude::*;
 use physics::*;
 use serde_json::json;
 
+// Mesmo sorteio em todas as plataformas, sem usar o RNG global do jogo.
+fn shuffle<T>(values: &mut [T], rng: &mut u64) {
+    for i in (1..values.len()).rev() {
+        *rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1);
+        values.swap(i, ((*rng >> 32) as usize) % (i + 1));
+    }
+}
+
 #[derive(GodotClass)]
 #[class(init,base=RefCounted)]
 struct PlayTablePool {
@@ -25,8 +33,9 @@ struct PlayTablePool {
 #[godot_api]
 impl PlayTablePool {
     #[func]
-    fn new_rack(&mut self, practice: bool) {
+    fn new_rack(&mut self, practice: bool, seed: i64) {
         self.game = Game {
+            balls: if practice { rack() } else { seeded_rack(seed) },
             practice,
             ..Game::default()
         };
@@ -41,7 +50,7 @@ impl PlayTablePool {
         crate::json(
             json!({"turn":g.turn,"shots":g.shots,"groups":g.groups,"target":g.target(),
         "winner":g.winner,"foul":g.foul,"hand":g.hand,"practice":g.practice,
-        "radius":R,"pockets":POCKETS}),
+        "best":g.best,"run":g.run,"radius":R,"pockets":POCKETS}),
         )
     }
 

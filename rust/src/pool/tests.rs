@@ -33,6 +33,76 @@ fn rack_and_break() {
 }
 
 #[test]
+fn draws_are_reproducible_tight_and_change_break_outcomes() {
+    for seed in -100..100 {
+        let b = seeded_rack(seed);
+        assert_eq!(b.map(|ball| ball.p), seeded_rack(seed).map(|ball| ball.p));
+        assert_eq!(b[1].p, V(0.5, 0.));
+        for (i, ball) in b.iter().enumerate() {
+            assert!(free(&b, ball.p, i));
+        }
+        let top = (1..16)
+            .min_by(|&a, &c| b[a].p.1.total_cmp(&b[c].p.1))
+            .unwrap();
+        let bottom = (1..16)
+            .max_by(|&a, &c| b[a].p.1.total_cmp(&b[c].p.1))
+            .unwrap();
+        assert_ne!(group(top), group(bottom));
+        assert!(((b[top].p + b[bottom].p) * 0.5 - b[8].p * 2. + b[1].p).len() < 1e-10);
+    }
+    let after = |seed| {
+        let mut g = Game {
+            balls: seeded_rack(seed),
+            ..Game::default()
+        };
+        play(&mut g, [-0.5, 0., 1., 0., 0.88, 0., 0., -1.]);
+        g.balls[0].p
+    };
+    assert_eq!(after(17), after(17));
+    assert_ne!(after(17), after(19));
+}
+
+#[test]
+fn run_counts_legal_scoring_shots_by_side_and_includes_called_eight() {
+    let mut g = Game::default();
+    let shot = |i, j| Stroke {
+        first: i,
+        sunk: vec![(i, 0), (j, 1)],
+        ..Stroke::default()
+    };
+    g.settle(&shot(1, 9), 0, -1);
+    g.settle(&shot(3, 2), 0, -1);
+    assert_eq!(g.run, 2);
+    g.settle(&shot(11, 4), 1, -1);
+    assert_eq!(g.run, 0);
+    assert_eq!(g.best, [2, 0]);
+    g.settle(&shot(12, 14), 2, -1);
+    g.settle(
+        &Stroke {
+            first: 8,
+            sunk: vec![(8, 4)],
+            ..Stroke::default()
+        },
+        8,
+        4,
+    );
+    assert_eq!(g.best, [2, 2]);
+    assert_eq!(g.winner, 2);
+    let mut g = Game::default();
+    g.settle(
+        &Stroke {
+            first: 1,
+            sunk: vec![(8, 0)],
+            ..Stroke::default()
+        },
+        0,
+        -1,
+    );
+    g.settle(&shot(1, 8), 0, -1);
+    assert_eq!(g.best, [0, 0]);
+}
+
+#[test]
 fn inputs_and_ball_in_hand() {
     for mut cmd in [[-0.5, 0., 1., 0., 1., 0., 0., -1.]; 1] {
         for i in 0..8 {

@@ -6,7 +6,52 @@ extends "res://addons/jogos_core/nav/scene_manager_autoload.gd"
 const DEVICE_SHOTS := preload("res://core/debug/DeviceShots.gd")
 
 
+var _cover: CenterContainer
+
+
 func _ready() -> void:
 	super._ready()
+	if OS.has_feature("mobile"):
+		scene_changing.connect(_show_cover)
+		scene_changed.connect(_hide_cover)
+		scene_failed.connect(_hide_cover)
 	if DEVICE_SHOTS.pedido():
 		add_child.call_deferred(DEVICE_SHOTS.new())
+
+
+# O carregador móvel é síncrono. A capa já exibida no catálogo fica
+# visível durante a carga, inclusive quando a sala abre a mesa.
+func _show_cover(path: String) -> void:
+	if path != "res://games/sinuca/PoolGame.tscn":
+		return
+	_cover = CenterContainer.new()
+	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.veil.add_child(_cover)
+	_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var card := UIKit.vbox(22)
+	_cover.add_child(card)
+	var title := UIKit.rotulo(tr("GAME_POOL"), 48, Color("f8c467"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card.add_child(title)
+	var art := TextureRect.new()
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.custom_minimum_size = Vector2(560, 315)
+	art.texture = load("res://games/sinuca/intro.jpg")
+	card.add_child(art)
+	var loading := UIKit.rotulo(tr("POOL_LOADING"), 30, Color("fff0da"))
+	loading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card.add_child(loading)
+
+
+func _hide_cover(_path: String, error := OK) -> void:
+	if not is_instance_valid(_cover):
+		return
+	var closing := _cover
+	_cover = null
+	# A troca de cena antecede o primeiro quadro 3D. Enquanto o driver
+	# prepara os materiais, mantenha a capa no último quadro apresentado.
+	if error == OK and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+	closing.queue_free()

@@ -66,16 +66,49 @@ pub struct Ball {
 pub type Balls = [Ball; 16];
 
 pub fn rack() -> Balls {
+    arrange([1, 10, 3, 4, 8, 14, 12, 6, 15, 2, 7, 9, 5, 11, 13], 0.)
+}
+
+// A bola 1 fica na marca, a 8 no centro e cada canto recebe um grupo.
+pub fn seeded_rack(seed: i64) -> Balls {
+    if seed == 0 {
+        return rack();
+    }
+    let mut rng = seed as u64;
+    let mut solids = [2, 3, 4, 5, 6, 7];
+    let mut stripes = [9, 10, 11, 12, 13, 14, 15];
+    super::shuffle(&mut solids, &mut rng);
+    super::shuffle(&mut stripes, &mut rng);
+    let mut free = [0; 11];
+    free[..5].copy_from_slice(&solids[..5]);
+    free[5..].copy_from_slice(&stripes[..6]);
+    super::shuffle(&mut free, &mut rng);
+    let mut corners = [solids[5], stripes[6]];
+    super::shuffle(&mut corners, &mut rng);
+    let mut order = [0; 15];
+    order[0] = 1;
+    order[4] = 8;
+    order[10] = corners[0];
+    order[14] = corners[1];
+    for (slot, id) in order.iter_mut().filter(|x| **x == 0).zip(free) {
+        *slot = id;
+    }
+    let slope = ((rng >> 32) as f64 / u32::MAX as f64 - 0.5) * 0.018;
+    arrange(order, slope)
+}
+
+fn arrange(order: [usize; 15], slope: f64) -> Balls {
     let mut b = [Ball::default(); 16];
     b[0].p = V(-0.5, 0.);
-    let mut order = [1, 10, 3, 4, 8, 14, 12, 6, 15, 2, 7, 9, 5, 11, 13].into_iter();
+    let mut ids = order.into_iter();
     for row in 0..5 {
         for col in 0..=row {
+            // Pequena variação do alinhamento de todo o triângulo em torno
+            // da marca. Muda a dispersão sem sobrepor as bolas.
             let gap = R + 0.00004;
-            b[order.next().unwrap()].p = V(
-                0.5 + row as f64 * 3f64.sqrt() * gap,
-                (2. * col as f64 - row as f64) * gap,
-            );
+            let x = row as f64 * 3f64.sqrt() * gap;
+            let y = (2. * col as f64 - row as f64) * gap;
+            b[ids.next().unwrap()].p = V(0.5 + x - y * slope, y + x * slope);
         }
     }
     b

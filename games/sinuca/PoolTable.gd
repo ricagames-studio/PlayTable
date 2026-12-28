@@ -4,7 +4,10 @@ extends Node3D
 ## As coordenadas do pano coincidem com o plano XZ da simulação.
 const SIZE := Vector2(1774.0 * 2 / 1542, 887.0 / 657)
 const COLORS := ["fffdf2", "ffbd0a", "135aff", "f32722", "973bd7", "ff6508", "00974c", "a01932", "10121c"]
-const SHAFTS := ["efb76f", "8cd6ec", "ef8680"]
+const CUES := ["POOL_MAPLE", "POOL_ICE", "POOL_RUBY", "POOL_JADE", "POOL_AURORA", "POOL_CROWN_CUE"]
+const SHAFTS := ["efb76f", "8cd6ec", "ef8680", "7ceabb", "c1a2ff", "ffdb7a"]
+const GRIPS := ["41232a", "103e63", "8a1027", "035244", "4a2578", "211732"]
+const RINGS := ["edc066", "d2f4ff", "ffbf6c", "fff7b5", "6ef9ff", "ffad22"]
 const VENUES := preload("venues.png")
 const BED := preload("bed.gdshader")
 const BALL := preload("ball.gdshader")
@@ -15,6 +18,7 @@ var felt := ShaderMaterial.new()
 var shaft := StandardMaterial3D.new()
 var collar := StandardMaterial3D.new()
 var handle := StandardMaterial3D.new()
+var inlay := StandardMaterial3D.new()
 var backdrop := TextureRect.new()
 var stick := Node3D.new()
 var balls: Array[MeshInstance3D] = []
@@ -65,7 +69,8 @@ func build(r: float) -> void:
 		shadows.append(_mesh(self, plane, contact))
 	add_child(stick)
 	var length := 0.0
-	for section in [[0.008, "2098b2"], [0.032, "fff8df"], [0.012, "25212b"], [0.37, ""],
+	for section in [[0.008, "2098b2"], [0.032, "fff8df"], [0.012, "25212b"], [0.195, ""],
+			[0.008, "inlay"], [0.02, ""], [0.018, "inlay"], [0.02, ""], [0.008, "inlay"], [0.101, ""],
 			[0.014, "c5903d"], [0.012, "181524"], [0.024, "fbe395"], [0.25, "41232a"],
 			[0.018, "edc066"], [0.45, "181522"]]:
 		var cylinder := CylinderMesh.new()
@@ -75,6 +80,8 @@ func build(r: float) -> void:
 		var paint := StandardMaterial3D.new()
 		if section[1] == "":
 			paint = shaft
+		elif section[1] == "inlay":
+			paint = inlay
 		elif section[1] == "41232a":
 			paint = handle
 		elif section[1] in ["c5903d", "edc066"]:
@@ -114,8 +121,9 @@ func style(cloth: int, cue: int) -> void:
 	if cloth != 0:
 		backdrop.texture = venue(cloth)
 	shaft.albedo_color = Color(SHAFTS[cue])
-	handle.albedo_color = Color(["41232a", "103e63", "8a1027"][cue])
-	collar.albedo_color = Color(["edc066", "d2f4ff", "ffbf6c"][cue])
+	handle.albedo_color = Color(GRIPS[cue])
+	collar.albedo_color = Color(RINGS[cue])
+	inlay.albedo_color = handle.albedo_color if cue >= 3 else shaft.albedo_color
 
 
 func frame(area: Rect2, viewport: Vector2, portrait: bool) -> void:

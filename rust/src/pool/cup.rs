@@ -32,11 +32,7 @@ impl Draw {
             return draw;
         }
         // O sorteio usa só a semente da rodada, sem consumir o RNG da cena.
-        let mut rng = seed as u64;
-        for i in (1..order.len()).rev() {
-            rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1);
-            order.swap(i, ((rng >> 32) as usize) % (i + 1));
-        }
+        super::shuffle(&mut order, &mut (seed as u64));
         // Uma cabeça de chave por mesa. Cada folga vai para uma mesa
         // diferente, inclusive com cinco ou seis participantes.
         let count = order.len().next_power_of_two();
