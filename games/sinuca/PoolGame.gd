@@ -42,6 +42,8 @@ var _gesture := ""
 var _origin := Vector2.ZERO
 var _before := Vector2.ZERO
 var _old_power := 0.0
+var _grab_aim := Vector2.RIGHT
+var _release_pull := 0.0
 var _cloth := 0
 var _shaft := 0
 var _orientation := -1
@@ -397,8 +399,14 @@ func preview() -> void:
 		set_status(_status())
 	table.stick.visible = not game_over and (can_control() or _think > 0)
 	if table.stick.visible:
-		table.aim(points[0], aim, power * 0.26 if _gesture != "pull" else power)
+		table.aim(points[0], aim, _cue_distance())
 	hud.refresh(can_control())
+
+
+func _cue_distance() -> float:
+	if _gesture == "pull":
+		return lerpf(_old_power * 0.26, 1.0, power)
+	return power * 0.26
 
 
 func _on_rules_closed(automatic: bool) -> void:
@@ -507,6 +515,7 @@ func _update_cup() -> void:
 func _strike(command: PackedFloat64Array) -> bool:
 	if busy() or not engine.strike(command):
 		return false
+	_release_pull = _cue_distance() if _gesture == "pull" else 0.0
 	_finger = FREE
 	_gesture = ""
 	hud.stop_fine()
@@ -517,7 +526,7 @@ func _strike(command: PackedFloat64Array) -> bool:
 	power = command[4]
 	called = int(command[7])
 	_think = 0
-	_delay = 0.07 if Quality3D.reduced_motion() else 0.24
+	_delay = 0.07 if Quality3D.reduced_motion() or _release_pull > 0.0 else 0.24
 	_ticks = 0
 	_record_tick = 0
 	recording.clear()
@@ -553,7 +562,11 @@ func _process(delta: float) -> void:
 		return
 	if _delay > 0:
 		_delay -= delta
-		table.aim(points[0], aim, power * sin(PI * clampf(_delay / 0.24, 0, 1)))
+		# Quem puxou o taco já armou a tacada. A soltura só faz o avanço.
+		var distance := power * sin(PI * clampf(_delay / 0.24, 0, 1))
+		if _release_pull > 0.0:
+			distance = _release_pull * clampf(_delay / 0.07, 0, 1)
+		table.aim(points[0], aim, distance)
 		if _delay <= 0:
 			sounds.play(3, power)
 			table.stick.hide()
@@ -614,6 +627,8 @@ func voltar_do_aparelho() -> bool:
 
 
 func cancel_input() -> void:
+	if _gesture == "rotate":
+		aim = _grab_aim
 	if _gesture == "pull":
 		power = _old_power
 	if _gesture == "place":
@@ -675,17 +690,14 @@ func _input(event: InputEvent) -> void:
 			preview()
 		else:
 			_move(screen)
-			var fire := _gesture == "pull" and power >= 0.065
-			if _gesture == "pull" and not fire:
-				power = _old_power
-				# Um toque atrás do taco também pode virar a mira.
-				if _origin.distance_to(points[0]) * table.px > 40 and _origin.distance_to(table.pick(screen)) * table.px < 6:
-					aim = points[0].direction_to(_origin)
+			if _gesture == "pull":
+				if power >= 0.065:
+					shoot()
+				else:
+					power = _old_power
 			_finger = FREE
 			_gesture = ""
 			preview()
-			if fire:
-				shoot()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -703,12 +715,13 @@ func _press(screen: Vector2, finger: int) -> void:
 	_origin = table.pick(screen)
 	_before = points[0]
 	_old_power = power
+	_grab_aim = aim
 	var offset := _origin - _before
 	var near := offset.length() * table.px <= maxf(40, table.radius * table.px * 1.35)
 	if near and (state.hand or training()):
 		_gesture = "place"
-	elif near or (offset.dot(aim) < 0 and absf(offset.cross(aim)) * table.px < 27):
-		_gesture = "pull"
+	elif near or (offset.dot(aim) < 0 and absf(offset.cross(aim)) * table.px < 32):
+		_gesture = "grab"
 	else:
 		_gesture = "aim"
 	_move(screen)
@@ -716,7 +729,23 @@ func _press(screen: Vector2, finger: int) -> void:
 
 func _move(screen: Vector2) -> void:
 	var p := table.pick(screen)
+	if _gesture == "grab":
+		var delta := _origin - p
+		if delta.length() * table.px < 5.0:
+			return
+		# Só o movimento para trás arma a tacada. Um arco lateral fica
+		# travado em rotação, mesmo depois de atravessar o eixo original.
+		var back := delta.dot(_grab_aim)
+		_gesture = "pull" if back > absf(delta.cross(_grab_aim)) * 1.35 else "rotate"
 	match _gesture:
+		"rotate":
+			# Conservar o ângulo do ponto de pega evita saltos no celular.
+			var arm := _origin - _before
+			if arm.length() * table.px < 32:
+				arm = -_grab_aim * (64.0 / table.px)
+			var moved := arm + (p - _origin)
+			if moved.length() * table.px > 6:
+				aim = _grab_aim.rotated(arm.angle_to(moved))
 		"place":
 			var next := _before + p - _origin
 			if engine.can_place(next):

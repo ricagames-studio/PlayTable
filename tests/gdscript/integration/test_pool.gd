@@ -86,6 +86,63 @@ func test_ball_geometry_and_initial_guide() -> void:
 	assert_true(game.rules_panel.has_content())
 
 
+func test_dragging_the_shaft_turns_the_real_cue_continuously_without_shooting() -> void:
+	var game = await _game()
+	var vp: SubViewport = game.get_viewport()
+	for dims in [Vector2i(720, 1280), Vector2i(1600, 720)]:
+		vp.size = dims
+		await wait_process_frames(3)
+		for finger in [-1, 2]:
+			game.aim = Vector2.RIGHT
+			game.preview()
+			var ball: Vector2 = game.points[0]
+			var initial_power: float = game.power
+			var start: Vector2 = game.table.project(ball - Vector2(0.33, 0))
+			Pointer.press(vp, start, finger)
+			var last := start
+			for angle in [0.18, 0.68, 1.4, 2.7, 3.35, 4.65, 5.72]:
+				var direction := Vector2.RIGHT.rotated(angle)
+				var current: Vector2 = game.table.project(ball - direction * 0.33)
+				Pointer.move(vp, last, current, finger)
+				assert_almost_eq(game.aim, direction, Vector2.ONE * 0.0001)
+				var stick: Node3D = game.table.stick
+				var tip := Vector2(stick.position.x, stick.position.z)
+				assert_almost_eq(tip.direction_to(ball), direction, Vector2.ONE * 0.0001)
+				assert_almost_eq(Vector2.RIGHT.rotated(-stick.rotation.y), direction, Vector2.ONE * 0.0001)
+				assert_eq(game.power, initial_power)
+				last = current
+			Pointer.press(vp, last, finger, false)
+			assert_false(game.busy())
+			assert_eq(int(game.state.shots), 0)
+			assert_eq(game.points[0], ball)
+
+
+func test_pull_on_the_shaft_keeps_aim_and_can_return_to_cancel() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	var ball: Vector2 = game.points[0]
+	var start: Vector2 = game.table.project(ball - Vector2(0.25, 0))
+	for finger in [-1, 1]:
+		var before: Vector3 = game.table.stick.position
+		var power: float = game.power
+		Pointer.press(vp, start, finger)
+		assert_eq(game.table.stick.position, before)
+		var pulled: Vector2 = game.table.project(ball - Vector2(0.46, 0.01))
+		Pointer.move(vp, start, pulled, finger)
+		assert_lt(game.table.stick.position.x, before.x)
+		assert_eq(game.aim, Vector2.RIGHT)
+		Pointer.move(vp, pulled, start, finger)
+		Pointer.press(vp, start, finger, false)
+		assert_false(game.busy())
+		assert_eq(game.power, power)
+		assert_eq(game.aim, Vector2.RIGHT)
+		assert_eq(game.table.stick.position, before)
+	Pointer.drag(vp, start, game.table.project(ball - Vector2(0.54, 0)), -1)
+	assert_true(game.busy())
+	_rest(game)
+	assert_eq(int(game.state.shots), 1)
+
+
 func test_touch_mouse_cancel_and_single_release() -> void:
 	var game = await _game()
 	var vp: Viewport = game.get_viewport()

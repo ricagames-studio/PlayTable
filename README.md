@@ -75,7 +75,7 @@ Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de 
 
 A mesa usa a extensão nativa do PlayTable. Execute `scripts/build_casino.sh` e abra `games/sinuca/PoolGame.tscn` no Godot. Também dá para entrar por **Tabuleiro → Sinuca**.
 
-- Toque ou arraste para mirar. As setas refinam o ângulo. Dois toques ampliam o ponto escolhido.
+- Toque no pano para mirar ou segure o taco e arraste de lado para girá-lo ao redor da branca. Soltar depois de girar mantém a mira. As setas refinam o ângulo. Dois toques ampliam o ponto escolhido.
 - Regule a força na barra e toque em **Tacar**, ou puxe o taco para trás e solte. Volte ao ponto de partida para cancelar.
 - Em **Efeito**, escolha onde atingir a branca. Na jogada da 8, marque a caçapa antes de bater.
 - Em **Mesa**, escolha o treino livre, a partida local, o duelo com a máquina ou a Copa de três fases. No treino, as linhas mostram o percurso da branca e da primeira bola atingida com a força e o efeito escolhidos. Desfazer recupera a preparação da última tacada.
