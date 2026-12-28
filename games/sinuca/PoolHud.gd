@@ -25,6 +25,7 @@ var _pointer := -2
 var _prediction: Array[PackedVector2Array] = []
 var _forecast_pending := false
 var _racks: Array[Vector2] = []
+var _bracket: VBoxContainer
 
 func build(owner_game, surface: Table) -> void:
 	game = owner_game
@@ -157,6 +158,8 @@ func refresh(show_guide: bool) -> void:
 	spin.text = tr("POOL_SPIN")
 	spin.modulate = S.GOLD if game.english.length() > 0.01 else Color.WHITE
 	menu.disabled = game.net_active() and game.busy()
+	menu.text = tr("POOL_CUP" if game.cup != null else "POOL_TABLE")
+	menu.accessibility_name = tr("POOL_DRAW") if game.cup != null else menu.text
 	seat.active = game.computer() and game.state.turn == 2
 	meter.queue_redraw()
 	queue_redraw()
@@ -335,7 +338,11 @@ func _option(key: String, action: Callable, primary := false) -> Button:
 func _open_menu() -> void:
 	if showing():
 		return
-	_show(tr("POOL_TABLE"))
+	_show(tr("POOL_DRAW" if game.cup != null else "POOL_TABLE"))
+	if game.cup != null:
+		_bracket = UIKit.vbox(10)
+		sheet.content.add_child(_bracket)
+		_fill_draw()
 	if not game.net_active():
 		for row in [["POOL_AI","POOL_LOCAL"],["POOL_PRACTICE","POOL_CUP"]]:
 			var line := UIKit.hbox(14)
@@ -349,24 +356,124 @@ func _open_menu() -> void:
 			sheet.content.add_child(_option("POOL_UNDO", _undo))
 		if game.recording.size() > 1 and not game.busy():
 			sheet.content.add_child(_option("POOL_REPLAY", _replay))
-	for group in [0, 1]:
-		var row := UIKit.hbox(14)
-		var label := UIKit.rotulo(tr("POOL_CLOTH" if group == 0 else "POOL_CUE"), 27)
-		label.custom_minimum_size.x = 138
-		row.add_child(label)
-		for i in 3:
-			var b := _option("", _style.bind(group, i))
-			b.text = "●"
-			b.accessibility_name = label.text + " " + str(i + 1)
-			b.add_theme_font_size_override("font_size", 50)
-			var color := Color(["20be9d","438ffb","ed5466"][i] if group == 0 else Table.SHAFTS[i])
-			for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
-				b.add_theme_color_override(state, color)
-			row.add_child(b)
-		sheet.content.add_child(row)
-	if not game.net_active() or NetworkManager.is_host():
+	_customization()
+	if game.cup == null and (not game.net_active() or NetworkManager.is_host()):
 		sheet.content.add_child(_option("POOL_RESTART", _mode.bind(game.mode)))
 	sheet.open(game)
+
+
+func _customization() -> void:
+	var rooms := UIKit.hbox(12)
+	var cues := UIKit.hbox(12)
+	for i in 3:
+		var id: String = ["POOL_CLUB", "POOL_HARBOR", "POOL_GARDEN"][i]
+		var place := _option("", _style.bind(0, i), i == game._cloth)
+		place.custom_minimum_size.y = 134
+		place.accessibility_name = tr("POOL_CLOTH") + " " + tr(id)
+		var photo := TextureRect.new()
+		photo.texture = Table.venue(i)
+		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		photo.mouse_filter = MOUSE_FILTER_IGNORE
+		place.add_child(photo)
+		photo.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		photo.offset_left = 10
+		photo.offset_right = -10
+		photo.offset_top = 10
+		photo.offset_bottom = -48
+		var title := UIKit.rotulo(tr(id), 26, S.DARK if i == game._cloth else S.CREAM)
+		title.mouse_filter = MOUSE_FILTER_IGNORE
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		place.add_child(title)
+		title.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+		title.offset_top = -44
+		title.offset_bottom = -4
+		rooms.add_child(place)
+		var wood: String = ["POOL_MAPLE", "POOL_ICE", "POOL_RUBY"][i]
+		var cue := _option(wood, _style.bind(1, i), i == game._shaft)
+		cue.accessibility_name = tr("POOL_CUE") + " " + tr(wood)
+		cue.text = ""
+		var caption := UIKit.rotulo(tr(wood), 25, S.DARK if i == game._shaft else S.CREAM)
+		caption.mouse_filter = MOUSE_FILTER_IGNORE
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cue.add_child(caption)
+		caption.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+		caption.offset_top = -47
+		caption.offset_bottom = -6
+		cue.add_theme_font_size_override("font_size", 25)
+		cue.draw.connect(_draw_shaft.bind(cue, i))
+		cues.add_child(cue)
+	sheet.content.add_child(UIKit.rotulo(tr("POOL_CLOTH"), 26, S.GOLD))
+	sheet.content.add_child(rooms)
+	sheet.content.add_child(UIKit.rotulo(tr("POOL_CUE"), 26, S.GOLD))
+	sheet.content.add_child(cues)
+
+
+func _draw_shaft(button: Button, index: int) -> void:
+	var start := Vector2(21, 22)
+	var end := Vector2(button.size.x - 21, 22)
+	var grip := start.lerp(end, 0.67)
+	button.draw_line(start, end, Color("141419"), 13, true)
+	button.draw_line(start, grip, Color(Table.SHAFTS[index]), 7, true)
+	button.draw_line(grip, end, Color(["703528", "13649a", "b52e42"][index]), 10, true)
+	button.draw_line(grip, grip + Vector2(5, 0), Color.IVORY, 11, true)
+	button.draw_line(start, start + Vector2(4, 0), Color("27b2bd"), 8, true)
+
+
+func refresh_draw() -> void:
+	if showing() and is_instance_valid(_bracket) and _bracket.get_parent() == sheet.content:
+		_fill_draw()
+
+
+func _fill_draw() -> void:
+	var cup = game.cup
+	for node in _bracket.get_children():
+		_bracket.remove_child(node)
+		node.queue_free()
+	if cup.watching() and not game.game_over:
+		_bracket.add_child(UIKit.paragrafo(tr("POOL_WATCH_HELP"), 26, S.CREAM))
+	var phase := -1
+	for i in cup.matches.size():
+		var duel: Dictionary = cup.matches[i]
+		if duel.stage != phase:
+			phase = int(duel.stage)
+			_bracket.add_child(UIKit.rotulo(tr(game.ROUNDS[phase]), 29, S.GOLD))
+		var text := PackedStringArray()
+		for seat_id in duel.seats:
+			if seat_id > 0:
+				var name_tag: String = tr("POOL_YOU") if seat_id == game.net_seat() else game.net_name(int(seat_id))
+				text.append(("✓ " if seat_id == duel.winner else "") + name_tag.left(17))
+		var live: bool = duel.winner == 0
+		var active: bool = i == cup.featured and live
+		var link: bool = live and cup.watching() and not active
+		var tag := ""
+		if duel.walkover:
+			tag = tr("POOL_BYE" if text.size() < 2 else "POOL_FORFEIT")
+		elif active:
+			tag = tr("POOL_WATCHING" if cup.watching() else "POOL_YOUR_TABLE")
+		elif live:
+			tag = tr("POOL_SPECTATE" if link else "POOL_LIVE")
+		var row := UIKit.hbox(12)
+		var players := UIKit.rotulo("   ×   ".join(text), 26, S.CREAM if live else Color("c9c4ba"))
+		players.clip_text = true
+		players.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		players.size_flags_horizontal = SIZE_EXPAND_FILL
+		row.add_child(players)
+		if link:
+			var select := _option("POOL_SPECTATE", game.watch_table.bind(i), true)
+			select.size_flags_horizontal = SIZE_SHRINK_END
+			select.accessibility_name = tr("POOL_GAME_NO") % (i + 1) + " " + players.text
+			row.add_child(select)
+		elif not tag.is_empty():
+			row.add_child(UIKit.rotulo(tag, 26, S.GOLD if active else Color("81d3bf")))
+		var plate := PanelContainer.new()
+		var frame := S.plate(Color("142b29") if active else Color("1a181b"), S.GOLD if active else Color("473731"), 16)
+		frame.content_margin_left = 15
+		frame.content_margin_right = 15
+		plate.add_theme_stylebox_override("panel", frame)
+		plate.custom_minimum_size.y = 70
+		plate.add_child(row)
+		_bracket.add_child(plate)
 
 
 func _style(group: int, i: int) -> void:

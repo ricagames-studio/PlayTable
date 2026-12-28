@@ -1,5 +1,6 @@
 //! Bola 8. O motor recebe o comando da tacada e avança em passos fixos.
 mod ai;
+mod cup;
 mod game;
 mod physics;
 #[cfg(test)]

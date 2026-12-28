@@ -3,15 +3,17 @@ extends BaseGame
 const Table := preload("PoolTable.gd")
 const Hud := preload("PoolHud.gd")
 const Sounds := preload("PoolAudio.gd")
+const Tournament := preload("PoolTournament.gd")
 const NAMES := ["Yumi", "Léo", "Clara", "Raul"]
 const ROUNDS := ["POOL_ROUND", "POOL_SEMI", "POOL_FINAL"]
 const KEYS := ["pool_cloth", "pool_cue"]
 const FREE := -2
 
 var engine
-var table := Table.new()
-var hud := Hud.new()
-var sounds := Sounds.new()
+var cup: Tournament
+@onready var table := Table.new()
+@onready var hud := Hud.new()
+@onready var sounds := Sounds.new()
 var state: Dictionary
 var points := PackedVector2Array()
 var aim := Vector2.RIGHT
@@ -121,7 +123,17 @@ func _start_new_game() -> void:
 	hud.seat.title = NAMES[rival]
 	hud.seat.caption = tr("POOL_LEVEL") % level
 	hud.seat.winner = false
-	engine.new_rack(training())
+	cup = null
+	if net_seats() > 2 and NetworkManager.humans() >= 2:
+		var seats := PackedInt32Array()
+		for id in range(1, net_seats() + 1):
+			if NetworkManager.has_human(id):
+				seats.append(id)
+		cup = Tournament.new()
+		cup.start(seats, NetworkManager.round_seed, net_seat())
+		engine = cup.boards[cup.featured]
+	else:
+		engine.new_rack(training())
 	_sync_turn()
 	_layout.call_deferred()
 
@@ -158,6 +170,10 @@ func _sync_turn() -> void:
 				best = distance
 	table.sync(points, false, state.pockets)
 	_score()
+	if cup != null and state.winner != 0:
+		cup.settle(cup.featured, int(state.winner))
+		_update_cup()
+		return
 	if state.winner != 0:
 		_finish()
 	elif computer() and state.turn == 2:
@@ -193,7 +209,10 @@ func _score() -> void:
 		for i in range(1,8):
 			if points[i + 8 * (group - 1)].x > 2:
 				score[side] += 1
-	if net_active():
+	if cup != null and cup.watching():
+		set_duel_score(score[0], score[1], _who(1), _who(2))
+		set_active_side(state.turn == 1)
+	elif net_active():
 		set_duel_score(score[net_side()-1], score[2-net_side()], "SCORE_YOU", net_opponent_name())
 		set_active_side(state.turn == net_side())
 	elif computer():
@@ -204,7 +223,19 @@ func _score() -> void:
 		set_active_side(state.turn == 1)
 
 
+func net_side() -> int:
+	return cup.side() if cup != null else super()
+
+
+func net_opponent_name() -> String:
+	if cup != null and not cup.watching():
+		return net_name(cup.seat_for(3 - cup.side()))
+	return super()
+
+
 func _who(side: int) -> String:
+	if cup != null:
+		return tr("POOL_YOU") if side == cup.side() else net_name(cup.seat_for(side))
 	if net_active():
 		return tr("POOL_YOU") if side == net_side() else net_opponent_name()
 	if mode == "POOL_LOCAL":
@@ -232,6 +263,12 @@ func _finish() -> void:
 
 func _status() -> String:
 	var who := _who(int(state.turn))
+	if cup != null:
+		if cup.pending:
+			return tr("POOL_SENDING")
+		if cup.watching():
+			var tag := tr("POOL_WATCHING" if cup.eliminated() else "POOL_WAIT")
+			return tag + "  ·  " + tr(ROUNDS[cup.stage()]) + "  ·  " + who
 	if _replay >= 0:
 		return tr("POOL_REPLAY")
 	if busy():
@@ -250,7 +287,9 @@ func _status() -> String:
 	if state.hand:
 		action = tr(state.foul) + "  ·  " + (tr("POOL_HAND") if can_control() and not needs_call() else action)
 	var prefix := ""
-	if mode == "POOL_CUP":
+	if cup != null:
+		prefix = tr(ROUNDS[cup.stage()]) + "  ·  "
+	elif mode == "POOL_CUP":
 		prefix = tr(ROUNDS[stage]) + "  ·  "
 	elif computer() and state.shots == 0:
 		prefix = tr("POOL_LEVEL") % level + "  ·  "
@@ -266,6 +305,8 @@ func net_busy() -> bool:
 
 
 func net_waiting_me() -> bool:
+	if cup != null and (cup.pending or cup.watching()):
+		return false
 	return net_active() and not game_over and not busy() and state.get("turn", 0) == net_side()
 
 
@@ -312,20 +353,85 @@ func shoot() -> void:
 	if not can_control() or needs_call():
 		return
 	var command := shot_command()
+	if cup != null:
+		# O remetente também espera o eco do servidor. Se uma desistência
+		# disputar a vez com a tacada, todos veem a mesma ordem.
+		NetworkManager.send_ordered(cup.packet(command, int(state.shots)))
+		preview()
+		return
 	if _strike(command) and net_active():
 		net_send({"shot":Array(command), "turn":int(state.shots)})
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not net_active() or game_over or busy() or state.turn == net_side():
+	if not net_active() or game_over or busy():
 		return
 	var data = payload.get("shot")
-	if payload.get("turn") != state.shots or not data is Array or data.size() != 8:
+	if not data is Array or data.size() != 8:
 		return
 	for value in data:
 		if not (value is int or value is float):
 			return
-	_strike(PackedFloat64Array(data))
+	var sender := NetworkManager.move_sender
+	if cup == null:
+		if sender != net_seat() and state.turn != net_side() and payload.get("turn") == state.shots:
+			_strike(PackedFloat64Array(data))
+		return
+	var index = payload.get("table")
+	var turn = payload.get("turn")
+	if not (index is int or index is float) or not (turn is int or turn is float):
+		return
+	if not is_finite(index) or not is_finite(turn) or index != int(index) or turn != int(turn):
+		return
+	if not cup.accepts(int(index), sender, int(turn)):
+		return
+	if index == cup.featured:
+		if sender == net_seat():
+			cup.pending = false
+		if not _strike(PackedFloat64Array(data)):
+			preview()
+	else:
+		cup.other_table(int(index), PackedFloat64Array(data))
+		_update_cup()
+
+
+func _on_net_player_left(seat: int) -> void:
+	if cup != null and not game_over:
+		cup.withdraw(seat)
+		_update_cup()
+
+
+func watch_table(index: int) -> void:
+	if cup != null and not busy() and cup.watch(index):
+		hud.close()
+		_update_cup()
+
+
+func _update_cup() -> void:
+	if cup.champion != 0:
+		hud.close()
+		engine = cup.boards[cup.featured]
+		points = engine.positions()
+		state = JSON.parse_string(engine.state())
+		table.sync(points, false, state.pockets)
+		_score()
+		var won := cup.champion == net_seat()
+		var title := tr("POOL_CROWN") % net_name(cup.champion) if cup.champion > 0 else tr("POOL_NO_PLAYERS")
+		finish_game(title, won, {"mode": "online", "cup": true, "players": net_seats()})
+		preview()
+		return
+	if engine != cup.boards[cup.featured]:
+		cancel_input()
+		hud.close()
+		table.reset_zoom()
+		engine = cup.boards[cup.featured]
+		recording.clear()
+		power = 0.88
+		aim = Vector2.RIGHT
+		_sync_turn()
+	else:
+		hud.refresh_draw()
+		preview()
 
 
 func _strike(command: PackedFloat64Array) -> bool:

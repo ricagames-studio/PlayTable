@@ -37,7 +37,7 @@ Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de 
 | **Ludo Simplificado** | Média | 4 jogadores (Humano + 3 IAs), dado 1-6 animado e capturas | [`games/ludo/`](games/ludo/) |
 | **Reversi (Othello)** | Média | Tabuleiro 8x8 verde, viradas em 8 direções e matriz posicional | [`games/reversi/`](games/reversi/) |
 | **Mancala (Kalah)** | Baixa/Média | 12 covas + 2 depósitos, semeadura anti-horária, turnos extras e IA | [`games/mancala/`](games/mancala/) |
-| **Sinuca** | Alta | Bola 8, treino com replay, Copa, dois no aparelho e salas em rede | [`games/sinuca/`](games/sinuca/) |
+| **Sinuca** | Alta | Bola 8, treino com replay, dois no aparelho e Copa em rede para até oito pessoas | [`games/sinuca/`](games/sinuca/) |
 | **Gamão** | Média | Tabuleiro 3D, dados, capturas e arrasto | [`games/gamao/`](games/gamao/) |
 | **Sudoku** | Média | Grade 9x9, anotações e dificuldade progressiva | [`games/sudoku/`](games/sudoku/) |
 | **Caminho Numérico** | Média | Caminhos com obstáculos, portais e estrelas | [`games/caminho_numerico/`](games/caminho_numerico/) |
@@ -79,9 +79,11 @@ A mesa usa a extensão nativa do PlayTable. Execute `scripts/build_casino.sh` e 
 - Regule a força na barra e toque em **Tacar**, ou puxe o taco para trás e solte. Volte ao ponto de partida para cancelar.
 - Em **Efeito**, escolha onde atingir a branca. Na jogada da 8, marque a caçapa antes de bater.
 - Em **Mesa**, escolha o treino livre, a partida local, o duelo com a máquina ou a Copa de três fases. No treino, as linhas mostram o percurso da branca e da primeira bola atingida com a força e o efeito escolhidos. Desfazer recupera a preparação da última tacada.
+- No mesmo menu, combine um dos três salões com seu taco favorito.
+- Em **Online → Novo jogo**, escolha Sinuca e defina o número de lugares. Com duas pessoas, o jogo é um duelo. Com três a oito, a Copa sorteia os confrontos e as mesas jogam ao mesmo tempo. Quem fica sem adversário passa à próxima fase. Quem está de folga ou foi eliminado pode escolher uma mesa ao vivo no botão **Copa**.
 - No teclado, use as setas para mirar e ajustar a força. A barra de espaço dispara.
 
-Para validar, rode `cargo test --locked --manifest-path rust/Cargo.toml --lib pool::`, `tools/test_only.sh test_pool` e `python3 tests/run_rooms_network.py --door lan sinuca` após a importação.
+Para validar, rode `cargo test --locked --manifest-path rust/Cargo.toml --lib pool::`, `tools/test_only.sh test_pool` e `python3 tests/run_rooms_network.py --door lan --people 2 sinuca` após a importação. Para validar a Copa completa com oito clientes no servidor local, use `python3 tests/run_rooms_network.py --door server --people 8 --rounds 1 --limit 1400 sinuca`.
 
 ### Xadrez
 

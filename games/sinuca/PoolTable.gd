@@ -5,6 +5,7 @@ extends Node3D
 const SIZE := Vector2(1774.0 * 2 / 1542, 887.0 / 657)
 const COLORS := ["fffdf2", "ffbd0a", "135aff", "f32722", "973bd7", "ff6508", "00974c", "a01932", "10121c"]
 const SHAFTS := ["efb76f", "8cd6ec", "ef8680"]
+const VENUES := preload("venues.png")
 const BED := preload("bed.gdshader")
 const BALL := preload("ball.gdshader")
 const SHADOW := preload("shadow.gdshader")
@@ -12,6 +13,9 @@ const SHADOW := preload("shadow.gdshader")
 var camera := Camera3D.new()
 var felt := ShaderMaterial.new()
 var shaft := StandardMaterial3D.new()
+var collar := StandardMaterial3D.new()
+var handle := StandardMaterial3D.new()
+var backdrop := TextureRect.new()
 var stick := Node3D.new()
 var balls: Array[MeshInstance3D] = []
 var shadows: Array[MeshInstance3D] = []
@@ -26,6 +30,13 @@ var _falls := {}
 
 func build(r: float) -> void:
 	radius = r
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.self_modulate = Color(0.74, 0.76, 0.81)
+	backdrop.set_meta("allow_overlay", true)
+	get_parent().room.add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.rotation.x = -PI / 2
 	get_parent().add_child(camera)
@@ -64,6 +75,10 @@ func build(r: float) -> void:
 		var paint := StandardMaterial3D.new()
 		if section[1] == "":
 			paint = shaft
+		elif section[1] == "41232a":
+			paint = handle
+		elif section[1] in ["c5903d", "edc066"]:
+			paint = collar
 		else:
 			paint.albedo_color = Color(section[1])
 		paint.roughness = 0.32
@@ -82,9 +97,25 @@ func _mesh(parent: Node, shape: Mesh, material: Material) -> MeshInstance3D:
 	return m
 
 
+static func venue(cloth: int) -> AtlasTexture:
+	var photo := AtlasTexture.new()
+	photo.atlas = TableRoom.PAINTING if cloth == 0 else VENUES
+	var size := photo.atlas.get_size()
+	var top := 0.5 if cloth == 2 else 0.0
+	var height := 0.32 if cloth == 0 else 0.5
+	photo.region = Rect2(0, top * size.y + 3, size.x, height * size.y - 6)
+	photo.filter_clip = true
+	return photo
+
+
 func style(cloth: int, cue: int) -> void:
 	felt.set_shader_parameter("finish", cloth)
+	backdrop.visible = cloth != 0
+	if cloth != 0:
+		backdrop.texture = venue(cloth)
 	shaft.albedo_color = Color(SHAFTS[cue])
+	handle.albedo_color = Color(["41232a", "103e63", "8a1027"][cue])
+	collar.albedo_color = Color(["edc066", "d2f4ff", "ffbf6c"][cue])
 
 
 func frame(area: Rect2, viewport: Vector2, portrait: bool) -> void:

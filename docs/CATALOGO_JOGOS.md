@@ -96,7 +96,7 @@ Este documento cataloga todos os jogos potenciais do ecossistema **Jogos de Mesa
 | **Kakuro Simplificado** | Cruzadinha numérica com somas por linha e coluna sem repetir dígitos. | Média | Flutter | 💡 **Backlog** | `games/kakuro/` |
 | **Nonogram (Picross)** | Pintura lógica em grade baseada em pistas numéricas nas bordas. | Média | Flutter | 💡 **Backlog** | `games/nonogram/` |
 | **Ludo / Pachisi** | 4 peões por jogador, dado virtual, percurso em cruz e captura de peões. | Média | Godot | ✅ **Implementado** | [`games/ludo/`](../games/ludo/) |
-| **Sinuca** | Bola 8 com efeito, caçapa marcada, treino, Copa contra a máquina, dupla local e salas. | Alta | Godot e Rust | ✅ **Implementado** | [`games/sinuca/`](../games/sinuca/) |
+| **Sinuca** | Bola 8 com efeito, caçapa marcada, treino, Copa contra a máquina, dupla local e salas para 2 a 8 pessoas. | Alta | Godot e Rust | ✅ **Implementado** | [`games/sinuca/`](../games/sinuca/) |
 | **Gamão (Backgammon)** | Movimentação em 24 pontos triangulares, barra de captura, dados 3D, IA tática e bear-off. | Alta | Godot | ✅ **Implementado** | [`games/gamao/`](../games/gamao/) |
 | **Hex** | Tabuleiro hexagonal de conexão entre lados opostos; sem empates. | Média | Godot | 💡 **Backlog** | `games/hex/` |
 | **Nim** | Retirada matemática de peças de pilhas; IA perfeita baseada em Nim-sum (Normal e Misère). | Baixa | Godot | ✅ **Implementado** | [`games/nim/`](../games/nim/) |

@@ -203,6 +203,90 @@ func test_local_round_requires_a_called_pocket_and_restarts() -> void:
 	assert_true(game.can_control())
 
 
+func test_network_cup_completes_seven_tables_and_rejects_out_of_turn_shots() -> void:
+	NetworkManager._test_activate("sinuca", 4, 8)
+	var game = await _game()
+	var cup = game.cup
+	assert_not_null(cup)
+	if cup == null:
+		return
+	assert_eq(cup.matches.size(), 4)
+	assert_ne(cup.side(), 0)
+	var index: int = cup.featured
+	var pair: Array = cup.matches[index].seats
+	var bad := {"table":index, "turn":0, "shot":Array(game.engine.plan(9))}
+	NetworkManager._test_receive(bad, int(pair[1]))
+	assert_false(game.busy(), "quem fecha a dupla não pode abrir a mesa")
+	NetworkManager._test_receive({"table":"0","turn":0,"shot":bad.shot}, int(pair[0]))
+	assert_false(game.busy())
+	game.hud._open_menu()
+	assert_true(game.hud.showing())
+	game.hud.close()
+	var moves := 0
+	for current in 7:
+		assert_lt(current, cup.matches.size())
+		if current >= cup.matches.size():
+			break
+		var board = cup.boards[current]
+		for _n in 90:
+			var state: Dictionary = JSON.parse_string(board.state())
+			if state.winner != 0:
+				break
+			var sender := int(cup.matches[current].seats[int(state.turn) - 1])
+			var cmd: PackedFloat64Array = board.plan(9)
+			var packet := {"turn":int(state.shots),"table":current,"shot":Array(cmd)}
+			if sender == game.net_seat():
+				assert_eq(current, cup.featured)
+				game.points[0] = Vector2(cmd[0], cmd[1])
+				game.aim = Vector2(cmd[2], cmd[3])
+				game.power = cmd[4]
+				game.called = int(cmd[7])
+				game.shoot()
+				assert_true(cup.pending)
+				assert_false(game.net_waiting_me())
+				NetworkManager._deliver()
+			else:
+				NetworkManager._test_receive(packet, sender)
+			if game.busy():
+				_rest(game)
+			moves += 1
+			if JSON.parse_string(board.state()).shots != state.shots + 1:
+				fail_test("a tacada da mesa %d não foi aplicada uma única vez" % current)
+				return
+		assert_ne(int(cup.matches[current].winner), 0)
+		await get_tree().process_frame
+	assert_true(game.game_over)
+	assert_gt(moves, 7)
+	assert_eq(cup.matches.size(), 7)
+	assert_eq(cup.champion, int(cup.matches[6].winner))
+	assert_true(game._result_reported)
+
+
+func test_cup_keeps_other_tables_live_after_forfeit() -> void:
+	NetworkManager._test_activate("sinuca", 1, 8)
+	var game = await _game()
+	var cup = game.cup
+	var index: int = cup.featured
+	var other: int = cup.seat_for(3 - cup.side())
+	NetworkManager._drop_player(other, 1)
+	assert_false(game.game_over)
+	assert_eq(int(cup.matches[index].winner), 1)
+	assert_true(cup.watching())
+	assert_false(cup.eliminated())
+	assert_false(game.net_waiting_me())
+	for i in cup.matches.size():
+		if i != index and i != cup.featured:
+			game.watch_table(i)
+			assert_eq(cup.featured, i)
+			assert_eq(game.engine, cup.boards[i])
+			break
+	assert_false(cup.watch(index))
+	assert_false(cup.watch(7))
+	game.hud._open_menu()
+	assert_true(game.hud.showing())
+	game.hud.close()
+
+
 func test_host_sends_only_one_command() -> void:
 	NetworkManager._test_activate("sinuca", 1)
 	var game = await _game()

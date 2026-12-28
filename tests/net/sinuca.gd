@@ -17,6 +17,8 @@ func play() -> void:
 
 
 func describe() -> Variant:
+	if table.cup != null:
+		return table.cup.summary()
 	var balls := []
 	for p: Vector2 in table.points:
 		balls.append([p.x, p.y])

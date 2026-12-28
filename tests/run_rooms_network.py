@@ -27,14 +27,14 @@ SERVER = ROOT / "rust/rooms/target/debug/playtable-rooms"
 
 
 def catalog():
-    """Jogo -> (mínimo, máximo, a máquina assume a cadeira de quem sai)."""
+    """Jogo -> (mínimo, máximo, a máquina assume a cadeira, copa eliminatória)."""
     text = (ROOT / "core/configs/GameCatalog.gd").read_text()
     games = {}
     entry = re.compile(r'res://games/(\w+)/[^\n]*\n[^\n]*\.networked\(([^)]*)\)')
     for game, args in entry.findall(text):
         parts = [p.strip() for p in args.split(",") if p.strip()]
         games[game] = (int(parts[0]) if parts else 2, int(parts[1]) if len(parts) > 1 else 2,
-                       len(parts) > 2 and parts[2] == "true")
+                       len(parts) > 2 and parts[2] == "true", len(parts) > 3 and parts[3] == "true")
     return games
 
 
@@ -71,10 +71,11 @@ class Server:
 
 def match(godot, game, door, people, options, api):
     """Uma partida. Devolve a lista de problemas."""
-    low, high, bots = catalog()[game]
+    low, high, bots, knockout = catalog()[game]
+    continues = bots or (knockout and people > 2)
     leaver = (1 if options.host_quits else people) if options.quit else 0
-    # Sem máquina para assumir a cadeira, a saída encerra a partida.
-    total_rounds = options.rounds if bots or not options.quit else 1
+    # Na Copa, uma desistência encerra só o confronto em curso.
+    total_rounds = options.rounds if continues or not options.quit else 1
     stay = [str(s) for s in range(1, people + 1) if s != leaver]
     problems, events = [], []
     with tempfile.TemporaryDirectory() as tmp:
@@ -83,7 +84,8 @@ def match(godot, game, door, people, options, api):
             home = Path(tmp) / f"home{seat}"
             home.mkdir()
             env = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home), XDG_DATA_HOME=str(home),
-                       NETTEST_OUT=tmp, NETTEST_GAME=game, NETTEST_DOOR=door, NETTEST_SEAT=str(seat), NETTEST_QUICK=str(int(options.quick)), NETTEST_PUBLIC=str(int(options.public)),
+                       NETTEST_OUT=tmp, NETTEST_GAME=game, NETTEST_DOOR=door, NETTEST_SEAT=str(seat),
+                       NETTEST_LIMIT_MS=str(max(1, options.limit - 40) * 1000), NETTEST_QUICK=str(int(options.quick)), NETTEST_PUBLIC=str(int(options.public)),
                        NETTEST_PEOPLE=str(people), NETTEST_CAP=str(max(people, low)), NETTEST_SEED=str(options.seed),
                        NETTEST_ROUNDS=str(total_rounds), NETTEST_STAY=",".join(stay),
                        NETTEST_QUIT_AFTER=str(options.quit if seat == leaver else 0),
@@ -127,7 +129,7 @@ def match(godot, game, door, people, options, api):
     seen = [n["event"] for notes in events for n in notes]
     if options.cut and not any(n["event"] == "link" and not n["on"] for notes in events for n in notes):
         problems.append("a queda não aconteceu")
-    if options.quit and ("player_left" if bots else "peer_left") not in seen:
+    if options.quit and ("player_left" if continues else "peer_left") not in seen:
         problems.append("ninguém soube da saída")
     return problems
 

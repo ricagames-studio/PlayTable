@@ -11,7 +11,7 @@
 
 ### Novidades
 
-- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e dispute a Copa em três fases.
+- [x] **Sinuca** — jogue bola 8 contra a máquina, no mesmo aparelho ou em sala. Treine com replay, ajuste o efeito da branca e escolha entre três salões. Dispute três fases contra a máquina ou entre em uma Copa com até oito pessoas em rede. Quem sai da disputa pode assistir às outras mesas.
 
 ---
 

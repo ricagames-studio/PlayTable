@@ -9,7 +9,7 @@ extends SceneTree
 ## Um piloto estende `pilot.gd`: diz se é a vez deste aparelho, joga pelo mesmo
 ## caminho do toque e resume a mesa.
 
-const LIMIT_MS := 240_000
+var _limit_ms := 240_000
 
 var _net: Node
 var _out: String
@@ -26,6 +26,8 @@ func _run() -> void:
 	TranslationServer.set_locale("pt_BR")
 	_net = root.get_node("NetworkManager")
 	_out = _env("OUT")
+	if _env("LIMIT_MS").is_valid_int():
+		_limit_ms = int(_env("LIMIT_MS"))
 	var game_id := _env("GAME")
 	var seat := int(_env("SEAT"))
 	var people := int(_env("PEOPLE"))
@@ -143,7 +145,7 @@ func _until(ready: Callable, what: String) -> void:
 
 
 func _late() -> bool:
-	return Time.get_ticks_msec() - _born > LIMIT_MS
+	return Time.get_ticks_msec() - _born > _limit_ms
 
 
 func _env(key: String) -> String:
