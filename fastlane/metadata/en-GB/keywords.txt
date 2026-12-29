@@ -1,0 +1,1 @@
+solitaire,offline,dominoes,sudoku,multiplayer,backgammon,ludo,online,strategy,patience,dice,puzzles

@@ -1,1 +1,1 @@
-PlayTable: 经典棋盘与纸牌
+PlayTable: 经典桌游与纸牌游戏

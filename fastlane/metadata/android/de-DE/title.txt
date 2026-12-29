@@ -1,1 +1,1 @@
-PlayTable: Klassische Spiele
+PlayTable: Brettspiele offline

@@ -1,1 +1,1 @@
-PlayTable: Jogos Clássicos
+PlayTable: Jogos de tabuleiro
