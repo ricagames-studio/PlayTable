@@ -2,6 +2,18 @@
   "_doc": "Catalogo de conquistas do PlayTable. Fonte unica: o AchievementEngine avalia daqui, a tela de perfil lista daqui e o PlayGamesManager traduz o id interno para o id do Play Console via play_games_ids.json. Regras: stat, level, streak, game_win, distinct_games, mastery, flag, all.",
   "achievements": [
     {
+      "id": "ACH_TRAINING_7",
+      "cat": "progressao",
+      "xp": 350,
+      "rule": {"type": "stat", "key": "training_days", "target": 7}
+    },
+    {
+      "id": "ACH_WORD_SEARCH",
+      "cat": "habilidade",
+      "xp": 150,
+      "rule": {"type": "game_win", "game": "caca_palavras"}
+    },
+    {
       "id": "ACH_FIRST_BLOOD",
       "cat": "progressao",
       "xp": 100,

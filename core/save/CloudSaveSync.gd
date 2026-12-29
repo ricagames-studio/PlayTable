@@ -116,6 +116,8 @@ func apply_remote(remoto: Dictionary) -> void:
 ## jogador acabou de ver na tela.
 func _merge_contadores(remotos: Dictionary) -> void:
 	for chave in remotos.keys():
+		if chave == "training_today" and remotos.get("daily_date", "") != PlayerProfile.get_stat("daily_date", ""):
+			continue
 		var valor = remotos[chave]
 		if valor is float or valor is int:
 			PlayerProfile.stats[chave] = maxi(int(PlayerProfile.get_stat(chave, 0)), int(valor))

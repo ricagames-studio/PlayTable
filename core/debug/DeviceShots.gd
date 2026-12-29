@@ -20,6 +20,7 @@ const TELAS := [
 	"res://core/telas/LobbyScreen.tscn",
 	"res://games/batalha_naval/BattleshipGame.tscn",
 	"res://games/blackjack/BlackjackGame.tscn",
+	"res://games/caca_palavras/WordSearchGame.tscn",
 	"res://games/caminho_numerico/NumberPathGame.tscn",
 	"res://games/campo_minado/MinesweeperGame.tscn",
 	"res://games/copas/HeartsGame.tscn",

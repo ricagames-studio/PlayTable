@@ -1,7 +1,7 @@
-PlayTable vereint 36 Brett-, Karten- und Partyspiele in einer kostenlosen App ohne Werbung und ohne Käufe. Alle 36 Spiele funktionieren ohne Internet und sind von Anfang an freigeschaltet.
+PlayTable vereint 37 Brett-, Karten- und Partyspiele in einer kostenlosen App ohne Werbung und ohne Käufe. Alle 37 Spiele funktionieren ohne Internet und sind von Anfang an freigeschaltet.
 
-BRETT UND DENKSPIELE (18)
-8-Ball-Pool, Dame, Schach, Schiffe versenken, Vier gewinnt, Solitär, Minesweeper, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Zahlenpfad, Senet, Türme von Hanoi, Nim und Tic-Tac-Toe.
+BRETT UND DENKSPIELE (19)
+8-Ball-Pool, Wortsuche, Dame, Schach, Schiffe versenken, Vier gewinnt, Solitär, Minesweeper, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Zahlenpfad, Senet, Türme von Hanoi, Nim und Tic-Tac-Toe.
 
 KARTEN (13)
 Klondike-Patience, Spider-Patience, Memory, Blackjack 21, Farbkarten, Texas-Hold'em-Poker, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife und Siebeneinhalb.

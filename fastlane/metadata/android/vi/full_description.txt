@@ -1,7 +1,7 @@
-PlayTable gom 36 trò chơi bàn cờ, bài và tiệc trong một ứng dụng miễn phí, không quảng cáo, không mua hàng. Cả 36 trò đều chơi được không cần internet và mở khóa ngay từ đầu.
+PlayTable gom 37 trò chơi bàn cờ, bài và tiệc trong một ứng dụng miễn phí, không quảng cáo, không mua hàng. Cả 37 trò đều chơi được không cần internet và mở khóa ngay từ đầu.
 
-BÀN CỜ VÀ TRÍ TUỆ (18)
-Bi-a 8 bóng, Cờ đam, Cờ vua, Bắn tàu, Bốn quân một hàng, Cờ một người, Dò mìn, Domino, Cờ cá ngựa, Cờ lật, Ô ăn quan (Mancala), Backgammon, Sudoku, Đường số, Senet, Tháp Hà Nội, Nim và Cờ ca-rô 3x3.
+BÀN CỜ VÀ TRÍ TUỆ (19)
+Bi-a 8 bóng, Tìm từ, Cờ đam, Cờ vua, Bắn tàu, Bốn quân một hàng, Cờ một người, Dò mìn, Domino, Cờ cá ngựa, Cờ lật, Ô ăn quan (Mancala), Backgammon, Sudoku, Đường số, Senet, Tháp Hà Nội, Nim và Cờ ca-rô 3x3.
 
 BÀI (13)
 Xếp bài Klondike, Xếp bài Nhện, Lật hình ghi nhớ, Blackjack 21, Bài màu, Poker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife và Bảy rưỡi.

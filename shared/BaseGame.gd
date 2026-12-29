@@ -61,6 +61,7 @@ var game_id: String = ""
 ## Trava para o resultado nao ser contado duas vezes na mesma partida: varios
 ## jogos chamam `finish_game()` de mais de um caminho de fim.
 var _result_reported: bool = false
+var _training_points := 0
 
 ## O que `finish_game()` disse nesta rodada: mensagem, vitória, empate, dupla.
 var _ultimo_resultado: Array = []
@@ -818,6 +819,7 @@ func _on_restart_pressed() -> void:
 func _begin_round() -> void:
 	_round_serial += 1
 	_result_reported = false
+	_training_points = 0
 	_ultimo_resultado = []
 	var notices := get_node_or_null("RewardToast") as RewardToast
 	if notices:
@@ -889,6 +891,8 @@ func finish_game(message: String, player_won: bool = false, extra: Dictionary = 
 	game_over = true
 	set_status(message)
 	report_match_result(player_won, extra)
+	if _training_points > 0:
+		message = tr(message) + "\n" + tr("TRAINING_GAIN") % _training_points
 	if top_bar != null:
 		top_bar.mark_win(player_won)
 	if btn_restart != null:
@@ -952,6 +956,7 @@ func report_match_result(player_won: bool, extra: Dictionary = {}) -> void:
 		payload.merge(_close_difficulty(player_won, bool(payload.get("draw", false))))
 	if payload.has("difficulty"):
 		last_difficulty = {"level": int(payload["difficulty"]), "delta": int(payload.get("difficulty_delta", 0))}
+	_training_points = GamificationManager.training_points(game_id, payload)
 	if WalletService != null:
 		WalletService.prepare_result(self, payload)
 	GameEventBus.emit_match_completed(game_id, payload)

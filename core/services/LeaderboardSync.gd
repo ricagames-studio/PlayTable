@@ -28,6 +28,7 @@ const METRICAS := {
 	"solitario":        {"campo": "pegs",  "key": "LB_SOLITAIRE_PEGS",   "invert": true,  "escala": 1, "exige_vitoria": false},
 	"poker":            {"campo": "score", "key": "LB_POKER_BANKROLL",   "invert": false, "escala": 1},
 	"caminho_numerico": {"campo": "score", "key": "LB_NUMBER_PATH_SCORE", "invert": false, "escala": 1},
+	"caca_palavras": {"campo": "score", "key": "LB_WORD_SEARCH_SCORE", "invert": false, "escala": 1},
 }
 
 

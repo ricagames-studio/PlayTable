@@ -10,6 +10,7 @@ const Gesto := TableSeat.Kind
 
 const FELTRO := Color("1d5a48")
 const INCLINACAO := 56.0
+const VISTA_2D := "damas_vista_2d"
 const ASSENTO_MAX := 380.0
 const ASSENTO_MIN := 168.0
 const ELENCO: Array[String] = ["", "Yumi", "Léo", "Clara", "Raul"]
@@ -19,6 +20,7 @@ const SALTO := 0.38
 ## Fila das capturadas, no tampo rente à moldura.
 const FILA_ESCALA := 0.62
 const FILA_PASSO := 0.47
+const FILA_AFASTAMENTO := 0.30
 const FILA_PX := 58.0
 ## A quina de perto da moldura projeta um pouco além da conta de `_projecao`.
 const FOLGA_PX := 10.0
@@ -48,6 +50,8 @@ var em_rede: bool = false
 var _lado_local: int = 1
 
 var assento := TableSeat.new()
+var classic_view := false
+var btn_view: Button
 
 @onready var bandeja := Node3D.new()
 @onready var board_3d: Board3D = $Board3D
@@ -73,6 +77,14 @@ func _ready() -> void:
 	status_label = game_shell.status_label
 	btn_restart = game_shell.btn_restart
 	game_shell.restart_requested.connect(_on_btn_restart_pressed)
+	classic_view = bool(SaveManager.get_setting(VISTA_2D, false))
+	btn_view = UIKit.botao("3D" if classic_view else "2D")
+	TableStyle.style_button(btn_view)
+	btn_view.focus_mode = Control.FOCUS_NONE
+	UIKit.conectar_toque(btn_view, _trocar_vista)
+	game_shell.add_child(btn_view)
+	btn_restart.visibility_changed.connect(func() -> void: btn_view.visible = not btn_restart.visible)
+	level_label.visibility_changed.connect(_schedule_refit)
 	ai_level = DifficultyManager.get_level(game_id)
 	board_3d.setup_walnut_table(env_3d)
 	board_3d.ocupada = func(i: int) -> bool: return pieces_3d.has(Vector2i(i / 8, i % 8))
@@ -120,6 +132,16 @@ func _lateral() -> bool:
 	return size.x > size.y and size.x - size.y >= 220.0
 
 
+func _trocar_vista() -> void:
+	if picker.is_dragging():
+		return
+	classic_view = not classic_view
+	SaveManager.set_setting(VISTA_2D, classic_view)
+	btn_view.text = "3D" if classic_view else "2D"
+	btn_view.accessibility_name = btn_view.text
+	_apply_fit()
+
+
 ## Quanto o tabuleiro ocupa acima e abaixo do próprio centro, em pixels, quando
 ## a largura da tela manda. É a conta do CameraRig3D para as duas bordas.
 func _projecao(tela: Vector2) -> Vector2:
@@ -136,7 +158,7 @@ func _projecao(tela: Vector2) -> Vector2:
 func measure_hud_bands() -> Vector2:
 	var bandas := super()
 	var tela := get_viewport_rect().size
-	if _lateral() or tela.y <= 0.0:
+	if classic_view or _lateral() or tela.y <= 0.0:
 		return bandas
 	var mesa := _projecao(tela)
 	var sobra := tela.y - bandas.x - bandas.y - mesa.y * 2.0
@@ -149,8 +171,43 @@ func measure_hud_bands() -> Vector2:
 
 
 func _apply_fit() -> void:
+	if btn_view == null:
+		return
+	# Em paisagem a lateral livre evita tirar altura do tabuleiro.
+	var margem := get_mobile_hud_metrics().safe_insets
+	if _lateral():
+		btn_view.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		btn_view.position = Vector2(size.x - margem.z - btn_view.size.x - 12.0,
+			(size.y - btn_view.size.y) * 0.5)
+	else:
+		btn_view.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		btn_view.position = Vector2((size.x - btn_view.size.x) * 0.5,
+			size.y - margem.w - btn_view.size.y - 12.0)
+	if not classic_view:
+		env_3d.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	super()
+	if classic_view:
+		_enquadrar_de_cima()
 	_acomodar()
+
+
+## Sem perspectiva os dois jogadores veem casas quadradas de tamanho igual.
+## A cena e as peças são as mesmas, inclusive durante uma captura em cadeia.
+func _enquadrar_de_cima() -> void:
+	var camera := env_3d.camera
+	var tela := get_viewport_rect().size
+	var altura := maxf(1.0, tela.y - camera.safe_top_px - camera.safe_bottom_px)
+	# Em retrato as duas filas de capturadas ficam entre a moldura e a HUD.
+	var mesa := camera.content_size
+	if not _lateral():
+		mesa.y += (FILA_AFASTAMENTO + Peca.RAIO * FILA_ESCALA) * 2.0
+	var escala := maxf(mesa.x / maxf(tela.x, 1.0), mesa.y / altura) * camera.margin
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = tela.y * escala
+	camera.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+	camera.position.z = (camera.safe_bottom_px - camera.safe_top_px) * 0.5 * escala
+	if picker != null:
+		picker.refresh_projection()
 
 
 ## Senta o adversário na borda distante da mesa, entre a placa e as peças.
@@ -171,7 +228,7 @@ func _acomodar() -> void:
 		pe = topo + altura
 	else:
 		altura = minf(pe - topo, ASSENTO_MAX)
-	assento.visible = altura >= ASSENTO_MIN
+	assento.visible = altura >= ASSENTO_MIN and (not classic_view or vs_ai or em_rede)
 	if assento.visible:
 		assento.size = Vector2(altura - TableSeat.PLATE * 0.62, altura)
 		assento.position = Vector2(centro - assento.size.x * 0.5, pe - altura)
@@ -233,7 +290,7 @@ func _esvaziar_bandeja() -> void:
 ## Lugar da n-ésima peça capturada de um lado: diante de quem a capturou.
 func _vaga(lado: int, n: int) -> Vector3:
 	var meia := board_3d.content_size().x * 0.5
-	var fora := meia + 0.30
+	var fora := meia + FILA_AFASTAMENTO
 	var corre := meia - 0.26 - n * FILA_PASSO
 	var embaixo := 1 if is_zero_approx(board_3d.rotation.y) else -1
 	var sinal := 1.0 if lado != embaixo else -1.0
@@ -404,6 +461,7 @@ static func _numero_do_lado(lado: int) -> int:
 func _on_modo_trocado(novo_vs_ai: bool) -> void:
 	vs_ai = novo_vs_ai
 	restart_game()
+	_schedule_refit()
 
 
 func _update_level_label() -> void:
@@ -458,7 +516,9 @@ func _update_score() -> void:
 	elif vs_ai:
 		set_duel_score(player_count, ai_count)
 	else:
-		set_duel_score(player_count, ai_count, "SCORE_PLAYER_1", "SCORE_PLAYER_2")
+		# J1/J2 ou P1/P2 para o título caber ao lado dos dois placares.
+		var inicial := tr("SCORE_PLAYER_1").left(1).to_upper()
+		set_duel_score(player_count, ai_count, inicial + "1", inicial + "2")
 
 func _on_cell_clicked(r: int, c: int) -> void:
 	if game_over or not is_player_turn: return

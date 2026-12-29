@@ -1010,6 +1010,41 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "HE_RULES_POT","A melhor mão leva o pote. Empates dividem as fichas. Quem fica sem fichas só disputa o valor que cobriu. Se todos desistirem, vence quem ficou.","Best hand wins. Ties split the pot. All-in players can only win the pots they covered. The last player standing wins if others fold.","Gana la mejor mano. Los empates reparten el bote. En all-in solo disputas los botes que cubres. Si los demás se retiran, ganas."
 "UNO_AI_TURN_AGAIN","IA joga novamente!","The AI plays again!","¡La IA juega otra vez!"
 GAME_NUMBER_PATH,Caminho Numérico,Number Path,Camino Numérico
+GAME_WORD_SEARCH,Caça-Palavras,Word Search,Sopa de letras
+GAME_DESC_WORD_SEARCH,"Encontre palavras em 12 temas, a sós ou em duelo com a IA.","Find words in 12 themes, solo or against the computer.","Encuentra palabras en 12 temas, a solas o contra la IA."
+TRAINING_TITLE,Treine seu cérebro,Train your brain,Entrena tu cerebro
+TRAINING_GAIN,Treine seu cérebro  +%d,Train your brain  +%d,Entrena tu cerebro  +%d
+TRAINING_GOAL,Hoje  %d / %d pontos,Today  %d / %d points,Hoy  %d / %d puntos
+TRAINING_STATS,Total %d  ·  Recorde %d  ·  Metas diárias %d,Total %d  ·  Best %d  ·  Daily goals %d,Total %d  ·  Récord %d  ·  Metas diarias %d
+ACH_TRAINING_7_NAME,Mente ativa,Active mind,Mente activa
+ACH_TRAINING_7_DESC,Alcance a meta de treino em 7 dias diferentes.,Reach the training goal on 7 different days.,Alcanza la meta de entrenamiento en 7 días distintos.
+ACH_WORD_SEARCH_NAME,Olhar atento,Keen eye,Ojo atento
+ACH_WORD_SEARCH_DESC,Vença uma partida de Caça-Palavras.,Win a game of Word Search.,Gana una partida de Sopa de letras.
+WS_THEME,Temas,Themes,Temas
+WS_DUEL,Duelo,Duel,Duelo
+WS_TRACE,Arraste de uma ponta à outra,Drag from one end to the other,Arrastra de un extremo al otro
+WS_TAP,Toque na outra ponta,Tap the other end,Toca el otro extremo
+WS_FOUND,%s  +%d,%s  +%d,%s  +%d
+WS_MISS,Tente outra sequência,Try a different line,Prueba otra secuencia
+WS_REPEAT,Já encontrada,Already found,Ya encontrada
+WS_HINT,Comece pela letra marcada,Start at the marked letter,Empieza en la letra marcada
+WS_RESUME,Partida retomada,Game resumed,Partida reanudada
+WS_RIVAL,Clara marcou %s  +%d,Clara found %s  +%d,Clara encontró %s  +%d
+WS_DUEL_RESULT,Você %d  ×  %d Clara,You %d  ×  %d Clara,Tú %d  ×  %d Clara
+WS_RESULT,%d palavras  ·  %d pontos,%d words  ·  %d points,%d palabras  ·  %d puntos
+WS_NEXT,Nova grade,New grid,Nueva cuadrícula
+WS_PICK,Escolha um tema,Choose a theme,Elige un tema
+WS_UNAVAILABLE,Atualize o PlayTable para abrir este jogo.,Update PlayTable to open this game.,Actualiza PlayTable para abrir este juego.
+WS_RETRY,Gerar outra grade,Try another grid,Probar otra cuadrícula
+RULES_WORD_SEARCH_GOAL,Encontre as palavras da lista em linhas retas. Jogue sem limite de tempo.,Find every word in a straight line. Take as long as you like.,Busca las palabras de la lista en línea recta. No hay límite de tiempo.
+RULES_WORD_SEARCH_FIND,Como marcar,Mark a word,Cómo marcar
+RULES_WORD_SEARCH_TRACE,"Arraste entre a primeira e a última letra ou toque nas duas pontas. Vale nos dois sentidos. A grade omite os acentos.","Drag between the first and last letters or tap both ends. Either direction works. The grid omits accents.","Arrastra entre la primera y la última letra o toca ambos extremos. Puedes hacerlo en ambos sentidos. La cuadrícula omite las tildes."
+RULES_WORD_SEARCH_HINT,Cada dica marca a primeira letra de uma palavra e reduz o valor dela à metade. Você tem três por partida.,Each hint marks the first letter of a word and halves its value. You have three per game.,Cada pista marca la primera letra de una palabra y reduce su valor a la mitad. Tienes tres por partida.
+RULES_WORD_SEARCH_PLAY,Pontuação e duelo,Scoring and duels,Puntos y duelo
+RULES_WORD_SEARCH_DUEL,"No duelo, você começa. A cada acerto seu, Clara marca uma palavra. Vence quem somar mais pontos.","In a duel you go first. Each time you find a word, Clara claims one too. The higher score wins.","En un duelo empiezas tú. Cada vez que aciertas, Clara marca otra palabra. Gana quien sume más puntos."
+RULES_WORD_SEARCH_POINTS,Cada letra vale 1 ponto. A diagonal soma 2 e cruzar uma palavra já marcada soma 3. A lista mostra o valor atual.,Each letter is worth 1 point. Add 2 for a diagonal and 3 for crossing a marked word. The list shows current values.,Cada letra vale 1 punto. Una diagonal suma 2 y cruzar una palabra marcada suma 3. La lista muestra el valor actual.
+RULES_WORD_SEARCH_TRAIN,"Ao terminar, o treino soma seus pontos, mais 2 por nível e 10 pela vitória. Cada erro desconta 2 do treino, até 20.","Finish to bank your score plus 2 per level and 10 for a win in brain training. Each mistake costs 2 training points, up to 20.","Al terminar, el entrenamiento suma tus puntos más 2 por nivel y 10 por ganar. Cada error resta 2 del entrenamiento, hasta 20."
+RULES_WORD_SEARCH_TIP,Procure cruzamentos antes de escolher a próxima palavra. Seu progresso fica salvo ao sair.,Look for crossings before choosing your next word. Your progress is saved when you leave.,Busca cruces antes de elegir la siguiente palabra. Tu progreso se guarda al salir.
 GAME_DESC_NUMBER_PATH,Conecte os números em ordem e preencha o tabuleiro!,Connect the numbers in order and fill the board!,¡Conecta los números en orden y llena el tablero!
 GAME_LOCKED_LEVEL,Desbloqueia no nível,Unlocks at level,Se desbloquea en el nivel
 "RULES_BATALHA_NAVAL_GOAL","Afunde os cinco navios da frota inimiga antes que ela afunde os seus.","Sink the five enemy ships before your own fleet goes down.","Hunde los cinco barcos enemigos antes de que hundan los tuyos."

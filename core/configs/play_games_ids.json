@@ -2,6 +2,8 @@
   "_doc": "Ponte entre os ids internos do PlayTable e os ids opacos gerados pelo Google Play Console (formato CgkI...EAQ). Enquanto o valor esta vazio o PlayGamesManager NAO envia nada para o PGS: id errado seria rejeitado em silencio pelo servidor e daria a impressao de que a integracao funciona. Preencher depois de criar cada conquista/placar no Console -> Play Games Services -> Configuracao. Este arquivo nao contem segredo: os ids de conquista sao publicos no client.",
   "app_id": "",
   "achievements": {
+    "ACH_TRAINING_7": "",
+    "ACH_WORD_SEARCH": "",
     "ACH_FIRST_BLOOD": "",
     "ACH_WIN_10": "",
     "ACH_WIN_50": "",
@@ -64,6 +66,7 @@
     "LB_TOTAL_WINS": "",
     "LB_STREAK": "",
     "LB_MINESWEEPER_TIME": "",
+    "LB_WORD_SEARCH_SCORE": "",
     "LB_MEMORY_MOVES": "",
     "LB_HANOI_MOVES": "",
     "LB_POKER_BANKROLL": "",

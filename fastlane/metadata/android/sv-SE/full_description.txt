@@ -1,7 +1,7 @@
-PlayTable samlar 36 bräd-, kort- och festspel i en gratis app utan annonser och utan köp. Alla 36 spel fungerar utan internet och är upplåsta från början.
+PlayTable samlar 37 bräd-, kort- och festspel i en gratis app utan annonser och utan köp. Alla 37 spel fungerar utan internet och är upplåsta från början.
 
-BRÄDE OCH PUSSEL (18)
-8-ball, Dam, Schack, Sänka skepp, Fyra i rad, Solitär med pinnar, Minröj, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Sifferstigen, Senet, Tornen i Hanoi, Nim och Tre i rad.
+BRÄDE OCH PUSSEL (19)
+8-ball, Ordsök, Dam, Schack, Sänka skepp, Fyra i rad, Solitär med pinnar, Minröj, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Sifferstigen, Senet, Tornen i Hanoi, Nim och Tre i rad.
 
 KORT (13)
 Klondike-patiens, Spider-patiens, Memory, Blackjack 21, Färgkort, Texas Hold'em-poker, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife och Sju och en halv.

@@ -37,6 +37,14 @@ func leap(target: Vector3, height: float, duration: float) -> void:
 	_turn(way, duration)
 
 
+## Desfazer pode chegar antes de a esfera pousar ou entrar na canaleta.
+func restore_at(target: Vector3) -> void:
+	_kill(_travel)
+	_kill(_spin)
+	slide_to(target, 0.0)
+	set_lift(0.0, 0.0)
+
+
 ## Sai do furo por cima das vizinhas, cai na canaleta e rola até encostar na
 ## última capturada daquele lado.
 func retire(from_angle: float, to_angle: float, wait: float) -> void:

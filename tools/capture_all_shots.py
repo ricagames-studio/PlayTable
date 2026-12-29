@@ -29,6 +29,7 @@ SCENES = {
     "solitario": "res://games/solitario/PegSolitaireGame.tscn",
     "hanoi": "res://games/hanoi/HanoiGame.tscn",
     "nim": "res://games/nim/NimGame.tscn",
+    "caca_palavras": "res://games/caca_palavras/WordSearchGame.tscn",
     "caminho_numerico": "res://games/caminho_numerico/NumberPathGame.tscn",
     "blackjack": "res://games/blackjack/BlackjackGame.tscn",
     "poker": "res://games/poker/PokerGame.tscn",

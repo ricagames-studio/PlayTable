@@ -133,6 +133,7 @@ func test_partida_completa_nao_trava() -> void:
 # ------------------------------------------------------------- PegSolitaireGame
 
 const GameScene = preload("res://games/solitario/PegSolitaireGame.tscn")
+const Pointer := preload("res://tests/gdscript/integration/pointer_events.gd")
 
 
 func test_cena_monta_o_tabuleiro_inicial() -> void:
@@ -262,3 +263,132 @@ func test_toque_na_parte_alta_da_malha_e_orientacao_apos_salto() -> void:
 	_tocar(jogo, Vector2i(3, 3))
 	assert_false(jogo.origin_marker.visible)
 	assert_eq(jogo.status_label.text, tr("PEG_START"))
+
+
+func test_voltar_do_topo_continua_levando_ao_menu_de_tabuleiro() -> void:
+	var jogo = add_child_autofree(GameScene.instantiate())
+	await wait_process_frames(3)
+	var voltar: Button = jogo.get_node("TopBar/Linha/BtnBack")
+	assert_true(voltar.is_visible_in_tree())
+	assert_eq(jogo.menu_scene_path, BaseGame.MENU_TABULEIRO)
+	assert_true(jogo.top_bar.back_pressed.is_connected(jogo.go_back_to_menu))
+	# Observa o toque sem tirar o próprio runner da árvore.
+	jogo.top_bar.back_pressed.disconnect(jogo.go_back_to_menu)
+	watch_signals(jogo.top_bar)
+	Pointer.tap(get_viewport(), voltar.get_global_rect().get_center(), 0)
+	assert_signal_emit_count(jogo.top_bar, "back_pressed", 1)
+
+
+func test_desfazer_reverte_saltos_e_canaleta_mesmo_durante_a_animacao() -> void:
+	var jogo = add_child_autofree(GameScene.instantiate())
+	await wait_process_frames(3)
+	var undo := jogo.get_node_or_null("GameShell/BtnUndo") as Button
+	assert_not_null(undo, "é possível voltar uma jogada sem sair da partida")
+	if not undo:
+		return
+	assert_true(undo.is_visible_in_tree())
+	assert_true(undo.disabled)
+	var esferas: Dictionary = jogo.marbles_3d.duplicate()
+	var picker: DragPicker3D = jogo.picker
+	Pointer.drag(get_viewport(), picker.screen_of(Vector2i(1, 3)), picker.screen_of(Vector2i(3, 3)), 0)
+	assert_false(undo.disabled)
+	_tocar(jogo, Vector2i(2, 1))
+	_tocar(jogo, Vector2i(2, 3))
+	assert_eq(RulesScript.count_pegs(jogo.grid_data), 30)
+	Pointer.tap(get_viewport(), undo.get_global_rect().get_center(), 0)
+	assert_eq(RulesScript.count_pegs(jogo.grid_data), 31)
+	assert_eq(jogo.grid_data.get_cell(2, 3), VAZIO)
+	assert_eq(jogo.grid_data.get_cell(3, 3), PINO)
+	assert_eq(jogo._retired[1].size() + jogo._retired[-1].size(), 1)
+	assert_false(undo.disabled)
+	_tocar(jogo, Vector2i(2, 1))
+	Pointer.tap(get_viewport(), undo.get_global_rect().get_center(), 0)
+	assert_true(undo.disabled)
+	assert_false(jogo.origin_marker.visible)
+	assert_eq(jogo.selected_pos, Vector2i(-1, -1))
+	assert_eq(jogo.valid_targets.size(), 0)
+	assert_eq(RulesScript.count_pegs(jogo.grid_data), 32)
+	assert_eq(jogo.grid_data.get_cell(3, 3), VAZIO)
+	assert_eq(jogo._retired[1].size() + jogo._retired[-1].size(), 0)
+	assert_true(jogo.shell.timer.active)
+	await wait_seconds(0.6)
+	assert_eq(jogo.marbles_3d, esferas)
+	for casa: Vector2i in esferas:
+		assert_eq(esferas[casa].position, jogo._get_cell_pos_3d(casa.x, casa.y))
+
+
+func test_reiniciar_descarta_o_historico_anterior() -> void:
+	var jogo = add_child_autofree(GameScene.instantiate())
+	await wait_process_frames(3)
+	_tocar(jogo, Vector2i(1, 3))
+	_tocar(jogo, Vector2i(3, 3))
+	jogo.restart_game()
+	var undo := jogo.get_node_or_null("GameShell/BtnUndo") as Button
+	assert_not_null(undo)
+	if undo:
+		assert_true(undo.disabled)
+		Pointer.tap(get_viewport(), undo.get_global_rect().get_center(), 0)
+		assert_eq(RulesScript.count_pegs(jogo.grid_data), 32)
+
+
+func test_desfazer_ao_girar_libera_altura_do_disco_e_segue_recebendo_toque() -> void:
+	var vp := SubViewport.new()
+	vp.size = Vector2i(720, 1280)
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child_autofree(vp)
+	var jogo = GameScene.instantiate()
+	vp.add_child(jogo)
+	await wait_process_frames(4)
+	var undo: Button = jogo.btn_undo
+	var rodape := undo.get_global_rect()
+	assert_almost_eq(rodape.get_center().x, 360.0, 1.0)
+	assert_gt(rodape.position.y, 1100.0)
+	_tocar(jogo, Vector2i(1, 3))
+	_tocar(jogo, Vector2i(3, 3))
+	vp.size = Vector2i(1280, 720)
+	await wait_process_frames(4)
+	var lateral := undo.get_global_rect()
+	assert_true(jogo.get_mobile_hud_metrics().rect_is_inside_viewport(lateral))
+	assert_gt(lateral.position.x, 1000.0)
+	assert_almost_eq(lateral.get_center().y, 360.0, 1.0)
+	assert_almost_eq(jogo.env_3d.camera.safe_bottom_px, BaseGame.HUD_GAP, 1.0)
+	Pointer.tap(vp, lateral.get_center(), 0)
+	assert_eq(RulesScript.count_pegs(jogo.grid_data), 32)
+	vp.size = Vector2i(720, 1280)
+	await wait_process_frames(4)
+	assert_eq(undo.get_global_rect(), rodape)
+
+
+func test_ultimo_salto_fecha_desfazer_e_permite_reiniciar_apos_dispensar_resultado() -> void:
+	var vp := SubViewport.new()
+	vp.size = Vector2i(720, 1280)
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child_autofree(vp)
+	var jogo = GameScene.instantiate()
+	vp.add_child(jogo)
+	# Restam quatro esferas isoladas e um último salto para o centro.
+	for casa: Vector2i in jogo.marbles_3d:
+		if casa not in [Vector2i(0, 2), Vector2i(0, 4), Vector2i(6, 2),
+				Vector2i(6, 4), Vector2i(1, 3), Vector2i(2, 3)]:
+			jogo.grid_data.set_cell_pos(casa, VAZIO)
+	jogo._sync_marbles_3d()
+	jogo._result_reported = true  # A posição de teste não altera o recorde.
+	await wait_process_frames(4)
+	_tocar(jogo, Vector2i(1, 3))
+	_tocar(jogo, Vector2i(3, 3))
+	assert_true(jogo.game_over)
+	assert_false(jogo.btn_undo.is_visible_in_tree())
+	assert_true(jogo.btn_undo.disabled)
+	await wait_until(func() -> bool: return jogo.result_panel.is_showing(), 3.0)
+	assert_true(jogo.result_panel.is_showing())
+	assert_false(jogo.btn_restart.is_visible_in_tree())
+	Pointer.tap(vp, Vector2(40, 200), 0)
+	await wait_process_frames(4)
+	assert_false(jogo.result_panel.is_showing())
+	assert_false(jogo.btn_undo.is_visible_in_tree())
+	assert_true(jogo.btn_restart.is_visible_in_tree())
+	Pointer.tap(vp, jogo.btn_restart.get_global_rect().get_center(), -1)
+	assert_false(jogo.game_over)
+	assert_eq(RulesScript.count_pegs(jogo.grid_data), 32)
+	assert_true(jogo.btn_undo.is_visible_in_tree())
+	assert_true(jogo.btn_undo.disabled)

@@ -7,6 +7,7 @@ JOGOS DE TABULEIRO E LÓGICA
 • Dominó, Gamão, Reversi, Ludo e Quatro em Linha.
 • Jogo da Velha, Mancala, Senet, Resta Um e Torre de Hanói.
 • Sinuca com treino, partida local e Copa em rede para até 8 pessoas.
+• Caça-Palavras com 12 temas, duelo contra a máquina e meta diária de treino no perfil.
 • Nim e Caminho Numérico.
 
 JOGOS DE CARTAS

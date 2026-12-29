@@ -58,6 +58,20 @@
       ],
       "tip": "RULES_BLACKJACK_TIP"
     },
+    "caca_palavras": {
+      "goal": "RULES_WORD_SEARCH_GOAL",
+      "sections": [
+        {
+          "title": "RULES_WORD_SEARCH_FIND",
+          "items": ["RULES_WORD_SEARCH_TRACE", "RULES_WORD_SEARCH_HINT"]
+        },
+        {
+          "title": "RULES_WORD_SEARCH_PLAY",
+          "items": ["RULES_WORD_SEARCH_DUEL", "RULES_WORD_SEARCH_POINTS", "RULES_WORD_SEARCH_TRAIN"]
+        }
+      ],
+      "tip": "RULES_WORD_SEARCH_TIP"
+    },
     "caminho_numerico": {
       "goal": "RULES_CAMINHO_NUMERICO_GOAL",
       "sections": [
