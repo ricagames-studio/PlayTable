@@ -1,20 +1,20 @@
-PlayTable brings board, card, logic and party games together in one app, with offline play and no ads.
+Pass your phone back and forth for a game of chess or share a room code for a round of dominoes with friends. PlayTable lets you enjoy board games, cards and puzzles offline, too. No ads.
 
 Play at your own pace with no mandatory account and no in-app purchases. Settings, statistics and records stay on your device. Play 27 games over local Wi-Fi or online using a room.
 
 BOARD AND LOGIC GAMES
-• Checkers, Battleship, Minesweeper and Sudoku.
+• Chess, Checkers (Draughts), Battleship, Minesweeper and Sudoku.
 • Dominoes, Backgammon, Reversi, Ludo and Connect Four.
 • Tic-Tac-Toe, Mancala, Senet, Peg Solitaire and Tower of Hanoi.
 • Nim and Number Path.
 
 CARD GAMES
-• Klondike Solitaire and Spider Solitaire.
-• Texas Hold’em, Brazilian card games Truco, Buraco, Cacheta, Pife, Fodinha and Sete e Meio.
-• Memory Match and Colors & Cards.
+• Klondike Solitaire, Spider Solitaire and Blackjack (21).
+• Texas Hold’em, São Paulo Truco, Minas Truco, Buraco (Canasta), Cacheta, Pife, Trick Prediction and Seven and a Half.
+• Memory Game and Colors & Cards.
 
 PARTY GAMES
-• Liar’s Dice, Dice Battle, Purrinha, Find the Ace and Stop.
+• Liar’s Dice, Dice Battle, Hidden Sticks, Where’s the Ace? and Categories.
 
 HIGHLIGHTS
 • Play solo against AI or pass-and-play with friends.

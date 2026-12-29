@@ -1,1 +1,1 @@
-PlayTable: Gry Planszowe
+PlayTable: Gry planszowe

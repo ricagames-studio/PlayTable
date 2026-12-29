@@ -1,1 +1,1 @@
-jogos,tabuleiro,cartas,offline,damas,sudoku,solitario,dominó,logica,multiplayer
+xadrez,cartas,paciência,offline,damas,buraco,sudoku,ludo,online,multijogador,baralho,gamão,dados

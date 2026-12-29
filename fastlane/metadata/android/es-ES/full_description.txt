@@ -4,10 +4,10 @@ TABLERO Y LÓGICA (17)
 Damas, Ajedrez, Batalla Naval, Cuatro en Línea, Senku, Buscaminas, Dominó, Parchís (Ludo), Reversi, Mancala, Backgammon, Sudoku, Camino Numérico, Senet, Torres de Hanói, Nim y Tres en Raya.
 
 CARTAS (13)
-Solitario Klondike, Solitario Spider, Juego de Memoria, Blackjack 21, Cartas de Colores, Póker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife y Siete y Medio.
+Solitario Klondike, Solitario Spider, Juego de Memoria, Blackjack (21), Colores y Cartas, Póker Texas Hold’em, Truco paulista, Truco mineiro, Predicción de bazas, Buraco (Canasta), Cacheta, Pife y Siete y medio.
 
-FIESTA (5)
-Dados Mentirosos, Batalla de Dados, Purrinha, ¿Dónde está el As? y Stop.
+JUEGOS EN GRUPO (5)
+Dados del mentiroso, Batalla de dados, Chinos, ¿Dónde está el as? y Basta.
 
 JUEGA CON OTRAS PERSONAS
 • 27 juegos tienen partidas en red, de 2 a 6 dispositivos.

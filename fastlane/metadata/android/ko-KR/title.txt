@@ -1,1 +1,1 @@
-PlayTable: 클래식 보드게임
+PlayTable: 보드게임과 카드게임

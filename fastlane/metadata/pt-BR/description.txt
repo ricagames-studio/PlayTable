@@ -1,20 +1,20 @@
-PlayTable reúne jogos de tabuleiro, cartas, lógica e festa em um só app, sem anúncios e com suporte a partidas offline.
+No PlayTable, a mesa cabe no bolso. Jogue xadrez a dois no mesmo aparelho ou convide os amigos para uma partida de truco. Os jogos de tabuleiro e de cartas também funcionam sem internet e sem anúncios.
 
 Jogue no seu ritmo, sem cadastro obrigatório e sem compras dentro do app. As configurações, estatísticas e recordes ficam no dispositivo. Em 27 jogos, você pode jogar pela rede Wi-Fi local ou pela internet usando uma sala.
 
 JOGOS DE TABULEIRO E LÓGICA
-• Damas, Batalha Naval, Campo Minado e Sudoku.
+• Xadrez, Damas, Batalha Naval, Campo Minado e Sudoku.
 • Dominó, Gamão, Reversi, Ludo e Quatro em Linha.
 • Jogo da Velha, Mancala, Senet, Resta Um e Torre de Hanói.
 • Nim e Caminho Numérico.
 
 JOGOS DE CARTAS
-• Paciência Klondike e Paciência Spider.
-• Texas Hold’em, Truco Paulista, Truco Mineiro, Buraco, Cacheta, Pife, Fodinha e Sete e Meio.
+• Paciência Klondike, Paciência Spider e 21 (Blackjack).
+• Texas Hold’em, Truco Paulista, Truco Mineiro, Buraco (Canastra), Cacheta, Pife, Fodinha e Sete e Meio.
 • Jogo da Memória e Jogo de Cores & Cartas.
 
 JOGOS DE FESTA
-• Dados do Blefe, Batalha de Dados, Purrinha, Onde está o Ás? e Stop.
+• Dados do Blefe, Batalha de Dados, Purrinha, Onde está o Ás? e Stop (Adedonha).
 
 DESTAQUES
 • Solo contra a inteligência artificial ou pass-and-play com amigos.

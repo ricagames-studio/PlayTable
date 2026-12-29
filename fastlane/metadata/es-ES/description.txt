@@ -1,20 +1,20 @@
-PlayTable reúne juegos de mesa, cartas, lógica y fiesta en una sola app, sin anuncios y con partidas sin conexión.
+Con PlayTable, una sola pantalla basta para jugar al ajedrez por turnos. ¿Tus amigos están lejos? Envíales un código para jugar al dominó. También puedes disfrutar de juegos de mesa y de cartas sin conexión y sin anuncios.
 
 Juega a tu ritmo, sin cuenta obligatoria y sin compras integradas. La configuración, las estadísticas y los récords permanecen en tu dispositivo. Puedes jugar 27 juegos por Wi-Fi local o por internet mediante una sala.
 
 JUEGOS DE MESA Y LÓGICA
-• Damas, Batalla Naval, Buscaminas y Sudoku.
+• Ajedrez, Damas, Batalla Naval, Buscaminas y Sudoku.
 • Dominó, Backgammon, Reversi, Ludo y Cuatro en Línea.
 • Tres en Línea, Mancala, Senet, Solitario de Clavijas y Torre de Hanói.
 • Nim y Camino Numérico.
 
 JUEGOS DE CARTAS
-• Solitario Klondike y Solitario Spider.
-• Texas Hold’em, Truco Paulista, Truco Mineiro, Buraco, Cacheta, Pife, Fodinha y Sete e Meio.
+• Solitario Klondike, Solitario Spider y Blackjack (21).
+• Texas Hold’em, Truco paulista, Truco mineiro, Buraco (Canasta), Cacheta, Pife, Predicción de bazas y Siete y medio.
 • Juego de Memoria y Colores y Cartas.
 
-JUEGOS DE FIESTA
-• Dados del Engaño, Batalla de Dados, Purrinha, ¿Dónde está el As? y Stop.
+JUEGOS EN GRUPO
+• Dados del mentiroso, Batalla de dados, Chinos, ¿Dónde está el as? y Basta.
 
 CARACTERÍSTICAS
 • Juega en solitario contra la IA o por turnos con amigos.

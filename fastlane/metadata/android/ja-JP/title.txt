@@ -1,1 +1,1 @@
-PlayTable: 定番ボードゲーム
+PlayTable: ボードゲームとカードゲーム

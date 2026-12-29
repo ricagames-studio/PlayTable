@@ -1,1 +1,1 @@
-juegos,mesa,cartas,offline,damas,sudoku,solitario,dominó,lógica,multijugador
+cartas,solitario,sin conexión,damas,sudoku,multijugador,ludo,online,estrategia,backgammon,dados

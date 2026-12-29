@@ -1,0 +1,1 @@
+cartas,solitario,amigos,damas,sudoku,multijugador,ludo,en línea,estrategia,memoria,dados,offline
