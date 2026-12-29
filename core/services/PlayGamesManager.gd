@@ -50,7 +50,8 @@ func _ready() -> void:
 	if GameEventBus:
 		GameEventBus.achievement_unlocked.connect(_on_achievement_unlocked)
 		GameEventBus.achievement_progressed.connect(_on_achievement_progressed)
-		GameEventBus.score_updated.connect(_on_score_updated)
+		# LeaderboardSync envia o recorde na unidade do jogo ao concluir a partida.
+		# score_updated também é emitido nessa partida, mas só carrega pontos brutos.
 		GameEventBus.player_leveled_up.connect(_on_player_leveled_up)
 		GameEventBus.match_completed.connect(_on_match_completed)
 		GameEventBus.quest_completed.connect(_on_quest_completed)
@@ -150,12 +151,6 @@ func _on_achievement_progressed(internal_id: String, current: int, target: int) 
 	set_achievement_steps(internal_id, current, target)
 
 
-func _on_score_updated(game_id: String, score: int) -> void:
-	var chave := _leaderboard_for_game(game_id)
-	if chave != "":
-		submit_score(chave, score)
-
-
 func _on_player_leveled_up(_new_level: int) -> void:
 	submit_event("EV_LEVEL_UP", 1)
 	submit_score("LB_TOTAL_XP", PlayerProfile.lifetime_xp)
@@ -177,16 +172,6 @@ func _on_quest_completed(_quest_id: String) -> void:
 
 
 ## Placar especifico de um jogo, quando existe.
-func _leaderboard_for_game(game_id: String) -> String:
-	match game_id:
-		"campo_minado": return "LB_MINESWEEPER_TIME"
-		"memoria": return "LB_MEMORY_MOVES"
-		"hanoi": return "LB_HANOI_MOVES"
-		"poker": return "LB_POKER_BANKROLL"
-		"solitario": return "LB_SOLITAIRE_PEGS"
-		_: return ""
-
-
 # ----------------------------------------------------------------------- envio
 
 func unlock_achievement(internal_id: String) -> void:
@@ -240,8 +225,15 @@ func _dispatch(item: Dictionary) -> void:
 
 # ------------------------------------------------------------------ fila offline
 
+func _best_score(key: String, previous: int, current: int) -> int:
+	for metric in LeaderboardSync.METRICAS.values():
+		if metric["key"] == key and metric["invert"]:
+			return mini(previous, current)
+	return maxi(previous, current)
+
+
 func _enqueue(item: Dictionary) -> void:
-	# Colapsa repeticao: dez partidas offline viram um placar com o maior valor
+	# Colapsa repeticao: dez partidas offline viram um placar com o melhor valor
 	# e um evento com a soma, nao vinte entradas.
 	for existente in _queue:
 		if existente["op"] != item["op"] or existente["id"] != item["id"]:
@@ -251,13 +243,12 @@ func _enqueue(item: Dictionary) -> void:
 				return
 			"steps":
 				existente["steps"] = maxi(int(existente["steps"]), int(item["steps"]))
-				return
 			"score":
-				existente["score"] = maxi(int(existente["score"]), int(item["score"]))
-				return
+				existente["score"] = _best_score(str(item["key"]), int(existente["score"]), int(item["score"]))
 			"event":
 				existente["amount"] = int(existente["amount"]) + int(item["amount"])
-				return
+		_save_queue()
+		return
 
 	_queue.append(item)
 	if _queue.size() > QUEUE_MAX:

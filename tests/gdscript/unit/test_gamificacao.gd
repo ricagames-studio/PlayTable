@@ -475,6 +475,29 @@ func test_o_merge_nao_ressuscita_sequencia_quebrada() -> void:
 
 # ============================================================ play games (política)
 
+func test_placares_por_jogo_usam_o_mapa_de_recordes() -> void:
+	for game_id in LeaderboardSync.METRICAS:
+		var key: String = LeaderboardSync.METRICAS[game_id]["key"]
+		assert_has(PlayGamesManager._ids["leaderboards"], key)
+
+
+func test_fila_preserva_melhor_marca_e_acumulados_ao_reabrir() -> void:
+	var pgm := preload("res://core/services/PlayGamesManager.gd").new()
+	autofree(pgm)
+	for score in [70, 45, 90]:
+		pgm._enqueue({"op": "score", "id": "L1", "key": "LB_MINESWEEPER_TIME", "score": score})
+		pgm._enqueue({"op": "score", "id": "L2", "key": "LB_WORD_SEARCH_SCORE", "score": score})
+		pgm._enqueue({"op": "steps", "id": "A1", "steps": score})
+		pgm._enqueue({"op": "event", "id": "E1", "amount": 1})
+	pgm._queue.clear()
+	pgm._load_queue()
+	assert_eq(pgm.queued_count(), 4)
+	assert_eq(int(pgm._queue[0]["score"]), 45)
+	assert_eq(int(pgm._queue[1]["score"]), 90)
+	assert_eq(int(pgm._queue[2]["steps"]), 90)
+	assert_eq(int(pgm._queue[3]["amount"]), 3)
+
+
 func test_id_nao_mapeado_nao_e_enviado() -> void:
 	# Enquanto o Play Console não gerou o id, mandar a chave interna crua é pior
 	# que não mandar: o servidor recusa em silêncio e a integração parece viva.
