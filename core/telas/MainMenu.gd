@@ -41,7 +41,7 @@ const CAPA_CARTAS := "poker"
 const CAPA_FESTA := "dados_blefe"
 
 ## Quem ainda não jogou nada recebe um destes, um por dia.
-const DESTAQUES := ["xadrez", "poker", "damas", "domino", "gamao", "truco_paulista", "batalha_naval"]
+const DESTAQUES := ["xadrez", "sinuca", "poker", "damas", "domino", "gamao", "truco_paulista", "batalha_naval"]
 
 var _page: PAGE
 var _redraw_queued := false

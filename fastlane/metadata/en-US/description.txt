@@ -1,11 +1,12 @@
 PlayTable brings board, card, logic and party games together in one app, with offline play and no ads.
 
-Play at your own pace with no mandatory account and no in-app purchases. Settings, statistics and records stay on your device. Play 27 games over local Wi-Fi or online using a room.
+Play at your own pace with no mandatory account and no in-app purchases. Settings, statistics and records stay on your device. Play 28 games over local Wi-Fi or online using a room.
 
 BOARD AND LOGIC GAMES
 • Checkers, Battleship, Minesweeper and Sudoku.
 • Dominoes, Backgammon, Reversi, Ludo and Connect Four.
 • Tic-Tac-Toe, Mancala, Senet, Peg Solitaire and Tower of Hanoi.
+• 8-Ball Pool with practice, local play and an online cup for up to 8 players.
 • Nim and Number Path.
 
 CARD GAMES
@@ -18,7 +19,7 @@ PARTY GAMES
 
 HIGHLIGHTS
 • Play solo against AI or pass-and-play with friends.
-• Online matches in 27 games, with room codes and friend invitations.
+• Online matches in 28 games, with room codes and friend invitations.
 • Add friends by code, see who is online and invite them to a room.
 • Search games, save favorites and view your match history in your profile.
 • Phone and tablet-friendly interface.

@@ -612,7 +612,7 @@ func _drop_player(seat: int, new_host: int) -> void:
 	if _again and new_host != old_host and not is_host() and _link != null:
 		_link.send({"k": "again", "r": round_number}, host_seat)
 	var def := GameCatalog.net_game(game_id)
-	if def != null and def.net_bots:
+	if def != null and (def.net_bots or (def.net_knockout and players.size() > 2)):
 		players_changed.emit()
 		player_left.emit(seat)
 	else:

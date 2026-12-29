@@ -1,7 +1,7 @@
-PlayTable, 35 masa, kart ve parti oyununu reklamsız ve satın alımsız tek bir ücretsiz uygulamada toplar. 35 oyunun tamamı internetsiz çalışır ve baştan açıktır.
+PlayTable, 36 masa, kart ve parti oyununu reklamsız ve satın alımsız tek bir ücretsiz uygulamada toplar. 36 oyunun tamamı internetsiz çalışır ve baştan açıktır.
 
-MASA VE ZEKA (17)
-Dama, Satranç, Amiral Battı, Dörtlü Sıra, Tek Taş Solitaire, Mayın Tarlası, Domino, Ludo, Reversi, Mangala, Tavla, Sudoku, Sayı Yolu, Senet, Hanoi Kuleleri, Nim ve XOX.
+MASA VE ZEKA (18)
+8 top bilardo, Dama, Satranç, Amiral Battı, Dörtlü Sıra, Tek Taş Solitaire, Mayın Tarlası, Domino, Ludo, Reversi, Mangala, Tavla, Sudoku, Sayı Yolu, Senet, Hanoi Kuleleri, Nim ve XOX.
 
 KART (13)
 Klondike Solitaire, Spider Solitaire, Hafıza Oyunu, Blackjack 21, Renk Kartları, Texas Hold'em Poker, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife ve Yedi Buçuk.
@@ -10,7 +10,7 @@ PARTİ (5)
 Blöf Zarı, Zar Savaşı, Purrinha, As Nerede? ve Stop.
 
 BAŞKALARIYLA OYNAYIN
-• 27 oyunda 2 ila 6 cihazla ağ üzerinden maç yapılır.
+• 28 oyunda 2 ila 8 cihazla ağ üzerinden maç yapılır.
 • Aynı Wi-Fi ağında internetsiz ya da oda kodu, açık oda veya hızlı maçla her yerden.
 • Bağlantınız koparsa aynı yerinize dönersiniz.
 • Arkadaşlar (isteğe bağlı): kodla ekleyin, kimin çevrimiçi olduğunu görün ve odaya davet edin.

@@ -228,7 +228,7 @@ func _montar_novo() -> void:
 	_linha_lugares.add_child(UI.label(tr("NET_SEATS"), UIKit.FONTE_MIUDA, UI.MUTED))
 	_botoes_lugares = UIKit.hbox(8)
 	_botoes_lugares.name = "Lugares"
-	_linha_lugares.add_child(_botoes_lugares)
+	_linha_lugares.add_child(UI.strip(_botoes_lugares))
 	_dica_maquina = UI.paragraph(tr("NET_FILL_BOTS"))
 
 	_abrir_internet = UIKit.vbox(12)
@@ -581,13 +581,14 @@ func _filtrar(id: String) -> void:
 func _escolher(id: String, tocou: bool) -> void:
 	var def := GameCatalog.net_game(id)
 	if tocou or _lugares < def.net_min or _lugares > def.net_max:
-		_lugares = def.net_max
+		_lugares = def.net_min if def.net_knockout else def.net_max
 	_jogo_escolhido = id
 	_nome_jogo.text = def.display_name()
 	_fatos_jogo.text = _pessoas(def)
 	_capa_jogo.texture = CARD.art_of(def)
 	_linha_lugares.visible = def.net_max > def.net_min
-	_dica_maquina.visible = def.net_bots
+	_dica_maquina.visible = def.net_bots or def.net_knockout
+	_dica_maquina.text = tr("NET_ELIMINATION" if def.net_knockout else "NET_FILL_BOTS")
 	UI.clear(_botoes_lugares)
 	var opcoes := []
 	for n in range(def.net_min, def.net_max + 1):

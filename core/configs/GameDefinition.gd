@@ -60,6 +60,9 @@ enum Mode {
 ## saída de alguém encerra a partida.
 @export var net_bots: bool = false
 
+## Com três ou mais pessoas, a saída elimina só quem saiu e mantém a chave.
+@export var net_knockout: bool = false
+
 ## Create a GameDefinition with the given parameters
 static func create(p_title: String, p_icon: String, p_scene_path: String, p_category: StringName, p_description: String = "", p_implemented: bool = true) -> GameDefinition:
 	var def := GameDefinition.new()
@@ -81,11 +84,12 @@ func tagged(p_genre: String, p_modes: int) -> GameDefinition:
 
 
 ## Liga a partida em rede, para `minimum` a `maximum` aparelhos.
-func networked(minimum: int = 2, maximum: int = 2, bots: bool = false) -> GameDefinition:
+func networked(minimum: int = 2, maximum: int = 2, bots: bool = false, knockout: bool = false) -> GameDefinition:
 	modes |= Mode.ONLINE
 	net_min = minimum
 	net_max = maximum
 	net_bots = bots
+	net_knockout = knockout
 	return self
 
 
