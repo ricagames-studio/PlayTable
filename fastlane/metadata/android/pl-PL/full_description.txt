@@ -1,7 +1,7 @@
-PlayTable to 36 gier planszowych, karcianych i imprezowych w jednej darmowej aplikacji, bez reklam i zakupów. Wszystkie 36 gier działa bez internetu i jest odblokowanych od początku.
+PlayTable to 37 gier planszowych, karcianych i imprezowych w jednej darmowej aplikacji, bez reklam i zakupów. Wszystkie 37 gier działa bez internetu i jest odblokowanych od początku.
 
-PLANSZOWE I LOGICZNE (18)
-Bilard 8-bil, Warcaby, Szachy, Okręty, Czwórki, Samotnik, Saper, Domino, Chińczyk (Ludo), Reversi, Mankala, Tryktrak, Sudoku, Ścieżka liczbowa, Senet, Wieże Hanoi, Nim oraz Kółko i krzyżyk.
+PLANSZOWE I LOGICZNE (19)
+Bilard 8-bil, Wykreślanka, Warcaby, Szachy, Okręty, Czwórki, Samotnik, Saper, Domino, Chińczyk (Ludo), Reversi, Mankala, Tryktrak, Sudoku, Ścieżka liczbowa, Senet, Wieże Hanoi, Nim oraz Kółko i krzyżyk.
 
 KARCIANE (13)
 Pasjans Klondike, Pasjans Pająk, Memory, Blackjack 21, Karty kolorów, Poker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife i Siedem i pół.

@@ -1,29 +1,37 @@
 # PlayTable
 
-Bem-vindo ao repositório do **PlayTable** — um aplicativo unificado, gratuito, open source, internacionalizado (i18n) e 100% livre de anúncios que reúne uma coleção de **36 jogos de tabuleiro, cartas e festa**, mais 7 simuladores de cassino com moeda fictícia, em uma experiência polida para dispositivos móveis e desktop (Godot 4.7.2 Engine).
+Bem-vindo ao repositório do **PlayTable** — um aplicativo unificado, gratuito, open source, internacionalizado (i18n) e 100% livre de anúncios que reúne uma coleção de **37 jogos de tabuleiro, cartas e festa**, mais 7 simuladores de cassino com moeda fictícia, em uma experiência polida para dispositivos móveis e desktop (Godot 4.7.2 Engine).
 
 ---
 
 ## 🛡️ Nossos Princípios Fundamentais
 
 1. **100% Gratuito & Open Source:** Todo o código sob licença MIT. Livre para estudo, modificação e distribuição independente (F-Droid, GitHub Releases).
-2. **Offline First** — Os 36 jogos funcionam localmente. 28 deles também têm modo de rede opcional por código de sala.
+2. **Offline First** — Os 37 jogos funcionam localmente. 28 deles também têm modo de rede opcional por código de sala.
 3. **Internacionalização Nativa (i18n):** Suporte nativo a múltiplos idiomas (Português, Inglês, Espanhol) com troca dinâmica em tempo de execução.
 4. **Sem Anúncios (Zero Ads):** Zero propagandas, sem banners, sem intersticiais e sem SDKs de rastreamento.
 5. **Sem cadastro obrigatório.** Preferências e estatísticas dos clássicos ficam no aparelho. No teste interno das mesas compartilhadas, o servidor mantém a carteira e a atividade dos perfis provisionados.
-6. **Sem Compras no App (Zero IAP)** — Todos os 36 jogos fora do Cassino liberados desde o início, sem paywalls ou microtransações.
+6. **Sem Compras no App (Zero IAP)** — Todos os 37 jogos fora do Cassino liberados desde o início, sem paywalls ou microtransações.
 
 ---
 
+## Treine seu cérebro
+
+Em **Perfil → Resumo → Treine seu cérebro → Jogos**, escolha Caça-Palavras, Sudoku, Jogo da Memória, Campo Minado ou Caminho Numérico. O perfil acompanha o total, o recorde por partida e quantas vezes você alcançou a meta de 100 pontos no dia. A primeira vitória no Caça-Palavras libera **Olhar atento**. Cumprir a meta em sete dias diferentes libera **Mente ativa**.
+
+No Caça-Palavras, arraste de uma ponta à outra ou toque nas duas letras extremas. Cada letra vale 1 ponto, uma diagonal soma 2 e um cruzamento com qualquer palavra já marcada soma 3. A dica revela a primeira letra e reduz pela metade o valor da palavra, arredondado para cima. Solo e Duelo guardam o progresso separadamente em cada idioma.
+
+Ao terminar a grade, você recebe o seu placar em pontos de treino, mais 2 por nível e 10 pela vitória. Cada erro desconta 2, até 20 por partida. Nos outros quatro jogos, uma vitória solo vale 30 mais 2 por nível e 10 adicionais quando o jogo registra uma partida perfeita. O treino tem pontuação própria, independente de XP e moedas.
+
 ## Cassino
 
-Os 36 jogos de Tabuleiro, Cartas e Festa concedem moedas PlayTable nas builds com a extensão nativa. A categoria é liberada com 10 moedas e exige o aceite do aviso. Ela reúne Roleta Americana, Keno, Baccarat, Caça-níqueis, Roda da Fortuna, Dragon Tiger e Video Poker, que usa as fichas da própria mesa. Para testar no editor, execute `scripts/build_casino.sh` e abra o projeto com Godot 4.7.2.
+Os 37 jogos de Tabuleiro, Cartas e Festa concedem moedas PlayTable nas builds com a extensão nativa. A categoria é liberada com 10 moedas e exige o aceite do aviso. Ela reúne Roleta Americana, Keno, Baccarat, Caça-níqueis, Roda da Fortuna, Dragon Tiger e Video Poker, que usa as fichas da própria mesa. Para testar no editor, execute `scripts/build_casino.sh` e abra o projeto com Godot 4.7.2.
 
 Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de até seis pessoas quando o serviço está configurado. A preparação dos pacotes, os testes e os requisitos de distribuição estão descritos no [guia do Cassino](docs/server/cassino.md).
 
-## 🎮 Catálogo dos 36 Jogos Implementados
+## 🎮 Catálogo dos 37 Jogos Implementados
 
-### 🎲 Jogos de Tabuleiro e Lógica (18 Jogos)
+### 🎲 Jogos de Tabuleiro e Lógica (19 Jogos)
 | Jogo | Complexidade | Destaques | Localização |
 | :--- | :--- | :--- | :--- |
 | **Jogo da Velha** | Muito Baixa | Grade 3x3, IA Minimax, placar e reinício | [`games/jogo_da_velha/`](games/jogo_da_velha/) |
@@ -40,6 +48,7 @@ Cada jogo tem modo individual local. A Roleta Americana também aceita mesas de 
 | **Sinuca** | Alta | Bola 8, treino com replay, dois no aparelho e Copa em rede para até oito pessoas | [`games/sinuca/`](games/sinuca/) |
 | **Gamão** | Média | Tabuleiro 3D, dados, capturas e arrasto | [`games/gamao/`](games/gamao/) |
 | **Sudoku** | Média | Grade 9x9, anotações e dificuldade progressiva | [`games/sudoku/`](games/sudoku/) |
+| **Caça-Palavras** | Média | 12 temas, 10 níveis, solo e duelo contra a IA | [`games/caca_palavras/`](games/caca_palavras/) |
 | **Caminho Numérico** | Média | Caminhos com obstáculos, portais e estrelas | [`games/caminho_numerico/`](games/caminho_numerico/) |
 | **Senet Egípcio** | Baixa/Média | Trilha serpenteante 3x10, varetas de lançamento (1-5) e casas sagradas | [`games/senet/`](games/senet/) |
 | **Torres de Hanói** | Baixa | 3 a 8 discos 3D, física em arco, solver automático, undo e gamificação | [`games/hanoi/`](games/hanoi/) |
@@ -98,7 +107,7 @@ Execute `scripts/build_casino.sh` antes de abrir o editor para usar o [motor de 
 /
 ├── core/                  # Sistemas comuns vitais do aplicativo
 │   ├── i18n/              # LocaleManager e catálogo de traduções (translations.csv)
-│   ├── telas/             # MainMenu, MenuTabuleiro (18 jogos), MenuCartas (13), festa (5) e cassino (7)
+│   ├── telas/             # MainMenu, MenuTabuleiro (19 jogos), MenuCartas (13), festa (5) e cassino (7)
 │   ├── navegacao/         # SceneManager: Transições suaves entre telas/cenas
 │   ├── configs/           # Temas (Claro/Escuro), volume de sons, etc.
 │   └── save/              # SaveManager: Armazenamento e persistência local JSON

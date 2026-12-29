@@ -7,6 +7,7 @@ JUEGOS DE MESA Y LÓGICA
 • Dominó, Backgammon, Reversi, Ludo y Cuatro en Línea.
 • Tres en Línea, Mancala, Senet, Solitario de Clavijas y Torre de Hanói.
 • Billar de bola 8 con entrenamiento, partida local y copa en línea para hasta 8 personas.
+• Sopa de letras con 12 temas, duelos contra la máquina y una meta diaria de entrenamiento en el perfil.
 • Nim y Camino Numérico.
 
 JUEGOS DE CARTAS

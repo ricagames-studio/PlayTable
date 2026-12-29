@@ -288,6 +288,7 @@ func _editar() -> void:
 # -------------------------------------------------------------------- resumo
 
 func _aba_resumo() -> void:
+	_conteudo.add_child(_training_summary())
 	var next: Dictionary = EngagementManager.proximo_marco()
 	if not next.is_empty():
 		var panel := UI.surface(22)
@@ -327,6 +328,31 @@ func _aba_resumo() -> void:
 		row.add_child(_play_games())
 	else:
 		_conteudo.add_child(UI.paragraph(tr("PGS_OFFLINE")))
+
+
+func _training_summary() -> Control:
+	var panel := UI.surface(22)
+	panel.name = "Training"
+	var column := UIKit.vbox(12)
+	panel.add_child(column)
+	var today := GamificationManager.training_today()
+	var goal := GamificationManager.DAILY_TRAINING_GOAL
+	column.add_child(UI.section(tr("TRAINING_TITLE")))
+	column.add_child(UI.paragraph(tr("TRAINING_GOAL") % [today, goal], UIKit.FONTE_CORPO, UI.TEXT))
+	column.add_child(UI.bar(mini(today, goal), goal, UI.ACCENT, 12))
+	column.add_child(UI.paragraph(tr("TRAINING_STATS") % [
+		PlayerProfile.get_stat("training_points"), PlayerProfile.get_stat("training_best"),
+		PlayerProfile.get_stat("training_days")]))
+	column.add_child(UI.button(tr("HUB_GAMES"), _training_games))
+	return panel
+
+
+func _training_games() -> void:
+	var sheet := SHEET.new()
+	sheet.title = tr("TRAINING_TITLE")
+	for id in GamificationManager.TRAINING_GAMES:
+		sheet.content.add_child(_linha_jogo(id))
+	sheet.open(self)
 
 
 func _atividade() -> Control:

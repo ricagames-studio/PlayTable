@@ -17,6 +17,8 @@ var grid_data: Grid2D
 var selected_pos: Vector2i = Vector2i(-1, -1)
 var valid_targets: Array[Dictionary] = []
 var marbles_3d: Dictionary = {}
+var btn_undo: Button
+var _jumps: Array[Dictionary] = []
 
 @onready var shell: GameShell = $GameShell
 @onready var board_root: Node3D = $BoardRoot
@@ -87,6 +89,14 @@ func _ready() -> void:
 	# Resta Um não tem dificuldade: a linha vazia só engordava a placa.
 	shell.level_label.hide()
 	shell.restart_requested.connect(_on_restart_pressed)
+	btn_undo = UIKit.botao(tr("BTN_UNDO"))
+	btn_undo.name = "BtnUndo"
+	btn_undo.custom_minimum_size.x = 180
+	TableStyle.style_button(btn_undo)
+	shell.add_child(btn_undo)
+	btn_undo.reset_size()
+	UIKit.conectar_toque(btn_undo, _on_undo_pressed)
+	btn_restart.visibility_changed.connect(_sync_undo_button)
 	var theme_3d := GameTheme3D.parlour_walnut()
 	theme_3d.room_wood = &""
 	theme_3d.room_felt = TableRoom.FELT_GREEN
@@ -111,6 +121,26 @@ func _arrange_table() -> void:
 		Vector3(0.0, 0.0, 0.70 if wide else -1.6 * spare))
 	if room:
 		room.room_share = lerpf(0.14, 0.26, minf(spare / 0.4, 1.0))
+
+
+func _apply_fit() -> void:
+	if not btn_undo:
+		return
+	# O disco fica no centro. Se a faixa à direita comporta o botão,
+	# a câmera pode aproveitar toda a altura disponível.
+	var screen := get_viewport_rect().size
+	var safe := JogosSafeArea.insets(get_viewport())
+	var space := (screen.x - screen.y) * 0.5 - safe.z
+	var button := btn_undo.size
+	if space >= button.x + 24.0:
+		btn_undo.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		btn_undo.position = Vector2(screen.x - safe.z - button.x - 12.0,
+			(screen.y + safe.y - safe.w - button.y) * 0.5)
+	else:
+		btn_undo.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		btn_undo.position = Vector2((screen.x + safe.x - safe.z - button.x) * 0.5,
+			screen.y - safe.w - button.y - 12.0)
+	super()
 
 
 func _setup_3d_circular_board() -> void:
@@ -146,6 +176,7 @@ func _on_top(cell: Vector2i) -> Vector3:
 
 func _start_new_game() -> void:
 	game_over = false
+	_jumps.clear()
 	selected_pos = Vector2i(-1, -1)
 	valid_targets.clear()
 	_drag_from = Vector2i(-1, -1)
@@ -189,6 +220,7 @@ func _new_marble() -> Marble:
 
 
 func _update_ui() -> void:
+	_sync_undo_button()
 	var targets := {}
 	for cell: Vector2i in _halo_index:
 		var base := board_root.to_global(_get_cell_pos_3d(cell.x, cell.y))
@@ -204,6 +236,36 @@ func _update_ui() -> void:
 	if melhor > 0:
 		celulas.append({"value": melhor, "label": "SCORE_RECORD"})
 	set_counters(celulas)
+
+
+func _sync_undo_button() -> void:
+	# Só o reinício fica disponível depois de registrar o resultado.
+	btn_undo.visible = not game_over and not btn_restart.visible
+	btn_undo.disabled = game_over or _jumps.is_empty()
+
+
+func _on_undo_pressed() -> void:
+	if game_over or _jumps.is_empty():
+		return
+	play_click()
+	picker.cancel_drag()
+	if _drag_from.x >= 0:
+		marbles_3d[_drag_from].restore_at(_get_cell_pos_3d(_drag_from.x, _drag_from.y))
+	_drag_from = Vector2i(-1, -1)
+	_hover_target = Vector2i(-1, -1)
+
+	var jump: Dictionary = _jumps.pop_back()
+	var origin: Vector2i = jump["from"]
+	var captured: Vector2i = jump["over"]
+	PegSolitaireRules.undo_jump(grid_data, origin, captured, jump["land"])
+	marbles_3d[origin] = marbles_3d[jump["land"]]
+	marbles_3d.erase(jump["land"])
+	marbles_3d[captured] = _retired[jump["side"]].pop_back()
+	marbles_3d[origin].restore_at(_get_cell_pos_3d(origin.x, origin.y))
+	marbles_3d[captured].restore_at(_get_cell_pos_3d(captured.x, captured.y))
+	_clear_selection()
+	_update_ui()
+
 
 # ---------------------------------------------------------------------------
 # Toque e arrasto
@@ -353,25 +415,19 @@ func _clear_selection() -> void:
 	_paint_targets()
 
 func _execute_jump(from_pos: Vector2i, target_dict: Dictionary, height := 0.75, duration := LEAP) -> void:
-	var to_pos = target_dict["land"]
-	var jumped_pos = target_dict["over"]
-	
-	grid_data.set_cell(from_pos.x, from_pos.y, 0)
-	grid_data.set_cell(jumped_pos.x, jumped_pos.y, 0)
-	grid_data.set_cell(to_pos.x, to_pos.y, 1)
-	
-	var moving_marble = marbles_3d.get(from_pos)
-	if moving_marble:
-		marbles_3d.erase(from_pos)
-		marbles_3d[to_pos] = moving_marble
-		moving_marble.leap(_get_cell_pos_3d(to_pos.x, to_pos.y), height, duration)
-		moving_marble.highlight(false)
-		
-	var jumped_marble = marbles_3d.get(jumped_pos)
-	if jumped_marble:
-		_retire(jumped_marble, duration * 0.6)
-		marbles_3d.erase(jumped_pos)
-		
+	var to_pos: Vector2i = target_dict["land"]
+	var jumped_pos: Vector2i = target_dict["over"]
+	var moving_marble: Marble = marbles_3d[from_pos]
+	var jumped_marble: Marble = marbles_3d[jumped_pos]
+	PegSolitaireRules.execute_jump(grid_data, from_pos, jumped_pos, to_pos)
+	marbles_3d.erase(from_pos)
+	marbles_3d[to_pos] = moving_marble
+	moving_marble.leap(_get_cell_pos_3d(to_pos.x, to_pos.y), height, duration)
+	moving_marble.highlight(false)
+	var side := _retire(jumped_marble, duration * 0.6)
+	marbles_3d.erase(jumped_pos)
+	_jumps.append({"from": from_pos, "over": jumped_pos, "land": to_pos, "side": side})
+
 	selected_pos = Vector2i(-1, -1)
 	valid_targets.clear()
 	_paint_targets()
@@ -383,7 +439,7 @@ func _execute_jump(from_pos: Vector2i, target_dict: Dictionary, height := 0.75, 
 		set_status(tr("PEG_START"))
 
 ## A capturada vai para a canaleta do lado em que estava e rola até a fila.
-func _retire(marble: Marble, wait: float) -> void:
+func _retire(marble: Marble, wait: float) -> int:
 	var side := 1 if marble.position.x > 0.01 or (absf(marble.position.x) <= 0.01
 			and _retired[1].size() <= _retired[-1].size()) else -1
 	if _retired[side].size() >= Board.SLOTS / 2:
@@ -392,6 +448,7 @@ func _retire(marble: Marble, wait: float) -> void:
 	var here := absf(atan2(marble.position.x, marble.position.z))
 	_retired[side].append(marble)
 	marble.retire(side * maxf(here, absf(slot)), slot, wait)
+	return side
 
 
 ## Uma só no tabuleiro: ela salta alto e a canaleta inteira responde em onda.
@@ -430,6 +487,7 @@ func _end_game() -> void:
 
 
 func _apresentar_resultado(message: String, won: bool, draw: bool, dupla: bool = false) -> void:
+	_sync_undo_button()
 	if not uses_result_panel or not result_panel:
 		return
 	btn_restart.hide()

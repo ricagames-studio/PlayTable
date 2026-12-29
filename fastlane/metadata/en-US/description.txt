@@ -7,6 +7,7 @@ BOARD AND LOGIC GAMES
 • Dominoes, Backgammon, Reversi, Ludo and Connect Four.
 • Tic-Tac-Toe, Mancala, Senet, Peg Solitaire and Tower of Hanoi.
 • 8-Ball Pool with practice, local play and an online cup for up to 8 players.
+• Word Search with 12 themes, AI duels and a daily training goal in your profile.
 • Nim and Number Path.
 
 CARD GAMES

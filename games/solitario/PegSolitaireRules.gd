@@ -61,3 +61,9 @@ static func execute_jump(grid: Grid2D, from_pos: Vector2i, over_pos: Vector2i, l
 	grid.set_cell_pos(from_pos, 0)
 	grid.set_cell_pos(over_pos, 0)
 	grid.set_cell_pos(land_pos, 1)
+
+
+static func undo_jump(grid: Grid2D, from_pos: Vector2i, over_pos: Vector2i, land_pos: Vector2i) -> void:
+	grid.set_cell_pos(from_pos, 1)
+	grid.set_cell_pos(over_pos, 1)
+	grid.set_cell_pos(land_pos, 0)

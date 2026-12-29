@@ -8,6 +8,7 @@ mod pool;
 pub mod ledger;
 pub mod roulette;
 pub mod social;
+mod word_search;
 
 use economy::{Error, Wallet};
 
@@ -88,6 +89,78 @@ struct PlayTableWallet {
 
 fn json(data: impl serde::Serialize) -> GString {
     GString::from(&serde_json::to_string(&data).unwrap_or_default())
+}
+
+#[derive(GodotClass)]
+#[class(init, base=RefCounted)]
+struct PlayTableWordSearch {
+    game: Option<word_search::Game>,
+}
+
+#[godot_api]
+impl PlayTableWordSearch {
+    #[func]
+    fn themes(&self, lang: i32) -> GString {
+        json(word_search::themes(lang as usize))
+    }
+
+    #[func]
+    fn start(&mut self, lang: i32, topic: i32, level: i32, duel: bool, seed: i64) -> bool {
+        self.game = word_search::Game::new(word_search::Recipe {
+            lang: lang as usize,
+            topic: topic as usize,
+            level: level as usize,
+            duel,
+            seed: seed as u32,
+        });
+        self.game.is_some()
+    }
+
+    #[func]
+    fn resume(&mut self, saved: GString, lang: i32) -> bool {
+        self.game = word_search::Game::restore(&saved.to_string(), lang as usize);
+        self.game.is_some()
+    }
+
+    #[func]
+    fn snapshot(&self) -> GString {
+        json(&self.game)
+    }
+
+    #[func]
+    fn checkpoint(&self) -> GString {
+        GString::from(
+            &self
+                .game
+                .as_ref()
+                .map_or_else(String::new, word_search::Game::checkpoint),
+        )
+    }
+
+    #[func]
+    fn select_word(&mut self, a: i32, b: i32) -> GString {
+        GString::from(
+            self.game
+                .as_mut()
+                .map_or("ignored", |g| g.select(a as usize, b as usize)),
+        )
+    }
+
+    #[func]
+    fn hint(&mut self) -> bool {
+        self.game
+            .as_mut()
+            .and_then(word_search::Game::show_hint)
+            .is_some()
+    }
+
+    #[func]
+    fn opponent(&mut self) -> bool {
+        self.game
+            .as_mut()
+            .and_then(word_search::Game::opponent)
+            .is_some()
+    }
 }
 
 #[godot_api]

@@ -45,6 +45,8 @@ static func get_board_games() -> Array[GameDefinition]:
 			.tagged("GENRE_LOGIC", SOLO),
 		GameDefinition.create("GAME_SUDOKU", "🔢", "res://games/sudoku/SudokuGame.tscn", &"board", "GAME_DESC_SUDOKU")
 			.tagged("GENRE_LOGIC", SOLO),
+		GameDefinition.create("GAME_WORD_SEARCH", "Aa", "res://games/caca_palavras/WordSearchGame.tscn", &"board", "GAME_DESC_WORD_SEARCH")
+			.tagged("GENRE_WORDS", SOLO | IA),
 		GameDefinition.create("GAME_DOMINO", "🁣", "res://games/domino/DominoGame.tscn", &"board", "GAME_DESC_DOMINO")
 			.tagged("GENRE_CLASSIC", IA).networked(2, 4, true),
 		GameDefinition.create("GAME_HANOI", "🗼", "res://games/hanoi/HanoiGame.tscn", &"board", "GAME_DESC_HANOI")
@@ -145,7 +147,7 @@ const SECTIONS := {
 	&"board": [
 		["MENU_SEC_DUEL", ["GENRE_STRATEGY", "GENRE_CLASSIC"]],
 		["MENU_SEC_PATH", ["GENRE_RACE", "GENRE_EGYPT", "GENRE_ANCESTRAL"]],
-		["MENU_SEC_SOLO", ["GENRE_PUZZLE", "GENRE_LOGIC"]],
+		["MENU_SEC_SOLO", ["GENRE_PUZZLE", "GENRE_LOGIC", "GENRE_WORDS"]],
 	],
 	&"cards": [
 		["MENU_SEC_TABLE", ["GENRE_HOLDEM", "GENRE_TRICKS", "GENRE_MELDS", "GENRE_SHEDDING"]],

@@ -102,7 +102,7 @@ Este documento cataloga todos os jogos potenciais do ecossistema **Jogos de Mesa
 | **Nim** | Retirada matemática de peças de pilhas; IA perfeita baseada em Nim-sum (Normal e Misère). | Baixa | Godot | ✅ **Implementado** | [`games/nim/`](../games/nim/) |
 | **Torres de Hanói** | Quebra-cabeça clássico de transferência de discos entre três pinos com solver automático 3D. | Baixa | Godot | ✅ **Implementado** | [`games/hanoi/`](../games/hanoi/) |
 | **Mahjong Solitaire** | Remoção de pares de peças livres idênticas em pilhas 3D/2D. | Média | Godot | 💡 **Backlog** | `games/mahjong/` |
-| **Caça-Palavras** | Grade de letras com gerador de listas temáticas em português. | Baixa | Flutter | 💡 **Backlog** | `games/caca_palavras/` |
+| **Caça-Palavras** | Grade temática em português, inglês e espanhol com partidas solo e duelo contra a IA. | Média | Godot + Rust | ✅ **Implementado** | [`games/caca_palavras/`](../games/caca_palavras/) |
 | **Jogo de Palavras em Tabuleiro** | Formação de palavras cruzadas em grade (estilo Scrabble offline). | Alta | Flutter | 💡 **Backlog** | `games/palavras_tabuleiro/` |
 | **Banco Imobiliário Original** | Tabuleiro de compra e troca de propriedades com tema e artes autorais. | Alta | Godot | 💡 **Backlog Futuro** | `games/propriedades_original/` |
 

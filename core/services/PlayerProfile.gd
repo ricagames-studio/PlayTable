@@ -306,6 +306,7 @@ func roll_daily_bucket() -> void:
 		stats["daily_date"] = hoje
 		stats["matches_today"] = 0
 		stats["wins_today"] = 0
+		stats["training_today"] = 0
 		_mark_dirty()
 
 

@@ -43,6 +43,49 @@ const XP_STREAK_TETO := 200
 ## Partida vencida abaixo disto conta como "speedrun".
 const SEGUNDOS_VITORIA_RAPIDA := 120.0
 
+## Pontuação de treino é independente de XP, moedas e recordes de cada jogo.
+const TRAINING_GAMES := ["caca_palavras", "sudoku", "memoria", "campo_minado", "caminho_numerico"]
+const DAILY_TRAINING_GOAL := 100
+
+
+func training_points(game_id: String, result: Dictionary) -> int:
+	if game_id not in TRAINING_GAMES or result.get("assisted", false) or result.get("abandoned", false):
+		return 0
+	var won := bool(result.get("win", false))
+	if result.get("mode", "solo") not in ["solo", "ai"]:
+		return 0
+	# A escada já avançou quando o resultado chega. Vale o nível jogado.
+	var level := clampi(int(result.get("difficulty", 3)) - int(result.get("difficulty_delta", 0)), 1, 10)
+	if game_id == "caca_palavras":
+		# Uma grade salva pode ter sido aberta antes de subir de nível no outro modo.
+		level = clampi(int(result.get("training_level", level)), 1, 10)
+		var score := clampi(int(result.get("score", 0)), 0, 200)
+		if score == 0:
+			return 0
+		var errors := clampi(int(result.get("errors", 0)), 0, 10)
+		return maxi(1, score + 2 * level + (10 if won else 0) - 2 * errors)
+	if not won:
+		return 0
+	return 30 + 2 * level + (10 if result.get("perfect", false) else 0)
+
+
+func training_today() -> int:
+	if PlayerProfile.get_stat("daily_date", "") != Time.get_date_string_from_system():
+		return 0
+	return int(PlayerProfile.get_stat("training_today", 0))
+
+
+func _record_training(game_id: String, result: Dictionary) -> void:
+	var points := training_points(game_id, result)
+	if points <= 0:
+		return
+	var today := training_today()
+	PlayerProfile.increment_stat("training_points", points)
+	PlayerProfile.increment_stat("training_today", points)
+	PlayerProfile.record_max("training_best", points)
+	if today < DAILY_TRAINING_GOAL and today + points >= DAILY_TRAINING_GOAL:
+		PlayerProfile.increment_stat("training_days")
+
 
 func _ready() -> void:
 	if GameEventBus:
@@ -79,6 +122,7 @@ func _on_match_completed(game_id: String, result: Dictionary) -> void:
 	var primeira_do_dia := venceu and int(PlayerProfile.get_stat("wins_today", 0)) == 1
 	_registrar_flags(game_id, result, venceu)
 	_registrar_recordes(game_id, result)
+	_record_training(game_id, result)
 
 	# A streak do dia sobe antes do XP: o bonus de sequencia usa o valor de hoje.
 	PlayerProfile.update_daily_streak()

@@ -1,7 +1,7 @@
-PlayTable riunisce 36 giochi da tavolo, di carte e di gruppo in un'unica app gratuita, senza pubblicità e senza acquisti. Tutti i 36 giochi funzionano senza internet e sono sbloccati fin dall'inizio.
+PlayTable riunisce 37 giochi da tavolo, di carte e di gruppo in un'unica app gratuita, senza pubblicità e senza acquisti. Tutti i 37 giochi funzionano senza internet e sono sbloccati fin dall'inizio.
 
-TAVOLO E LOGICA (18)
-Biliardo a palla 8, Dama, Scacchi, Battaglia navale, Forza 4, Solitario a pioli, Campo minato, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Percorso numerico, Senet, Torri di Hanoi, Nim e Tris.
+TAVOLO E LOGICA (19)
+Biliardo a palla 8, Crucipuzzle, Dama, Scacchi, Battaglia navale, Forza 4, Solitario a pioli, Campo minato, Domino, Ludo, Reversi, Mancala, Backgammon, Sudoku, Percorso numerico, Senet, Torri di Hanoi, Nim e Tris.
 
 CARTE (13)
 Solitario Klondike, Solitario Spider, Memory, Blackjack 21, Carte dei colori, Poker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife e Sette e mezzo.
