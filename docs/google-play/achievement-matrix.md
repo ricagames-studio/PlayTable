@@ -1,28 +1,21 @@
 # Matriz de Conquistas (PlayTable)
 
-> **Gerado por `tools/gen_achievement_matrix.py` a partir de
-> `core/configs/achievements.json` e das traduções. Não editar à mão** — a
-> versão anterior deste arquivo foi escrita à mão e derivou: prometia uma
-> conquista de Xadrez, jogo que não existe no PlayTable, e não tinha nada de
-> Gamão, Torre de Hanói, Nim nem Resta Um.
+> Página gerada. Atualize [regras](../../core/configs/achievements.json),
+> [traduções](../../core/i18n/translations.csv) ou [IDs](../../core/configs/play_games_ids.json)
+> e execute `python3 tools/gen_achievement_matrix.py` na raiz.
 
-São **55 conquistas** cobrindo os 19 jogos, progressão, persistência, coleção e
-segredos. O motor (`core/services/AchievementEngine.gd`) não conhece nenhuma
-delas pelo nome: lê a regra, calcula o valor atual, compara com o alvo.
+O [motor](../../core/services/AchievementEngine.gd) avalia **58 conquistas**.
+A coluna **Objetivo** reproduz o texto em português. **Condição no motor** mostra a
+regra efetiva. Um alvo de jogos diferentes é fixo, mesmo quando o catálogo cresce.
 
-A coluna **Mapeada** diz se o id do Play Console já foi preenchido em
-`core/configs/play_games_ids.json`. Enquanto estiver pendente, o
-`PlayGamesManager` **não envia** aquela conquista — de propósito: um id
-inventado é recusado em silêncio pelo servidor e a integração pareceria
-funcionar sem entregar nada. Hoje: **55 pendentes de 55**.
-
-O **Tipo Google Play** é o que criar no Console: `Incremental` para as que têm
-alvo maior que 1 (o jogo envia o número absoluto de passos, não incrementos, para
-a fila offline poder colapsar repetição sem perder contagem), `Oculta` para as
-secretas e `Padrão` para o resto.
+**Mapeamento externo** · 58 pendentes de 58. Um ID preenchido indica configuração
+local. Confira o envio e a publicação pelo [roteiro de verificação](play-console-checklist.md).
+Conquistas incrementais usam passos absolutos. Veja também [gamificação](../GAMIFICACAO.md).
 
 | ID | Nome | Categoria | Objetivo | Condição no motor | Tipo Google Play | XP | Mapeada |
 | -- | ---- | --------- | -------- | ----------------- | ---------------- | -- | ------- |
+| `ACH_TRAINING_7` | Mente ativa | Progressão | Alcance a meta de treino em 7 dias diferentes. | `training_days` >= 7 | Incremental | 350 | **pendente** |
+| `ACH_WORD_SEARCH` | Olhar atento | Habilidade | Vença uma partida de Caça-Palavras. | 1 vitória em `caca_palavras` | Padrão | 150 | **pendente** |
 | `ACH_FIRST_BLOOD` | Primeira vitória | Progressão | Vença sua primeira partida | `total_wins` >= 1 | Padrão | 100 | **pendente** |
 | `ACH_WIN_10` | Aspirante | Habilidade | Vença 10 partidas | `total_wins` >= 10 | Incremental | 500 | **pendente** |
 | `ACH_WIN_50` | Veterano | Habilidade | Vença 50 partidas | `total_wins` >= 50 | Incremental | 1500 | **pendente** |
@@ -33,7 +26,7 @@ secretas e `Padrão` para o resto.
 | `ACH_LEVEL_25` | Grão-Mestre | Progressão | Chegue ao nível 25 | nível do perfil >= 25 | Incremental | 2500 | **pendente** |
 | `ACH_EXPLORER_1` | Curioso | Exploração | Jogue 3 jogos diferentes | 3 jogos diferentes | Incremental | 250 | **pendente** |
 | `ACH_EXPLORER_5` | Andarilho | Exploração | Jogue 8 jogos diferentes | 8 jogos diferentes | Incremental | 500 | **pendente** |
-| `ACH_EXPLORER_ALL` | Mestre da Mesa | Exploração | Jogue todos os 19 jogos | 19 jogos diferentes | Incremental | 1000 | **pendente** |
+| `ACH_EXPLORER_ALL` | Mestre da Mesa | Exploração | Jogue 19 jogos diferentes. | 19 jogos diferentes | Incremental | 1000 | **pendente** |
 | `ACH_STREAK_3` | Fim de Semana | Persistência | Jogue 3 dias seguidos | sequência diária >= 3 | Incremental | 500 | **pendente** |
 | `ACH_STREAK_7` | Semana Inteira | Persistência | Jogue 7 dias seguidos | sequência diária >= 7 | Incremental | 1500 | **pendente** |
 | `ACH_STREAK_30` | Hábito Formado | Persistência | Jogue 30 dias seguidos | sequência diária >= 30 | Incremental | 5000 | **pendente** |
@@ -78,3 +71,4 @@ secretas e `Padrão` para o resto.
 | `ACH_NIM_MISERE` | Misère | Tabuleiro | Vença um Nim misère no difícil | evento `nim_misere` | Padrão | 600 | **pendente** |
 | `ACH_NIM_PYRAMID` | Pirâmide Desfeita | Tabuleiro | Vença o Nim no formato pirâmide | evento `nim_pyramid` | Padrão | 600 | **pendente** |
 | `ACH_100_PERCENT` | Platina | Progressão | Desbloqueie todas as outras conquistas | todas as outras conquistas | Oculta | 20000 | **pendente** |
+| `ACH_RULES_READER` | Leu o manual | Progressão | Abra as regras de 22 jogos diferentes. | `tutorials_read` >= 22 | Incremental | 150 | **pendente** |

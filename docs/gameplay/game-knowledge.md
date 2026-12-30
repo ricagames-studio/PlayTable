@@ -1,29 +1,21 @@
-# Base de Conhecimento do PlayTable (Game Tips / Gemini)
+# PlayTable · Perguntas de quem joga
 
-Este documento foi criado estruturalmente para servir como *Ground Truth* (Verdade Absoluta) caso o **Play Games Sidekick** ative o recurso de Dicas (Game Tips) impulsionadas pelo modelo Gemini do Google.
+[Catálogo](../CATALOGO_JOGOS.md) · [Como o progresso é calculado](../GAMIFICACAO.md) · [Índice](../INDEX.md)
 
-## Visão Geral
-O **PlayTable** é uma coletânea premium offline-first de 16 jogos de mesa clássicos, divididos em categorias de Tabuleiro e Cartas.
+## Por que o resultado mostra mais de um número?
 
-### Glossário de Termos In-Game
-- **Fichas (Tokens/Chips)**: Moeda visual do jogo ganha ao completar missões. Usada no sistema de coleções.
-- **Nível de Perfil (Profile Level)**: Progresso global do jogador em todas as modalidades.
-- **Maestria de Jogo (Game Mastery)**: A proficiência específica em um dos 16 jogos (ex: Maestria Nível 5 no Xadrez).
-- **Ligas (Leagues)**: Classificação competitiva simulada (Bronze a Lenda) com base na relação Vitórias/Derrotas gerais.
+A partida tem seu próprio placar. O XP aumenta o nível do perfil. A maestria mede o progresso em uma modalidade. A liga usa os resultados da temporada. No [treino](../GAMIFICACAO.md#treine-seu-cérebro), o objetivo é atingir a meta do dia combinando jogos elegíveis.
 
-## Resumo Estratégico (Exemplos para o Assistente IA)
+As moedas PT pertencem ao [cassino simulado](../server/cassino.md). São virtuais e sem valor em dinheiro. A posição na liga, as peças da coleção e as fichas de uma mesa de cartas têm funções diferentes.
 
-### Xadrez & Damas
-- **Dica de Ouro**: A IA do PlayTable na dificuldade 'Difícil' prioriza controle do centro no Xadrez e proteção das bordas nas Damas. Sempre tente forçar trocas quando tiver vantagem de peças.
+## Como começar?
 
-### Campo Minado (Minesweeper)
-- **Tática**: O relógio começa no primeiro clique. Concentre-se nas quinas e use o padrão 1-2-1 e 1-2-2 nas bordas (as minas estão sempre atrás do número '2' nessas sequências retas).
+- **Caça-Palavras.** Marque uma palavra de uma ponta à outra. Se for difícil arrastar, toque na primeira e na última letra. Veja [quando usar uma dica](caca-palavras.md).
+- **Xadrez.** Toque no nível da IA no rodapé, escolha cor e dificuldade e confirme em **Nova partida**. O nível 0 serve para treino. O nível 10 do [motor Rust](../../rust/src/chess/) usa até 3,5 segundos por lance. A dificuldade se ajusta após vitória ou derrota. **Desfazer** volta ao início do seu último turno.
+- **Campo Minado.** Cada número indica quantas das casas vizinhas têm minas. Compare os números adjacentes antes de marcar uma bandeira.
+- **Memória.** Tente guardar a posição de cada carta revelada. O recorde favorece quem completa os pares com menos jogadas.
+- **Poker.** No Texas Hold’em, combine sua mão com as cartas comunitárias. Em Video Poker, escolha as cartas que deseja manter antes da troca.
 
-### Jogo da Memória
-- **Dica Rápida**: Para bater o Leaderboard Mundial de 'Menos Turnos' (`leaderboard_memory_turns`), o jogador precisa de memória de curto prazo impecável, pois cada clique penaliza o score. Não clique às cegas.
+## O progresso exige login?
 
-## Estrutura de Gamificação
-- **Streaks**: O jogador ganha um Freeze gratuito a cada 7 dias mantidos.
-- **Quests**: Resetam todos os dias à meia-noite (local) ou segunda-feira para as semanais.
-
-*(O Sidekick pode ler este Markdown na nuvem se providenciado pela API do Play Console de Dicas).*
+Você pode jogar os clássicos offline. O [perfil](../GAMIFICACAO.md#persistência-e-diagnóstico) guarda resultados no aparelho. Salas, Amigos e a carteira por instalação têm fluxos próprios. Consulte a [política de privacidade](../../PRIVACY_POLICY.md) antes de remover dados ou trocar de aparelho.

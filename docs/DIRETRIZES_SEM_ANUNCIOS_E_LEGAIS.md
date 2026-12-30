@@ -1,61 +1,30 @@
-# 🛡️ Diretrizes Open Source, Modelo Sem Anúncios e Aspectos Legais
+# PlayTable · Dados, recursos e distribuição
 
-Este documento estabelece as diretrizes éticas, técnicas e jurídicas do ecossistema **Jogos de Mesa Offline** para garantir total liberdade aos usuários, ausência de custos operacionais e conformidade legal.
+[Índice](INDEX.md) · [Política de privacidade](../PRIVACY_POLICY.md) · [Licença do repositório](../LICENSE)
 
----
+Este guia orienta a revisão técnica do produto. A política publicada e os termos de cada recurso precisam ser conferidos antes de distribuir uma versão.
 
-## 🚫 Modelo 100% Gratuito & Zero Anúncios
+## Quais dados participam de cada recurso
 
-Para manter o projeto verdadeiramente limpo, ético e sustentável sem custos para o jogador:
+Os clássicos permitem jogar sem conta web. O produto atual dispensa publicidade e compra de moedas. Há recursos opcionais de rede e cada um tem finalidade própria.
 
-1. **Licenciamento Aberto:**
-   - Todo o código fonte deste repositório está sob a licença **MIT** (ou GPL compatível), permitindo inspeção, fork e modificação livre.
-2. **Zero SDKs de Publicidade:**
-   - Nenhum SDK de anúncios (Google AdMob, Unity Ads, AppLovin, etc.) é incluído ou permitido no código.
-3. **Zero Telemetria e Zero Contas:**
-   - Não utilizamos Firebase Analytics, Facebook SDK, Crashlytics ou rastreadores de terceiros.
-   - Não existe tela de login, cadastro ou sincronização em nuvem obrigatória. O multiplayer por relay é opcional, temporário e não cria conta PlayTable.
-4. **Sem Microtransações (Zero IAP):**
-   - Não há moedas virtuais, compras dentro do app (*In-App Purchases*), passes de batalha ou bloqueios por paywall.
-5. **Armazenamento 100% Local:**
-   - Todo o progresso, configurações e estatísticas de vitória/derrota são gravados em arquivos locais do dispositivo (`user://settings.save` ou `SharedPreferences`).
+| Recurso | Estado e limites |
+|---|---|
+| [Jogo e progresso](GAMIFICACAO.md) | Configurações, retomada, histórico, apelido e conquistas ficam no aparelho. [Play Games](google-play/play-console-checklist.md) depende da integração e das chaves configuradas. |
+| [Salas](server/salas.md) | Na rede local o anfitrião coordena a mesa. Pela internet o serviço ordena ações e mantém a sala em memória. |
+| [Amigos](server/amigos.md) | Ativação opcional com nome gerado, convites e bloqueios. A conta de Amigos tem fluxo de exclusão próprio. |
+| [Cassino simulado](server/cassino-instalacoes.md) | A instalação pode sincronizar aceite, atividade e movimentações virtuais com o serviço. Remover dados locais não equivale a apagar registros do servidor. |
+| [TV, conta web e apostas reais](ESTAGIOS_E_ROADMAP.md) | Propostas. Antes de lançar, detalhar dados expostos, finalidade, acesso, retenção, revogação e exclusão por recurso. |
 
----
+## Arte, marcas e licenças
 
-## 🎨 Criação e Uso de Recursos Visuais (Assets)
+- Usar identidade, textos e artes próprios. Registrar a origem, autorização, atribuição e arquivo de procedência dos recursos incorporados.
+- Conferir [áudio](../core/audio/AUDIO_LICENSES.md), [fontes](../shared/assets/fonts/README.md) e recursos externos separadamente da licença do código.
+- Revisar nomes, capturas de loja e uso de marcas antes da publicação. A referência a um jogo conhecido não documenta direitos de distribuição de seus materiais.
 
-Para manter a licença limpa e evitar riscos de direitos autorais:
+## Revisão de distribuição
 
-- **Artes Autorais ou Vetoriais por Código:** Cartas, tabuleiros e peças devem ser gerados preferencialmente de forma procedural (GDScript / Flutter CustomPainter) ou utilizando vetores SVG abertos.
-- **Fontes e Sons Livres:** Uso exclusivo de fontes abertas (como Google Fonts sob licença OFL) e efeitos sonoros sob domínio público (CC0).
-- **Sem Ripping:** Nunca extrair ou utilizar imagens, sons ou fontes de outros aplicativos comerciais existentes.
-
----
-
-## ⚖️ Cuidados Legais com Jogos Tradicionais e Culturais
-
-Ao implementar jogos de cartas e tabuleiro populares no Brasil e no mundo (Truco, Buraco, Canastra, Sueca, Dominó, Banco Imobiliário):
-
-### 1. Regras vs Propriedade Intelectual
-- **Regras Tradicionais são de Domínio Público:** As mecânicas de jogos tradicionais (como a contagem de tentos do Truco, a formação de canastras ou o valor das peças de dominó) não são patenteáveis e pertencem ao patrimônio cultural.
-- **Identidade e Nomes Comerciais:**
-  - Evite copiar marcas registradas de empresas comerciais.
-  - Para jogos baseados no conceito de negociação de propriedades (estilo *Monopoly* ou *Banco Imobiliário*), utilize um nome genérico autoral (ex: *Negócios Imobiliários*, *Comércio de Cidades*) e cartas/tabuleiros com nomes de cidades e propriedades fictícias ou genéricas.
-  - Não utilize logotipos, mascotes ou slogans associados a marcas de baralhos ou fabricantes de brinquedos.
-
-### 2. Jogos Sem Apostas Reais
-- Jogos como Truco e 21 (Blackjack) são implementados estritamente como jogos de estratégia contra IA local, sem apostas em dinheiro real, sem compra de fichas e sem simulação de cassino predatório.
-
----
-
-## 📲 Estratégias de Distribuição Multiplataforma
-
-### 🤖 Android
-- **F-Droid:** Inclusão no catálogo do F-Droid (focado exclusivamente em software livre e de código aberto, sem bibliotecas proprietárias).
-- **GitHub Releases:** Publicação de APKs e AABs assinados diretamente nas tags de versão do GitHub via scripts de automação ([`build_apk.sh`](../build_apk.sh)).
-- **Google Play Store:** Opcional como aplicativo gratuito sem anúncios.
-
-### 🍎 iOS / macOS
-- **Compilação Local:** O Godot exporta o projeto Xcode nativo, que pode ser compilado e executado em qualquer Mac host.
-- **App Store:** Caso deseje publicar na App Store da Apple, lembre-se de que é necessária uma conta ativa do *Apple Developer Program*, mesmo para aplicativos 100% gratuitos e de código aberto.
-- **TestFlight / AltStore / Sideloading:** Distribuição alternativa viável sem taxas adicionais.
+1. Registrar revisão de código, versão, pacote, plataforma e territórios avaliados. Conferir recursos habilitados no pacote final, inclusive atalhos, convites e comportamento offline.
+2. Comparar o tráfego observado com a política de privacidade e as declarações das lojas. Registrar diferenças e encaminhar decisões sobre classificação, público e restrições aos responsáveis por publicação e revisão jurídica.
+3. Validar o [pacote Android](google-play/play-console-checklist.md) e os [fluxos físicos de iOS](app-store-connect/physical-device-qa.md). Registrar separadamente teste, envio, análise e publicação.
+4. O aceite do aviso do simulador registra a versão do aviso. A futura conta web e um eventual produto com dinheiro real precisam de avaliação independente antes de qualquer habilitação.

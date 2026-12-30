@@ -1,6 +1,6 @@
 # 🚀 Guia de Arquitetura Modular, Portabilidade e Multiplayer
 
-Este documento descreve a arquitetura refatorada do projeto **Jogos de Mesa Offline**, os módulos universais criados e como portar facilmente qualquer jogo para outras linguagens/plataformas ou plugar o modo online.
+> **Estudo histórico de portabilidade.** Os exemplos de controladores e diretórios são modelos conceituais. Consulte a [estrutura atual](ARQUITETURA_E_STACK.md) para implementar um jogo e o [protocolo de salas](server/salas.md) para integrar a rede.
 
 ---
 

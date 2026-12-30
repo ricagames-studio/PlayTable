@@ -1,79 +1,56 @@
-# 🏗️ Arquitetura do Repositório e Guia de Stacks
+# PlayTable · Arquitetura e responsabilidades
 
-Este documento apresenta a estrutura modular do projeto **Jogos de Mesa Offline**, a separação de responsabilidades no código e as diretrizes para escolha de tecnologia (Godot vs Flutter).
+[Índice](INDEX.md) · [Catálogo](CATALOGO_JOGOS.md) · [Gamificação](GAMIFICACAO.md) · [Evolução do produto](ESTAGIOS_E_ROADMAP.md)
 
----
+O aplicativo usa o [Godot fixado pelo projeto](../.godot-version). O GDScript conecta cenas, interface, entrada e serviços. Módulos antigos também mantêm regras em GDScript. Para regras novas, geração de tabuleiros, simulação e IA, a referência é o [motor Rust](../rust/src/) exposto por GDExtension.
 
-## 🏛️ Estrutura Modular
+## Onde investigar
 
-O projeto foi projetado para permitir que múltiplos jogos convivam de forma harmônica e organizada, sem acoplamento entre regras de negócio:
+| Se o problema aparece em… | Comece aqui | Responsabilidade |
+|---|---|---|
+| Busca, filtro, categoria ou modo | [GameCatalog](../core/configs/GameCatalog.gd), [GameDefinition](../core/configs/GameDefinition.gd) e [telas](../core/telas/) | Nome, cena, categoria, gênero, modos e número de lugares. O menu pode apontar duas vezes para a mesma cena. |
+| Troca de tela ou interface da partida | [SceneManager](../core/navegacao/SceneManager.gd), [BaseGame](../shared/BaseGame.gd) e [shared](../shared/) | Carregamento, navegação, área segura, ajuda, placar, reinício e resultado. |
+| Regra, IA ou sorteio | [Jogos](../games/), [ponte Rust](../rust/src/lib.rs) e [descritor da extensão](../rust/casino.gdextension.in) | Cada modalidade valida ações. O Caça-Palavras precisa da extensão. Xadrez mantém uma alternativa em GDScript. |
+| Textos, regras e som | [Traduções](../core/i18n/), [regras](../core/configs/rules.json) e [áudio](../core/audio/) | Traduções para português, inglês e espanhol, instruções e efeitos. |
+| Progresso, repetição de bônus ou recorde | [Eventos](../core/services/GameEventBus.gd), [serviços](../core/services/) e [guia de pontuação](GAMIFICACAO.md) | O jogo informa fatos. O perfil calcula o treino e o XP. A carteira apura PT separadamente. |
+| Retomada ou troca de aparelho | [SaveManager](../core/save/SaveManager.gd), [PlayerProfile](../core/services/PlayerProfile.gd) e [CloudSaveSync](../core/save/CloudSaveSync.gd) | Configurações, partidas e estatísticas locais. O que entra na sincronização depende do formato exportado pelo perfil. |
+| Partida entre aparelhos | [NetworkManager](../core/net/NetworkManager.gd), [RoomLink](../core/net/RoomLink.gd) e [protocolo](../core/net/RoomWire.gd) | [Salas](server/salas.md) coordenam presença e ordem. As regras rodam nos clientes. |
+| Convite, amizade ou bloqueio | [FriendsService](../core/services/FriendsService.gd) e [Amigos](server/amigos.md) | Conta opcional do aparelho, relações, presença e convites. |
+| Saldo ou rodada de simulador | [WalletService](../core/services/WalletService.gd), [CasinoConnection](../core/services/CasinoConnection.gd) e [cassino](server/cassino.md) | Diário de PT e recibos. As mesas compartilhadas de simulação têm serviço próprio. |
 
-```text
-Jogos/
-├── core/                  # Módulos fundamentais do sistema operacional do aplicativo
-│   ├── configs/           # Configurações globais (áudio, vibração, tema)
-│   ├── services/          # PlayerProfile.per_game guarda histórico de partidas, vitórias e derrotas
-│   ├── navegacao/         # SceneManager: orquestrador de transição de cenas e telas
-│   ├── save/              # SaveManager: wrapper de persistência local (ConfigFile / JSON)
-│   └── telas/             # Menu Principal e Menus de Categorias (Tabuleiro, Cartas)
-│
-├── shared/                # Componentes visuais e de UI reaproveitáveis
-│   ├── pecas/             # Instâncias genéricas de peças (discos, pinos, fichas)
-│   ├── tabuleiro/         # Componentes base de grades e botões de tabuleiro
-│   ├── theme/             # Tema visual comum, tipografia, paletas e estilos
-│   └── ui/                # Botões de controle (Voltar, Reiniciar), modais e diálogos
-│
-└── games/                 # Módulos isolados de cada jogo (Regras, IAs, Lógicas únicas)
-    ├── batalha_naval/     # BattleshipGame: Grids 10x10, frotas e IA Hunt & Target
-    ├── blackjack/         # BlackjackGame: Lógica de 21, baralho e dealer
-    ├── damas/             # CheckersGame: Movimentos diagonais, damas e capturas múltiplas
-    ├── jogo_da_velha/     # TicTacToeGame: Grade 3x3 rápida e animações
-    ├── memoria/           # MemoryGame: Virada de cartas 3D e pares de emojis
-    ├── quatro_em_linha/   # ConnectFourGame: Grid 7x6, física de gravidade e IA
-    └── reversi/           # ReversiGame: Lógica de virada de peças e IA Minimax
+## Caminhos de execução
+
+```mermaid
+flowchart TD
+    Menu["Catálogo e ficha"] --> Cena["Cena da modalidade"]
+    Cena --> Regras["Regra local ou extensão Rust"]
+    Sala["Sala LAN ou internet"] -->|ordem das ações| Cena
+    Regras -->|resultado clássico| Fim["BaseGame.report_match_result"]
+    Fim --> Evento["GameEventBus.match_completed"]
+    Evento --> Perfil["Perfil, treino, XP e conquistas"]
+    Fim -->|crédito elegível| PT["Diário de PT"]
+    PT <--> Sim["Serviço do cassino simulado"]
+    Regras -.->|proposta, só ações públicas| TV["RicaGames TV"]
 ```
 
----
+O diagrama acompanha uma partida clássica. A linha pontilhada representa planejamento. O [roteiro de TV](RICAGAMES_TV.md) reserva ao PlayTable a seleção de dados públicos, ao jogos-core o contrato e ao RicaGames a operação. A futura conta web e as apostas reais estão descritas no [plano de produto](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais).
 
-## ⚖️ Comparação e Recomendação de Stacks
+### Qual serviço decide
 
-### 1. Godot Engine (Godot 4.x - GDScript / C#)
+- **Clássicos em rede.** [LanHub](../core/net/LanHub.gd) ou [rust/rooms](../rust/rooms/) ordena mensagens. Os aparelhos reproduzem a partida. Uma sala de jogadores não concede acesso a espectadores.
+- **Mesas de simulação.** O serviço do cassino determina o resultado compartilhado de Roleta e Dragão x Tigre. A conexão de Dados do Blefe também pode usar esse serviço, sem consumir PT. Consulte [jogos sociais](server/jogos-sociais.md).
+- **Conta e progresso.** O perfil local, Amigos, Play Games e a carteira por instalação têm identificadores e políticas de persistência diferentes. Um apelido local não identifica uma carteira. O [guia de dados](DIRETRIZES_SEM_ANUNCIOS_E_LEGAIS.md) aponta os fluxos atuais.
 
-**Distribuição & Licença:** Licença MIT, compilação nativa para Android, iOS (Xcode), Web, macOS, Linux e Windows.
+## Como adicionar um jogo
 
-#### Quando escolher Godot:
-- **Animações e Efeitos Visuais:** Jogos com física leve (peças caindo com bounce), efeitos de partículas ou animações complexas entre nós.
-- **Interações de Mesa e Tabuleiro Dinâmico:** Manipulação fluida de peças, zoom no tabuleiro, rotação ou perspectivas isométricas/3D.
-- **Cartas Arrastáveis e Interativas:** Controle preciso de drag-and-drop com colisores 2D e curvas de animação (*Tweens*).
-- **Áudio e Efeitos Sonoros:** Controle avançado de canais de áudio (*buses*), pitch randômico e efeitos espaciais.
-- **Jogos Recomendados para Godot:**
-  - *Quatro em Linha*
-  - *Batalha Naval*
-  - *Reversi*
-  - *Damas*
-  - *Ludo*
-  - *Gamão*
-  - *Mahjong Solitaire*
+1. Escolha um identificador estável, crie a cena em `games/<id>/` e registre o modo real em [GameCatalog](../core/configs/GameCatalog.gd). Use a categoria de cassino para as simulações. Revise busca, filtros, capa e ficha.
+2. Isole as regras da apresentação. Para um motor nativo, registre a classe em [lib.rs](../rust/src/lib.rs), atualize os artefatos da plataforma e defina o que a cena mostra se faltar a extensão.
+3. Adicione regras e traduções. Revise a [direção visual](DIRECAO_VISUAL.md), a [lista de capturas](../core/debug/DeviceShots.gd) e a interação por mouse e toque nas duas orientações.
+4. Escolha o que é retomável e como tratar saves anteriores. Publique o resultado uma vez. Confira os efeitos em [gamificação](GAMIFICACAO.md) e na carteira, inclusive em derrota, abandono, assistência e repetição.
+5. Avalie em separado rede, exposição de dados, treino e TV. Para rede, siga o [procedimento de salas](server/salas.md). Para TV, registre o que permanece oculto na [matriz de espectadores](RICAGAMES_TV_JOGOS.md).
+6. Atualize [catálogo](CATALOGO_JOGOS.md) e testes. Rode `tools/test_only.sh test_catalog test_coin_games test_hub` e os testes da modalidade. Se mudar conquistas, regenere a [matriz](google-play/achievement-matrix.md). Execute `python3 tools/check_docs.py`.
 
----
-
-### 2. Flutter (Dart)
-
-**Distribuição & Licença:** Licença BSD-3-Clause, compilação multiplataforma com rendering nativo Impeller/Skia.
-
-#### Quando escolher Flutter:
-- **Interface Predominantemente 2D / Formulários:** Telas com muitos menus, tabelas de estatísticas, listas e configurações textuais.
-- **Jogos Baseados em Grids Lógicas:** Jogos onde o estado é essencialmente matemático e pode ser renderizado com `CustomPainter` ou árvore de `Widgets`.
-- **Cartas e Menus em Widget Tree:** Manipulação de baralhos utilizando bibliotecas conhecidas da comunidade.
-- **Integração com Armazenamento Local:** Fácil persistência com `shared_preferences`, `sqflite` ou `hive`.
-- **Jogos Recomendados para Flutter:**
-  - *Solitário (Klondike / FreeCell)*
-  - *Dominó*
-  - *Truco / Buraco / Canastra*
-  - *Sudoku*
-  - *Caça-Palavras e Jogos de Palavras*
-
----
+**Exemplo completo** · [Caça-Palavras](gameplay/caca-palavras.md) liga regras Rust, uma cena Godot, entrada, salvamento e pontuação.
 
 ## 🌟 Referências Open Source de Alta Qualidade
 
@@ -87,7 +64,6 @@ Jogos/
 
 ---
 
-## 🔒 Princípio de Isolamento das Regras de Negócio
+## Histórico de decisões
 
-> [!IMPORTANT]
-> **Regra de Ouro:** Componentes visuais (`shared/`) podem e devem ser compartilhados para manter a identidade do app coesa. No entanto, as **regras de negócio de cada jogo** (como a validação de capturas de Damas ou a contagem de pontos do Blackjack) **nunca devem ser forçadas em uma superclasse acoplada**. Cada pasta dentro de `games/` deve ser autocontida e independente.
+O [estudo de portabilidade](GUIA_ARQUITETURA_E_PORTABILIDADE.md) compara modelos de implementação. A [unificação do ciclo de vida](CICLO_DE_VIDA_DOS_JOGOS.md) registra o conjunto original de jogos. Consulte [project.godot](../project.godot) para a ordem efetiva dos serviços atuais.

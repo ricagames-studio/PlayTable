@@ -1,6 +1,8 @@
 # Cassino do PlayTable
 
-O módulo roda em builds internas de depuração com a extensão nativa. Os clássicos continuam disponíveis sem internet e sem a extensão. As moedas PlayTable não têm valor monetário. Não há loja, empréstimo, resgate, troca, transferência nem pagamento.
+[Índice](../INDEX.md) · [Catálogo](../CATALOGO_JOGOS.md#cassino-simulado) · [Gamificação](../GAMIFICACAO.md) · [Instalações](cassino-instalacoes.md)
+
+O cassino é uma **simulação** nos pacotes que incluem a extensão nativa. As moedas PlayTable (PT) não têm valor monetário e não podem ser compradas, transferidas ou resgatadas. As [apostas reais com conta web](../ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) são um projeto futuro. Este guia cobre somente o simulador.
 
 ## Teste rápido
 
@@ -18,7 +20,7 @@ O teste da página usa autenticação em memória e desativa o acesso ao banco. 
 
 ## Lobby, apostas e probabilidades
 
-Depois de ganhar 10 moedas nos clássicos e aceitar o aviso, abra **Cassino**. Os seis jogos aceitam apostas inteiras a partir de 1 PT. O saldo leva às movimentações e **Histórico** mostra as participações. Desfazer, limpar ou repetir uma seleção de cartas não altera o saldo. Nas duas mesas com relógio, as fichas que permanecem na mesa no fechamento entram automaticamente na rodada.
+Depois de ganhar 10 moedas nos clássicos e aceitar o aviso, abra **Cassino**. Dos sete simuladores, seis usam PT a partir de 1. Video Poker usa fichas próprias. O atalho de Texas Hold’em abre o mesmo clássico de Cartas. O saldo leva às movimentações e **Histórico** mostra as participações. Nas duas mesas com relógio, as fichas que permanecem na mesa no fechamento entram automaticamente na rodada.
 
 Em **?**, a aba de chances separa lucro, perda e saldo inalterado pelo resultado líquido. Uma devolução parcial conta como perda. As distribuições vêm do [motor](../../rust/src/engines/odds.rs). Na roleta e nas cartas, quando há várias posições, a primeira seção considera a seleção completa no momento de abrir a ajuda. No Keno, o bilhete com a quantidade de números marcados aparece primeiro. A aba **Como jogar** traz regras e versões. A ajuda não pausa a mesa.
 
@@ -73,7 +75,7 @@ Ao chegar a 10, o desbloqueio fica gravado sem custo. A aceitação guarda a dat
 
 ## Modos de operação
 
-Sem `PLAYTABLE_CASINO_URL`, o perfil local em `user://` mantém seu diário ao lado do save. Há uma mesa individual. A carteira local não se mistura com a de rede nem envia estatísticas ao Gestão.
+O [WalletService](../../core/services/WalletService.gd) decide a conexão. No editor, o padrão é um diário local ao lado do save. Em um pacote exportado, a carteira desbloqueada e com aviso vigente pode iniciar a [sincronização automática por instalação](cassino-instalacoes.md) mesmo sem variáveis de ambiente. O editor admite esse fluxo em loopback. Um perfil técnico com URL e credenciais explícitas segue o modo legado abaixo.
 
 Para a mesa compartilhada interna, compile `cargo build --manifest-path rust/Cargo.toml --locked --features server --bin casino-server`. O processo `rust/target/debug/casino-server` atende em `127.0.0.1` na porta `PLAYTABLE_PORT` (8076 por padrão). Use um diretório privado fora da raiz pública em `PLAYTABLE_STATE`, permissões 0700 e arquivos 0600. Gere cada credencial com o subcomando `device` em ambiente protegido, sem registrar a saída em logs.
 
@@ -118,7 +120,7 @@ Implemente o contrato `Engine` e acrescente a entrada em `rust/src/engines/mod.r
 
 ### Mesa, carteira e administração
 
-- `POST /api/v1/casino/sync` usa Bearer por instalação. `state` retorna a carteira e páginas de 20 itens. `notice` confirma a versão. `join`, `watch`, `set` e `leave` administram a mesa. Uma edição contém `table`, `round`, `edit` e o mapa completo `bets`. O servidor recusa alterações tardias e versões ultrapassadas. Reenviar a mesma seleção não soma fichas. Não existe comando de giro, valor de crédito, ajuste livre ou resultado fornecido pelo jogador.
+- `POST /api/v1/casino/sync` usa `Installation` no modo automático e `Bearer` nos perfis técnicos legados, conforme [CasinoConnection](../../core/services/CasinoConnection.gd). `state` retorna a carteira e páginas de 20 itens. `notice` confirma a versão. `join`, `watch`, `set` e `leave` administram a mesa. Uma edição contém `table`, `round`, `edit` e o mapa completo `bets`. O servidor recusa alterações tardias e versões ultrapassadas. Reenviar a mesma seleção não soma fichas. Não existe comando de giro, valor de crédito, ajuste livre ou resultado fornecido pelo jogador.
 - O diário nativo serve de fila para fatos de partidas autenticados por HMAC e numerados em sequência. O servidor recalcula o crédito e rejeita mensagens sem assinatura válida, fora da ordem ou com campos extras. A chave local é específica da instalação. Uma segunda instalação não deve reutilizar a mesma identidade para gerar partidas.
 - `GET /api/v1/casino/metrics` exige o token administrativo separado. O RicaGames faz a leitura no servidor, sem redirecionamento e sem compartilhar o segredo com o navegador. A página `PlayTable → Cassino` em `/admin/playtable-cassino` atualiza a cada 15 s enquanto visível. Inclui presença, acessos, duração, inatividade, pico, desbloqueios, aceites, origens de moedas, totais por jogo, rodadas, participações, modalidades, posições, resultados, horários UTC e comandos rejeitados. Cada giro conta uma vez por mesa. Cada carteira com fichas conta uma participação. As rejeições contam desde o início do serviço.
 - `rust/src/ledger.rs` grava eventos em arquivo com encadeamento HMAC, trava exclusiva, sincronização em disco e substituição atômica da cabeça assinada. Uma falha de integridade bloqueia gravações. Um evento da carteira contém o débito e eventual retorno. O diário da mesa registra o resultado antes da primeira carteira, com a chave de mesa e rodada. A recuperação conclui as carteiras faltantes antes de aceitar novos comandos. Não há migration ou escrita no banco do RicaGames.
@@ -133,4 +135,4 @@ A categoria depende da extensão nativa. Os workflows rodam o GUT com a bibliote
 
 O aceite do aviso não verifica idade. Antes de habilitar distribuição, revisar a classificação em cada território, os controles etários, a política de privacidade e os metadados das lojas com os responsáveis jurídicos e de publicação. Consultar as [classificações da Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/), os [requisitos de classificação](https://support.google.com/googleplay/android-developer/answer/9859655) e a [política de famílias](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en) do Google Play, as [orientações do MJSP sobre jogos e aplicativos](https://www.gov.br/mj/pt-br/assuntos/seus-direitos/classificacao-1/paginas-classificacao-indicativa/jogos-e-apps) e o [art. 9º da Lei 15.211/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm).
 
-Para a 0.11.0, execute os fluxos manualmente no mesmo commit verificado. No Android, selecione `artifact`, valide o AAB assinado e envie o pacote pelo Play Console. No iOS, selecione `testflight` e deixe `submit_for_review` desmarcado. As tags `v*` e `ios-v*` disparam publicações automáticas. O [roteiro de App Review](../app-store-connect/physical-device-qa.md) se aplica a um envio posterior para a App Store.
+Antes de preparar um envio, confira os [fluxos da revisão escolhida](../../.github/workflows/), o [checklist Android](../google-play/play-console-checklist.md) e o [roteiro de QA físico no iOS](../app-store-connect/physical-device-qa.md). Registre a versão e o canal efetivamente verificados.

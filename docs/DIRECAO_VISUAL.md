@@ -1,5 +1,7 @@
 # Direção visual das mesas
 
+Estas diretrizes cobrem a visão de quem joga. A futura [TV no celular](ESTAGIOS_E_ROADMAP.md#tv-no-celular) tem critérios próprios para câmera, composição, legibilidade e comparação com a mesa jogável.
+
 A referência é o Texas Hold'em (`games/poker/`). Todo jogo parece uma mesa do mesmo clube: salão ao fundo, tampo iluminado, peças com peso e adversários presentes.
 
 ## Peças prontas

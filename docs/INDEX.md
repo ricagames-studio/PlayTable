@@ -1,44 +1,33 @@
-# 📚 Documentação: Jogos de Mesa Offline
+# PlayTable · Guia de documentação
 
-Bem-vindo à central de documentação do ecossistema **Jogos de Mesa Offline**.
+[Rodar o projeto](../README.md) · [Jogos](CATALOGO_JOGOS.md) · [Módulos](ARQUITETURA_E_STACK.md) · [Progresso](GAMIFICACAO.md) · [Planos](ESTAGIOS_E_ROADMAP.md)
 
-Aqui você encontra a listagem detalhada de todos os jogos previstos, seus estágios de desenvolvimento, diretrizes técnicas de arquitetura, comparação de stacks (Godot vs Flutter), modelos de distribuição livre (sem anúncios) e cuidados legais.
+**Para entender uma partida**, comece pelo catálogo, siga a cena até o resultado e confira o que muda no perfil. **Para avaliar uma novidade**, consulte os planos antes de assumir que o recurso está disponível. Uma cena no repositório não comprova publicação nas lojas.
 
----
+## Onde encontrar cada resposta
 
-## 🗂️ Mapa da Documentação
+| Assunto | O que consultar |
+|---|---|
+| [Catálogo](CATALOGO_JOGOS.md) | Jogos por categoria, salas, exceções do cassino e ideias ainda fora do aplicativo. |
+| [Arquitetura](ARQUITETURA_E_STACK.md) | Qual módulo decide cada ação, quem guarda os dados e onde testar uma mudança. |
+| [Gamificação](GAMIFICACAO.md) | XP, dificuldade, treino, maestria, missões, conquistas, liga, coleção, recordes e moedas. |
+| [Caça-Palavras](gameplay/caca-palavras.md) | Gestos, duelo, dicas, geração e retomada. Veja também [Spider](gameplay/paciencia-spider.md) e [Caminho Numérico](caminho_numerico/PROJETO.md). |
+| [Sinuca](gameplay/sinuca.md) | Tacada, efeito, treino, Copa e testes em rede. Consulte também [Xadrez](gameplay/xadrez.md). |
+| [Multiplayer](server/salas.md) | Salas LAN e internet, [Amigos](server/amigos.md), [jogos sociais](server/jogos-sociais.md) e [operação das salas](../deploy/rooms/README.md). |
+| [RicaGames TV](RICAGAMES_TV.md) | Planejamento do modo telespectador, catálogo, dependências e testes do piloto. |
+| [TV no celular](ESTAGIOS_E_ROADMAP.md#tv-no-celular) | Meta de qualidade, [visão por jogo](RICAGAMES_TV_JOGOS.md), [piloto](RICAGAMES_TV_PILOTO.md) e [revisões](RICAGAMES_TV_REVISOES.md). |
+| [Cassino simulado](server/cassino.md) | Carteira PT, [identidade da instalação](server/cassino-instalacoes.md), [Keno](keno.md) e [operação do serviço](../deploy/casino/README.md). |
+| [Conta web e apostas reais](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) | Direção futura, limites da simulação e decisões em aberto. |
 
-| Documento | Descrição |
-| :--- | :--- |
-| [Cassino e carteira](server/cassino.md) | Roleta, serviço de mesas, integração com o Gestão do RicaGames e testes. |
-| [Catálogo Completo de Jogos e Estágios](CATALOGO_JOGOS.md) | Lista exaustiva de todos os jogos possíveis (Recomendações, Cartas, Tabuleiro, Brasileiros), regras, stack recomendada e status atual de cada um. |
-| [Estágios e Roadmap de Desenvolvimento](ESTAGIOS_E_ROADMAP.md) | Cronograma de implementação, fases da esteira de produção e a ordem estratégica recomendada de execução. |
-| [Arquitetura e Stacks (Godot vs Flutter)](ARQUITETURA_E_STACK.md) | Estrutura modular (`core/`, `shared/`, `games/`), isolamento de regras de negócio, persistência local e guia de escolha de engine por tipo de jogo. |
-| [Guia de Arquitetura, Portabilidade e Multiplayer](GUIA_ARQUITETURA_E_PORTABILIDADE.md) | Módulos universais de cartas (`Card`, `Deck`), tabuleiros (`Grid2D`), jogadores (`IPlayerController`, `AI`, `Network`) e como portar para Flutter/TS/C#. |
-| [Ciclo de Vida Compartilhado dos Jogos](CICLO_DE_VIDA_DOS_JOGOS.md) | Levantamento da duplicação entre os 16 jogos, o que o *placeholder* (hoje `PlaceholderScreen`) cobria de fato e o desenho de `BaseGame` e do ajudante `TouchGrid` (o antigo `GridGame`) em `shared/`. |
-| [Google Play Games & Sidekick Overlay](PLAY_GAMES_SIDEKICK.md) | Guia completo de Play Games Services v2, overlay Sidekick (IA Gemini Live, utilitários, gravação) e configuração no Play Console. |
-| [Política de Privacidade](../PRIVACY_POLICY.md) | Declaração de privacidade, ausência de anúncios, ausência de ID de publicidade (AD_ID) e diretrizes LGPD/GDPR/COPPA. |
-| [Diretrizes Open Source, Sem Anúncios e Legais](DIRETRIZES_SEM_ANUNCIOS_E_LEGAIS.md) | Princípios de privacidade (offline-first, zero ads, zero telemetria), geração procedural de assets e proteção legal para jogos tradicionais. |
+## Antes de distribuir
 
----
+- **Experiência** · [Direção visual](DIRECAO_VISUAL.md), [revisão de telas](gameplay/PROMPT_REVISAO_LAYOUT_UX.md), [guia de jogo](gameplay/game-knowledge.md) e [áudio](../core/audio/AUDIO_LICENSES.md).
+- **Android** · [Integração do Play Games](../android/pgs/README.md), [identificadores e lançamento](google-play/play-console-checklist.md), [matriz de conquistas](google-play/achievement-matrix.md), [missões](google-play/quests.md), [eventos](google-play/game-stats-schema.md) e [testes](google-play/testing.md).
+- **iOS** · [Preparação do pacote](app-store-connect-release.md) e [teste físico para revisão](app-store-connect/physical-device-qa.md).
+- **Dados e distribuição** · [Diretrizes do produto](DIRETRIZES_SEM_ANUNCIOS_E_LEGAIS.md), [política de privacidade](../PRIVACY_POLICY.md) e [histórico de versões](../CHANGELOG.md).
 
-## 📊 Resumo Executivo dos Estágios
+## Como manter este guia
 
-```mermaid
-pie title Distribuição de Jogos por Estágio
-    "Implementado / Funcional" : 16
-    "Em Estruturação / Protótipo" : 0
-    "Planejado / Próxima Fase" : 2
-    "Backlog / Ideias Futuras" : 20
-```
+Atualize a regra no guia do módulo e use links nas demais páginas. Ao incluir um jogo, confira [o roteiro de integração](ARQUITETURA_E_STACK.md#como-adicionar-um-jogo). O [verificador](../tools/check_docs.py) confere os dados locais sem regravar os guias. Veja [como reproduzir o job de documentação do CI](../README.md#conferir-a-documentação).
 
-### Legenda de Estágios:
-- ✅ **Implementado e Funcional:** Código de gameplay, IA/PvP e interface finalizados no repositório.
-- 🟡 **Em Estruturação / Protótipo:** Cenas criadas ou estrutura de pastas/menu iniciada, aguardando lógica completa.
-- 📋 **Planejado / Próxima Fase:** Especificações e regras desenhadas, priorizado na ordem de desenvolvimento.
-- 💡 **Backlog / Ideias Futuras:** Mapeado conceitualmente para fases de expansão e spin-offs.
-- 🚫 **Adiado Inicialmente:** Jogos complexos ou dependentes de rede evitados na fase inicial (ex: Xadrez, Go, Multiplayer Online).
-
----
-
-Para detalhes sobre cada jogo, acesse o [Catálogo Completo de Jogos](CATALOGO_JOGOS.md).
+Os estudos de [portabilidade](GUIA_ARQUITETURA_E_PORTABILIDADE.md), [unificação do ciclo de vida](CICLO_DE_VIDA_DOS_JOGOS.md), [integração inicial do Sidekick](PLAY_GAMES_SIDEKICK.md) e [API original](server/api-contract.md) registram decisões da época. Para comportamento atual, use os guias acima e o código da versão em análise.

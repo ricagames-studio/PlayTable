@@ -20,7 +20,7 @@ Cada entrada do catálogo tem `id`, `type`, `target` e `xp`; três entradas (`d_
 | `d_cards_2` | `win_category` — vencer partidas de uma categoria | 2 | 500 | Diária | cards |
 | `d_fast_1` | `fast_win` — vencer em partida rápida | 1 | 600 | Diária | — |
 | `d_perfect_1` | `perfect` — vencer sem erro/derrota parcial | 1 | 800 | Diária | — |
-| `d_mastery_100` | `mastery_xp` — ganhar XP de maestria num jogo | 1 | 400 | Diária | — |
+| `d_mastery_100` | `mastery_xp` — subir de nível de maestria | 1 | 400 | Diária | — |
 
 ### Semanais (6)
 
@@ -30,13 +30,13 @@ Cada entrada do catálogo tem `id`, `type`, `target` e `xp`; três entradas (`d_
 | `w_win_10` | `win` — vencer partidas | 10 | 2500 | Semanal | — |
 | `w_distinct_6` | `distinct_games` — jogar jogos diferentes | 6 | 2200 | Semanal | — |
 | `w_win_all_cat` | `win_category` — vencer partidas de uma categoria | 5 | 2400 | Semanal | board |
-| `w_mastery_800` | `mastery_xp` — ganhar XP de maestria num jogo | 2 | 2600 | Semanal | — |
+| `w_mastery_800` | `mastery_xp` — subir de nível de maestria | 2 | 2600 | Semanal | — |
 | `w_perfect_3` | `perfect` — vencer sem erro/derrota parcial | 3 | 3000 | Semanal | — |
 
 ## Rotação e Ciclo de Vida
 
-- **Missões Diárias**: o pool tem 11 candidatas; o `QuestEngine.gd` sorteia `daily_count` (3, no catálogo atual) por dia, substituídas todos os dias à meia-noite (local).
-- **Missões Semanais**: o pool tem 6 candidatas; o `QuestEngine.gd` sorteia `weekly_count` (2, no catálogo atual) por semana ISO, de segunda a domingo.
-- O sorteio é **determinístico por semente de data**: reabrir o app no mesmo dia (ou na mesma semana ISO, para as semanais) devolve exatamente as mesmas missões em vez de resortear — isso é de propósito, não bug.
+- O [QuestEngine](../../core/services/QuestEngine.gd) seleciona 3 das 11 missões diárias e, com a opção semanal ativa, 2 das 6 semanais. As quantidades vêm do [catálogo](../../core/configs/quests.json).
+- O lote diário usa a data local. O semanal usa blocos de sete dias calculados pelo tempo Unix, com virada na segunda-feira UTC. Reabrir o aplicativo na mesma janela mantém a seleção.
+- Apesar do nome `mastery_xp`, o motor soma uma unidade por evento `mastery_leveled`. O XP bruto da partida não é o valor desse incremento.
 
-*(As missões concluídas emitem um evento global ao `GameEventBus` que se propaga para as estatísticas repetitivas da Play Store via `Game Stats API`)*.
+Uma missão concluída emite `quest_completed` no [barramento](../../core/services/GameEventBus.gd). O envio de `EV_QUEST_DONE` depende do [mapeamento do Play Games](game-stats-schema.md). A [meta de treino](../GAMIFICACAO.md#treine-seu-cérebro) tem contador próprio e independe do sorteio de missões.

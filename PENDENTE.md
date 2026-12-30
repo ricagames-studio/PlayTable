@@ -54,9 +54,9 @@ Mancala, Uno e Memória; conferir que o Godot não reescreveu os `.import` de
 decalque para VRAM; tirar os três do Memória de `LEGADO` em
 `test_art_provenance.gd`; medir o APK (era 75,5 MB). Só então o Veo.
 
-## 3. Os 70 ids do Play Console
+## 3. Identificadores do Play Console
 
-`core/configs/play_games_ids.json` — só o Play Console resolve.
+Esta lista registra o lote de setembro. Para o estado do código em uso, consulte o [checklist](docs/google-play/play-console-checklist.md) e a [matriz gerada](docs/google-play/achievement-matrix.md).
 
 ---
 

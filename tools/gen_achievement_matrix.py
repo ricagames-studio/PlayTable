@@ -2,9 +2,7 @@
 # -*- coding: utf-8 -*-
 """Gera docs/google-play/achievement-matrix.md a partir do catálogo.
 
-A matriz é a lista que se usa para criar as conquistas no Play Console, e é
-por isso que ela não pode ser escrita à mão: a versão anterior derivou do
-código e prometia uma conquista de Xadrez, jogo que o PlayTable não tem.
+A matriz reúne as regras locais, as traduções e os mapeamentos do Play Games.
 
 Uso: python3 tools/gen_achievement_matrix.py
 """
@@ -58,10 +56,12 @@ def condicao(a):
     }.get(t, lambda: t)()
 
 
-def main():
+def render():
     tr = traducoes()
-    cat = json.load(open(CATALOGO, encoding='utf-8'))['achievements']
-    ids = json.load(open(IDS, encoding='utf-8'))
+    with open(CATALOGO, encoding='utf-8') as f:
+        cat = json.load(f)['achievements']
+    with open(IDS, encoding='utf-8') as f:
+        ids = json.load(f)
 
     linhas = []
     for a in cat:
@@ -78,32 +78,29 @@ def main():
 
     pendentes = sum(1 for a in cat if not ids['achievements'].get(a['id']))
     doc = CABECALHO % (len(cat), pendentes, len(cat), "\n".join(linhas))
-    open(SAIDA, 'w', encoding='utf-8').write(doc)
-    print("matriz gerada: %d conquistas, %d pendentes de mapeamento" % (len(cat), pendentes))
+    return doc, len(cat), pendentes
+
+
+def main():
+    doc, total, pendentes = render()
+    with open(SAIDA, 'w', encoding='utf-8') as f:
+        f.write(doc)
+    print("Matriz gerada com %d conquistas e %d pendentes de mapeamento" % (total, pendentes))
 
 
 CABECALHO = """# Matriz de Conquistas (PlayTable)
 
-> **Gerado por `tools/gen_achievement_matrix.py` a partir de
-> `core/configs/achievements.json` e das traduções. Não editar à mão** — a
-> versão anterior deste arquivo foi escrita à mão e derivou: prometia uma
-> conquista de Xadrez, jogo que não existe no PlayTable, e não tinha nada de
-> Gamão, Torre de Hanói, Nim nem Resta Um.
+> Página gerada. Atualize [regras](../../core/configs/achievements.json),
+> [traduções](../../core/i18n/translations.csv) ou [IDs](../../core/configs/play_games_ids.json)
+> e execute `python3 tools/gen_achievement_matrix.py` na raiz.
 
-São **%d conquistas** cobrindo os 19 jogos, progressão, persistência, coleção e
-segredos. O motor (`core/services/AchievementEngine.gd`) não conhece nenhuma
-delas pelo nome: lê a regra, calcula o valor atual, compara com o alvo.
+O [motor](../../core/services/AchievementEngine.gd) avalia **%d conquistas**.
+A coluna **Objetivo** reproduz o texto em português. **Condição no motor** mostra a
+regra efetiva. Um alvo de jogos diferentes é fixo, mesmo quando o catálogo cresce.
 
-A coluna **Mapeada** diz se o id do Play Console já foi preenchido em
-`core/configs/play_games_ids.json`. Enquanto estiver pendente, o
-`PlayGamesManager` **não envia** aquela conquista — de propósito: um id
-inventado é recusado em silêncio pelo servidor e a integração pareceria
-funcionar sem entregar nada. Hoje: **%d pendentes de %d**.
-
-O **Tipo Google Play** é o que criar no Console: `Incremental` para as que têm
-alvo maior que 1 (o jogo envia o número absoluto de passos, não incrementos, para
-a fila offline poder colapsar repetição sem perder contagem), `Oculta` para as
-secretas e `Padrão` para o resto.
+**Mapeamento externo** · %d pendentes de %d. Um ID preenchido indica configuração
+local. Confira o envio e a publicação pelo [roteiro de verificação](play-console-checklist.md).
+Conquistas incrementais usam passos absolutos. Veja também [gamificação](../GAMIFICACAO.md).
 
 | ID | Nome | Categoria | Objetivo | Condição no motor | Tipo Google Play | XP | Mapeada |
 | -- | ---- | --------- | -------- | ----------------- | ---------------- | -- | ------- |

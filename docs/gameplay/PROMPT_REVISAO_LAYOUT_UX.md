@@ -13,7 +13,7 @@ Use Batalha Naval como referência de cuidado com espaço de jogo, gestos, anima
 ## Coordenação
 
 1. Leia as instruções do projeto, confira branch, HEAD, alterações locais, índice e processos ativos. Trabalhe na pasta e branch atuais. Preserve integralmente as alterações de outras sessões. Respeite a trava de banco, a separação de organizações e as restrições de APIs. Use apenas os subagentes nativos autorizados nesta tarefa, sem scripts de orquestração via APIs GPT.
-2. Monte o inventário atual com `core/configs/GameCatalog.gd`. Una `get_board_games()`, `get_card_games()` e `get_casino_games()`. A função `get_all_games()` reúne apenas as duas primeiras listas. Confira ID, título traduzido, cena, modos declarados, disponibilidade real e caminhos pelos menus. Elimine duplicações por ID e investigue divergências.
+2. Monte o inventário com `get_all_games()` (Tabuleiro, Cartas e Festa) e `get_casino_games()` em [GameCatalog](../../core/configs/GameCatalog.gd). Confira ID, título traduzido, cena, modos declarados, disponibilidade real e caminhos pelos menus. Elimine duplicações por ID e investigue divergências.
 3. Registre uma fila com jogo, ID, cena, modos, agente, estado, evidências, pendências e resultado. O inventário abaixo é uma referência inicial. Atualize-o conforme o checkout. Liste cenas fora do catálogo em separado, identifique componentes auxiliares e explique qualquer exclusão. Não reative jogos.
 4. Crie um agente novo por ID, nomeado `ux_<id>`, e envie a ficha de trabalho abaixo já preenchida. Cada agente acompanha seu jogo até a validação final. Execute em lotes conforme os limites do ambiente. Ao terminar um jogo, libere a vaga e abra o próximo agente. Se uma vaga estiver temporariamente indisponível, mantenha o jogo na fila. Não delegue vários jogos ao mesmo agente nem crie agentes aninhados.
 5. Cada agente usa seu próprio perfil descartável e sua pasta de evidências fora do repositório. Organize capturas gráficas e escuta de áudio uma por vez para evitar disputa por foco e mistura de sons. Preserve as janelas e os processos abertos pelo usuário. Centralize importações, compilações e a suíte completa. Evite que vários processos gravem o mesmo cache ou arquivo simultaneamente.
@@ -60,6 +60,8 @@ Use a linha do seu ID como ponto de partida. Adapte os gestos às regras e açõ
 | `quatro_em_linha` | Mire nas colunas extremas, tente uma cheia e acompanhe a queda até a linha vencedora. |
 | `jogo_da_velha` | Diferencie jogador e adversário, teste uma casa ocupada e verifique vitória e empate. |
 | `damas` | Faça captura em cadeia, confira os destinos permitidos e reconheça uma peça promovida. |
+| `xadrez` | Confira seleção, destinos, roque, promoção, histórico, desfazer e troca de nível. |
+| `sinuca` | Ajuste mira e força no mesmo arrasto, cancele e solte para tacar. Confira efeito, caçapa marcada, falta, troca de turno e de mesa na Copa. |
 | `batalha_naval` | Arraste um navio pela ponta, gire na borda, corrija a mira, cancele e acompanhe água, acerto e afundamento. |
 | `reversi` | Confira casas válidas, virada de peças em várias direções e passagem da vez sem jogada. |
 | `mancala` | Escolha uma cova cheia e acompanhe a última semente, captura e turno adicional. |
@@ -68,6 +70,7 @@ Use a linha do seu ID como ponto de partida. Adapte os gestos às regras e açõ
 | `solitario` | Selecione uma esfera, complete um salto e confira a indicação de fim sem movimentos. |
 | `campo_minado` | Distinga abrir e marcar, inclusive nos cantos, e confira a revelação após uma mina. |
 | `sudoku` | Alterne célula e teclado, diferencie números fixos e editáveis e confira conflitos. |
+| `caca_palavras` | Trace uma diagonal nos dois sentidos, toque nas pontas, cancele e alterne Solo e Duelo. Confira dica, retomada e crédito de treino no perfil. |
 | `domino` | Com a mão cheia, escolha entre duas pontas válidas e confira orientação, compra ou passe. |
 | `hanoi` | Mova o menor disco, tente uma posição inválida e confira o encaixe entre torres cheias. |
 | `nim` | Selecione e revise uma retirada e confira se o resultado da última peça está claro. |
@@ -78,7 +81,8 @@ Use a linha do seu ID como ponto de partida. Adapte os gestos às regras e açõ
 | `memoria` | Toque rapidamente numa terceira carta enquanto um par incorreto está virando. |
 | `blackjack` | Acompanhe uma mão longa, total com ás, vez da banca e resultado antes da próxima rodada. |
 | `unolike` | Use uma mão extensa, escolha uma cor, confira compra acumulada e mudança do sentido. |
-| `poker` | Marque cartas para manter, troque as demais e confira combinação e tabela de pagamento. |
+| `poker` | Compare a mão com as cartas comunitárias, identifique a vez, confira apostas, all-in e divisão do pote. |
+| `video_poker` | Marque cartas para manter, troque as demais e confira combinação, fichas da mesa e tabela de pagamento. |
 | `roleta_americana` | Distinga 0 e 00, posições vizinhas e fichas acumuladas. Acompanhe fechamento e número sorteado. |
 | `keno` | Selecione números nas bordas e diferencie escolhidos, sorteados e acertos no resultado. |
 | `baccarat` | Acompanhe a distribuição, a terceira carta quando houver e a leitura do lado vencedor. |
@@ -98,7 +102,7 @@ Use a linha do seu ID como ponto de partida. Adapte os gestos às regras e açõ
 | `batalha_dados` | Acompanhe cada dado desde a jogada até a comparação e atualização do placar. |
 | `stop` | Abra o teclado em campos baixos, troque de categoria e confira o tempo e a revisão das respostas. |
 
-A referência inicial cobre 16 jogos de tabuleiro, 6 de cartas e 18 no menu Cassino. Confira também as cenas de `copas`, `general`, `trilha` e `xadrez` fora do catálogo. Se ainda forem jogáveis, faça uma rodada complementar de revisão, com um agente por cena e resultado separado. Mantenha essas cenas fora dos menus. Pastas só com regras, scripts sem cena de entrada ou recursos auxiliares ficam no inventário técnico.
+Compare a tabela com o [catálogo](../CATALOGO_JOGOS.md) da revisão testada. O atalho de Poker no cassino leva ao mesmo jogo de Cartas. Cenas externas ao catálogo, como `copas`, `general` ou `trilha`, ficam no inventário técnico. Registre testes complementares separadamente.
 
 ### Entregue a revisão individual
 

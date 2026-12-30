@@ -1,5 +1,7 @@
 # 🔁 Ciclo de vida compartilhado dos jogos
 
+> **Registro histórico da primeira unificação.** Para integrar uma cena hoje, consulte [arquitetura](ARQUITETURA_E_STACK.md#como-adicionar-um-jogo) e [ordem de publicação do resultado](GAMIFICACAO.md#do-fim-da-partida-até-o-perfil). As contagens e os trechos abaixo são daquela migração.
+
 Levantamento da duplicação entre os 16 jogos de `games/` e o desenho da camada
 que passa a concentrá-la em `shared/`.
 

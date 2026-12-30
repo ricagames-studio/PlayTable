@@ -1,6 +1,6 @@
 # 🎮 Google Play Games & Play Games Sidekick: Guia de Integração
 
-Este documento explica detalhadamente a plataforma **Google Play Games**, o recurso **Play Games Sidekick**, seus requisitos de sistema, benefícios de engajamento e a implementação técnica realizada no **PlayTable**.
+> **Estudo inicial de integração.** Para verificar o aplicativo, consulte o [plugin Android](../android/pgs/README.md), a [matriz gerada](google-play/achievement-matrix.md) e o [checklist](google-play/play-console-checklist.md). Confirme os passos externos na data da distribuição.
 
 ---
 
@@ -80,7 +80,7 @@ O valor padrão configurável fica centralizado em `android/build/res/values/gam
 Um singleton global (`PlayGamesManager`) que:
 - Detecta a plataforma em tempo de execução (`is_android()`).
 - Provê fallback silencioso em builds Desktop / Web / F-Droid.
-- Mapeia conquistas para os 16 jogos de mesa (Xadrez, Damas, Batalha Naval, Quatro em Linha, Resta Um, Campo Minado, Dominó, Ludo, Reversi, Mancala, Senet, Paciência, Memória, 21 Blackjack, Uno, Poker).
+- Consulta os identificadores de conquistas, eventos e placares em [play_games_ids.json](../core/configs/play_games_ids.json). Chaves sem ID externo permanecem sem envio.
 - Suporta envio de pontuações para Leaderboards e notificações de conquistas.
 
 ---

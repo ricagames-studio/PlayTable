@@ -34,7 +34,7 @@ same signed IPA/TestFlight build on physical iPhone and iPad hardware.
 ## QA assertions
 
 - The app launches without a crash on every supported physical device tested.
-- All 22 games open; at minimum, the recorded flow covers one board game, one
+- Every game in the [current catalog](../CATALOGO_JOGOS.md) opens. At minimum, the recorded flow covers one board game, one
   card game, settings, and the network lobby.
 - No mandatory registration or login. Friends is optional, and its account can
   be deleted in Profile > Friends. No free text, ads, IAP,

@@ -14,18 +14,16 @@ suíte Python/GUT, exporta o projeto Xcode, importa temporariamente o
 certificado e o provisioning profile, gera um IPA assinado e publica via
 Fastlane.
 
-- `ios-v0.9.2` identifica o release iOS correto; o workflow_dispatch publica no TestFlight sem criar um envio para revisão.
-- `workflow_dispatch` permite escolher `testflight` ou `appstore`.
-- `appstore` usa o ambiente protegido `appstore-production`.
+- No [workflow iOS](../.github/workflows/release-appstore.yml), `workflow_dispatch` permite escolher `testflight` ou `appstore`. O destino `testflight` envia o pacote para testes.
+- O destino `appstore` usa o ambiente protegido `appstore-production`. Um envio manual pode manter `submit_for_review` desligado.
+- **Atenção às tags.** Publicar uma tag `ios-v<versão>` compatível com [export_presets.cfg](../export_presets.cfg) aciona o fluxo de App Store com pedido de revisão. O workflow define `IOS_AUTOMATIC_RELEASE=true`. Confirme essas opções antes de publicar a tag.
 - A opção `submit_for_review` só deve ser ligada depois que metadados,
   classificação etária, privacidade, export compliance e status de comerciante
   estiverem preenchidos no App Store Connect.
 - O texto completo do App Review Information fica em
   `fastlane/metadata/review_information/notes.txt` e é lido pelo Fastfile; não
   edite uma cópia diferente no pipeline.
-- O serviço opcional de partidas pela internet é o RicaGames
-  (`https://games.ricasolucoes.com.br/api/v1`); o multiplayer local continua
-  funcionando sem servidor.
+- O [cliente de salas](../core/net/NetworkManager.gd) usa a API v2. Confira [salas](server/salas.md), [Amigos](server/amigos.md) e [cassino simulado](server/cassino-instalacoes.md) ao descrever a rede para revisão.
 
 ## Secrets do GitHub
 
@@ -53,18 +51,12 @@ O provisioning profile precisa ser de distribuição para a App Store, ter
 `application-identifier` igual a `28X7P94SF5.org.playtable.app` e
 `get-task-allow=false`. O workflow valida esses pontos antes de assinar.
 
-## Pendências de App Store Connect
+## Conferência antes do envio
 
-O registro e o App ID já existem, mas a primeira versão ainda precisa dos
-dados exigidos pela Apple: descrição, palavras-chave, URL de suporte, URL da
-política de privacidade, screenshots iPhone/iPad, classificação etária,
-questionário de privacidade, export compliance e status de comerciante da UE.
-O texto de privacidade do projeto está em `docs/privacy.html`; ele precisa
-estar publicado em uma URL HTTPS acessível pela Apple antes do envio para
-revisão.
+Confira na versão escolhida a descrição, palavras-chave, suporte, privacidade, capturas de iPhone e iPad, classificação etária, export compliance e status de comerciante da UE. Compare o [texto de privacidade](../PRIVACY_POLICY.md) com a [página HTML](privacy.html) e a URL HTTPS informada à loja.
 
 Antes de usar `submit_for_review=true`, conclua
 [`docs/app-store-connect/physical-device-qa.md`](app-store-connect/physical-device-qa.md)
-em um iPhone/iPad físico e configure a variável protegida
+em iPhone e iPad físicos com o mesmo pacote e configure a variável protegida
 `IOS_REVIEW_RECORDING_REFERENCE` com a referência do vídeo anexado no App Store
 Connect. O lane falha deliberadamente se essa evidência estiver ausente.

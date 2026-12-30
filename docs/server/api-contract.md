@@ -1,5 +1,7 @@
 # Contrato da API do servidor PlayTable
 
+> **Contexto histórico da API inicial.** Para integração, use os contratos específicos de [salas](salas.md), [Amigos](amigos.md) e [carteira por instalação](cassino-instalacoes.md). As decisões sobre [conta web](../ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) continuam em aberto.
+
 **Criado em:** 2026-08-31
 **Estado:** o servidor existe em `games.ricasolucoes.com.br` (RicaGames, Oracle) desde 2026-09-07
 **Escopo:** regras de base. Cada grupo de endpoint é detalhado pela fase que o consome.

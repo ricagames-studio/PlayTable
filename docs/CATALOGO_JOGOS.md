@@ -1,146 +1,79 @@
-# 🎮 Catálogo Geral de Jogos e Estágios
+# PlayTable · Catálogo de jogos
 
-Este documento cataloga todos os jogos potenciais do ecossistema **Jogos de Mesa Offline**, incluindo especificações de regras, stack recomendada, complexidade de implementação e o **estágio atual de desenvolvimento** de cada um.
+[Índice](INDEX.md) · [Gamificação](GAMIFICACAO.md) · [Regras de integração](ARQUITETURA_E_STACK.md#como-adicionar-um-jogo)
 
----
+A lista segue [GameCatalog.gd](../core/configs/GameCatalog.gd). Cada link abre o módulo. A coluna **Sala** indica os lugares de `.networked()` em LAN ou internet. Um traço indica ausência dessa modalidade de sala. Duas pessoas no mesmo aparelho, mesas do cassino e a futura TV têm fluxos próprios.
 
-## 🏆 1. As Melhores Recomendações (Foco Inicial & Agregador)
+Consulte [o verificador](../tools/check_docs.py) para obter o total de jogos e salas por categoria na revisão em uso. A presença no catálogo não comprova publicação em uma loja.
 
-| Jogo | Tipo | Complexidade | Stack Recomendada | Estágio Atual | Arquivos / Localização |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Quatro em Linha** | Tabuleiro | Baixa | Godot | ✅ **Implementado** | [`games/quatro_em_linha/`](../games/quatro_em_linha/) |
-| **Batalha Naval** | Tabuleiro | Média-Baixa | Godot | ✅ **Implementado** | [`games/batalha_naval/`](../games/batalha_naval/) |
-| **Reversi (Othello)** | Tabuleiro | Média | Godot | ✅ **Implementado** | [`games/reversi/`](../games/reversi/) |
-| **Dominó** | Tabuleiro/Mesa | Média | Godot | ✅ **Implementado** | [`games/domino/`](../games/domino/) |
-| **Solitário (Paciência)** | Cartas | Média | Godot | ✅ **Implementado** | [`games/solitario/`](../games/solitario/) |
-| **Paciência Spider** | Cartas | Média/Alta | Godot | ✅ **Implementado** | [`games/paciencia_spider/`](../games/paciencia_spider/) |
+## Tabuleiro e lógica
 
-### Detalhamento das Recomendações:
+| Jogo | Sala | Destaque |
+|---|---|---|
+| [Quatro em Linha](../games/quatro_em_linha/) | 2 | Grade 7 × 6, queda por coluna e alinhamento de quatro peças. Piloto previsto da [TV](RICAGAMES_TV_PILOTO.md). |
+| [Jogo da Velha](../games/jogo_da_velha/) | 2 | Grade 3 × 3, duelo local e IA. |
+| [Damas](../games/damas/) | 2 | Capturas múltiplas e promoção. |
+| [Xadrez](../games/xadrez/) | 2 | [Cor, nível e desfazer](gameplay/xadrez.md). Consulte o [motor](../rust/src/chess/README.md). |
+| [Sinuca](../games/sinuca/) | 2–8 | Bola 8, treino, Copa e dupla local. [Mira, força, efeito e salas](gameplay/sinuca.md). |
+| [Batalha Naval](../games/batalha_naval/) | 2 | Radar, frota oculta e cinco navios. |
+| [Reversi](../games/reversi/) | 2 | Viradas em oito direções, cantos e passes. |
+| [Mancala](../games/mancala/) | 2 | Semeadura, captura e jogada extra. |
+| [Ludo](../games/ludo/) | 2–4 | Corrida de peões, dado e captura. |
+| [Senet Egípcio](../games/senet/) | 2 | Percurso em serpentina, varetas e casas especiais. |
+| [Solitário · Resta Um](../games/solitario/) | — | Cruz de 33 posições e saltos com remoção. |
+| [Campo Minado](../games/campo_minado/) | — | Primeira abertura segura, bandeiras e tempo. |
+| [Sudoku](../games/sudoku/) | — | Grade 9 × 9, anotações e dificuldade progressiva. |
+| [Caça-Palavras](../games/caca_palavras/) | — | Solo e duelo com Clara. [Temas, dicas e retomada](gameplay/caca-palavras.md). |
+| [Dominó](../games/domino/) | 2–4 | Duplo seis, compra e encaixe nas pontas. |
+| [Torres de Hanói](../games/hanoi/) | — | Transferência de discos, desfazer e demonstração. |
+| [Nim](../games/nim/) | 2 | Pilhas nos modos normal e misère. |
+| [Gamão](../games/gamao/) | 2 | Dados, barra, retirada e arrasto. |
+| [Caminho Numérico](../games/caminho_numerico/) | — | Percursos, obstáculos, portais e estrelas. [Projeto](caminho_numerico/PROJETO.md). |
 
-#### 1. Quatro em Linha
-- **Mecânica:** Grade 7×6, peças caindo verticalmente, verificação de 4 peças alinhadas (horizontal, vertical e diagonais).
-- **Recursos:** Modo 2 jogadores local (mesmo aparelho) e IA oponente com seleção de jogadas viáveis.
-- **Estágio:** ✅ Totalmente implementado com física visual via Tweens, checagem de vitória e oponente IA.
+## Cartas
 
-#### 2. Batalha Naval
-- **Mecânica:** Dois tabuleiros 10×10 (Radar de ataque e Frota aliada), 5 navios (Porta-Aviões 5, Encouraçado 4, Cruzador 3, Submarino 3, Destroyer 2).
-- **Recursos:** Posicionamento automático/manual, detecção de água, acerto e afundamento. IA com algoritmo *Hunt & Target* (busca em cruz ao acertar).
-- **Estágio:** ✅ Totalmente implementado com alternância de abas Radar/Frota, IA inteligente e feedback visual.
+| Jogo | Sala | Destaque |
+|---|---|---|
+| [Paciência Klondike](../games/paciencia/) | — | Sete colunas, monte e quatro fundações. |
+| [Paciência Spider](../games/paciencia_spider/) | — | De um a quatro naipes e [desafios diários](gameplay/paciencia-spider.md). |
+| [Memória](../games/memoria/) | 2–4 | Encontre os pares com o menor número de jogadas. |
+| [21 · Blackjack](../games/blackjack/) | 2–5 | Comprar, parar ou dobrar contra a banca. |
+| [Cartas das Cores](../games/unolike/) | 2–4 | Cores, ações e curingas. |
+| [Poker](../games/poker/) | 2–5 | Texas Hold’em com adversários, blinds e potes paralelos. |
+| [Truco Paulista](../games/truco_paulista/) | 2–4 | Duplas e manilhas definidas pela vira. |
+| [Truco Mineiro](../games/truco_mineiro/) | 2–4 | Duplas e manilhas fixas. |
+| [Fodinha](../games/fodinha/) | 2–4 | Palpites de vazas e soma de erros. |
+| [Buraco](../games/buraco/) | 2–4 | Canastras, mortos e batida. |
+| [Cacheta](../games/cacheta/) | 2–4 | Jogos de cartas com curinga. |
+| [Pife](../games/pife/) | 2–4 | Trincas e sequências sem curinga. |
+| [Sete e Meio](../games/sete_e_meio/) | 2–4 | Figuras valem meio ponto. |
 
-#### 3. Reversi (Othello)
-- **Mecânica:** Tabuleiro 8×8, peças bicolores (Preto e Branco). Captura obrigatória de linhas inimigas prensadas entre duas peças da cor da vez.
-- **Recursos Previstos:**
-  - *Fácil:* Jogadas aleatórias válidas.
-  - *Normal:* Priorização de cantos e bordas, evitando quadrados adjacentes perigosos (X-squares e C-squares).
-  - *Difícil:* Algoritmo Minimax com poda Alfa-Beta (profundidade 4-6).
-- **Estágio:** ✅ Totalmente implementado com lógica minimax (poda alfa-beta) e UI 3D finalizada.
+## Festa
 
-#### 4. Dominó
-- **Mecânica:** 28 pedras (duplo 6). Variação: Clássico individual.
-- **Desafios:** Regras brasileiras de compra, encaixe e contagem de pontos.
-- **Stack Ideal:** Flutter (layout 2D com widgets limpos) ou Godot (para arrasto suave de pedras).
-- **Estágio:** ✅ Totalmente implementado e integrado aos Jogos de Tabuleiro.
+| Jogo | Sala | Destaque |
+|---|---|---|
+| [Dados do Blefe](../games/dados_blefe/) | 2–6 | Dados ocultos e desafios. Também tem [mesa própria](server/jogos-sociais.md). |
+| [Batalha de Dados](../games/batalha_dados/) | 2–3 | Seis rodadas com escolhas secretas. |
+| [Purrinha](../games/purrinha/) | 2–3 | Palitos ocultos e palpite do total. |
+| [Onde está o Ás?](../games/onde_esta_as/) | — | Acompanhe a carta em velocidade crescente. |
+| [Stop](../games/stop/) | 2–6 | Categorias, tempo e revisão em grupo. |
 
-#### 5. Solitário (Klondike / Multi-modos)
-- **Mecânica:** Movimentação em colunas alternando cores e ordem decrescente; 4 fundações por naipe em ordem crescente (Ás ao Rei).
-- **Desafios:** Validação precisa de pilhas e detecção automática de vitória.
-- **Referência Open Source:** [CardsWithCats](https://github.com/dozingcat/CardsWithCats) e [The Deck](https://github.com/xajik/thedeck).
-- **Estágio:** ✅ Totalmente implementado e integrado à categoria de cartas.
+## Cassino simulado
 
----
+`get_casino_games()` separa as simulações dos clássicos. `get_casino_menu_games()` acrescenta um atalho para o mesmo Poker de Cartas. Essa segunda entrada não cria um jogo nem transforma Texas Hold’em em Video Poker.
 
-## 🃏 2. Jogos de Cartas Simples
+| Simulador | Participação | Unidade |
+|---|---|---|
+| [Roleta Americana](../games/roleta_americana/) | Local ou mesa com relógio compartilhado | PT |
+| [Keno](../games/keno/) | Individual | PT |
+| [Baccarat](../games/baccarat/) | Individual | PT |
+| [Caça-níqueis](../games/caca_niqueis/) | Individual | PT |
+| [Roda da Fortuna](../games/roda_da_fortuna/) | Individual | PT |
+| [Dragão x Tigre](../games/dragon_tiger/) | Local ou mesa com relógio compartilhado | PT |
+| [Video Poker](../games/video_poker/) | Individual | Fichas da mesa |
 
-| Jogo | Mecânica Resumida | Complexidade | Stack Ideal | Estágio Atual | Arquivos / Localização |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **21 / Blackjack Simplificado** | Comprar até se aproximar de 21 sem estourar. Dealer para em 17+. | Muito Baixa | Godot / Flutter | ✅ **Implementado** | [`games/blackjack/`](../games/blackjack/) |
-| **Memória com Cartas** | Revelar 2 cartas por vez e encontrar todos os pares. | Muito Baixa | Godot / Flutter | ✅ **Implementado** | [`games/memoria/`](../games/memoria/) |
-| **Maior Carta (High Card)** | Cada jogador revela uma carta; o maior valor vence. | Mínima | Flutter / Godot | 💡 **Backlog** | `games/maior_carta/` |
-| **Guerra (War Card Game)** | Batalha de cartas com acúmulo em empates. | Baixa | Flutter / Godot | 💡 **Backlog** | `games/guerra/` |
-| **Paciência Simples** | Ordenação direta de cartas por sequência. | Baixa | Flutter | 📋 **Planejado** | `games/paciencia_simples/` |
-| **Golf Solitaire** | Remover cartas da mesa se forem ±1 da carta de descarte. | Baixa-Média | Flutter | 💡 **Backlog** | `games/golf_solitaire/` |
-| **Pirâmide (Pyramid Solitaire)** | Remover pares de cartas cuja soma seja igual a 13 (K=13). | Baixa-Média | Flutter | 💡 **Backlog** | `games/piramide/` |
-| **FreeCell Simplificado** | 8 colunas e 4 células livres de apoio temporário. | Média | Flutter | 💡 **Backlog** | `games/freecell/` |
+Consulte [desbloqueio, retornos e recibos](server/cassino.md) e [sincronização por instalação](server/cassino-instalacoes.md). O [plano para apostas reais](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) é uma frente futura.
 
----
+## Ideias fora do catálogo
 
-## 🇧🇷 3. Jogos de Cartas com Potencial Comercial & Brasileiros
-
-> [!NOTE]
-> Para todos os jogos tradicionais (Truco, Buraco, Canastra, etc.), as regras tradicionais pertencem ao domínio público, mas todo o material artístico, sonoro, textos, layout e logotipos são 100% originais e livres de marcas de terceiros.
-
-| Jogo | Descrição / Variações | Complexidade | Stack Ideal | Estágio Atual | Arquivos / Localização |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Solitário Multi-Modos** | Klondike, Spider (1 naipe), FreeCell, Golf e Pirâmide unificados. | Média-Alta | Flutter | 📋 **Planejado** | `games/solitario_hub/` |
-| **Truco contra IA** | Regras Paulista e Mineiro, sinais da IA, blefes locais, sem apostas reais. | Média-Alta | Flutter / Godot | 💡 **Backlog Prioritário** | `games/truco/` |
-| **Buraco Offline** | Canastras limpas e sujas, morto, batida com descarte. IA para duplas. | Alta | Flutter | 💡 **Backlog** | `games/buraco/` |
-| **Canastra Offline** | Similar ao Buraco com contagem e regras tradicionais de pontuação. | Alta | Flutter | 💡 **Backlog** | `games/canastra/` |
-| **Sueca** | Jogo de vazas em 4 jogadores (2 duplas), trunfo definido pelo corte. | Média | Flutter | 💡 **Backlog** | `games/sueca/` |
-| **Escopa (de 15)** | Captura de cartas da mesa somando 15 pontos com a carta jogada. | Média | Flutter | 💡 **Backlog** | `games/escopa/` |
-| **Cacheta (Pife / Pif-Paf)** | Formação de trincas e sequências com 9 ou 10 cartas e coringa. | Média-Alta | Flutter | 💡 **Backlog** | `games/cacheta/` |
-| **Paciência com Desafios Diários** | Sementes diárias (*seeds*) geradas deterministicamente offline. | Média | Flutter | 💡 **Backlog** | `games/solitario_daily/` |
-| **Jogo de Cartas BR Original** | Mecânica autoral criada especialmente para o projeto. | Média | Flutter / Godot | 💡 **Backlog** | `games/card_original/` |
-| **Deck-Building Original** | Construção de baralho procedural solo com inimigos e relíquias. | Alta | Godot | 💡 **Backlog Futuro** | `games/deck_builder/` |
-
----
-
-## 🎲 4. Jogos de Tabuleiro Clássicos e Lógicos
-
-| Jogo | Especificação | Complexidade | Stack Ideal | Estágio Atual | Arquivos / Localização |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Jogo da Velha (Tic-Tac-Toe)** | Grade 3×3 clássica com efeitos visuais e IA. | Muito Baixa | Godot / Flutter | ✅ **Implementado** | [`games/jogo_da_velha/`](../games/jogo_da_velha/) |
-| **Damas (Checkers)** | Tabuleiro 8×8, damas voadoras, capturas múltiplas obrigatórias, IA. | Média | Godot | ✅ **Implementado** | [`games/damas/`](../games/damas/) |
-| **Mancala (Kalah)** | Semeadura em 12 cavidades + 2 kalahas com captura de sementes. | Baixa-Média | Godot | ✅ **Implementado** | [`games/mancala/`](../games/mancala/) |
-| **Campo Minado (Minesweeper)** | Grade com contagem de minas adjacentes, bandeiras e primeiro clique seguro. | Baixa-Média | Godot | ✅ **Implementado** | [`games/campo_minado/`](../games/campo_minado/) |
-| **Sudoku** | Grade 9×9 (subgrades 3×3) com gerador e validador de quebra-cabeças offline. | Baixa-Média | Flutter | 📋 **Planejado** | `games/sudoku/` |
-| **Kakuro Simplificado** | Cruzadinha numérica com somas por linha e coluna sem repetir dígitos. | Média | Flutter | 💡 **Backlog** | `games/kakuro/` |
-| **Nonogram (Picross)** | Pintura lógica em grade baseada em pistas numéricas nas bordas. | Média | Flutter | 💡 **Backlog** | `games/nonogram/` |
-| **Ludo / Pachisi** | 4 peões por jogador, dado virtual, percurso em cruz e captura de peões. | Média | Godot | ✅ **Implementado** | [`games/ludo/`](../games/ludo/) |
-| **Sinuca** | Bola 8 com efeito, caçapa marcada, treino, Copa contra a máquina, dupla local e salas para 2 a 8 pessoas. | Alta | Godot e Rust | ✅ **Implementado** | [`games/sinuca/`](../games/sinuca/) |
-| **Gamão (Backgammon)** | Movimentação em 24 pontos triangulares, barra de captura, dados 3D, IA tática e bear-off. | Alta | Godot | ✅ **Implementado** | [`games/gamao/`](../games/gamao/) |
-| **Hex** | Tabuleiro hexagonal de conexão entre lados opostos; sem empates. | Média | Godot | 💡 **Backlog** | `games/hex/` |
-| **Nim** | Retirada matemática de peças de pilhas; IA perfeita baseada em Nim-sum (Normal e Misère). | Baixa | Godot | ✅ **Implementado** | [`games/nim/`](../games/nim/) |
-| **Torres de Hanói** | Quebra-cabeça clássico de transferência de discos entre três pinos com solver automático 3D. | Baixa | Godot | ✅ **Implementado** | [`games/hanoi/`](../games/hanoi/) |
-| **Mahjong Solitaire** | Remoção de pares de peças livres idênticas em pilhas 3D/2D. | Média | Godot | 💡 **Backlog** | `games/mahjong/` |
-| **Caça-Palavras** | Grade temática em português, inglês e espanhol com partidas solo e duelo contra a IA. | Média | Godot + Rust | ✅ **Implementado** | [`games/caca_palavras/`](../games/caca_palavras/) |
-| **Jogo de Palavras em Tabuleiro** | Formação de palavras cruzadas em grade (estilo Scrabble offline). | Alta | Flutter | 💡 **Backlog** | `games/palavras_tabuleiro/` |
-| **Banco Imobiliário Original** | Tabuleiro de compra e troca de propriedades com tema e artes autorais. | Alta | Godot | 💡 **Backlog Futuro** | `games/propriedades_original/` |
-
----
-
-## 🚫 5. Jogos Evitados no Início (Descartados ou Adiados)
-
-Estes jogos foram conscientemente deixados de fora do escopo inicial para garantir entregas rápidas, código limpo e foco offline:
-
-1. **Xadrez:** IA avançada exige avaliação posicional complexa (Stockfish/Bitboards), grande árvore de busca e muitas regras especiais (roque, en passant, afogamento, repetição tripla).
-2. **Go:** IA competitiva requer redes neurais/MCTS pesados e regras de território complexas.
-3. **Jogos de Estratégia com Múltiplas Unidades (RTS/4X):** Alta complexidade gráfica, balanceamento pesado e alta demanda de CPU.
-4. **Multiplayer Online:** Exigiria servidores dedicados, sincronização de rede, reconciliação de estado e sistemas de autenticação, violando os princípios *Offline-First* e *Zero Custos Operacionais*.
-
----
-
-## 📈 Matriz Comparativa Geral
-
-```mermaid
-quadrantChart
-    title Matriz de Complexidade vs Engajamento
-    x-axis Baixa Complexidade --> Alta Complexidade
-    y-axis Baixo Engajamento --> Alto Engajamento
-    quadrant-1 Projetos Principais (Foco Futuro)
-    quadrant-2 Vitórias Rápidas (Implementados / Próximos)
-    quadrant-3 Jogos Secundários
-    quadrant-4 Alta Complexidade (Adiar)
-    "Quatro em Linha": [0.2, 0.75]
-    "Batalha Naval": [0.35, 0.85]
-    "Damas": [0.45, 0.8]
-    "Jogo da Velha": [0.1, 0.5]
-    "Memória": [0.15, 0.55]
-    "Blackjack (21)": [0.2, 0.65]
-    "Reversi": [0.4, 0.78]
-    "Dominó": [0.5, 0.9]
-    "Solitário": [0.55, 0.95]
-    "Truco IA": [0.75, 0.98]
-    "Buraco": [0.8, 0.92]
-    "Xadrez": [0.95, 0.7]
-    "Multiplayer Online": [0.98, 0.6]
-```
+Preservam-se as propostas de Maior Carta, Guerra, Paciência Simples, Golf, Pirâmide, FreeCell, central de paciências, Canastra independente, Sueca, Escopa, cartas autorais, construção de baralho, Kakuro, Nonogram, Hex, Mahjong, palavras em tabuleiro, propriedades, Go e estratégia com múltiplas unidades. Não há ordem de entrega definida. Regras auxiliares ou uma pasta antiga em `games/` não bastam para declarar uma modalidade disponível.

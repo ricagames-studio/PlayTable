@@ -11,7 +11,7 @@ Conferir a qualquer momento:
 
 ```sh
 android/pgs/install.sh --check        # lado Android: plugin, manifesto, permissão
-python3 tools/gen_achievement_matrix.py   # quantas conquistas ainda sem id
+python3 tools/check_docs.py           # confere a matriz e conta IDs pendentes
 ```
 
 E, de dentro do jogo, `PlayGamesManager.diagnostics()` responde em uma linha:
@@ -23,8 +23,8 @@ plugin presente, login, quantos ids mapeados, quantos envios na fila offline.
 - [x] **`APP_ID` no manifesto** — sem essa meta-data o SDK lança exceção na primeira chamada
 - [x] **Permissão de internet** — o AAB de release saía sem permissão de rede nenhuma
 - [x] **Dependência do SDK** — pela propriedade oficial `-Pplugins_remote_binaries`
-- [x] **55 conquistas** definidas em `core/configs/achievements.json`
-- [x] **9 placares e 5 eventos** definidos em `core/configs/play_games_ids.json`
+- [x] Catálogo de [conquistas](achievement-matrix.md) e avaliação local em [AchievementEngine](../../core/services/AchievementEngine.gd).
+- [x] [Mapa de identificadores](../../core/configs/play_games_ids.json) para placares e eventos. Consulte a [correspondência com o CSV](game-stats-schema.md).
 - [x] **Saved Games** com merge no conflito
 - [x] **Fila offline** persistida, para o que foi feito sem rede chegar depois
 
@@ -34,12 +34,9 @@ plugin presente, login, quantos ids mapeados, quantos envios na fila offline.
 - [ ] **ID do projeto** copiado para `app_id` em `core/configs/play_games_ids.json`
 - [ ] **OAuth 2.0 Client IDs** de debug **e de release**, com o SHA-1 de cada keystore
       — sem o de release o app assinado nunca autentica, e o erro não é claro
-- [ ] **55 conquistas criadas**, com os ids `CgkI...` colados no mapa
-      (a matriz em `achievement-matrix.md` traz nome, descrição, tipo e XP de cada uma)
+- [ ] Conferir cada linha da [matriz](achievement-matrix.md), criar ou localizar a conquista correspondente e registrar o ID real no mapa. Regenerar a matriz com `python3 tools/gen_achievement_matrix.py`.
 - [ ] **Conquistas publicadas** depois do teste
-- [ ] **9 placares criados** — atenção à ordenação: quatro são *menor é melhor*
-      (tempo do Campo Minado, jogadas da Memória e da Torre, peças do Resta Um).
-      O jogo já manda o valor no formato certo; o placar precisa estar configurado assim
+- [ ] Conferir os placares do perfil e as [métricas por jogo](../../core/services/LeaderboardSync.gd). Em Campo Minado, Memória, Hanói e Resta Um, o menor valor vence. Em Caça-Palavras, vale o maior placar da grade.
 - [ ] **5 eventos criados** e publicados
 - [ ] **Contas de teste** adicionadas na aba de testes do PGS — antes de publicar, só elas autenticam
 - [ ] **Sidekick habilitado** nas Configurações Avançadas de Teste do App Bundle
