@@ -18,6 +18,21 @@ env:
   GUT_VERSION: "v9.7.1"
 
 jobs:
+  documentation:
+    name: Documentação
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir links, catálogo, roteiro de QA e gamificação
+        run: python3 tools/check_docs.py
+      - name: Conferir rastreabilidade da auditoria do Google Play
+        run: bash scripts/audit_traceability.sh
+      - name: Testar a detecção de divergências
+        run: python3 -m unittest discover -s tests/python -p 'test_docs.py'
+
   gut:
     name: Testes GUT (headless)
     runs-on: ubuntu-latest
@@ -60,7 +75,7 @@ jobs:
           url="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
           curl -fsSL -o /tmp/godot.zip "$url"
           unzip -q -o /tmp/godot.zip -d /tmp/godot
-          mv /tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64 ~/.local/share/godot-bin/godot
+          mv "/tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64" ~/.local/share/godot-bin/godot
           chmod +x ~/.local/share/godot-bin/godot
 
       - name: Expor o Godot no PATH
