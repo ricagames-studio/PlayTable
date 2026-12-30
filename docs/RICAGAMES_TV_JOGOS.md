@@ -1,0 +1,130 @@
+# Inventário de jogos e experiência do telespectador
+
+[Plano por etapa](RICAGAMES_TV.md) · [Piloto e QA](RICAGAMES_TV_PILOTO.md)
+
+## Referência da análise
+
+O [catálogo](../core/configs/GameCatalog.gd) em disco, incluindo trabalho em andamento no checkout 9467c51, continha 43 entradas e 27 marcações de rede. A referência Git local origin/master em b5ac24fb continha 44 entradas e 28 marcações, incluindo Sinuca. Isso descreve duas bases de análise, sem afirmar o que está publicado nas lojas. Antes de implementar, reconciliar a matriz com a base escolhida pela equipe.
+
+A marcação de rede do [GameDefinition](../core/configs/GameDefinition.gd) indica capacidade de jogar. A capacidade de assistir precisa ser definida por modalidade e modo. As sete simulações do cassino têm regras próprias. A segunda entrada de menu para Poker leva ao mesmo jogo.
+
+### O que já foi exercitado
+
+A tabela detalhada abaixo mantém o aceite integral por modalidade. A implementação e a validação parcial estão separadas aqui para deixar claro o que se pode testar agora.
+
+| Cobertura local | Modalidades | Evidência e limite |
+|---|---|---|
+| Partida pela internet simulada em loopback | Quatro em Linha, Jogo da Velha | Dois jogadores e leitor externo (`tests/spectator/pilot.py`). A primeira mesa é restrita por link e a segunda aparece no catálogo. |
+| Transporte de tabuleiro | Jogo da Velha, Nim, Damas, Xadrez, Reversi, Mancala, Ludo, Gamão, Senet e Batalha de Dados | Projeções Godot (`tests/spectator/test_tv_boards.gd`) e verificação de contrato (`tests/spectator/board_contract.py`) com 72 posições aceitas em Rust e JavaScript. Os testes usam nove cenas reais e uma mesa controlada de dados. A prova de contrato não cobre partidas completas de todos os jogos. |
+| Mesa local e gravação individual | Quatro em Linha | Pareamento LAN, revogação, revanche, replay contra IA em arquivo local. A LAN não fornece um link público. |
+| Projeções com informação oculta | Dominó, Batalha Naval, Memória, Cores & Cartas, Truco, Poker, Dados do Blefe e Stop | Testes de sigilo (`tests/spectator/test_tv_hidden.gd`). Mantidos fora do servidor até existirem política e janela de liberação por modalidade. |
+| Projeções de desafio | Resta Um, Campo Minado, Sudoku, Caça-palavras, Hanói, Caminho Numérico, Paciência, Spider e Onde Está o Ás? | Tabuleiros (`tests/spectator/solo_tv_boards.gd`) e cartas (`tests/spectator/solo_tv_cards.gd`). Acompanhamento remoto ainda desligado. |
+| Fora da lista do serviço | Demais títulos e simuladores | Sem liberação automática. A presença de Sinuca no catálogo não habilita sua transmissão. |
+
+[Registro de execução e restrições](RICAGAMES_TV_EXECUCAO.md)
+
+## Matriz de cobertura
+
+Cada linha é uma tarefa de integração ou avaliação. A última coluna descreve um teste de aceitação adicional aos cenários comuns. Os lotes são indicativos e podem ser desativados separadamente.
+
+### E04 e E07 · Tabuleiros, trilhas, dados e física
+
+| Feito | Modalidade | Exibição pública e caso especial |
+|---|---|---|
+| [ ] | Quatro em Linha | Grade, queda confirmada e quatro casas vencedoras. Recusar coluna cheia sem emitir evento. |
+| [ ] | Jogo da Velha | Células e linha final. Confirmar resultado que passa pelo modal próprio. |
+| [ ] | Nim | Pilhas e remoções. Verificar quantidade após cada jogada e última retirada. |
+| [ ] | Damas | Sequência de capturas e coroação. Manter a vez durante a captura múltipla. |
+| [ ] | Xadrez | Orientação, relógio quando existir, roque, promoção, captura en passant, xeque, mate e empate. Sem avaliações privadas. |
+| [ ] | Reversi | Aplicar todas as viradas de uma jogada de forma coerente. Verificar passe obrigatório. |
+| [ ] | Mancala | Distribuição de sementes, captura e turno extra. Reconciliar os totais. |
+| [ ] | Ludo | Cor, cadeira, dado público, percurso, captura e chegada. Trocar responsável sem repetir a rolagem. |
+| [ ] | Gamão | Dados, movimentos, barra e saída. Testar jogada composta e duplas. |
+| [ ] | Senet | Sorteio revelado, caminho, troca de peças e chegada. Ocultar sorteios seguintes. |
+| [ ] | Batalha de Dados | Rodada, dados liberados e pontuação. Atualizar todos os lados antes do placar final. |
+| [ ] | [Sinuca](gameplay/sinuca.md) | Mesa, tacada, trajetórias, correção após repouso, bolas encaçapadas e falta. Isolar as mesas da Copa e distinguir eliminado interno de visitante externo. |
+
+Avaliar `PoolGame.watch_table` e `PoolTournament` antes de implementar seleção externa. A visualização interna de outra mesa por quem já está na Copa não concede permissão para transmitir publicamente. Medir o custo por mesa e recuperar uma posição física consistente após troca de câmera.
+
+### E07–E08 · Ocultação, mãos e respostas
+
+| Feito | Modalidade | Exibição pública e caso especial |
+|---|---|---|
+| [ ] | Dominó | Pedras jogadas, pontas, quantidades e equipes. Nunca enviar pedras nas mãos ou no monte. |
+| [ ] | Batalha Naval | Tiros confirmados e resultados conhecidos. Nunca encaminhar o pacote de frota de [BattleshipGame](../games/batalha_naval/BattleshipGame.gd). |
+| [ ] | Memória | Cartas abertas durante o intervalo permitido e pares conquistados. Retomar com as demais fechadas. |
+| [ ] | Jogo de Cores & Cartas | Descarte, cor efetiva, contagens e efeitos. Não revelar compra ou ordem do baralho. |
+| [ ] | Truco Paulista | Equipes, viradas públicas, pedidos, respostas e pontos da mão. Testar mão especial sem abrir cartas privadas. |
+| [ ] | Truco Mineiro | Mesmo componente visual com regras e valores próprios. Conferir escalada da rodada. |
+| [ ] | Fodinha | Palpites públicos, vazas e pontos. Verificar ordem e encerramento. |
+| [ ] | Blackjack | Cartas abertas e total permitido. Esconder carta fechada e total que a revele. |
+| [ ] | Sete e Meio | Apostas da rodada e cartas permitidas. Preservar o que fica oculto até a decisão. |
+| [ ] | Poker Texas Hold’em | Mesa, pote, fichas de jogo e ações públicas. Abrir somente cartas efetivamente mostradas. Descarte permanece secreto. |
+| [ ] | Cacheta | Descarte e jogos baixados. Manter compra e mão privadas. |
+| [ ] | Pife | Quantidades e combinações publicamente baixadas. Testar batida e resultado. |
+| [ ] | Buraco | Equipes, jogos, canastras e pontuação. Verificar aquisição do morto sem revelar seu conteúdo. |
+| [ ] | Dados do Blefe | Quantidades, declarações e dados após o desafio. Diferenciar sala comum e serviço de mesa, conforme o modo. |
+| [ ] | Purrinha | Palpites e soma na revelação. Não enviar valores individuais antes dela. |
+| [ ] | Stop | Categoria, tempo e progresso. Respostas apenas após fechamento e política de conteúdo. Sem moderação, mostrar somente placar agregado. |
+
+### E13 · Nove jogos sem a marca de rede
+
+Usar uma fonte individual voluntária, com transferência desligada por padrão. Distinguir tentativa casual, treino e recorde verificado. O modo pessoal continua utilizável sem internet.
+
+| Feito | Modalidade | Exibição pública e caso especial |
+|---|---|---|
+| [ ] | Resta Um | Saltos, peças restantes e desfazer autorizado. Reproduzir o caminho correto após desfazer. |
+| [ ] | Campo Minado | Casas reveladas, bandeiras e relógio. Ocultar minas ainda desconhecidas. |
+| [ ] | Sudoku | Grade visível, progresso e tempo. Excluir solução e anotações privadas. |
+| [ ] | Caça-palavras | Letras visíveis e palavras já encontradas. Preservar posições ainda não reveladas. |
+| [ ] | Torre de Hanói | Discos, pinos, movimentos válidos e tempo. Verificar conclusão. |
+| [ ] | Caminho Numérico | Células conhecidas e trajetória. Não entregar solução futura. |
+| [ ] | Paciência | Pilhas, descarte e cartas abertas. Não revelar estoque ou faces ocultas. |
+| [ ] | Paciência Spider | Colunas, movimentos e sequências completas. Ocultar faces fechadas. |
+| [ ] | Onde Está o Ás? | Animação pública e escolha. Remover da atualização qualquer marcador de localização secreta. |
+
+### E13 · Sete simulações para decisão separada
+
+Revisar [regras do cassino](server/cassino.md), restrições de público e a [política de privacidade](../PRIVACY_POLICY.md). Observar uma rodada dentro de uma mesa existente não equivale a transmiti-la a um público externo. A decisão pode ser manter a modalidade desligada.
+
+| Feito | Modalidade | Limite a avaliar |
+|---|---|---|
+| [ ] | Roleta Americana | Resultado somente após liberação pela mesa. Sem escolhas ou saldos individuais. |
+| [ ] | Keno | Números públicos já sorteados. Sem informações futuras. |
+| [ ] | Baccarat | Cartas abertas e desfecho. Sem carteira. |
+| [ ] | Caça-níqueis | Somente apresentação autorizada da rodada encerrada. |
+| [ ] | Roda da Fortuna | Segmento liberado no instante correto. |
+| [ ] | Dragão x Tigre | Par revelado pelo servidor no tempo correto em todos os leitores. |
+| [ ] | Video Poker | Exigir revisão específica de cartas e fichas antes de decidir sobre exibição. |
+
+## Experiência no PlayTable
+
+### Acesso e controle
+
+| Tela | Ação do jogador | Resultado observável |
+|---|---|---|
+| Início | Abrir RicaGames TV | Ver partidas disponíveis ou programação alternativa |
+| Criar sala | Escolher quem joga e, separadamente, quem assiste | Começar com transmissão desligada |
+| Confirmação | Aceitar ou recusar audiência, gravação e destaques | A partida continua mesmo com TV recusada |
+| Mesa | Abrir indicador discreto de transmissão | Ver alcance, contagem, compartilhar, conectar TV e encerrar |
+| Amigos | Selecionar Assistir em um convite válido | Ver somente as partidas autorizadas |
+| Observação | Girar, ampliar, usar som e consultar regras | Mudar só a apresentação local |
+| Fim | Rever, compartilhar trecho ou jogar | Usar nova sessão e permissões se iniciar outra disputa |
+
+### Sala de Estar
+
+1. A TV apresenta um código de pareamento. O anfitrião confirma a tela e escolhe a partida.
+2. Cada celular mostra apenas a própria mão e seus comandos. A TV recebe mesa, peças abertas, ações, placar e vez.
+3. Encaminhar áudio coletivo para a TV e manter avisos individuais e vibração no celular. Evitar duplicação de som.
+4. Em LAN, validar descoberta e abertura com internet desligada. Se o dispositivo depender do portal para iniciar, registrar essa limitação. Nunca publicar a mesa doméstica automaticamente.
+5. Ao desconectar ou revogar, fechar a visão compartilhada. Os jogadores mantêm suas cadeiras.
+
+### Como integrar cada cena
+
+- [ ] Registrar modos de produção, tipo de visualizador, restrições, suporte a replay, tela coletiva e versão mínima.
+- [ ] Gerar uma posição pública de referência, uma transição aceita, outra recusada e o resultado final. Incluir abandono e empate onde existirem.
+- [ ] Reutilizar a mesma origem de regras para ações locais, remotas e automáticas. Emitir somente após aceitação e nunca em duplicidade pelo fim de uma animação.
+- [ ] Capturar a projeção a partir de uma perspectiva neutra. Mapear lado de jogo para cadeira a cada revanche.
+- [ ] Testar conteúdo do pacote antes da exibição. Verificar que o arquivo de replay, a miniatura e as estatísticas não revelam segredos adicionais.
+- [ ] Rodar o conjunto de rede, a verificação de progresso inalterado e o roteiro do piloto. Registrar quais aparelhos e versões passaram.
+- [ ] Liberar por modalidade e manter opção de desligar somente essa integração.
