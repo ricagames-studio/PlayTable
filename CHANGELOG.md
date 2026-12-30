@@ -9,6 +9,10 @@
 
 ## [Unreleased](https://github.com/ricagames-studio/PlayTable/compare/v0.14.0...develop)
 
+### 🎨 Melhorias
+
+- [x] **Regras da Batalha de Dados** — texto refeito em português, inglês e espanhol, com exemplos, e a mesa diz quantos pontos a rodada vale e qual número ganha.
+
 ---
 
 ## [v0.14.0 (2026-12-25)](https://github.com/ricagames-studio/PlayTable/compare/v0.13.0...v0.14.0)
