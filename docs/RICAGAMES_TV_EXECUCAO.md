@@ -2,9 +2,11 @@
 
 [Checklists](RICAGAMES_TV.md) · [Piloto](RICAGAMES_TV_PILOTO.md) · [Cobertura por jogo](RICAGAMES_TV_JOGOS.md) · [Revisão anterior do plano](RICAGAMES_TV_REVISOES.md)
 
-> Os caminhos dos testes abaixo identificam a evidência da equipe do piloto. A entrega destes guias não inclui esses testes ou o código da TV.
+> Os resultados abaixo registram a revisão inicial do piloto. Para reproduzir a parte do PlayTable, consulte os [testes de projeção e replay](../tests/spectator/) e os [testes de consentimento das salas](../rust/rooms/tests/tv.rs). Os testes de ponta a ponta também exigem o serviço de TV do RicaGames.
 
-## Decisão de liberação
+## Decisão de liberação na primeira revisão
+
+> A [publicação de 30/12/2026](RICAGAMES_TV_PUBLICACAO.md) substitui a decisão inicial para a TV web e as salas. O relatório abaixo preserva os resultados da etapa local.
 
 **Teste local autorizado por partida. Manter a distribuição externa desligada.** Os resultados abaixo são da cópia de trabalho desta execução. Não houve atualização de banco, implantação, promoção para loja ou publicação. O serviço de TV só escuta em loopback. A oferta de internet nas salas depende de configuração explícita e da lista de jogos permitidos.
 

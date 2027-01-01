@@ -6,7 +6,7 @@
 |---|---|---|
 | Jogos locais e treino | Implementados. O perfil e a carteira de simulação são independentes. | [Critérios de partida e progresso](GAMIFICACAO.md) |
 | Salas, Amigos e cassino simulado | Há código para os serviços opcionais. A disponibilidade depende do pacote e do ambiente. | [Salas](server/salas.md), [Amigos](server/amigos.md) e [carteira](server/cassino-instalacoes.md) |
-| RicaGames TV | Piloto em desenvolvimento entre PlayTable, jogos-core e RicaGames. A experiência móvel ainda está planejada. | [Piloto de Quatro em Linha](RICAGAMES_TV_PILOTO.md) com observadores independentes. |
+| RicaGames TV | [TV web publicada](RICAGAMES_TV_PUBLICACAO.md), acessível também no navegador móvel. Distribuição dos clientes PlayTable compatíveis e aceite visual em aparelhos continuam pendentes. | [Piloto de Quatro em Linha](RICAGAMES_TV_PILOTO.md) com observadores independentes. |
 | Login pela web e apostas reais | Direção futura. Faltam definições de produto, operação, elegibilidade e distribuição. | Decisões e evidências próprias para cada frente, descritas abaixo. |
 
 Estas etapas não têm data de lançamento definida. Validar uma frente não libera automaticamente as demais.

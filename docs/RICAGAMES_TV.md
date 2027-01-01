@@ -1,10 +1,12 @@
 # RicaGames TV no PlayTable
 
-> Este guia registra o piloto da TV em desenvolvimento. Os caminhos de código e de testes citados como texto pertencem à implementação local, que segue em revisão separada. A caixa marcada indica uma entrega verificada no escopo descrito na etapa. As restrições de publicação e os testes externos continuam valendo. [Execução, sessões Opus e evidências](RICAGAMES_TV_EXECUCAO.md).
+[Publicação web e evidências de 30/12/2026](RICAGAMES_TV_PUBLICACAO.md) · [Abrir a TV](https://games.ricasolucoes.com.br/tv/)
+
+> Este guia registra o piloto da TV. O repositório inclui o [cliente](../core/spectator/), o [consentimento nas salas](../rust/rooms/src/room_tv.rs) e os [testes locais](../tests/spectator/). Cada caixa marcada vale apenas para o escopo descrito na etapa. Consulte o [histórico de execução](RICAGAMES_TV_EXECUCAO.md) e a [distribuição dos clientes](RICAGAMES_TV_PUBLICACAO.md#o-que-está-disponível).
 
 O primeiro objetivo é permitir que duas pessoas joguem Quatro em Linha enquanto uma terceira acompanha a partida em outro dispositivo por um link. O espectador não ocupa vaga. O jogo continua se a TV ficar indisponível.
 
-**Pontos de partida.** O [servidor de salas](server/salas.md) ordena quadros e coordena cadeiras. A lógica da partida roda nos aparelhos. O [protocolo de sala](../rust/rooms/src/wire.rs) atende versões 2 e 3 no recorte consultado, na API v2. A [implantação documentada](../deploy/rooms/README.md) desativou os relays v1. A TV terá protocolo próprio.
+**Pontos de partida.** O [servidor de salas](server/salas.md) ordena quadros e coordena cadeiras. A lógica da partida roda nos aparelhos. O [protocolo de sala](../rust/rooms/src/wire.rs) atende versões 2 e 3 no recorte consultado, na API v2. A [implantação documentada](../deploy/rooms/README.md) desativou os relays v1. A TV usa um [protocolo próprio](../addons/jogos_core/spectator/jogos_spectator_protocol.gd).
 
 **Integração.** Usar [NetworkManager](../core/net/NetworkManager.gd) para as mudanças de anfitrião, rodada e ligação, [BaseGame](../shared/BaseGame.gd) para o ciclo e o [catálogo](../core/configs/GameCatalog.gd) para declarar capacidades. A projeção de cada modalidade deve nascer no ponto onde a regra aceita a ação. O resultado de gamificação é relativo ao jogador e pode modificar carteira e progresso. A apresentação pública precisa de um resultado neutro por cadeira ou equipe.
 
@@ -178,7 +180,7 @@ A numeração é comum aos três documentos. E00 a E15 formam 16 etapas. Em cada
 - [ ] Concluir Dominó, Batalha Naval e Memória. Validar contagens, tiros conhecidos e cartas visíveis apenas no intervalo correto.
 - [ ] Integrar Cores & Cartas, os dois Trucos, Fodinha, Blackjack, Sete e Meio, Poker, Cacheta, Pife e Buraco. Respeitar equipes, descartes e revelações parciais.
 - [ ] Cobrir Dados do Blefe, Purrinha e Stop. Tratar separadamente qualquer modalidade com mais de um serviço de origem.
-- [x] Manter simulações de cassino em avaliação separada e nunca compartilhar credenciais da carteira.
+- [x] Manter as sete simulações em fluxo separado, com consentimento, por convite. [Somente modalidade e fase](RICAGAMES_TV_PUBLICACAO.md#recorte-das-simulações) passam pelo serviço. Não compartilhar credenciais da carteira.
 
 **Aceite conjunto.** Duas execuções com segredos diferentes conservam a mesma representação antes da revelação. Recarregar, solicitar sequência futura ou reconectar não adianta informação.
 
@@ -254,14 +256,15 @@ A numeração é comum aos três documentos. E00 a E15 formam 16 etapas. Em cada
 
 **Dependências** · E06, E08 para jogos com segredos, E12 para replays e E10 para nível 4  |  **Coordenação** · Todos
 
-- [x] Cobrir os nove jogos sem a marca networked usando tentativa individual ou desafio. Manter a partida offline quando o jogador não solicitar TV.
-- [ ] Avaliar cada simulador separadamente, incluindo permissões existentes do serviço, adequação do conteúdo e distribuição. Exigir decisão de produto antes da exposição.
+- [x] Cobrir os dez desafios individuais sem a marca `networked`, incluindo Giro de Palavras. Manter a partida offline quando o jogador não solicitar TV.
+- [x] Validar o acompanhamento privado por convite nas sete simulações. A [validação inicial em produção](RICAGAMES_TV_PUBLICACAO.md) cobriu as 21 combinações de modalidade e fase da v1 e sete revogações. A [matriz de cobertura](RICAGAMES_TV_JOGOS.md) distingue o que o cliente v2 mostra em cada modo.
+- [ ] Antes de transmitir a mesa ou resultados, avaliar cada simulador separadamente, incluindo permissões existentes do serviço, adequação do conteúdo e distribuição. Exigir decisão de produto antes da exposição.
 
 **Aceite conjunto.** Um jogo contínuo e uma batalha produzida pelo servidor podem ser acompanhados sem alterar o contrato de uma mesa do PlayTable. A oferta só apresenta o nível comprovado de cada título.
 
 **Verificação adicional.** E13 exige evidência de VOLTA e The War for Survival, cada um com responsável do projeto, revisão, nível e registro de execução. Demais títulos sem evidência ficam fora da oferta e marcados como não comprovados. Nível 4 depende de E10 e E12. Nível 5 é avaliado somente em E15.
 
-**Execução local.** 256 verificações dos desafios de tabuleiro e 126 dos de cartas. As nove projeções locais não publicam nem geram resultados. Faltam envio autorizado e apresentação de cada perfil no portal.
+**Execução local.** 331 verificações dos desafios de tabuleiro e 126 dos de cartas. As dez projeções locais não publicam nem geram resultados. Faltam envio autorizado e apresentação de cada perfil no portal.
 
 ## E14
 

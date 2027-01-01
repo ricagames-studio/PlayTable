@@ -36,6 +36,12 @@ O resultado é **29 pontos de placar e 41 de treino**. As três respostas da gra
 
 Ao sair durante a fase, retome no mesmo aparelho. Se a fase já terminou, reabrir o jogo leva à próxima sem repetir o crédito da vitória. Na fase 21.000, o resumo permanece disponível e **Jogar desde o início** volta à primeira fase com o saldo de dicas atual.
 
+## O que aparece na TV
+
+Jogar e consultar o dicionário funcionam offline. Nas versões com [TV por convite](../RICAGAMES_TV_JOGOS.md), **Permitir por link** inicia o compartilhamento pela internet. Quem recebe o link pode repassá-lo enquanto estiver ativo. Use **Parar** para encerrar.
+
+A [projeção do Giro](../../core/spectator/TVSolo.gd) mostra o formato da grade, as casas abertas por dica ou por acerto, a quantidade de respostas encontradas, o total de respostas e o placar. Letras, roda, definições, soluções, extras e saldo de dicas ficam no aparelho. Para conferir, abra uma casa com uma dica e compare a tela do jogador com a do espectador.
+
 ## Campanha offline
 
 | Fases | Peças | Respostas |

@@ -7,11 +7,13 @@ O PlayTable reúne jogos de tabuleiro, cartas, festa e um cassino simulado. Os c
 ## Por onde começar
 
 - **Jogar.** Em **Jogos**, procure uma modalidade e abra sua ficha. No [Caça-Palavras](docs/gameplay/caca-palavras.md) você pode arrastar, tocar nas duas pontas ou disputar a grade com Clara.
+- **Giro de Palavras.** Ligue letras para preencher [21.000 cruzadas em português](docs/gameplay/giro-de-palavras.md). Consulte as definições e retome a fase mesmo sem internet.
 - **Sinuca e Xadrez.** Consulte os [controles da Sinuca e as regras da Copa](docs/gameplay/sinuca.md) e [como configurar o adversário no Xadrez](docs/gameplay/xadrez.md).
 - **Acompanhar o progresso.** Em **Perfil → Resumo → Treine seu cérebro**, veja a meta do dia e os jogos participantes. O [guia de gamificação](docs/GAMIFICACAO.md) explica o que vale treino, XP, maestria, classificação e moedas.
 - **Jogar com outras pessoas.** Consulte [salas locais e pela internet](docs/server/salas.md), [Amigos](docs/server/amigos.md) e [jogos sociais](docs/server/jogos-sociais.md).
 - **Entender o cassino.** O [simulador](docs/server/cassino.md) usa moedas virtuais sem valor em dinheiro. O acesso exige desbloqueio e aceite do aviso. A [carteira](docs/server/cassino-instalacoes.md) tem histórico próprio.
-- **Acompanhar o futuro do produto.** [TV no celular](docs/ESTAGIOS_E_ROADMAP.md#tv-no-celular), [login pela web e apostas reais](docs/ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) estão em planejamento.
+- **Assistir.** A [RicaGames TV](docs/RICAGAMES_TV_PUBLICACAO.md) funciona pelo navegador, inclusive no celular. Transmitir exige uma versão compatível do PlayTable e a autorização dos participantes.
+- **Acompanhar o futuro do produto.** Veja as metas de [qualidade da TV no celular](docs/ESTAGIOS_E_ROADMAP.md#tv-no-celular) e os planos para [login pela web e apostas reais](docs/ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais).
 
 ## Executar localmente
 
@@ -34,7 +36,7 @@ bash scripts/audit_traceability.sh
 python3 -m unittest discover -s tests/python -p 'test_docs.py'
 ```
 
-Ao incluir um jogo, siga o [roteiro de integração](docs/ARQUITETURA_E_STACK.md#como-adicionar-um-jogo) e atualize o catálogo e o roteiro de QA no mesmo PR. O CI também confere links locais, missões, conquistas e os [mapeamentos do Play Games](docs/google-play/game-stats-schema.md). Se a matriz divergir, rode `python3 tools/gen_achievement_matrix.py` e revise o resultado.
+Ao incluir um jogo, siga o [roteiro de integração](docs/ARQUITETURA_E_STACK.md#como-adicionar-um-jogo) e atualize o catálogo e o roteiro de QA no mesmo PR. O CI também confere links locais, [jogos de treino](docs/GAMIFICACAO.md#treine-seu-cérebro), missões, conquistas e os [mapeamentos do Play Games](docs/google-play/game-stats-schema.md). Se a matriz divergir, rode `python3 tools/gen_achievement_matrix.py` e revise o resultado.
 
 ## Testar
 
@@ -52,4 +54,4 @@ O [executor da suíte](tests/run_gut.sh) verifica a engine e prepara o GUT. Use 
 
 O preset Android cobre ARM de 32 e 64 bits. A assinatura usa credenciais externas ao repositório. Consulte o [histórico](CHANGELOG.md) e confirme o pacote e o canal antes de anunciar disponibilidade.
 
-[Licença MIT](LICENSE) · [Privacidade](PRIVACY_POLICY.md) · [Diretrizes de distribuição](docs/DIRETRIZES_SEM_ANUNCIOS_E_LEGAIS.md)
+[Licença MIT](LICENSE) · [Licença e créditos do vocabulário do Giro de Palavras](rust/src/crosswords/CREDITS.md) · [Privacidade](PRIVACY_POLICY.md) · [Diretrizes de distribuição](docs/DIRETRIZES_SEM_ANUNCIOS_E_LEGAIS.md)

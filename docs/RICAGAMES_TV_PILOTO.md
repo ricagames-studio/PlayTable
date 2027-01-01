@@ -49,21 +49,21 @@ Cada bloco identifica o responsável e as entradas necessárias. Guardar os exem
 
 - [x] TV-015 · PlayTable · Vincular a concessão à sala e ao publicador vigente, integrado a TV-014.
 - [x] TV-016 · PlayTable · Coordenar ativação, queda, retomada e troca pelo NetworkManager.
-- [ ] TV-017 · PlayTable · Integrar o ciclo ao BaseGame sem efeitos na gamificação do observador.
+- [x] TV-017 · PlayTable · Integrar o retorno pelo BaseGame e [verificar o perfil, as conquistas e a carteira de quem observa](RICAGAMES_TV_PUBLICACAO.md#evidência-dos-testes) em LAN e replay.
 - [x] TV-018 · PlayTable · Declarar capacidades no catálogo por modalidade e versão.
 
 ### E04 · Piloto integrado, após E02 e E03
 
 - [x] TV-019 · PlayTable · Projetar o Quatro em Linha após aceitação de cada lance.
 - [x] TV-020 · RicaGames · Desenhar e animar a mesa usando as amostras de TV-006.
-- [ ] TV-021 · RicaGames · Publicar em homologação a página individual por convite.
+- [ ] TV-021 · RicaGames · Publicar em homologação a página individual por convite. A [validação em produção por link privado](RICAGAMES_TV_PUBLICACAO.md#verificação-após-a-publicação-do-portal) está registrada separadamente.
 - [x] TV-022 · PlayTable · Exibir consentimento, link e encerramento da transmissão.
 - [x] TV-023 · Todos · Rodar partida real com observadores independentes.
 - [x] TV-024 · Todos · Testar perdas, retomada, revogação e fim da partida.
 - [x] TV-025 · Todos · Validar compatibilidade com versões anteriores e ausência de aceite.
 - [x] TV-026 · Todos · Desligar a TV durante o jogo e medir o isolamento.
 - [x] TV-027 · Todos · Registrar navegadores, aparelhos e limitações efetivamente testados.
-- [ ] TV-028 · Todos · Medir CPU, memória, banda, latência e recuperação.
+- [x] TV-028 · Todos · [Medir CPU, memória, bytes entregues, latência e recuperação em loopback](RICAGAMES_TV_PUBLICACAO.md#desempenho-e-recuperação). Falta validar os limites em aparelhos para TV-030.
 - [x] TV-029 · Todos · Comparar o conteúdo efetivamente entregue com a lista pública permitida.
 - [ ] TV-030 · Todos · Revisar achados, repetir testes afetados e decidir sobre liberação controlada.
 

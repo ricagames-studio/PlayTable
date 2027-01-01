@@ -12,9 +12,10 @@
 | [Arquitetura](ARQUITETURA_E_STACK.md) | Qual módulo decide cada ação, quem guarda os dados e onde testar uma mudança. |
 | [Gamificação](GAMIFICACAO.md) | XP, dificuldade, treino, maestria, missões, conquistas, liga, coleção, recordes e moedas. |
 | [Caça-Palavras](gameplay/caca-palavras.md) | Gestos, duelo, dicas, geração e retomada. Veja também [Spider](gameplay/paciencia-spider.md) e [Caminho Numérico](caminho_numerico/PROJETO.md). |
+| [Giro de Palavras](gameplay/giro-de-palavras.md) | Cruzadas, dicionário, bônus e verificação das 21.000 fases. |
 | [Sinuca](gameplay/sinuca.md) | Tacada, efeito, treino, Copa e testes em rede. Consulte também [Xadrez](gameplay/xadrez.md). |
 | [Multiplayer](server/salas.md) | Salas LAN e internet, [Amigos](server/amigos.md), [jogos sociais](server/jogos-sociais.md) e [operação das salas](../deploy/rooms/README.md). |
-| [RicaGames TV](RICAGAMES_TV.md) | Planejamento do modo telespectador, catálogo, dependências e testes do piloto. |
+| [RicaGames TV](RICAGAMES_TV.md) | [Como assistir e verificar os 45 jogos](RICAGAMES_TV_45.md), [publicação web e limites da versão](RICAGAMES_TV_PUBLICACAO.md), dependências e testes do piloto. |
 | [TV no celular](ESTAGIOS_E_ROADMAP.md#tv-no-celular) | Meta de qualidade, [visão por jogo](RICAGAMES_TV_JOGOS.md), [piloto](RICAGAMES_TV_PILOTO.md) e [revisões](RICAGAMES_TV_REVISOES.md). |
 | [Cassino simulado](server/cassino.md) | Carteira PT, [identidade da instalação](server/cassino-instalacoes.md), [Keno](keno.md) e [operação do serviço](../deploy/casino/README.md). |
 | [Conta web e apostas reais](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais) | Direção futura, limites da simulação e decisões em aberto. |

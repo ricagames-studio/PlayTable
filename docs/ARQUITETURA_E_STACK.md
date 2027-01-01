@@ -30,10 +30,10 @@ flowchart TD
     Evento --> Perfil["Perfil, treino, XP e conquistas"]
     Fim -->|crédito elegível| PT["Diário de PT"]
     PT <--> Sim["Serviço do cassino simulado"]
-    Regras -.->|proposta, só ações públicas| TV["RicaGames TV"]
+    Regras -.->|projeção autorizada| TV["RicaGames TV"]
 ```
 
-O diagrama acompanha uma partida clássica. A linha pontilhada representa planejamento. O [roteiro de TV](RICAGAMES_TV.md) reserva ao PlayTable a seleção de dados públicos, ao jogos-core o contrato e ao RicaGames a operação. A futura conta web e as apostas reais estão descritas no [plano de produto](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais).
+O diagrama acompanha uma partida clássica. A linha pontilhada representa a transmissão opcional nas [modalidades compatíveis](RICAGAMES_TV_JOGOS.md). O PlayTable seleciona os [dados públicos](../core/spectator/), o [jogos-core](../addons/jogos_core/spectator/) define o contrato e o RicaGames opera a [TV web](RICAGAMES_TV_PUBLICACAO.md). A futura conta web e as apostas reais estão descritas no [plano de produto](ESTAGIOS_E_ROADMAP.md#conta-web-e-apostas-reais).
 
 ### Qual serviço decide
 

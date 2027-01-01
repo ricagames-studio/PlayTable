@@ -4,7 +4,7 @@
 
 ## Referência da análise
 
-O [catálogo](../core/configs/GameCatalog.gd) em disco, incluindo trabalho em andamento no checkout 9467c51, continha 43 entradas e 27 marcações de rede. A referência Git local origin/master em b5ac24fb continha 44 entradas e 28 marcações, incluindo Sinuca. Isso descreve duas bases de análise, sem afirmar o que está publicado nas lojas. Antes de implementar, reconciliar a matriz com a base escolhida pela equipe.
+O [catálogo](../core/configs/GameCatalog.gd) em disco, incluindo trabalho em andamento no checkout 9467c51, continha 43 entradas e 27 marcações de rede. A referência Git local origin/master em b5ac24fb continha 44 entradas e 28 marcações, incluindo Sinuca. Isso descreve duas bases de análise, sem afirmar o que está publicado nas lojas. Na revalidação de 01/01/2027, o catálogo local continha 45 jogos, com Sinuca e Giro de Palavras. Dos 45, 28 têm marcação de rede, dez são desafios individuais e sete são simulações. A [publicação web](RICAGAMES_TV_PUBLICACAO.md) descreve o alcance real da transmissão.
 
 A marcação de rede do [GameDefinition](../core/configs/GameDefinition.gd) indica capacidade de jogar. A capacidade de assistir precisa ser definida por modalidade e modo. As sete simulações do cassino têm regras próprias. A segunda entrada de menu para Poker leva ao mesmo jogo.
 
@@ -17,9 +17,9 @@ A tabela detalhada abaixo mantém o aceite integral por modalidade. A implementa
 | Partida pela internet simulada em loopback | Quatro em Linha, Jogo da Velha | Dois jogadores e leitor externo (`tests/spectator/pilot.py`). A primeira mesa é restrita por link e a segunda aparece no catálogo. |
 | Transporte de tabuleiro | Jogo da Velha, Nim, Damas, Xadrez, Reversi, Mancala, Ludo, Gamão, Senet e Batalha de Dados | Projeções Godot (`tests/spectator/test_tv_boards.gd`) e verificação de contrato (`tests/spectator/board_contract.py`) com 72 posições aceitas em Rust e JavaScript. Os testes usam nove cenas reais e uma mesa controlada de dados. A prova de contrato não cobre partidas completas de todos os jogos. |
 | Mesa local e gravação individual | Quatro em Linha | Pareamento LAN, revogação, revanche, replay contra IA em arquivo local. A LAN não fornece um link público. |
-| Projeções com informação oculta | Dominó, Batalha Naval, Memória, Cores & Cartas, Truco, Poker, Dados do Blefe e Stop | Testes de sigilo (`tests/spectator/test_tv_hidden.gd`). Mantidos fora do servidor até existirem política e janela de liberação por modalidade. |
-| Projeções de desafio | Resta Um, Campo Minado, Sudoku, Caça-palavras, Hanói, Caminho Numérico, Paciência, Spider e Onde Está o Ás? | Tabuleiros (`tests/spectator/solo_tv_boards.gd`) e cartas (`tests/spectator/solo_tv_cards.gd`). Acompanhamento remoto ainda desligado. |
-| Fora da lista do serviço | Demais títulos e simuladores | Sem liberação automática. A presença de Sinuca no catálogo não habilita sua transmissão. |
+| Salas de internet | As 28 modalidades de rede, incluindo Sinuca | O [servidor](../rust/rooms/src/room_tv.rs) exige consentimento por partida. Quatro em Linha tem protocolo próprio. A [seleção de vistas](../core/spectator/TVNetworkView.gd) encaminha as demais aos projetores de tabuleiros, de [informação oculta](../tests/spectator/test_tv_hidden.gd) e de [outras mesas](../tests/spectator/tv_extra.gd). |
+| Desafios por convite | Resta Um, Campo Minado, Sudoku, Caça-Palavras, Giro de Palavras, Hanói, Caminho Numérico, Paciência, Spider e Onde Está o Ás? | O [painel de convite](../core/spectator/TVSoloPanel.gd) requer aceite. Confira [tabuleiros](../tests/spectator/solo_tv_boards.gd) e [cartas](../tests/spectator/solo_tv_cards.gd). |
+| Simulações por convite | Sete simulações | A [publicação inicial](RICAGAMES_TV_PUBLICACAO.md#recorte-das-simulações) cobriu a fase da rodada. O [cliente v2](../core/spectator/TVSimTable.gd) inclui elementos já revelados na mesa. |
 
 [Registro de execução e restrições](RICAGAMES_TV_EXECUCAO.md)
 
@@ -67,7 +67,7 @@ Avaliar `PoolGame.watch_table` e `PoolTournament` antes de implementar seleção
 | [ ] | Purrinha | Palpites e soma na revelação. Não enviar valores individuais antes dela. |
 | [ ] | Stop | Categoria, tempo e progresso. Respostas apenas após fechamento e política de conteúdo. Sem moderação, mostrar somente placar agregado. |
 
-### E13 · Nove jogos sem a marca de rede
+### E13 · Dez jogos sem a marca de rede
 
 Usar uma fonte individual voluntária, com transferência desligada por padrão. Distinguir tentativa casual, treino e recorde verificado. O modo pessoal continua utilizável sem internet.
 
@@ -77,13 +77,16 @@ Usar uma fonte individual voluntária, com transferência desligada por padrão.
 | [ ] | Campo Minado | Casas reveladas, bandeiras e relógio. Ocultar minas ainda desconhecidas. |
 | [ ] | Sudoku | Grade visível, progresso e tempo. Excluir solução e anotações privadas. |
 | [ ] | Caça-palavras | Letras visíveis e palavras já encontradas. Preservar posições ainda não reveladas. |
+| [ ] | [Giro de Palavras](gameplay/giro-de-palavras.md#o-que-aparece-na-tv) | Conferir a forma da grade, as casas abertas, a contagem de respostas e os pontos. Trocar letras, pistas e saldo sem alterar a vista. Validar a revogação no aparelho de quem assiste. |
 | [ ] | Torre de Hanói | Discos, pinos, movimentos válidos e tempo. Verificar conclusão. |
 | [ ] | Caminho Numérico | Células conhecidas e trajetória. Não entregar solução futura. |
 | [ ] | Paciência | Pilhas, descarte e cartas abertas. Não revelar estoque ou faces ocultas. |
 | [ ] | Paciência Spider | Colunas, movimentos e sequências completas. Ocultar faces fechadas. |
 | [ ] | Onde Está o Ás? | Animação pública e escolha. Remover da atualização qualquer marcador de localização secreta. |
 
-### E13 · Sete simulações para decisão separada
+### E13 · Sete simulações com acompanhamento por convite
+
+- [x] Entregar o acompanhamento da fase da rodada nas sete cenas. O [contrato privado](../core/spectator/TVPrivateProtocol.gd) distingue a v1, limitada à modalidade e à fase, da v2, com a vista dos elementos já revelados. As caixas abaixo registram o aceite por modalidade.
 
 Revisar [regras do cassino](server/cassino.md), restrições de público e a [política de privacidade](../PRIVACY_POLICY.md). Observar uma rodada dentro de uma mesa existente não equivale a transmiti-la a um público externo. A decisão pode ser manter a modalidade desligada.
 
