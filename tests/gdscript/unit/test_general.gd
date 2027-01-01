@@ -34,8 +34,18 @@ func test_a_cena_do_general_carrega_o_script_de_jogo() -> void:
 
 
 ## A cena assentada: picker projetado, HUD medida, refit baixado.
-func _cena() -> Node:
-	var jogo := _jogo()
+func _cena(tamanho := Vector2i.ZERO) -> Node:
+	var jogo: Node
+	if tamanho == Vector2i.ZERO:
+		jogo = _jogo()
+	else:
+		# O tamanho da janela do executor varia conforme a plataforma.
+		var vp := SubViewport.new()
+		vp.size = tamanho
+		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child_autofree(vp)
+		jogo = GameScene.instantiate()
+		vp.add_child(jogo)
 	await wait_process_frames(3)
 	await wait_until(func() -> bool: return not jogo._refit_pending, 2.0)
 	return jogo
@@ -206,7 +216,7 @@ func test_ia_joga_legal_em_todos_os_degraus() -> void:
 # --------------------------------------------------------------------- cena
 
 func test_a_cena_instancia_com_cinco_dados_e_a_folha_de_dez() -> void:
-	var jogo := await _cena()
+	var jogo := await _cena(Vector2i(720, 1280))
 	assert_eq(jogo.tray.count(), 5, "cinco dados")
 	assert_eq(jogo.celulas.size(), 10, "dez categorias")
 	assert_gte(jogo.btn_rolar.custom_minimum_size.y, 88.0, "botao de rolar com 88 px")
@@ -220,8 +230,21 @@ func test_a_cena_instancia_com_cinco_dados_e_a_folha_de_dez() -> void:
 	assert_ne(jogo.picker.screen_of(4), Vector2.INF, "o ultimo tambem")
 
 
+func test_a_folha_compacta_deitada_cabe_com_as_dez_categorias() -> void:
+	var jogo := await _cena(Vector2i(1706, 960))
+	assert_eq(jogo.grade.columns, 4)
+	assert_eq(jogo.celulas.size(), 10)
+	var painel: Rect2 = jogo.rodape.get_global_rect()
+	assert_true(jogo.get_viewport_rect().encloses(painel))
+	for cat in GeneralRules.CATEGORIAS:
+		var botao: Button = jogo.celulas[cat]["btn"]
+		assert_gte(botao.size.y, 48.0, "altura na folha compacta")
+		assert_true(painel.encloses(botao.get_global_rect()), "categoria %s visível" % cat)
+	assert_gte(jogo.btn_rolar.size.y, 88.0)
+
+
 func test_a_folha_e_medida_como_hud_e_a_mesa_cabe_acima_dela() -> void:
-	var jogo := await _cena()
+	var jogo := await _cena(Vector2i(720, 1280))
 	var vp: Vector2 = jogo.get_viewport_rect().size
 	var r: Rect2 = jogo.rodape.get_global_rect()
 	assert_gte(r.size.y, 5.0 * 88.0 + 88.0, "cinco linhas mais o botao")

@@ -4,6 +4,7 @@
 	"prefix": "test_",
 	"suffix": ".gd",
 	"log_level": 1,
+	"compact_mode": true,
 	"should_exit": true,
 	"post_run_script": "res://tests/gdscript/release_audio.gd",
 	"hide_orphans": false
