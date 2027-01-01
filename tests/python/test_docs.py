@@ -39,6 +39,11 @@ class DocumentationTests(unittest.TestCase):
                              lambda text: text.replace("| `caca_palavras` |", "| `outro` |"),
                              "roteiro de QA")
 
+    def test_jogo_ausente_na_tabela_de_treino(self):
+        self.assert_rejected("docs/GAMIFICACAO.md",
+                             lambda text: text.replace("[Giro de Palavras]", "[Outro jogo]"),
+                             "jogos de treino")
+
     def test_missao_com_xp_divergente(self):
         self.assert_rejected("docs/google-play/quests.md",
                              lambda text: re.sub(r"\d+ \| Diária", "999999 | Diária", text, count=1),

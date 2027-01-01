@@ -76,14 +76,16 @@ def check_catalog(errors):
         counts[category] += 1
 
     documented = set()
+    titles = {}
     section = ""
     for line in read(DOCS / "CATALOGO_JOGOS.md").splitlines():
         if line.startswith("## "):
             section = CATEGORIES.get(line[3:], "")
-        row = re.match(r"\| \[.+?\]\(\.\./games/(\w+)/\) \| ([^|]+) \|", line)
+        row = re.match(r"\| \[(.+?)\]\(\.\./games/(\w+)/\) \| ([^|]+) \|", line)
         if not row:
             continue
-        key, seats = row.groups()
+        title, key, seats = row.groups()
+        titles[title] = key
         if key in documented or key not in games:
             errors.append(f"Jogo ausente no código ou repetido na tabela — {key}")
         elif games[key][0] != section or (section != "casino" and games[key][1] != seats):
@@ -98,7 +100,23 @@ def check_catalog(errors):
         errors.append("Jogo repetido no roteiro de QA")
     if games.keys() != scenarios:
         errors.append(f"Diferenças no roteiro de QA {sorted(games.keys() ^ scenarios)}")
+    check_training(errors, titles)
     print(f"{len(games)} jogos, {rooms} com sala, {dict(counts)}")
+
+
+def check_training(errors, titles):
+    service = read(ROOT / "core/services/GamificationManager.gd")
+    declaration = re.search(r"const\s+TRAINING_GAMES\s*:?=\s*\[([^]]*)\]", service)
+    expected = re.findall(r'"(\w+)"', declaration[1]) if declaration else []
+    guide = read(DOCS / "GAMIFICACAO.md")
+    section = guide.partition("## Treine seu cérebro\n")[2].split("\n## ", 1)[0]
+    # A primeira coluna usa os nomes do catálogo e pode apontar para um guia próprio.
+    labels = [name for cell in re.findall(r"^\| ([^|\n]+) \|", section, re.M)
+              for name in re.findall(r"\[([^]]+)\]\(", cell)]
+    actual = [titles.get(name, name) for name in labels]
+    if not expected or Counter(actual) != Counter(expected):
+        errors.append(f"Revise os jogos de treino em GAMIFICACAO.md. "
+                      f"Esperados {sorted(expected)}, encontrados {sorted(actual)}")
 
 
 def check_progress(errors):
