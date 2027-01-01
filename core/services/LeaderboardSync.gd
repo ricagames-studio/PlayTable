@@ -29,6 +29,7 @@ const METRICAS := {
 	"poker":            {"campo": "score", "key": "LB_POKER_BANKROLL",   "invert": false, "escala": 1},
 	"caminho_numerico": {"campo": "score", "key": "LB_NUMBER_PATH_SCORE", "invert": false, "escala": 1},
 	"caca_palavras": {"campo": "score", "key": "LB_WORD_SEARCH_SCORE", "invert": false, "escala": 1},
+	"palavras_cruzadas": {"campo": "score", "key": "LB_CROSSWORDS_SCORE", "invert": false, "escala": 1},
 }
 
 

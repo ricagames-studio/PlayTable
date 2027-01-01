@@ -58,6 +58,20 @@
       ],
       "tip": "RULES_BLACKJACK_TIP"
     },
+    "palavras_cruzadas": {
+      "goal": "RULES_CW_GOAL",
+      "sections": [
+        {
+          "title": "RULES_CW_TRACE",
+          "items": ["RULES_CW_GESTURE", "RULES_CW_CLUE"]
+        },
+        {
+          "title": "RULES_CW_COINS",
+          "items": ["RULES_CW_EARN", "RULES_CW_SPEND", "RULES_CW_BONUS"]
+        }
+      ],
+      "tip": "RULES_CW_TIP"
+    },
     "caca_palavras": {
       "goal": "RULES_WORD_SEARCH_GOAL",
       "sections": [

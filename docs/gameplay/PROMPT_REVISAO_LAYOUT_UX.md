@@ -71,6 +71,7 @@ Use a linha do seu ID como ponto de partida. Adapte os gestos às regras e açõ
 | `campo_minado` | Distinga abrir e marcar, inclusive nos cantos, e confira a revelação após uma mina. |
 | `sudoku` | Alterne célula e teclado, diferencie números fixos e editáveis e confira conflitos. |
 | `caca_palavras` | Trace uma diagonal nos dois sentidos, toque nas pontas, cancele e alterne Solo e Duelo. Confira dica, retomada e crédito de treino no perfil. |
+| `palavras_cruzadas` | Siga a [primeira fase](giro-de-palavras.md#placar-treino-e-retomada) com ARO como extra. Confira as duas pistas, o placar, o treino e o saldo ao reabrir. Teste OVNI, dinamite e monstro nas fases 2 a 4. Na última, use as duas peças R e reinicie a campanha. |
 | `domino` | Com a mão cheia, escolha entre duas pontas válidas e confira orientação, compra ou passe. |
 | `hanoi` | Mova o menor disco, tente uma posição inválida e confira o encaixe entre torres cheias. |
 | `nim` | Selecione e revise uma retirada e confira se o resultado da última peça está claro. |

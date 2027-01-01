@@ -8,6 +8,12 @@
       "rule": {"type": "stat", "key": "training_days", "target": 7}
     },
     {
+      "id": "ACH_CROSSWORDS",
+      "cat": "habilidade",
+      "xp": 100,
+      "rule": {"type": "game_win", "game": "palavras_cruzadas"}
+    },
+    {
       "id": "ACH_WORD_SEARCH",
       "cat": "habilidade",
       "xp": 150,

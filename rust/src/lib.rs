@@ -2,6 +2,7 @@ use godot::prelude::*;
 use std::path::Path;
 
 mod chess;
+mod crosswords;
 pub mod economy;
 mod engines;
 mod pool;

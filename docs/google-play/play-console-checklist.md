@@ -36,7 +36,7 @@ plugin presente, login, quantos ids mapeados, quantos envios na fila offline.
       — sem o de release o app assinado nunca autentica, e o erro não é claro
 - [ ] Conferir cada linha da [matriz](achievement-matrix.md), criar ou localizar a conquista correspondente e registrar o ID real no mapa. Regenerar a matriz com `python3 tools/gen_achievement_matrix.py`.
 - [ ] **Conquistas publicadas** depois do teste
-- [ ] Conferir os placares do perfil e as [métricas por jogo](../../core/services/LeaderboardSync.gd). Em Campo Minado, Memória, Hanói e Resta Um, o menor valor vence. Em Caça-Palavras, vale o maior placar da grade.
+- [ ] Conferir os placares do perfil e as [métricas por jogo](../../core/services/LeaderboardSync.gd). Em Campo Minado, Memória, Hanói e Resta Um, o menor valor vence. Em Caça-Palavras e Giro de Palavras, vale o maior placar de uma grade em cada jogo.
 - [ ] **5 eventos criados** e publicados
 - [ ] **Contas de teste** adicionadas na aba de testes do PGS — antes de publicar, só elas autenticam
 - [ ] **Sidekick habilitado** nas Configurações Avançadas de Teste do App Bundle

@@ -19,7 +19,7 @@ O [PlayGamesManager](../../core/services/PlayGamesManager.gd) resolve os identif
 ## Como manter a integração
 
 - Ao criar um evento, atualize o código, o mapa, a tabela acima e o CSV. O nome simbólico serve para localizar a linha no CSV. Preencha o mapa apenas com o ID fornecido pelo Console.
-- Para placares por jogo, defina a métrica em [LeaderboardSync](../../core/services/LeaderboardSync.gd) e inclua a chave no mapa. Caminho Numérico usa `LB_NUMBER_PATH_SCORE`. Caça-Palavras usa `LB_WORD_SEARCH_SCORE` para o placar da grade. O total de treino é separado.
+- Para placares por jogo, defina a métrica em [LeaderboardSync](../../core/services/LeaderboardSync.gd) e inclua a chave no mapa. Caminho Numérico usa `LB_NUMBER_PATH_SCORE`. Caça-Palavras usa `LB_WORD_SEARCH_SCORE` e [Giro de Palavras](../gameplay/giro-de-palavras.md) usa `LB_CROSSWORDS_SCORE`. Cada um registra o melhor placar de uma grade. O total de treino é separado.
 - Ao encerrar uma partida, apenas o recorde pessoal alimenta o placar da modalidade. A fila offline conserva o menor tempo, número de jogadas ou peças restantes nos placares invertidos e o maior valor nos demais. Ela soma ocorrências de eventos e guarda o maior progresso de cada conquista incremental.
 - O CI acusa chaves ausentes e informa quantos IDs ainda estão vazios. A publicação e o recebimento dos dados exigem a [validação no Console](play-console-checklist.md).
 - As metas de jogos distintos e de primeiras leituras de regras são fixas. Confira os valores na [matriz](achievement-matrix.md) e mantenha as descrições nos três idiomas alinhadas às regras.

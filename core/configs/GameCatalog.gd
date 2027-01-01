@@ -47,6 +47,8 @@ static func get_board_games() -> Array[GameDefinition]:
 			.tagged("GENRE_LOGIC", SOLO),
 		GameDefinition.create("GAME_WORD_SEARCH", "Aa", "res://games/caca_palavras/WordSearchGame.tscn", &"board", "GAME_DESC_WORD_SEARCH")
 			.tagged("GENRE_WORDS", SOLO | IA),
+		GameDefinition.create("GAME_CROSSWORDS", "Ab", "res://games/palavras_cruzadas/CrosswordsGame.tscn", &"board", "GAME_DESC_CROSSWORDS")
+			.tagged("GENRE_WORDS", SOLO),
 		GameDefinition.create("GAME_DOMINO", "🁣", "res://games/domino/DominoGame.tscn", &"board", "GAME_DESC_DOMINO")
 			.tagged("GENRE_CLASSIC", IA).networked(2, 4, true),
 		GameDefinition.create("GAME_HANOI", "🗼", "res://games/hanoi/HanoiGame.tscn", &"board", "GAME_DESC_HANOI")

@@ -11,6 +11,7 @@ As moedas PT pertencem ao [cassino simulado](../server/cassino.md). São virtuai
 ## Como começar?
 
 - **Caça-Palavras.** Marque uma palavra de uma ponta à outra. Se for difícil arrastar, toque na primeira e na última letra. Veja [quando usar uma dica](caca-palavras.md).
+- **Giro de Palavras.** Ligue M, A e R na roda para preencher MAR. Toque no A para ler duas pistas grátis. Veja [como uma palavra extra rende moedas e pontos](giro-de-palavras.md#placar-treino-e-retomada).
 - **Xadrez.** Toque no nível da IA no rodapé, escolha cor e dificuldade e confirme em **Nova partida**. O nível 0 serve para treino. O nível 10 do [motor Rust](../../rust/src/chess/) usa até 3,5 segundos por lance. A dificuldade se ajusta após vitória ou derrota. **Desfazer** volta ao início do seu último turno.
 - **Campo Minado.** Cada número indica quantas das casas vizinhas têm minas. Compare os números adjacentes antes de marcar uma bandeira.
 - **Memória.** Tente guardar a posição de cada carta revelada. O recorde favorece quem completa os pares com menos jogadas.

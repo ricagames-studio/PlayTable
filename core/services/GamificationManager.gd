@@ -44,7 +44,7 @@ const XP_STREAK_TETO := 200
 const SEGUNDOS_VITORIA_RAPIDA := 120.0
 
 ## Pontuação de treino é independente de XP, moedas e recordes de cada jogo.
-const TRAINING_GAMES := ["caca_palavras", "sudoku", "memoria", "campo_minado", "caminho_numerico"]
+const TRAINING_GAMES := ["caca_palavras", "palavras_cruzadas", "sudoku", "memoria", "campo_minado", "caminho_numerico"]
 const DAILY_TRAINING_GOAL := 100
 
 
@@ -56,7 +56,7 @@ func training_points(game_id: String, result: Dictionary) -> int:
 		return 0
 	# A escada já avançou quando o resultado chega. Vale o nível jogado.
 	var level := clampi(int(result.get("difficulty", 3)) - int(result.get("difficulty_delta", 0)), 1, 10)
-	if game_id == "caca_palavras":
+	if game_id in ["caca_palavras", "palavras_cruzadas"]:
 		# Uma grade salva pode ter sido aberta antes de subir de nível no outro modo.
 		level = clampi(int(result.get("training_level", level)), 1, 10)
 		var score := clampi(int(result.get("score", 0)), 0, 200)

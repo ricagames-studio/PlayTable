@@ -4,17 +4,18 @@
 > [traduções](../../core/i18n/translations.csv) ou [IDs](../../core/configs/play_games_ids.json)
 > e execute `python3 tools/gen_achievement_matrix.py` na raiz.
 
-O [motor](../../core/services/AchievementEngine.gd) avalia **58 conquistas**.
+O [motor](../../core/services/AchievementEngine.gd) avalia **59 conquistas**.
 A coluna **Objetivo** reproduz o texto em português. **Condição no motor** mostra a
 regra efetiva. Um alvo de jogos diferentes é fixo, mesmo quando o catálogo cresce.
 
-**Mapeamento externo** · 58 pendentes de 58. Um ID preenchido indica configuração
+**Mapeamento externo** · 59 pendentes de 59. Um ID preenchido indica configuração
 local. Confira o envio e a publicação pelo [roteiro de verificação](play-console-checklist.md).
 Conquistas incrementais usam passos absolutos. Veja também [gamificação](../GAMIFICACAO.md).
 
 | ID | Nome | Categoria | Objetivo | Condição no motor | Tipo Google Play | XP | Mapeada |
 | -- | ---- | --------- | -------- | ----------------- | ---------------- | -- | ------- |
 | `ACH_TRAINING_7` | Mente ativa | Progressão | Alcance a meta de treino em 7 dias diferentes. | `training_days` >= 7 | Incremental | 350 | **pendente** |
+| `ACH_CROSSWORDS` | Primeiro giro | Habilidade | Complete uma fase de Giro de Palavras. | 1 vitória em `palavras_cruzadas` | Padrão | 100 | **pendente** |
 | `ACH_WORD_SEARCH` | Olhar atento | Habilidade | Vença uma partida de Caça-Palavras. | 1 vitória em `caca_palavras` | Padrão | 150 | **pendente** |
 | `ACH_FIRST_BLOOD` | Primeira vitória | Progressão | Vença sua primeira partida | `total_wins` >= 1 | Padrão | 100 | **pendente** |
 | `ACH_WIN_10` | Aspirante | Habilidade | Vença 10 partidas | `total_wins` >= 10 | Incremental | 500 | **pendente** |

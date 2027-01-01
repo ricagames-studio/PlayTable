@@ -4,6 +4,7 @@
   "achievements": {
     "ACH_TRAINING_7": "",
     "ACH_WORD_SEARCH": "",
+    "ACH_CROSSWORDS": "",
     "ACH_FIRST_BLOOD": "",
     "ACH_WIN_10": "",
     "ACH_WIN_50": "",
@@ -68,6 +69,7 @@
     "LB_MINESWEEPER_TIME": "",
     "LB_NUMBER_PATH_SCORE": "",
     "LB_WORD_SEARCH_SCORE": "",
+    "LB_CROSSWORDS_SCORE": "",
     "LB_MEMORY_MOVES": "",
     "LB_HANOI_MOVES": "",
     "LB_POKER_BANKROLL": "",

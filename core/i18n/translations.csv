@@ -1011,6 +1011,57 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "UNO_AI_TURN_AGAIN","IA joga novamente!","The AI plays again!","¡La IA juega otra vez!"
 GAME_NUMBER_PATH,Caminho Numérico,Number Path,Camino Numérico
 GAME_WORD_SEARCH,Caça-Palavras,Word Search,Sopa de letras
+GAME_CROSSWORDS,Giro de Palavras,Word Wheel,Giro de Palabras
+GAME_DESC_CROSSWORDS,Ligue letras em 21 mil cruzadas em português. Consulte o dicionário offline.,"Solve 21,000 Portuguese crosswords with a built-in offline dictionary.",Resuelve 21.000 crucigramas en portugués con diccionario sin conexión.
+ACH_CROSSWORDS_NAME,Primeiro giro,First spin,Primer giro
+ACH_CROSSWORDS_DESC,Complete uma fase de Giro de Palavras.,Complete a Word Wheel puzzle.,Completa un nivel de Giro de Palabras.
+CW_STAGE,Fase,Stage,Nivel
+CW_PROGRESS,%d de %d palavras,%d of %d words,%d de %d palabras
+CW_TRACE,Ligue as letras para formar palavras,Connect letters to make words,Une letras para formar palabras
+CW_FIRST,Deslize de M para A e termine em R,Swipe from M to A and finish on R,Desliza de M a A y termina en R
+CW_TRY,Toque na grade para ver uma pista,Tap a square to see a clue,Toca la cuadrícula para ver una pista
+CW_SEND,Toque no centro para confirmar,Tap the center to submit,Toca el centro para confirmar
+CW_BOOK,Dicionário,Dictionary,Diccionario
+CW_BOOK_TITLE,Dicionário de português,Portuguese dictionary,Diccionario de portugués
+CW_SEARCH,Buscar uma palavra em português,Look up a Portuguese word,Buscar una palabra en portugués
+CW_HITS,Fase %d de %d  ·  Extras %d,Stage %d of %d  ·  Extras %d,Nivel %d de %d  ·  Extras %d
+CW_SPELLING,Use as letras sem acentos na roda. Aqui você encontra a grafia completa.,Trace without accents. Check the original spelling here.,Usa las letras sin tildes en la rueda. Aquí verás la ortografía completa.
+CW_STREAK,Sequência ×%d,Streak ×%d,Racha ×%d
+CW_EXTRA,Extra,Extra,Extra
+CW_MISS,Fora do dicionário do jogo,Not in this dictionary,No está en el diccionario del juego
+CW_REPEAT,Você já encontrou essa palavra,You already found that word,Ya encontraste esa palabra
+CW_HINT,Revelar letra,Reveal a letter,Revelar letra
+CW_SHOWN,Agora ligue as letras que faltam,Now trace the remaining words,Ahora une las letras que faltan
+CW_SHUFFLE,Embaralhar letras,Shuffle letters,Mezclar letras
+CW_COINS,Moedas de dicas,Hint coins,Monedas para pistas
+CW_EARN,Ganhe moedas com palavras extras e acertos em sequência ou assista a uma prévia de outro jogo do PlayTable. As moedas servem só para dicas nesta campanha.,Earn coins with extra words and streaks or watch a preview of another PlayTable game. These coins only buy hints in this campaign.,Gana monedas con palabras extra y rachas o mira un avance de otro juego de PlayTable. Solo sirven para pistas en esta campaña.
+CW_WATCH,Ver prévia de %d s  ·  +%d moedas,Watch for %ds  ·  +%d coins,Ver avance de %d s  ·  +%d monedas
+CW_WATCHING,Assista até o final para ganhar %d moedas.,Watch to the end to earn %d coins.,Mira hasta el final para ganar %d monedas.
+CW_CREDITED,Você ganhou %d moedas,You earned %d coins,Ganaste %d monedas
+CW_UFO,Toque no OVNI antes que ele voe,Tap the UFO before it flies off,Toca el ovni antes de que se vaya
+CW_MONSTER,Toque duas vezes no monstro,Catch the monster with two taps,Toca el monstruo dos veces
+CW_AGAIN,Pegue o monstro mais uma vez,Catch the monster once more,Atrapa al monstruo otra vez
+CW_FUSE,Acerte uma palavra da grade em %d jogadas,Find a grid word in %d tries,Acierta una palabra en %d jugadas
+CW_FUSE_LAST,Última chance de desarmar a dinamite,Last chance to defuse the dynamite,Última opción para desactivar la dinamita
+CW_EXPIRED,O bônus escapou. Continue jogando!,Bonus missed. Keep playing!,Se escapó el bono. ¡Sigue jugando!
+CW_CAUGHT,Bônus  ·  +%d moedas,Bonus  ·  +%d coins,Bono  ·  +%d monedas
+CW_DEFUSED,Dinamite desarmada  ·  +8 moedas,Dynamite defused  ·  +8 coins,Dinamita desactivada  ·  +8 monedas
+CW_CLUE,Pista  ·  %d letras,Clue  ·  %d letters,Pista  ·  %d letras
+CW_SOLVED,Fase %d concluída,Stage %d complete,Nivel %d completado
+CW_FINISH,Você completou as %d fases!,You completed all %d stages!,¡Completaste los %d niveles!
+CW_NEXT,Próxima fase,Next stage,Siguiente nivel
+CW_REPLAY,Jogar desde o início,Play from the start,Volver a empezar
+CW_TOTALS,%d pontos  ·  Extras %d  ·  +%d moedas,%d points  ·  Extras %d  ·  +%d coins,%d puntos  ·  Extras %d  ·  +%d monedas
+CW_PREVIOUS,Retomei sua fase,Puzzle resumed,Nivel recuperado
+RULES_CW_GOAL,Complete a grade de palavras cruzadas em português. A fase fica salva no aparelho.,Fill the Portuguese crossword. Your progress is saved on this device.,Completa el crucigrama en portugués. Tu progreso se guarda en el dispositivo.
+RULES_CW_TRACE,Como formar palavras,Make a word,Cómo formar palabras
+RULES_CW_GESTURE,"Deslize por três ou mais letras e solte. Volte uma casa para desfazer. Se preferir, toque nas letras e confirme no centro da roda.",Drag through three or more letters and release. Backtrack to undo. Or tap letters and confirm in the center.,Desliza por tres o más letras y suelta. Retrocede para deshacer. También puedes tocar las letras y confirmar en el centro.
+RULES_CW_CLUE,Use cada peça uma vez por palavra. A roda não tem acentos. Toque na grade para ler uma definição ou no centro da roda vazia para embaralhar.,Use each tile once per word. Ignore accents. Tap the grid for a definition or the center of an empty wheel to shuffle.,Usa cada ficha una vez por palabra. Ignora los acentos. Toca la cuadrícula para leer una definición o el centro para mezclar.
+RULES_CW_COINS,Moedas e bônus,Coins and bonuses,Monedas y bonos
+RULES_CW_EARN,Cada acerto rende uma moeda e cada extra rende três. Acertos seguidos somam até quatro a mais por palavra. Um erro ou uma dica encerra a sequência.,Earn one coin per answer and three per extra. Streaks add up to four more per word. A mistake or hint ends the streak.,Gana una moneda por acierto y tres por extra. Las rachas suman hasta cuatro más por palabra. Un error o una pista corta la racha.
+RULES_CW_SPEND,Dica revela uma letra por 12 moedas. Toque no saldo para ganhar mais vendo uma prévia offline do PlayTable.,A hint shows one letter for 12 coins. Tap your balance to earn more with an offline PlayTable preview.,Una pista revela una letra por 12 monedas. Toca el saldo para ganar más con un avance sin conexión.
+RULES_CW_BONUS,"A partir da segunda fase, toque no OVNI uma vez ou no monstro duas vezes antes da fuga. Para desarmar a dinamite, acerte uma palavra da grade em até três jogadas.","From stage two, tap the UFO once or the monster twice before it escapes. Defuse dynamite by finding a grid word in three tries.","Desde el segundo nivel, toca el ovni una vez o el monstruo dos veces antes de que escape. Desactiva la dinamita acertando una palabra en tres jugadas."
+RULES_CW_TIP,Abra o dicionário para rever seus acertos e as palavras extras com a grafia original.,Open the dictionary to review the spelling of your answers and extra words.,Abre el diccionario para repasar la ortografía de tus aciertos y palabras extra.
 GAME_DESC_WORD_SEARCH,"Encontre palavras em 12 temas, a sós ou em duelo com a IA.","Find words in 12 themes, solo or against the computer.","Encuentra palabras en 12 temas, a solas o contra la IA."
 TRAINING_TITLE,Treine seu cérebro,Train your brain,Entrena tu cerebro
 TRAINING_GAIN,Treine seu cérebro  +%d,Train your brain  +%d,Entrena tu cerebro  +%d

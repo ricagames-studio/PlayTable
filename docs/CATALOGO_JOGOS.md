@@ -24,6 +24,7 @@ Consulte [o verificador](../tools/check_docs.py) para obter o total de jogos e s
 | [Campo Minado](../games/campo_minado/) | — | Primeira abertura segura, bandeiras e tempo. |
 | [Sudoku](../games/sudoku/) | — | Grade 9 × 9, anotações e dificuldade progressiva. |
 | [Caça-Palavras](../games/caca_palavras/) | — | Solo e duelo com Clara. [Temas, dicas e retomada](gameplay/caca-palavras.md). |
+| [Giro de Palavras](../games/palavras_cruzadas/) | — | [21.000 cruzadas](gameplay/giro-de-palavras.md) em português com dicionário offline. |
 | [Dominó](../games/domino/) | 2–4 | Duplo seis, compra e encaixe nas pontas. |
 | [Torres de Hanói](../games/hanoi/) | — | Transferência de discos, desfazer e demonstração. |
 | [Nim](../games/nim/) | 2 | Pilhas nos modos normal e misère. |

@@ -25,11 +25,14 @@ O perfil mostra **hoje / 100**, total acumulado, melhor treino em uma partida e 
 | Jogos elegíveis | Regra de treino |
 |---|---|
 | [Caça-Palavras](gameplay/caca-palavras.md) | Ao concluir a grade com placar positivo, some o placar pessoal, limitado a 200, mais 2 por nível jogado e 10 pela vitória. Desconte 2 por erro, até 20. O mínimo é 1. Duelo também pontua em empate ou derrota, sem o bônus de vitória. |
+| [Giro de Palavras](gameplay/giro-de-palavras.md) | Usa a fórmula do Caça-Palavras. A dificuldade de treino vai de 1 a 7 e equivale à quantidade de palavras da grade menos duas. O saldo de dicas pertence apenas à campanha. |
 | [Sudoku](../games/sudoku/), [Memória](../games/memoria/), [Campo Minado](../games/campo_minado/) e [Caminho Numérico](../games/caminho_numerico/) | Vitória vale 30 mais 2 por nível jogado. Acrescente 10 quando a modalidade enviar `perfect`. Outros resultados valem zero. |
 
 O filtro em `training_points()` aceita `solo` e `ai`, considera `solo` quando o modo falta e exclui `abandoned` ou `assisted`. A dica normal do Caça-Palavras reduz o valor da palavra e impede uma partida perfeita. Ela ainda permite pontuar. A fórmula usa `training_level` da grade quando disponível, ou recupera o nível jogado por `difficulty - difficulty_delta`.
 
-**Exemplo.** Uma vitória de 52 pontos no nível 3 sem erros rende **68 de treino** (52 + 6 + 10). Se já havia 45 hoje, o perfil passa a 113 e ganha um dia de meta. Se a vitória também foi a primeira no jogo, **Olhar atento** concede 150 XP base. No sétimo dia de meta, **Mente ativa** concede 350 XP base. Esses dias podem ser intercalados. A sequência de dias jogados é outro contador.
+**Exemplo no Caça-Palavras.** Uma vitória de 52 pontos no nível 3 sem erros rende **68 de treino** (52 + 6 + 10). Se já havia 45 hoje, o perfil passa a 113 e ganha um dia de meta. Se a vitória também foi a primeira no jogo, **Olhar atento** concede 150 XP base. No sétimo dia de meta, **Mente ativa** concede 350 XP base. Esses dias podem ser intercalados. A sequência de dias jogados é outro contador.
+
+**Exemplo no Giro de Palavras.** A [primeira fase com uma palavra extra](gameplay/giro-de-palavras.md#placar-treino-e-retomada) rende 41 de treino e a conquista **Primeiro giro** na primeira vitória. O bônus de sequência da grade recomeça a cada fase.
 
 ## Do fim da partida até o perfil
 
@@ -42,5 +45,5 @@ O filtro em `training_points()` aceita `solo` e `ai`, considera `solo` quando o 
 
 - [PlayerProfile](../core/services/PlayerProfile.gd) mantém `training_today`, `training_points`, `training_best` e `training_days`. A mudança de `daily_date` zera o contador de hoje. A contagem de dias sobe ao cruzar a meta de baixo para cima.
 - [CloudSaveSync](../core/save/CloudSaveSync.gd) compara contadores pelo maior valor e descarta `training_today` de outra data. Jogar em dois aparelhos desconectados não garante soma dos dois progressos. A carteira PT tem [diário e sincronização próprios](server/cassino-instalacoes.md).
-- [Play Games](../core/services/PlayGamesManager.gd) depende do [mapa de IDs](../core/configs/play_games_ids.json). Um recorde local ou uma conquista na matriz não confirma publicação externa. O placar `LB_WORD_SEARCH_SCORE` mede a pontuação da grade.
-- **Teste de mudança.** Confira vitória, derrota, empate, assistência, abandono, reabertura, data seguinte, uma segunda partida no mesmo dia e uma tentativa de reportar duas vezes. Rode `tools/test_only.sh test_word_search test_gamificacao test_difficulty test_coin_games test_result_panel` após preparar o [ambiente](../README.md).
+- [Play Games](../core/services/PlayGamesManager.gd) depende do [mapa de IDs](../core/configs/play_games_ids.json). Um recorde local ou uma conquista na matriz não confirma publicação externa. Os [placares por modalidade](google-play/game-stats-schema.md) usam o recorde da grade.
+- **Teste de mudança.** Confira vitória, derrota, empate, assistência, abandono, reabertura, data seguinte, uma segunda partida no mesmo dia e uma tentativa de reportar duas vezes. Rode `tools/test_only.sh test_word_search test_crosswords test_gamificacao test_difficulty test_coin_games test_result_panel` após preparar o [ambiente](../README.md).

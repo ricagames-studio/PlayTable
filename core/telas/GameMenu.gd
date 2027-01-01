@@ -226,6 +226,8 @@ func _jogos_filtrados(query: String, modo := filtro_modo, progresso := filtro_pr
 ## Cada palavra vale em qualquer ordem: "poker texas" acha "Texas Hold’em".
 func _matches(game: GameDefinition, query: String) -> bool:
 	var text := _plain(game.display_name() + " " + tr(game.genre))
+	if game.title == "GAME_CROSSWORDS":
+		text += " wow palavras cruzadas cruzadinha crossword crucigrama"
 	for word in query.split(" ", false):
 		if not text.contains(word):
 			return false
