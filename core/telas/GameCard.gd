@@ -114,6 +114,9 @@ class LateCover extends Node:
 			queue_free()
 
 	func _process(_delta: float) -> void:
+		# O queue_free() do _ready só vale no fim do quadro.
+		if is_queued_for_deletion():
+			return
 		if not _asked:
 			if picture.is_visible_in_tree() and picture.get_viewport_rect().grow(NEAR).intersects(picture.get_global_rect()):
 				# Sem tela (testes), o renderizador de mentira não aceita textura
