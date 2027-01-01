@@ -1,7 +1,7 @@
-PlayTable menggabungkan 37 game papan, kartu, dan pesta dalam satu aplikasi gratis, tanpa iklan dan tanpa pembelian. Semua 37 game berjalan tanpa internet dan terbuka sejak awal.
+PlayTable menggabungkan 38 game papan, kartu, dan pesta dalam satu aplikasi gratis, tanpa iklan dan tanpa pembelian. Semua 38 game berjalan tanpa internet dan terbuka sejak awal.
 
-PAPAN DAN LOGIKA (19)
-Biliar 8 bola, Cari Kata, Dam, Catur, Perang Kapal, Empat Sebaris, Solitaire Pasak, Minesweeper, Domino, Ludo, Reversi, Congklak (Mancala), Backgammon, Sudoku, Jalur Angka, Senet, Menara Hanoi, Nim, dan Tic-Tac-Toe.
+PAPAN DAN LOGIKA (20)
+Teka-teki silang bahasa Portugis, Biliar 8 bola, Cari Kata, Dam, Catur, Perang Kapal, Empat Sebaris, Solitaire Pasak, Minesweeper, Domino, Ludo, Reversi, Congklak (Mancala), Backgammon, Sudoku, Jalur Angka, Senet, Menara Hanoi, Nim, dan Tic-Tac-Toe.
 
 KARTU (13)
 Solitaire Klondike, Solitaire Spider, Permainan Memori, Blackjack 21, Kartu Warna, Poker Texas Hold'em, Truco Paulista, Truco Mineiro, Fodinha, Buraco, Cacheta, Pife, dan Tujuh Setengah.

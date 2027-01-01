@@ -5,9 +5,19 @@
 ## [Futuro]
 
 - [ ] **Overlay de vitória de 3 s com o Veo** — só se o orçamento do APK sobreviver ao lote acima; senão vai para `fastlane/` com `.gdignore`
-- [ ] **Os 73 ids vazios em `core/configs/play_games_ids.json`** — só o Play Console resolve
+- [ ] **IDs de conquistas, placares e eventos em `core/configs/play_games_ids.json`** — preencher no Play Console
 
-## [Unreleased](https://github.com/ricagames-studio/PlayTable/compare/v0.15.0...develop)
+## [Unreleased]
+
+---
+
+## [v0.16.0 (2027-01-01)]
+
+### Novidades
+
+- [x] **Giro de Palavras** — deslize pelas letras para resolver 21.000 cruzadas em português. Toque na grade para ler uma pista, consulte o dicionário e retome a fase mesmo sem internet.
+- [x] **Moedas de dica** — descubra palavras extras, faça sequências e capture o OVNI ou o monstrinho. Desarme a dinamite acertando uma palavra da grade em até três tentativas.
+- [x] **Treine seu cérebro** — some pontos na meta diária ao concluir uma fase de Giro de Palavras.
 
 ### 🎨 Melhorias
 

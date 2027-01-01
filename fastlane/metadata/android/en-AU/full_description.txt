@@ -1,7 +1,7 @@
-PlayTable brings 37 board, card and party games into one free app, with no ads and no purchases. All 37 games work without internet and are unlocked from the start.
+PlayTable brings 38 board, card and party games into one free app, with no ads and no purchases. All 38 games work without internet and are unlocked from the start.
 
-BOARD AND PUZZLE (19)
-8-Ball Pool, Word Search, Checkers, Chess, Battleship, Four in a Row, Peg Solitaire, Minesweeper, Dominoes, Ludo, Reversi, Mancala, Backgammon, Sudoku, Number Path, Senet, Tower of Hanoi, Nim and Tic-Tac-Toe.
+BOARD AND PUZZLE (20)
+Word Wheel (Portuguese), 8-Ball Pool, Word Search, Checkers, Chess, Battleship, Four in a Row, Peg Solitaire, Minesweeper, Dominoes, Ludo, Reversi, Mancala, Backgammon, Sudoku, Number Path, Senet, Tower of Hanoi, Nim and Tic-Tac-Toe.
 
 CARDS (13)
 Klondike Solitaire, Spider Solitaire, Memory Game, Blackjack (21), Colors & Cards, Texas Hold’em Poker, São Paulo Truco, Minas Truco, Trick Prediction, Buraco (Canasta), Cacheta, Pife and Seven and a Half.
