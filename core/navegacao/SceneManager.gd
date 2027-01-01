@@ -7,6 +7,7 @@ const DEVICE_SHOTS := preload("res://core/debug/DeviceShots.gd")
 
 
 var _cover: CenterContainer
+var _window_mode := Window.MODE_WINDOWED
 
 
 func _ready() -> void:
@@ -55,3 +56,17 @@ func _hide_cover(_path: String, error := OK) -> void:
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
 	closing.queue_free()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.keycode == KEY_F11 and event.pressed and not event.echo):
+		return
+	if not OS.has_feature("pc"):
+		return
+	var window := get_window()
+	if window.mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]:
+		window.mode = _window_mode
+	else:
+		_window_mode = window.mode
+		window.mode = Window.MODE_FULLSCREEN
+	get_viewport().set_input_as_handled()

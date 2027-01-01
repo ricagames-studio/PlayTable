@@ -38,7 +38,7 @@ var _nav := Panel.new()
 var _call := MarginContainer.new()
 var _nav_box: BoxContainer
 var _nav_visible := true
-var _measured := Vector2.ZERO
+var _measured_width := 0.0
 
 
 func _init() -> void:
@@ -145,11 +145,27 @@ func _place() -> void:
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if wide \
 		else ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_place_nav()
-	# Só avisa depois da primeira medida: quem monta a tela já leu a largura.
-	if _measured != Vector2.ZERO and (turned or absf(size.x - _measured.x) > 60.0):
-		_measured = size
+	# Compare com a última montagem, mesmo se a borda andar um pixel por vez.
+	var width := content_width()
+	if _measured_width == 0.0:
+		_measured_width = width
+	elif turned or absf(width - _measured_width) > 60.0:
+		_measured_width = width
 		layout_changed.emit()
-	_measured = size
+
+
+## A primeira seta entra na navegação. Daí em diante o Godot move o foco.
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or get_viewport().gui_get_focus_owner() != null:
+		return
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") \
+			or event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
+		var first := _nav_box.get_node_or_null("Nav_" + _active) as Control
+		if not _nav_visible or first == null or focus_behavior_recursive == FOCUS_BEHAVIOR_DISABLED:
+			first = find_next_valid_focus()
+		if first:
+			first.grab_focus()
+			get_viewport().set_input_as_handled()
 
 
 func _place_nav() -> void:

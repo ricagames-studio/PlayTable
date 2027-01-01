@@ -11,12 +11,15 @@ const CHESS := "res://games/xadrez/ChessGame.tscn"
 const SHEET := preload("res://core/telas/HubSheet.gd")
 const GAME_SHEET := preload("res://core/telas/GameSheet.gd")
 
-## Telas físicas de telefone, tablet e computador. O projeto estica a partir de
-## 720x1280, e é essa medida lógica que a tela enxerga.
+## Telas físicas de telefone e tablet, com a referência móvel de 720x1280.
 const SCREENS := [
 	Vector2(360, 800), Vector2(375, 812), Vector2(390, 844), Vector2(430, 932),
 	Vector2(768, 1024), Vector2(820, 1180), Vector2(1024, 768), Vector2(844, 390),
+]
+const DESKTOP := [
+	Vector2(1024, 768), Vector2(1152, 648), Vector2(1280, 800),
 	Vector2(1280, 720), Vector2(1366, 768), Vector2(1600, 900), Vector2(1920, 1080),
+	Vector2(3440, 1440), Vector2(3840, 2160),
 ]
 
 var _stats: Dictionary
@@ -59,9 +62,9 @@ func _note(path: String) -> void:
 	_destinations.append(path)
 
 
-func _logical(screen: Vector2) -> Vector2i:
-	var scale := minf(screen.x / 720.0, screen.y / 1280.0)
-	return Vector2i((screen / scale).round())
+func _logical(screen: Vector2, height := 1280.0) -> Vector2i:
+	var scale := minf(screen.x / 720.0, screen.y / height)
+	return Vector2i((screen / scale).floor())
 
 
 func _mount(path: String, extent := Vector2i(720, 1560)) -> Control:
@@ -104,6 +107,9 @@ func test_layout_em_todas_as_telas() -> void:
 	var sizes := {}
 	for screen: Vector2 in SCREENS:
 		sizes[_logical(screen)] = "pt_BR %s" % screen
+	var height := float(ProjectSettings.get_setting("display/window/size/viewport_height.pc"))
+	for screen: Vector2 in DESKTOP:
+		sizes[_logical(screen, height)] = "pt_BR desktop %s" % screen
 	var failures: Array[String] = []
 	await _measure(sizes, failures)
 	# O texto muda de tamanho com o idioma; a tela estreita é a que aperta.
@@ -164,6 +170,31 @@ func test_navegacao_muda_de_lugar_com_a_largura() -> void:
 	desktop.get_viewport().size = Vector2i(720, 1560)
 	await wait_process_frames(4)
 	assert_false(desktop._page.wide, "e acompanha a janela")
+
+
+func test_redimensionar_aos_poucos_reorganiza_o_catalogo() -> void:
+	var screen := await _mount(GAMES, Vector2i(1280, 960))
+	var view := screen.get_viewport()
+	var first := screen.find_child("Jogo_xadrez", true, false)
+	assert_eq(first.get_parent().columns, 3)
+	for width in range(1300, 1741, 20):
+		view.size = Vector2i(width, 960)
+		await wait_process_frames(1)
+	await wait_process_frames(3)
+	assert_eq(screen.find_child("Jogo_xadrez", true, false).get_parent().columns, 5)
+
+
+func test_setas_entram_na_navegacao_e_seguem_pela_lateral() -> void:
+	var screen := await _mount(HOME, Vector2i(1706, 960))
+	var view := screen.get_viewport()
+	for id in ["Nav_home", "Nav_games"]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_DOWN
+		key.pressed = true
+		view.push_input(key)
+		key.pressed = false
+		view.push_input(key)
+		assert_eq(view.gui_get_focus_owner(), screen.find_child(id, true, false))
 
 
 func test_navegacao_abre_cada_lugar() -> void:

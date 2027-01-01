@@ -186,7 +186,7 @@ func _jogador() -> Button:
 	middle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if _page.wide:
 		middle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN | Control.SIZE_EXPAND
-		middle.custom_minimum_size.x = 620
+		middle.custom_minimum_size.x = minf(620.0, _page.content_width() * 0.45)
 	middle.add_child(UI.trimmed(nome_do_jogador(), UI.FONT_SECTION))
 	var goal := maxi(1, int(r["xp_next"]))
 	var line := UIKit.hbox(14)
@@ -517,6 +517,10 @@ func _ir(scene: String) -> void:
 ## No topo da pilha, só a folha aberta consome o Voltar do aparelho. Fora
 ## disso ele sai do aplicativo, de propósito.
 func handle_back() -> bool:
+	for overlay in ["TVReplay", "TVPanel"]:
+		var panel := get_node_or_null("/root/" + overlay)
+		if panel != null and panel.call("handle_back"):
+			return true
 	return SHEET.dismiss(self)
 
 
