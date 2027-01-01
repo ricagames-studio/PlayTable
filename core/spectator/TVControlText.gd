@@ -1,0 +1,126 @@
+extends RefCounted
+
+## Textos da TV. Moram aqui, e não em `translations.csv`, para a TV poder sair
+## ou entrar sem mexer nas traduções do aplicativo.
+
+const PT := {
+	"watch": "Assistir",
+	"watch_hint": "Partidas ao vivo na RicaGames TV, no navegador",
+	"watch_failed": "Não foi possível abrir o navegador",
+	"title": "TV da partida",
+	"bar_off": "TV da partida: desligada",
+	"bar_waiting": "TV da partida: esperando os outros jogadores",
+	"bar_live": "TV da partida: ao vivo",
+	"bar_ending": "TV da partida: encerrando",
+	"flash_live": "TV ao vivo",
+	"flash_ended": "TV encerrada",
+	"off": "Desligada",
+	"off_ended": "A transmissão foi encerrada",
+	"off_over": "Esta partida já terminou. Você pode autorizar a próxima.",
+	"about": "Quem assiste vê o tabuleiro, as jogadas e o resultado. Não joga nem ocupa lugar na mesa.",
+	"about_rules": "Só começa quando todos os jogadores aceitarem, cada um no seu aparelho. Vale para esta partida, e qualquer jogador pode encerrar.",
+	"about_link": "Só por link: não aparece em listas, mas quem receber o link pode repassar.",
+	"about_public": "Se todos aceitarem, qualquer pessoa poderá assistir pela lista pública, pelo canal ao vivo ou em uma tela com várias mesas. Isso não autoriza gravação.",
+	"allow_link": "Permitir só por link",
+	"allow_public": "Permitir na lista pública",
+	"not_now": "Agora não",
+	"waiting": "Esperando os outros jogadores",
+	"waiting_about": "Você já autorizou. Peça aos outros que toquem no botão da TV, no alto da mesa. Ninguém assiste antes disso.",
+	"mine_link": "Sua escolha: só por link",
+	"mine_public": "Sua escolha: lista pública, se todos concordarem",
+	"withdraw": "Retirar minha autorização",
+	"live": "Ao vivo",
+	"live_about": "Este link serve só para assistir. Quem abrir não entra na mesa.",
+	"link_bad": "O endereço recebido não passou na conferência de segurança e não será mostrado.",
+	"copy": "Copiar link para assistir",
+	"copied": "Link copiado",
+	"stop": "Encerrar para todos",
+	"ending": "Encerrando",
+	"ending_about": "Esperando a confirmação da sala. Até lá, alguém ainda pode estar assistindo.",
+	"retry": "Encerrar de novo",
+}
+
+const EN := {
+	"watch": "Watch",
+	"watch_hint": "Live matches on RicaGames TV, in your browser",
+	"watch_failed": "The browser could not be opened",
+	"title": "Match TV",
+	"bar_off": "Match TV: off",
+	"bar_waiting": "Match TV: waiting for the other players",
+	"bar_live": "Match TV: live",
+	"bar_ending": "Match TV: ending",
+	"flash_live": "TV is live",
+	"flash_ended": "TV ended",
+	"off": "Off",
+	"off_ended": "The broadcast has ended",
+	"off_over": "This match is over. You can allow the next one.",
+	"about": "Viewers see the board, the moves and the result. They do not play or take a seat.",
+	"about_rules": "It only starts when every player agrees, each on their own device. It covers this match, and any player can end it.",
+	"about_link": "Link only: not shown in any list, but whoever gets the link can pass it on.",
+	"about_public": "If everyone agrees, anyone can watch in the public list, live channel or multi-table view. This does not authorize recording.",
+	"allow_link": "Allow by link only",
+	"allow_public": "Allow in the public list",
+	"not_now": "Not now",
+	"waiting": "Waiting for the other players",
+	"waiting_about": "You have agreed. Ask the others to tap the TV button at the top of the table. Nobody can watch before that.",
+	"mine_link": "Your choice: link only",
+	"mine_public": "Your choice: public list, if everyone agrees",
+	"withdraw": "Withdraw my permission",
+	"live": "Live",
+	"live_about": "This link is only for watching. Opening it does not join the table.",
+	"link_bad": "The address received did not pass the safety check and will not be shown.",
+	"copy": "Copy link to watch",
+	"copied": "Link copied",
+	"stop": "End for everyone",
+	"ending": "Ending",
+	"ending_about": "Waiting for the room to confirm. Until then, someone may still be watching.",
+	"retry": "End again",
+}
+
+const ES := {
+	"watch": "Ver partidas",
+	"watch_hint": "Partidas en vivo en RicaGames TV, en el navegador",
+	"watch_failed": "No se pudo abrir el navegador",
+	"title": "TV de la partida",
+	"bar_off": "TV de la partida: apagada",
+	"bar_waiting": "TV de la partida: esperando a los demás jugadores",
+	"bar_live": "TV de la partida: en vivo",
+	"bar_ending": "TV de la partida: finalizando",
+	"flash_live": "TV en vivo",
+	"flash_ended": "TV finalizada",
+	"off": "Apagada",
+	"off_ended": "La transmisión ha terminado",
+	"off_over": "Esta partida ya terminó. Puedes autorizar la próxima.",
+	"about": "Quien mira ve el tablero, las jugadas y el resultado. No juega ni ocupa un lugar en la mesa.",
+	"about_rules": "Solo empieza cuando todos los jugadores aceptan, cada uno en su dispositivo. Vale para esta partida, y cualquier jugador puede terminarla.",
+	"about_link": "Solo por enlace: no aparece en listas, pero quien reciba el enlace puede compartirlo.",
+	"about_public": "Si todos aceptan, cualquiera podrá ver la partida en la lista pública, el canal en vivo o la vista de varias mesas. Esto no autoriza grabar.",
+	"allow_link": "Permitir solo por enlace",
+	"allow_public": "Permitir en la lista pública",
+	"not_now": "Ahora no",
+	"waiting": "Esperando a los demás jugadores",
+	"waiting_about": "Ya diste tu permiso. Pide a los demás que toquen el botón de TV, arriba en la mesa. Nadie puede mirar antes.",
+	"mine_link": "Tu elección: solo por enlace",
+	"mine_public": "Tu elección: lista pública, si todos aceptan",
+	"withdraw": "Retirar mi permiso",
+	"live": "En vivo",
+	"live_about": "Este enlace solo sirve para mirar. Abrirlo no da entrada a la mesa.",
+	"link_bad": "La dirección recibida no pasó la revisión de seguridad y no se mostrará.",
+	"copy": "Copiar enlace para mirar",
+	"copied": "Enlace copiado",
+	"stop": "Terminar para todos",
+	"ending": "Finalizando",
+	"ending_about": "Esperando la confirmación de la sala. Hasta entonces, alguien puede seguir mirando.",
+	"retry": "Terminar de nuevo",
+}
+
+
+static func table(locale: String) -> Dictionary:
+	var code := locale.to_lower()
+	if code.begins_with("pt"):
+		return PT
+	return ES if code.begins_with("es") else EN
+
+
+static func of(key: String) -> String:
+	return str(table(TranslationServer.get_locale()).get(key, key))

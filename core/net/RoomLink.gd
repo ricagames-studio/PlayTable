@@ -16,6 +16,8 @@ signal seat_presence(seat: int, on: bool)
 signal seat_left(seat: int, host: int)
 signal link_changed(online: bool)
 signal ended(reason: String)
+## A sala respondeu sobre a transmissão que este aparelho pediu.
+signal tv_updated(info: Dictionary)
 
 enum Phase { IDLE, CONNECTING, OPEN, WAITING, ENDED }
 
@@ -43,6 +45,10 @@ var _down_for := 0.0
 var _seen := 0
 var _sent := 0
 var _unacked: Array = []   # [n, quadro]
+## O último pedido de TV, repetido na volta de uma queda enquanto a sala não
+## responder a ele. Vazio: nunca pediu, ou já acabou.
+var _tv_ask: Dictionary = {}
+var _tv_heard := false
 
 
 func open(url: String, hello: Dictionary) -> void:
@@ -116,6 +122,44 @@ func send(payload: Dictionary, to: int = Wire.OTHERS) -> void:
 func start() -> void:
 	if phase == Phase.OPEN:
 		_ws.send_text('{"op":"start"}')
+
+
+## A sala sabe transmitir? Sala antiga e rede local não dizem nada, e por isso
+## nunca recebem o controle `tv`.
+func tv_supported() -> bool:
+	var flag: Variant = room.get("tv_supported")
+	return flag is bool and flag and playing()
+
+
+func tv_wanted() -> bool:
+	return bool(_tv_ask.get("allow", false))
+
+
+func ask_tv(allow: bool, listed: bool) -> void:
+	_tv_ask = {"op": "tv", "allow": allow, "listed": allow and listed}
+	_tv_heard = false
+	_send_tv()
+
+
+func _send_tv() -> void:
+	if phase == Phase.OPEN and not _tv_ask.is_empty() and tv_supported() \
+			and _ws.get_ready_state() == WebSocketPeer.STATE_OPEN:
+		_ws.send_text(JSON.stringify(_tv_ask))
+
+
+func _on_tv(info: Dictionary) -> void:
+	if _tv_ask.is_empty():
+		return
+	if str(info.get("status", "")) == "off":
+		# Um "off" antes de qualquer resposta ao aceite é o eco da retirada
+		# anterior, e não desfaz o aceite novo.
+		if not tv_wanted() or _tv_heard:
+			_tv_ask = {}
+	elif tv_wanted():
+		_tv_heard = true
+	else:
+		return   # atrasada: a autorização daqui já foi retirada
+	tv_updated.emit(info)
 
 
 ## Saída de propósito: o lugar é devolvido na hora. Devolve o socket ainda
@@ -210,6 +254,8 @@ func _control(info: Dictionary) -> void:
 			_on_room(info)
 		"seat":
 			seat_presence.emit(int(info.get("seat", 0)), bool(info.get("on", false)))
+		"tv":
+			_on_tv(info)
 
 
 func _on_room(info: Dictionary) -> void:
@@ -222,6 +268,10 @@ func _on_room(info: Dictionary) -> void:
 		_unacked = _unacked.filter(func(entry: Array) -> bool: return entry[0] > int(info["got"]))
 		for entry in _unacked:
 			_ws.send(entry[1])
+		# A sala guarda o aceite que já respondeu. Repeti-lo desfaria uma retirada
+		# feita pelo outro lado durante a queda.
+		if not _tv_heard:
+			_send_tv()
 		link_changed.emit(true)
 	room_updated.emit(room)
 

@@ -22,6 +22,7 @@ class Member:
 	var lost := 0.0
 	var gone := false
 	var got := 0
+	var tv := false
 
 class Link:
 	var ws := WebSocketPeer.new()
@@ -34,7 +35,13 @@ var game := ""
 var cap := 2
 var minimum := 2
 var started := false
+## A TV da rede local. Desligada, a sala nem anuncia que sabe transmitir.
+var tv_offered := false
+## Zero enquanto falta o aceite de alguém. Cada unanimidade ganha outro número:
+## retirar e aceitar de novo nunca se confunde com a autorização anterior.
+var tv_grant := 0
 
+var _grants := 0
 var _tcp := TCPServer.new()
 var _links: Array[Link] = []
 var _members: Array[Member] = []
@@ -110,6 +117,8 @@ func poll(delta: float) -> void:
 ## despedida terminar de sair. O motivo vai no fechamento (`RoomWire.FINAL`).
 func close() -> Array[WebSocketPeer]:
 	_tcp.stop()
+	tv_offered = false
+	tv_grant = 0
 	var parting: Array[WebSocketPeer] = []
 	for link in _links:
 		link.ws.close(Wire.FINAL, "host_left")
@@ -151,6 +160,63 @@ func _control(link: Link, info: Dictionary) -> void:
 		"leave":
 			_remove(link.member)
 			link.ws.close()
+		"tv":
+			_consent(link.member, is_same(info.get("allow"), true))
+
+
+# ------------------------------------------------------------------ TV local
+
+## Liga ou desliga a oferta. Ligar não autoriza nada: cada pessoa ainda precisa
+## aceitar no próprio aparelho.
+func offer_tv(on: bool) -> void:
+	if tv_offered == on:
+		return
+	_reset_tv()
+	tv_offered = on
+	_announce()
+
+
+## Todo mundo da mesa está ligado? Quem caiu não tem como retirar o aceite.
+func tv_steady() -> bool:
+	return _members.all(func(member: Member) -> bool: return member.gone or member.link != null)
+
+
+## Quantas pessoas já aceitaram.
+func tv_agreed() -> int:
+	return _members.filter(func(member: Member) -> bool: return member.tv).size()
+
+
+## Como na sala da internet: um não com a TV no ar apaga o aceite de todos.
+func _consent(member: Member, allow: bool) -> void:
+	if not tv_offered:
+		return
+	if not allow and tv_grant != 0:
+		_reset_tv()
+		return
+	member.tv = allow and started and not member.gone
+	if tv_grant == 0 and started and _members.all(func(m: Member) -> bool: return m.gone or m.tv):
+		_grants += 1
+		tv_grant = _grants
+		for seat in _members.size():
+			_tell_tv(seat)
+	else:
+		_tell_tv(_members.find(member))
+
+
+func _reset_tv() -> void:
+	tv_grant = 0
+	for seat in _members.size():
+		if _members[seat].tv:
+			_members[seat].tv = false
+			_tell_tv(seat)
+
+
+## `scope` diz que não há endereço na internet para mostrar.
+func _tell_tv(seat: int) -> void:
+	var member := _members[seat]
+	if member.link != null:
+		var status := "off" if not member.tv else ("live" if tv_grant != 0 else "waiting")
+		_text(member.link, {"op": "tv", "status": status, "scope": "lan"})
 
 
 func _join(link: Link, raw_name: String) -> void:
@@ -189,6 +255,8 @@ func _resume(link: Link, token: String, seen: int) -> void:
 		link.member = member
 		var seat := _members.find(member)
 		_text(link, _view(seat))
+		if tv_offered:
+			_tell_tv(seat)
 		for entry in _log:
 			if entry[0] > seen and entry[1] & (1 << seat):
 				link.ws.send(entry[2])
@@ -252,6 +320,7 @@ func _remove(member: Member) -> void:
 		_announce()
 		return
 	member.gone = true
+	_reset_tv()
 	var notice := JSON.stringify({"op": "left", "seat": seat + 1, "host": _host() + 1})
 	if _present() != 0:
 		_record(Wire.ROOM, _present(), Wire.frame(0, 0, notice.to_utf8_buffer()))
@@ -287,9 +356,12 @@ func _view(seat: int) -> Dictionary:
 	for member in _members:
 		list.append({"name": member.name, "on": member.link != null, "gone": member.gone})
 	var me := _members[seat]
-	return {"op": "room", "code": "", "game": game, "cap": cap, "min": minimum, "public": true,
+	var view := {"op": "room", "code": "", "game": game, "cap": cap, "min": minimum, "public": true,
 		"started": started, "seed": _seed, "seat": seat + 1, "token": me.token, "got": me.got,
 		"host": _host() + 1, "wait": null, "players": list}
+	if tv_offered:
+		view["tv_supported"] = true
+	return view
 
 
 func _announce() -> void:

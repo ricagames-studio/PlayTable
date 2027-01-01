@@ -101,6 +101,49 @@ func _ready() -> void:
 	$RewardToast.show()
 	_started_at = Time.get_ticks_msec() / 1000.0
 	begin_match(_modo())
+	_publish_tv(1, "playing")
+
+
+## A posição pública da mesa, para a RicaGames TV: a grade de cima para baixo,
+## a vez (zero no fim) e o resultado. Quem decide se ela sai é o NetworkManager.
+func _publish_tv(turn: int, result: String) -> void:
+	var cells := board.cells.map(func(cell: Variant) -> int: return int(cell))
+	var public_state := {"board": cells, "turn": turn, "result": result}
+	if em_rede:
+		NetworkManager.publish_tv(public_state, result != "playing")
+	var replay := get_node_or_null("/root/TVReplay")
+	if replay != null:
+		if not replay.recording_changed.is_connected(_refresh_replay_button):
+			replay.recording_changed.connect(_refresh_replay_button)
+		replay.observe(self, public_state)
+		_refresh_replay_button.call_deferred()
+
+
+func _refresh_replay_button() -> void:
+	if not is_inside_tree() or not is_instance_valid(top_bar):
+		return
+	var line := top_bar.get_node_or_null("Linha")
+	var replay := get_node_or_null("/root/TVReplay")
+	if line == null or replay == null:
+		return
+	var button := line.get_node_or_null("BtnTVRecord") as Button
+	var recording: bool = replay.is_recording()
+	if em_rede or not vs_ai or (not recording and not replay.recording.can_allow()):
+		if button != null:
+			button.hide()
+		return
+	if button == null:
+		button = UIKit.icone("●")
+		button.name = "BtnTVRecord"
+		TableStyle.style_button(button)
+		UIKit.conectar_toque(button, replay.open_recording)
+		line.add_child(button)
+	button.show()
+	button.text = "■" if recording else "●"
+	button.modulate = Color("ff7468") if recording else Color.WHITE
+	var label := preload("res://core/spectator/TVReplayText.gd").of("recording" if recording else "record")
+	button.tooltip_text = label
+	button.accessibility_name = label
 
 
 func _ler_modo_de_rede() -> void:
@@ -482,7 +525,13 @@ func _make_move(col: int, player_id: int) -> void:
 	var win_cells := ConnectFourRules.get_winning_cells(board, row, col, player_id)
 	var has_won := win_cells.size() >= 4
 	var is_board_full := ConnectFourRules.is_full(board)
-	
+	if has_won:
+		_publish_tv(0, "red" if player_id == 1 else "yellow")
+	elif is_board_full:
+		_publish_tv(0, "draw")
+	else:
+		_publish_tv(3 - player_id, "playing")
+
 	var landed := func():
 		# A sala pode ter acabado com a ficha no ar.
 		if not _same_round(round_id) or game_over:
@@ -712,6 +761,7 @@ func _start_new_game() -> void:
 	_started_at = Time.get_ticks_msec() / 1000.0
 	begin_match(_modo())
 	_update_turn_ui()
+	_publish_tv(1, "playing")
 
 
 ## Quantas fichas ja cairam. Usado para reconhecer a partida decidida no fim.

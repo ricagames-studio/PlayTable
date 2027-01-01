@@ -37,6 +37,8 @@ signal player_left(seat: int)
 signal peer_left
 signal link_changed(online: bool)
 signal failed(reason_key: String)
+## Mudou o pedido, o estado (`tv_status`) ou o link da transmissão.
+signal tv_changed
 
 ## `HOSTING` e `WAITING` são a sala antes do começo, para quem abriu e para
 ## quem entrou.
@@ -48,6 +50,8 @@ const RoomLink := preload("res://core/net/RoomLink.gd")
 const LanHub := preload("res://core/net/LanHub.gd")
 const LanBeacon := preload("res://core/net/LanBeacon.gd")
 const NetNotice := preload("res://core/net/NetNotice.gd")
+const TVPublisher := preload("res://core/net/TVPublisher.gd")
+const TVNetworkView := preload("res://core/spectator/TVNetworkView.gd")
 
 const PROTOCOL := Wire.PROTOCOL
 const PORT := 47474
@@ -55,6 +59,11 @@ const API_BASE := "https://games.ricasolucoes.com.br/api/v2"
 const LIST_TIMEOUT := 10.0
 ## Tempo para o aviso de saída terminar de deixar o aparelho.
 const PARTING := 1.5
+const TV_BASE := "https://games.ricasolucoes.com.br"
+## No fim, o tempo para o resultado chegar a quem assiste antes da retirada: o
+## limite geral e a folga depois que o serviço confirmou a última posição.
+const TV_LAST_MS := 8000
+const TV_LINGER_MS := 2000
 
 const REASONS := {
 	"room_not_found": "NET_ROOM_NOT_FOUND",
@@ -107,6 +116,16 @@ var _http: HTTPRequest = null
 ## Um convidado pediu outra partida.
 var _again := false
 
+## "off", "waiting" (falta alguém aceitar) ou "live". Só a sala muda para live.
+var tv_status := "off"
+var _tv: TVPublisher = null
+var _tv_id := ""
+## A última posição pública da mesa, à espera de uma concessão.
+var _tv_state: Dictionary = {}
+var _tv_over := false
+var _tv_deadline := 0
+var _tv_sample_at := 0
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -126,6 +145,7 @@ func _process(delta: float) -> void:
 	if beacon != null:
 		beacon.poll(delta)
 	_deliver()
+	_tv_step()
 	for i in range(_parting.size() - 1, -1, -1):
 		var ws: WebSocketPeer = _parting[i][0]
 		ws.poll()
@@ -377,6 +397,7 @@ func _open_link(url: String, hello: Dictionary) -> void:
 	_link.seat_left.connect(_on_seat_left)
 	_link.link_changed.connect(func(online: bool) -> void: link_changed.emit(online))
 	_link.ended.connect(_on_ended)
+	_link.tv_updated.connect(_on_tv)
 	_link.open(url, hello)
 
 
@@ -395,6 +416,9 @@ func _on_room(info: Dictionary) -> void:
 		# chega pela ordem das jogadas; daqui só interessa a presença.
 		for i in mini(listed.size(), players.size()):
 			players[i]["on"] = bool(listed[i].get("on", false))
+		if tv_status != "off" and not tv_supported():
+			_tv_close()
+			tv_changed.emit()
 		players_changed.emit()
 		return
 	var def := GameCatalog.net_game(str(info.get("game", "")))
@@ -475,6 +499,7 @@ func leave() -> void:
 
 
 func _close_all() -> void:
+	_tv_reset()
 	if _link != null:
 		_part(_link.leave())
 		_link = null
@@ -553,6 +578,7 @@ func _open_round(number: int, seed_value: int) -> void:
 	round_number = number
 	round_seed = seed_value
 	_again = false
+	_tv_reset()
 	restart_received.emit()
 
 
@@ -569,6 +595,10 @@ func _on_message(from: int, payload: Dictionary) -> void:
 			# Na fila, como as jogadas: um aparelho atrasado termina de ver a
 			# rodada anterior, e conta o resultado dela, antes de abrir a nova.
 			_inbox.append({"from": from, "round": number, "seed": int(payload.get("s", 1))})
+			# A autorização não espera a fila: a do outro aparelho já pode ser da
+			# partida nova, e esta ainda é da antiga.
+			if from == host_seat and number == round_number + 1:
+				_tv_end()
 		"again":
 			# Pedido repetido ou de outra rodada não vale. O certo espera a
 			# partida acabar também na mesa daqui (`_deliver`).
@@ -652,6 +682,162 @@ func _set_state(next: int) -> void:
 	if state != next:
 		state = next
 		state_changed.emit(state)
+
+
+# ------------------------------------------------------------------------- TV
+
+## A transmissão é da sala, por aceite de cada pessoa, e vale por uma partida.
+## A sala entrega a concessão a quem publica; as posições viajam por outra
+## ligação (`TVPublisher`), e nada do que acontece nela chega à mesa.
+
+static func tv_base() -> String:
+	var chosen := OS.get_environment("PLAYTABLE_TV_BASE")
+	return (chosen if chosen != "" else TV_BASE).trim_suffix("/")
+
+
+## Dá para oferecer a transmissão agora: partida em andamento, numa sala que
+## sabe transmitir e num jogo com projeção pública.
+func tv_supported() -> bool:
+	return is_active() and _link != null and _link.tv_supported() and _tv_game() != ""
+
+
+## O endereço para assistir, ou "" enquanto a transmissão não está no ar.
+func tv_link() -> String:
+	return "%s/tv/p/%s" % [tv_base(), _tv_id] if _tv_id != "" else ""
+
+
+## A escolha da pessoa daqui, só para esta partida. `listed` permite também
+## aparecer na lista pública.
+func set_tv_consent(allow: bool, listed: bool = false) -> void:
+	if not allow:
+		_tv_end()
+	elif tv_supported() and not _tv_over:
+		_link.ask_tv(true, listed)
+		tv_changed.emit()
+
+
+## O jogo entrega aqui cada posição pública confirmada. Sem concessão ela só
+## fica guardada, para a transmissão começar pela mesa de agora.
+func publish_tv(public_state: Dictionary, finished: bool = false) -> void:
+	if not is_active():
+		return
+	_tv_state = public_state.duplicate(true)
+	_tv_over = finished
+	if finished:
+		_tv_deadline = Time.get_ticks_msec() + TV_LAST_MS
+	if _tv != null:
+		_tv.publish(_tv_state)
+
+
+func _tv_game() -> String:
+	var def := GameCatalog.net_game(game_id)
+	return def.tv_game() if def != null else ""
+
+
+func tv_lan() -> bool:
+	return transport == Transport.LAN and is_active() and game_id == "quatro_em_linha"
+
+
+func _on_tv(info: Dictionary) -> void:
+	if transport == Transport.LAN:
+		# A LAN nunca recebe credenciais ou um URL da internet, seja qual for o jogo.
+		if info.get("scope") == "lan":
+			tv_status = str(info.status) if info.get("status") in ["waiting", "live"] else "off"
+			tv_changed.emit()
+		return
+	var id := str(info.get("id", ""))
+	var secret := str(info.get("publisher", "")) if info.get("publisher") is String else ""
+	var raw: Variant = info.get("generation")
+	var generation := int(raw) if raw is float or raw is int else 0
+	var live: bool = str(info.get("status", "")) == "live" and tv_supported() and _is_hex(id, 32) \
+		and generation >= 1 and generation <= TVPublisher.MAX_NUMBER
+	if not live or (_tv != null and not _tv.serves(id, generation, secret)):
+		_tv_close()
+	if live:
+		tv_status = "live"
+		_tv_id = id
+		# A credencial só vem para quem publica.
+		if _tv == null and _is_hex(secret, 64):
+			_tv = TVPublisher.new(tv_base(), _tv_game(), id, generation, secret)
+			if game_id != "quatro_em_linha" and not _tv_over:
+				# A última amostra pode ser de uma concessão antiga. A de agora sai já.
+				_tv_state = {}
+				_tv_sample_at = 0
+			if not _tv_state.is_empty():
+				_tv.publish(_tv_state)
+	elif str(info.get("status", "")) != "off":
+		tv_status = "waiting"
+	tv_changed.emit()
+
+
+## Lê a mesa a cada intervalo e publica só quando a projeção muda, também com
+## peça, bola ou carta em movimento: cada projetor esconde o que ainda não parou.
+## Vale para qualquer cena que tenha passado por `attach()`. Quatro em Linha usa o
+## callback de jogada confirmada, inclusive no modo LAN.
+func _tv_sample() -> void:
+	if _tv == null or _tv_over or game_id == "quatro_em_linha" or not is_instance_valid(_table):
+		return
+	var now := Time.get_ticks_msec()
+	if now < _tv_sample_at:
+		return
+	_tv_sample_at = now + TVPublisher.INTERVAL_MS
+	var view := TVNetworkView.project(game_id, _table)
+	if view.is_empty():
+		return
+	if view.finished and _table.net_busy():
+		# A regra já acabou e a mesa ainda não parou. O fim encerra a transmissão,
+		# então ele espera a última posição.
+		view.finished = false
+	if _tv_state.get("view") != view:
+		publish_tv({"view": view}, view.finished)
+
+
+func _tv_step() -> void:
+	_tv_sample()
+	if _tv != null:
+		_tv.poll()
+	if not _tv_over or _link == null or not _link.tv_wanted():
+		return
+	var now := Time.get_ticks_msec()
+	if _tv != null and _tv.drained():
+		_tv_deadline = mini(_tv_deadline, now + TV_LINGER_MS)
+	if tv_status != "live" or now >= _tv_deadline:
+		_tv_end()
+
+
+## Retira a autorização daqui e para de publicar na hora.
+func _tv_end() -> void:
+	var wanted := _link != null and _link.tv_wanted()
+	if wanted:
+		_link.ask_tv(false, false)
+	if wanted or tv_status != "off":
+		_tv_close()
+		tv_changed.emit()
+
+
+func _tv_close() -> void:
+	if _tv != null:
+		_part(_tv.stop())
+		_tv = null
+	_tv_id = ""
+	tv_status = "off"
+
+
+## Outra partida, ou nenhuma: nem a posição guardada serve mais.
+func _tv_reset() -> void:
+	_tv_end()
+	_tv_state = {}
+	_tv_sample_at = 0
+	_tv_over = false
+
+
+static func _is_hex(text: String, length: int) -> bool:
+	if text.length() != length:
+		return false
+	for c in text:
+		if not c in "0123456789abcdef":
+			return false
+	return true
 
 
 # ---------------------------------------------------------------- para a suíte

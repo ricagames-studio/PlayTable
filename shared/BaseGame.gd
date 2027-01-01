@@ -795,6 +795,10 @@ func go_back_to_menu() -> void:
 ## menu da categoria. Nunca devolve `false`: de dentro de uma partida o Voltar
 ## não fecha o aplicativo.
 func voltar_do_aparelho() -> bool:
+	for overlay in ["TVReplay", "TVPanel"]:
+		var panel := get_node_or_null("/root/" + overlay)
+		if panel != null and panel.call("handle_back"):
+			return true
 	if rules_panel != null and rules_panel.is_open():
 		hide_rules()
 		return true
