@@ -46,7 +46,11 @@ class MarblePicker extends DragPicker3D:
 		var nearest := INF
 		var hit: Variant = null
 		for cell in pieces:
-			var piece: Token3D = pieces[cell]
+			var piece: Marble = pieces[cell]
+			# Durante o salto, a esfera pode passar sobre o próximo destino.
+			# O toque segue a posição lógica da casa até ela pousar.
+			if piece.is_moving():
+				continue
 			var offset := piece.mesh_instance.global_position - origin
 			var depth := offset.dot(ray)
 			var radius := piece.token_radius * 0.86

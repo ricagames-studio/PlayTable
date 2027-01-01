@@ -29,6 +29,10 @@ func ball_radius() -> float:
 	return token_radius * 0.86
 
 
+func is_moving() -> bool:
+	return _move_tween != null and _move_tween.is_running()
+
+
 ## Salta até a casa girando no sentido do movimento.
 func leap(target: Vector3, height: float, duration: float) -> void:
 	var way := target - position

@@ -293,6 +293,8 @@ func test_desfazer_reverte_saltos_e_canaleta_mesmo_durante_a_animacao() -> void:
 	Pointer.drag(get_viewport(), picker.screen_of(Vector2i(1, 3)), picker.screen_of(Vector2i(3, 3)), 0)
 	assert_false(undo.disabled)
 	_tocar(jogo, Vector2i(2, 1))
+	assert_eq(picker.target_at(picker.screen_of(Vector2i(2, 3))), Vector2i(2, 3),
+		"a esfera em movimento não cobre o destino do salto seguinte")
 	_tocar(jogo, Vector2i(2, 3))
 	assert_eq(RulesScript.count_pegs(jogo.grid_data), 30)
 	Pointer.tap(get_viewport(), undo.get_global_rect().get_center(), 0)
