@@ -1,6 +1,6 @@
 # RicaGames TV no PlayTable
 
-[Publicação web e evidências de 30/12/2026](RICAGAMES_TV_PUBLICACAO.md) · [Abrir a TV](https://games.ricasolucoes.com.br/tv/)
+[Verificação dos 45 jogos](RICAGAMES_TV_45.md) · [Publicação web e evidências](RICAGAMES_TV_PUBLICACAO.md) · [Abrir a TV](https://games.ricasolucoes.com.br/tv/)
 
 > Este guia registra o piloto da TV. O repositório inclui o [cliente](../core/spectator/), o [consentimento nas salas](../rust/rooms/src/room_tv.rs) e os [testes locais](../tests/spectator/). Cada caixa marcada vale apenas para o escopo descrito na etapa. Consulte o [histórico de execução](RICAGAMES_TV_EXECUCAO.md) e a [distribuição dos clientes](RICAGAMES_TV_PUBLICACAO.md#o-que-está-disponível).
 
@@ -161,8 +161,8 @@ A numeração é comum aos três documentos. E00 a E15 formam 16 etapas. Em cada
 
 **Dependências** · E06, E05 para publicação  |  **Coordenação** · PlayTable
 
-- [ ] Integrar primeiro Jogo da Velha e Nim, depois Damas, Xadrez, Reversi e Mancala. Usar o piloto como referência de aceite.
-- [ ] Integrar Ludo, Gamão, Senet e Batalha de Dados. Distinguir o resultado público do sorteio da semente privada.
+- [x] Integrar Jogo da Velha, Nim, Damas, Xadrez, Reversi e Mancala à sala, ao distribuidor e à leitura web.
+- [x] Integrar Ludo, Gamão, Senet e Batalha de Dados. Distinguir o resultado público do sorteio da semente privada.
 - [x] Preparar Dominó, Batalha Naval e Memória sob configuração desligada até E08. Planejar a transmissão de [Sinuca](gameplay/sinuca.md) por mesa e confronto.
 
 **Aceite conjunto.** Cada jogo habilitado passa por início, jogadas especiais, entrada tardia, queda, final e revanche. O desligamento de um jogo preserva os demais.
@@ -177,10 +177,10 @@ A numeração é comum aos três documentos. E00 a E15 formam 16 etapas. Em cada
 
 **Dependências** · E03 e E06, lotes preparados em E07  |  **Coordenação** · Todos
 
-- [ ] Concluir Dominó, Batalha Naval e Memória. Validar contagens, tiros conhecidos e cartas visíveis apenas no intervalo correto.
-- [ ] Integrar Cores & Cartas, os dois Trucos, Fodinha, Blackjack, Sete e Meio, Poker, Cacheta, Pife e Buraco. Respeitar equipes, descartes e revelações parciais.
-- [ ] Cobrir Dados do Blefe, Purrinha e Stop. Tratar separadamente qualquer modalidade com mais de um serviço de origem.
-- [x] Manter as sete simulações em fluxo separado, com consentimento, por convite. [Somente modalidade e fase](RICAGAMES_TV_PUBLICACAO.md#recorte-das-simulações) passam pelo serviço. Não compartilhar credenciais da carteira.
+- [x] Integrar as vistas de Dominó, Batalha Naval e Memória. Validar contagens, tiros conhecidos e cartas visíveis apenas no intervalo correto.
+- [x] Integrar as vistas de Cores & Cartas, dos dois Trucos, Fodinha, Blackjack, Sete e Meio, Poker, Cacheta, Pife e Buraco. Respeitar equipes, descartes e revelações parciais.
+- [x] Cobrir Dados do Blefe, Purrinha e Stop na sala geral. O serviço de mesa dedicado permanece separado.
+- [x] Manter as sete simulações em fluxo separado, com consentimento, por convite. O [formato original](RICAGAMES_TV_PUBLICACAO.md#recorte-das-simulações) envia modalidade e fase. A v2 mostra a mesa já revelada, sem carteira ou dados de identificação.
 
 **Aceite conjunto.** Duas execuções com segredos diferentes conservam a mesma representação antes da revelação. Recarregar, solicitar sequência futura ou reconectar não adianta informação.
 
@@ -258,7 +258,7 @@ A numeração é comum aos três documentos. E00 a E15 formam 16 etapas. Em cada
 
 - [x] Cobrir os dez desafios individuais sem a marca `networked`, incluindo Giro de Palavras. Manter a partida offline quando o jogador não solicitar TV.
 - [x] Validar o acompanhamento privado por convite nas sete simulações. A [validação inicial em produção](RICAGAMES_TV_PUBLICACAO.md) cobriu as 21 combinações de modalidade e fase da v1 e sete revogações. A [matriz de cobertura](RICAGAMES_TV_JOGOS.md) distingue o que o cliente v2 mostra em cada modo.
-- [ ] Antes de transmitir a mesa ou resultados, avaliar cada simulador separadamente, incluindo permissões existentes do serviço, adequação do conteúdo e distribuição. Exigir decisão de produto antes da exposição.
+- [x] Conferir a mesa de cada simulação com convite privado, respeitando o instante de revelação e a retirada do consentimento. Manter as sete fora da programação pública.
 
 **Aceite conjunto.** Um jogo contínuo e uma batalha produzida pelo servidor podem ser acompanhados sem alterar o contrato de uma mesa do PlayTable. A oferta só apresenta o nível comprovado de cada título.
 

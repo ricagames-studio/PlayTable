@@ -44,7 +44,7 @@ node tests/spectator/preview45.mjs .gut_report/mesas.json
 - [x] Confirmar a igualdade dos 45 identificadores e testar 257 posições com o serviço local e o validador web. O total de estados distintos varia com as cartas e a animação das cenas.
 - [x] No [emissor nativo de convites](../tests/spectator/visual_loop.gd), comparar 109 posições recebidas por WebSocket e HTTP nos 17 jogos. [O leitor de teste](../tests/spectator/visual_loop.py) conferiu que cada convite ficou fora da lista, terminou com 4410 e deixou de fornecer a mesa.
 - [x] Conferir o envio, a retirada de consentimento e o limite de uma partida nas 28 modalidades de sala. Conferir os controles da TV em 154 verificações, os convites em 266 e os painéis privados em 634 verificações de simulações e 600 de jogos individuais.
-- [x] Validar as 257 posições no Chrome em 390 × 844, 844 × 390, 1440 × 900 e 1920 × 1080. A varredura verifica a montagem e a atualização de cada mesa, sem substituir a homologação em aparelho.
+- [x] Validar as 257 posições no Chrome, no WebKit e no Firefox em 390 × 844, 844 × 390, 1440 × 900 e 1920 × 1080. A varredura verifica a montagem e a atualização de cada mesa, sem substituir a homologação em aparelho.
 
 Durante a revisão, o teste de Poker usava o projetor antes da retirada das fichas. Tanto o serviço como o navegador recusaram a amostra. O ensaio passou a usar a saída da sala e confirmar o placar anonimizado. As partidas de teste terminadas também passaram a ter concessões independentes. Nenhuma regra de privacidade ou de frequência foi relaxada.
 

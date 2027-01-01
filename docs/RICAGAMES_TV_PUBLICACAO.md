@@ -2,6 +2,22 @@
 
 [TV em produção](https://games.ricasolucoes.com.br/tv/) · [Checklist](RICAGAMES_TV_PILOTO.md) · [Sessões e testes anteriores](RICAGAMES_TV_EXECUCAO.md) · [Modalidades](RICAGAMES_TV_JOGOS.md)
 
+## Atualização dos 45 jogos em 01/01/2027
+
+- [x] Publicar os leitores web e os serviços de TV e de salas. As duas verificações anteriores à troca encontraram zero conexões, jogadores e espectadores. Cópias para retorno e registro técnico ficam no guia de operação do RicaGames.
+- [x] Abrir a versão do domínio de produção no Chrome e montar as 45 mesas com as 257 posições de teste, carregadas em memória no navegador. Confirmar 28 modalidades que podem ser listadas e 17 exclusivas de convite. Oito rotas responderam HTTP 200, sem erros de página.
+- [x] Em produção, abrir uma sala temporária de Sinuca com dois clientes sintéticos. Esperar os dois aceites, comparar três posições por WSS e conferir o fechamento 4410 quando um dos participantes retirou a autorização.
+- [x] Abrir um convite privado temporário de Sudoku no Chrome. Conferir a atualização da mesa, a ausência do convite no catálogo, a remoção do tabuleiro e HTTP 410 após encerrar. O servidor confirmou cinco estados entregues, duas revogações e zero sessões e espectadores restantes.
+- [x] Validar localmente as 257 posições em quatro resoluções no Chrome, Firefox e WebKit. Exercitar o leitor, a recarga, os idiomas, o canal, a arena e o pareamento em seis resoluções nos três motores. Conferir os testes de integração de [45 jogos](RICAGAMES_TV_45.md) e a [CI do PlayTable](https://github.com/ricagames-studio/PlayTable/actions/runs/53088748091) no commit `de27d61`.
+- [ ] Completar os cenários de partida de cada título da [matriz de aceite](RICAGAMES_TV_JOGOS.md). A confirmação no domínio usou dois fluxos de transmissão. As demais mesas foram validadas com posições de teste.
+
+| Serviço atualizado | SHA-256 |
+|---|---|
+| ricagames-tv | `4c0c0691e4d3277811dacd41218092e01c5363e41a0c8631d019e1186cd73982` |
+| playtable-rooms | `461874e125c6ed5e8cb4764b2769d2ec3c8ef5883626eb474b31c7150f27ef22` |
+
+A lista de artefatos no fim deste documento identifica a publicação anterior. Só os dois executáveis acima foram substituídos nesta atualização.
+
 ## O que está disponível
 
 - [x] Em 01/01/2027, publicar o menu da TV no [RicaGames](https://games.ricasolucoes.com.br/) e o botão na [página do PlayTable](https://games.ricasolucoes.com.br/games/playtable). Verificar a página inicial, o catálogo e o PlayTable em português, inglês e espanhol. As nove páginas responderam HTTP 200 na origem e no Chrome. O botão preservou o idioma nos três percursos.

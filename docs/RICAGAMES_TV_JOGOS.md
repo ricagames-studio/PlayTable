@@ -25,64 +25,66 @@ A tabela detalhada abaixo mantém o aceite integral por modalidade. A implementa
 
 ## Matriz de cobertura
 
+A coluna **Vista** registra a posição filtrada recebida pelo distribuidor e exibida nos três navegadores na [verificação de 01/01/2027](RICAGAMES_TV_45.md). O **aceite integral** exige também os cenários descritos na última coluna e a conferência durante a partida. Nos convites, a vista só fica disponível para quem tem o link.
+
 Cada linha é uma tarefa de integração ou avaliação. A última coluna descreve um teste de aceitação adicional aos cenários comuns. Os lotes são indicativos e podem ser desativados separadamente.
 
 ### E04 e E07 · Tabuleiros, trilhas, dados e física
 
-| Feito | Modalidade | Exibição pública e caso especial |
-|---|---|---|
-| [ ] | Quatro em Linha | Grade, queda confirmada e quatro casas vencedoras. Recusar coluna cheia sem emitir evento. |
-| [ ] | Jogo da Velha | Células e linha final. Confirmar resultado que passa pelo modal próprio. |
-| [ ] | Nim | Pilhas e remoções. Verificar quantidade após cada jogada e última retirada. |
-| [ ] | Damas | Sequência de capturas e coroação. Manter a vez durante a captura múltipla. |
-| [ ] | Xadrez | Orientação, relógio quando existir, roque, promoção, captura en passant, xeque, mate e empate. Sem avaliações privadas. |
-| [ ] | Reversi | Aplicar todas as viradas de uma jogada de forma coerente. Verificar passe obrigatório. |
-| [ ] | Mancala | Distribuição de sementes, captura e turno extra. Reconciliar os totais. |
-| [ ] | Ludo | Cor, cadeira, dado público, percurso, captura e chegada. Trocar responsável sem repetir a rolagem. |
-| [ ] | Gamão | Dados, movimentos, barra e saída. Testar jogada composta e duplas. |
-| [ ] | Senet | Sorteio revelado, caminho, troca de peças e chegada. Ocultar sorteios seguintes. |
-| [ ] | Batalha de Dados | Rodada, dados liberados e pontuação. Atualizar todos os lados antes do placar final. |
-| [ ] | [Sinuca](gameplay/sinuca.md) | Mesa, tacada, trajetórias, correção após repouso, bolas encaçapadas e falta. Isolar as mesas da Copa e distinguir eliminado interno de visitante externo. |
+| Vista | Aceite integral | Modalidade | Exibição pública e caso especial |
+|---|---|---|---|
+| [x] | [ ] | Quatro em Linha | Grade, queda confirmada e quatro casas vencedoras. Recusar coluna cheia sem emitir evento. |
+| [x] | [ ] | Jogo da Velha | Células e linha final. Confirmar resultado que passa pelo modal próprio. |
+| [x] | [ ] | Nim | Pilhas e remoções. Verificar quantidade após cada jogada e última retirada. |
+| [x] | [ ] | Damas | Sequência de capturas e coroação. Manter a vez durante a captura múltipla. |
+| [x] | [ ] | Xadrez | Orientação, relógio quando existir, roque, promoção, captura en passant, xeque, mate e empate. Sem avaliações privadas. |
+| [x] | [ ] | Reversi | Aplicar todas as viradas de uma jogada de forma coerente. Verificar passe obrigatório. |
+| [x] | [ ] | Mancala | Distribuição de sementes, captura e turno extra. Reconciliar os totais. |
+| [x] | [ ] | Ludo | Cor, cadeira, dado público, percurso, captura e chegada. Trocar responsável sem repetir a rolagem. |
+| [x] | [ ] | Gamão | Dados, movimentos, barra e saída. Testar jogada composta e duplas. |
+| [x] | [ ] | Senet | Sorteio revelado, caminho, troca de peças e chegada. Ocultar sorteios seguintes. |
+| [x] | [ ] | Batalha de Dados | Rodada, dados liberados e pontuação. Atualizar todos os lados antes do placar final. |
+| [x] | [ ] | [Sinuca](gameplay/sinuca.md) | Mesa, tacada, trajetórias, correção após repouso, bolas encaçapadas e falta. Isolar as mesas da Copa e distinguir eliminado interno de visitante externo. |
 
 Avaliar `PoolGame.watch_table` e `PoolTournament` antes de implementar seleção externa. A visualização interna de outra mesa por quem já está na Copa não concede permissão para transmitir publicamente. Medir o custo por mesa e recuperar uma posição física consistente após troca de câmera.
 
 ### E07–E08 · Ocultação, mãos e respostas
 
-| Feito | Modalidade | Exibição pública e caso especial |
-|---|---|---|
-| [ ] | Dominó | Pedras jogadas, pontas, quantidades e equipes. Nunca enviar pedras nas mãos ou no monte. |
-| [ ] | Batalha Naval | Tiros confirmados e resultados conhecidos. Nunca encaminhar o pacote de frota de [BattleshipGame](../games/batalha_naval/BattleshipGame.gd). |
-| [ ] | Memória | Cartas abertas durante o intervalo permitido e pares conquistados. Retomar com as demais fechadas. |
-| [ ] | Jogo de Cores & Cartas | Descarte, cor efetiva, contagens e efeitos. Não revelar compra ou ordem do baralho. |
-| [ ] | Truco Paulista | Equipes, viradas públicas, pedidos, respostas e pontos da mão. Testar mão especial sem abrir cartas privadas. |
-| [ ] | Truco Mineiro | Mesmo componente visual com regras e valores próprios. Conferir escalada da rodada. |
-| [ ] | Fodinha | Palpites públicos, vazas e pontos. Verificar ordem e encerramento. |
-| [ ] | Blackjack | Cartas abertas e total permitido. Esconder carta fechada e total que a revele. |
-| [ ] | Sete e Meio | Apostas da rodada e cartas permitidas. Preservar o que fica oculto até a decisão. |
-| [ ] | Poker Texas Hold’em | Mesa, pote, fichas de jogo e ações públicas. Abrir somente cartas efetivamente mostradas. Descarte permanece secreto. |
-| [ ] | Cacheta | Descarte e jogos baixados. Manter compra e mão privadas. |
-| [ ] | Pife | Quantidades e combinações publicamente baixadas. Testar batida e resultado. |
-| [ ] | Buraco | Equipes, jogos, canastras e pontuação. Verificar aquisição do morto sem revelar seu conteúdo. |
-| [ ] | Dados do Blefe | Quantidades, declarações e dados após o desafio. Diferenciar sala comum e serviço de mesa, conforme o modo. |
-| [ ] | Purrinha | Palpites e soma na revelação. Não enviar valores individuais antes dela. |
-| [ ] | Stop | Categoria, tempo e progresso. Respostas apenas após fechamento e política de conteúdo. Sem moderação, mostrar somente placar agregado. |
+| Vista | Aceite integral | Modalidade | Exibição pública e caso especial |
+|---|---|---|---|
+| [x] | [ ] | Dominó | Pedras jogadas, pontas, quantidades e equipes. Nunca enviar pedras nas mãos ou no monte. |
+| [x] | [ ] | Batalha Naval | Tiros confirmados e resultados conhecidos. Nunca encaminhar o pacote de frota de [BattleshipGame](../games/batalha_naval/BattleshipGame.gd). |
+| [x] | [ ] | Memória | Cartas abertas durante o intervalo permitido e pares conquistados. Retomar com as demais fechadas. |
+| [x] | [ ] | Jogo de Cores & Cartas | Descarte, cor efetiva, contagens e efeitos. Não revelar compra ou ordem do baralho. |
+| [x] | [ ] | Truco Paulista | Equipes, viradas públicas, pedidos, respostas e pontos da mão. Testar mão especial sem abrir cartas privadas. |
+| [x] | [ ] | Truco Mineiro | Mesmo componente visual com regras e valores próprios. Conferir escalada da rodada. |
+| [x] | [ ] | Fodinha | Palpites públicos, vazas e pontos. Verificar ordem e encerramento. |
+| [x] | [ ] | Blackjack | Cartas abertas e total permitido. Esconder carta fechada e total que a revele. |
+| [x] | [ ] | Sete e Meio | Apenas as cartas liberadas pela mesa. Preservar o que fica oculto até a decisão. |
+| [x] | [ ] | Poker Texas Hold’em | Mesa e ações visíveis, sem fichas ou valores. Abrir somente cartas efetivamente mostradas. Descarte permanece secreto. |
+| [x] | [ ] | Cacheta | Descarte e jogos baixados. Manter compra e mão privadas. |
+| [x] | [ ] | Pife | Quantidades e combinações publicamente baixadas. Testar batida e resultado. |
+| [x] | [ ] | Buraco | Equipes, jogos, canastras e pontuação. Verificar aquisição do morto sem revelar seu conteúdo. |
+| [x] | [ ] | Dados do Blefe | Quantidades, declarações e dados após o desafio. Diferenciar sala comum e serviço de mesa, conforme o modo. |
+| [x] | [ ] | Purrinha | Palpites e soma na revelação. Não enviar valores individuais antes dela. |
+| [x] | [ ] | Stop | Categoria, tempo e progresso. Respostas apenas após fechamento e política de conteúdo. Sem moderação, mostrar somente placar agregado. |
 
 ### E13 · Dez jogos sem a marca de rede
 
 Usar uma fonte individual voluntária, com transferência desligada por padrão. Distinguir tentativa casual, treino e recorde verificado. O modo pessoal continua utilizável sem internet.
 
-| Feito | Modalidade | Exibição pública e caso especial |
-|---|---|---|
-| [ ] | Resta Um | Saltos, peças restantes e desfazer autorizado. Reproduzir o caminho correto após desfazer. |
-| [ ] | Campo Minado | Casas reveladas, bandeiras e relógio. Ocultar minas ainda desconhecidas. |
-| [ ] | Sudoku | Grade visível, progresso e tempo. Excluir solução e anotações privadas. |
-| [ ] | Caça-palavras | Letras visíveis e palavras já encontradas. Preservar posições ainda não reveladas. |
-| [ ] | [Giro de Palavras](gameplay/giro-de-palavras.md#o-que-aparece-na-tv) | Conferir a forma da grade, as casas abertas, a contagem de respostas e os pontos. Trocar letras, pistas e saldo sem alterar a vista. Validar a revogação no aparelho de quem assiste. |
-| [ ] | Torre de Hanói | Discos, pinos, movimentos válidos e tempo. Verificar conclusão. |
-| [ ] | Caminho Numérico | Células conhecidas e trajetória. Não entregar solução futura. |
-| [ ] | Paciência | Pilhas, descarte e cartas abertas. Não revelar estoque ou faces ocultas. |
-| [ ] | Paciência Spider | Colunas, movimentos e sequências completas. Ocultar faces fechadas. |
-| [ ] | Onde Está o Ás? | Animação pública e escolha. Remover da atualização qualquer marcador de localização secreta. |
+| Vista | Aceite integral | Modalidade | Exibição pública e caso especial |
+|---|---|---|---|
+| [x] | [ ] | Resta Um | Saltos, peças restantes e desfazer autorizado. Reproduzir o caminho correto após desfazer. |
+| [x] | [ ] | Campo Minado | Casas reveladas, bandeiras e relógio. Ocultar minas ainda desconhecidas. |
+| [x] | [ ] | Sudoku | Grade visível, progresso e tempo. Excluir solução e anotações privadas. |
+| [x] | [ ] | Caça-palavras | Letras visíveis e palavras já encontradas. Preservar posições ainda não reveladas. |
+| [x] | [ ] | [Giro de Palavras](gameplay/giro-de-palavras.md#o-que-aparece-na-tv) | Conferir a forma da grade, as casas abertas, a contagem de respostas e os pontos. Trocar letras, pistas e saldo sem alterar a vista. Validar a revogação no aparelho de quem assiste. |
+| [x] | [ ] | Torre de Hanói | Discos, pinos, movimentos válidos e tempo. Verificar conclusão. |
+| [x] | [ ] | Caminho Numérico | Células conhecidas e trajetória. Não entregar solução futura. |
+| [x] | [ ] | Paciência | Pilhas, descarte e cartas abertas. Não revelar estoque ou faces ocultas. |
+| [x] | [ ] | Paciência Spider | Colunas, movimentos e sequências completas. Ocultar faces fechadas. |
+| [x] | [ ] | Onde Está o Ás? | Animação pública e escolha. Remover da atualização qualquer marcador de localização secreta. |
 
 ### E13 · Sete simulações com acompanhamento por convite
 
@@ -90,15 +92,15 @@ Usar uma fonte individual voluntária, com transferência desligada por padrão.
 
 Revisar [regras do cassino](server/cassino.md), restrições de público e a [política de privacidade](../PRIVACY_POLICY.md). Observar uma rodada dentro de uma mesa existente não equivale a transmiti-la a um público externo. A decisão pode ser manter a modalidade desligada.
 
-| Feito | Modalidade | Limite a avaliar |
-|---|---|---|
-| [ ] | Roleta Americana | Resultado somente após liberação pela mesa. Sem escolhas ou saldos individuais. |
-| [ ] | Keno | Números públicos já sorteados. Sem informações futuras. |
-| [ ] | Baccarat | Cartas abertas e desfecho. Sem carteira. |
-| [ ] | Caça-níqueis | Somente apresentação autorizada da rodada encerrada. |
-| [ ] | Roda da Fortuna | Segmento liberado no instante correto. |
-| [ ] | Dragão x Tigre | Par revelado pelo servidor no tempo correto em todos os leitores. |
-| [ ] | Video Poker | Exigir revisão específica de cartas e fichas antes de decidir sobre exibição. |
+| Vista | Aceite integral | Modalidade | Limite a avaliar |
+|---|---|---|---|
+| [x] | [ ] | Roleta Americana | Resultado somente após liberação pela mesa. Sem escolhas ou saldos individuais. |
+| [x] | [ ] | Keno | Números públicos já sorteados. Sem informações futuras. |
+| [x] | [ ] | Baccarat | Cartas abertas e desfecho. Sem carteira. |
+| [x] | [ ] | Caça-níqueis | Somente apresentação autorizada da rodada encerrada. |
+| [x] | [ ] | Roda da Fortuna | Segmento liberado no instante correto. |
+| [x] | [ ] | Dragão x Tigre | Par revelado pelo servidor no tempo correto em todos os leitores. |
+| [x] | [ ] | Video Poker | Mostrar apenas as faces que já viraram. Excluir fichas, descarte futuro e marcações de retenção. |
 
 ## Experiência no PlayTable
 
