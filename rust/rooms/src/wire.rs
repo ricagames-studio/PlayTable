@@ -91,6 +91,12 @@ impl Hello {
 pub enum Control {
     Start,
     Leave,
+    /// Aceite deste aparelho para a TV. Só vale em sala com `tv_supported`.
+    Tv {
+        allow: bool,
+        #[serde(default)]
+        listed: bool,
+    },
 }
 
 /// Fechamento definitivo.

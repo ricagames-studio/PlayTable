@@ -5,6 +5,7 @@
 //! no caminho de uma jogada.
 use crate::{
     room::{Pass, Room, Tx},
+    tv::{Answer, Courier},
     wire::{Hello, MAX_SEATS, OLDEST_PROTOCOL, PROTOCOL, Refusal, clean_name, valid_game},
 };
 use bytes::Bytes;
@@ -42,6 +43,7 @@ pub struct Hub {
     links: AtomicU64,
     pub moves: AtomicU64,
     pub created: AtomicU64,
+    tv: Option<Arc<Courier>>,
 }
 
 /// Uma conexão sentada numa sala.
@@ -64,6 +66,36 @@ impl Hub {
             links: AtomicU64::new(1),
             moves: AtomicU64::new(0),
             created: AtomicU64::new(0),
+            tv: None,
+        }
+    }
+
+    /// Sem entregador, nenhuma sala oferece TV.
+    pub fn with_tv(mut self, tv: Option<Arc<Courier>>) -> Self {
+        self.tv = tv;
+        self
+    }
+
+    pub fn tv(&self) -> Option<&Arc<Courier>> {
+        self.tv.as_ref()
+    }
+
+    /// Resposta do serviço de TV. A sala pode ter acabado nesse meio-tempo.
+    pub fn tv_answer(&self, code: &str, id: u128, answer: Answer, sent: Instant) {
+        let room = lock(&self.directory).rooms.get(code).cloned();
+        if let Some(room) = room {
+            lock(&room).tv_answer(id, answer, sent);
+        }
+    }
+
+    /// Encerra todas as transmissões, antes de o processo terminar.
+    pub fn end_tv(&self) {
+        if self.tv.is_none() {
+            return;
+        }
+        let rooms: Vec<Shared> = lock(&self.directory).rooms.values().cloned().collect();
+        for room in &rooms {
+            lock(room).reset_tv();
         }
     }
 
@@ -157,6 +189,9 @@ impl Hub {
             }
         };
         let mut room = build(code.clone());
+        if let Some(tv) = &self.tv {
+            room.offer_tv(tv);
+        }
         let pass = room.join(name, link, tx, now)?;
         if room.public {
             directory
@@ -316,6 +351,10 @@ impl Session {
 
     pub fn forward(&self, frame: Bytes, now: Instant) -> Result<(), Refusal> {
         lock(&self.room).forward(self.pass, frame, now)
+    }
+
+    pub fn consent(&self, allow: bool, listed: bool, now: Instant) -> Result<(), Refusal> {
+        lock(&self.room).consent(self.pass, allow, listed, now)
     }
 
     pub fn leave(&self, now: Instant) {

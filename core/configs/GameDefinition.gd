@@ -105,6 +105,47 @@ func has_mode(mode: int) -> bool:
 	return (modes & mode) != 0
 
 
+## Jogos com projeção pública na RicaGames TV, pela pasta da cena. O valor é o
+## nome do jogo no contrato. São os mesmos de `GameCatalog.get_net_games()` e da
+## lista de `rust/rooms/src/room_tv.rs`; Quatro em Linha tem esquema próprio e os
+## outros usam a `view` de `TVNetworkView`.
+const TV_GAMES: Dictionary = {
+	"quatro_em_linha": "playtable/quatro_em_linha",
+	"jogo_da_velha": "playtable/jogo_da_velha",
+	"nim": "playtable/nim",
+	"damas": "playtable/damas",
+	"xadrez": "playtable/xadrez",
+	"reversi": "playtable/reversi",
+	"mancala": "playtable/mancala",
+	"ludo": "playtable/ludo",
+	"gamao": "playtable/gamao",
+	"senet": "playtable/senet",
+	"batalha_dados": "playtable/batalha_dados",
+	"domino": "playtable/domino",
+	"batalha_naval": "playtable/batalha_naval",
+	"memoria": "playtable/memoria",
+	"unolike": "playtable/unolike",
+	"poker": "playtable/poker",
+	"truco_paulista": "playtable/truco_paulista",
+	"truco_mineiro": "playtable/truco_mineiro",
+	"dados_blefe": "playtable/dados_blefe",
+	"stop": "playtable/stop",
+	"sinuca": "playtable/sinuca",
+	"blackjack": "playtable/blackjack",
+	"fodinha": "playtable/fodinha",
+	"buraco": "playtable/buraco",
+	"cacheta": "playtable/cacheta",
+	"pife": "playtable/pife",
+	"sete_e_meio": "playtable/sete_e_meio",
+	"purrinha": "playtable/purrinha",
+}
+
+
+## O nome deste jogo na TV, ou "" quando ele não tem transmissão.
+func tv_game() -> String:
+	return str(TV_GAMES.get(scene_path.trim_prefix("res://games/").get_slice("/", 0), ""))
+
+
 ## O nome do jogo no idioma de agora. Use isto em qualquer lugar que o nome
 ## apareça na tela; `title` é a chave, não o rótulo.
 ##

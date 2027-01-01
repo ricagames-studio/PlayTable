@@ -28,6 +28,7 @@ fn main() -> io::Result<()> {
 async fn run() -> io::Result<()> {
     let host = setting("ROOMS_HOST", "127.0.0.1".to_owned());
     let port: u16 = setting("ROOMS_PORT", 8092);
+    let tv_port: u16 = setting("TV_PORT", 0);
     let default = Config::default();
     let app = App::new(Config {
         max_rooms: setting("ROOMS_MAX_ROOMS", default.max_rooms),
@@ -41,7 +42,12 @@ async fn run() -> io::Result<()> {
             "FRIENDS_CALLS_PER_MINUTE",
             default.friend_calls_per_minute,
         ),
+        tv_port,
+        tv_secret: setting("TV_INTERNAL_SECRET", String::new()).into(),
     });
+    if tv_port != 0 && app.hub.tv().is_none() {
+        eprintln!("TV_PORT sem TV_INTERNAL_SECRET utilizável: TV desligada");
+    }
     let listener = tokio::net::TcpListener::bind((host.as_str(), port)).await?;
     println!("rooms listening on {}", listener.local_addr()?);
     tokio::spawn(keep_time(app.clone()));
@@ -56,7 +62,7 @@ async fn run() -> io::Result<()> {
         closing.stop();
         // Dá tempo de o aviso de reinício sair antes de o processo terminar.
         for _ in 0..30 {
-            if closing.links() == 0 {
+            if closing.links() == 0 && closing.tv_pending() == 0 {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(100)).await;

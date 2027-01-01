@@ -45,6 +45,8 @@ struct Member {
     gone: bool,
     /// Último `n` recebido deste aparelho.
     got: u32,
+    /// Vazio enquanto o aparelho não falar de TV.
+    tv: Option<room_tv::Consent>,
 }
 
 struct Entry {
@@ -74,6 +76,7 @@ pub struct Room {
     log_bytes: usize,
     touched: Instant,
     now: Instant,
+    tv: room_tv::Stage,
 }
 
 /// Quem sou eu nesta sala. É o que a conexão guarda.
@@ -105,6 +108,7 @@ impl Room {
             log_bytes: 0,
             touched: now,
             now,
+            tv: room_tv::Stage::default(),
         }
     }
 
@@ -131,6 +135,7 @@ impl Room {
         self.closed = true;
         self.members.clear();
         self.log.clear();
+        self.reset_tv();
     }
 
     pub fn online(&self) -> usize {
@@ -174,6 +179,7 @@ impl Room {
             lost_at: None,
             gone: false,
             got: 0,
+            tv: None,
         });
         self.touched = now;
         self.now = now;
@@ -223,6 +229,7 @@ impl Room {
                 .filter(|e| e.seq > seen && e.to & (1 << seat) != 0)
                 .map(|e| Message::Binary(e.frame.clone())),
         );
+        batch.extend(self.tv_status(seat).map(|status| text(&status)));
         let _ = tx.try_send(Out::Many(batch));
         self.presence(seat, true);
         Ok(Pass { member, link })
@@ -347,6 +354,8 @@ impl Room {
             if mask != 0 {
                 self.record(0, mask, frame.into());
             }
+            // Mudou quem está à mesa: o aceite de antes não vale mais.
+            self.reset_tv();
         } else {
             // Antes de começar os lugares se reacomodam, sem buraco no meio.
             self.members.remove(seat);
@@ -384,6 +393,9 @@ impl Room {
             }
             self.close();
         }
+        if !self.closed {
+            self.tick_tv();
+        }
         !self.closed
     }
 
@@ -409,7 +421,7 @@ impl Room {
 
     fn view(&self, seat: usize) -> Value {
         let me = &self.members[seat];
-        json!({
+        let mut view = json!({
             "op": "room", "code": self.code, "game": self.game,
             "cap": self.cap, "min": self.min, "public": self.public,
             "started": self.started, "seed": self.seed, "seat": seat + 1, "token": me.token, "got": me.got,
@@ -418,7 +430,12 @@ impl Room {
             "players": self.members.iter().map(|m| json!({
                 "name": m.name, "on": m.link.is_some(), "gone": m.gone,
             })).collect::<Vec<_>>(),
-        })
+        });
+        // Sala sem TV continua com a mesma visão de sempre, sem o campo.
+        if self.tv_supported() {
+            view["tv_supported"] = true.into();
+        }
+        view
     }
 
     fn announce(&mut self) {
@@ -454,6 +471,13 @@ impl Room {
     }
 }
 
+#[path = "room_tv.rs"]
+mod room_tv;
+
 #[cfg(test)]
 #[path = "room_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "room_tv_tests.rs"]
+mod tv_tests;

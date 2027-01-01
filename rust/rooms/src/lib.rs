@@ -6,6 +6,7 @@
 pub mod friends;
 pub mod hub;
 pub mod room;
+pub mod tv;
 pub mod wire;
 
 use axum::{
@@ -58,6 +59,9 @@ pub struct Config {
     pub friends_secret: String,
     pub max_people: usize,
     pub friend_calls_per_minute: u32,
+    /// Serviço de TV em loopback. Zero, ou segredo vazio, desliga a TV.
+    pub tv_port: u16,
+    pub tv_secret: tv::Secret,
 }
 
 impl Default for Config {
@@ -71,6 +75,8 @@ impl Default for Config {
             friends_secret: String::new(),
             max_people: 5_000,
             friend_calls_per_minute: 1_200,
+            tv_port: 0,
+            tv_secret: tv::Secret::default(),
         }
     }
 }
@@ -94,7 +100,8 @@ pub struct App {
 impl App {
     pub fn new(config: Config) -> Arc<Self> {
         Arc::new(Self {
-            hub: Hub::new(config.max_rooms),
+            hub: Hub::new(config.max_rooms)
+                .with_tv(tv::Courier::new(config.tv_port, config.tv_secret.clone())),
             friends: Friends::new(
                 &config.friends_secret,
                 config.max_people,
@@ -110,7 +117,13 @@ impl App {
 
     /// Pede que todas as conexões fechem com "serviço reiniciando".
     pub fn stop(&self) {
+        self.hub.end_tv();
         self.stop.send_replace(true);
+    }
+
+    /// Avisos que ainda não chegaram ao serviço de TV.
+    pub fn tv_pending(&self) -> usize {
+        self.hub.tv().map_or(0, |tv| tv.pending())
     }
 
     pub fn links(&self) -> usize {
@@ -179,8 +192,9 @@ pub fn router(app: Arc<App>) -> Router {
         .with_state(app)
 }
 
-/// Relógio das salas. Um só para o processo.
+/// Relógio das salas e entrega dos avisos da TV. Um só para o processo.
 pub async fn keep_time(app: Arc<App>) {
+    tv::spawn(&app);
     let mut clock = interval(Duration::from_secs(1));
     clock.set_missed_tick_behavior(MissedTickBehavior::Delay);
     loop {
@@ -405,6 +419,11 @@ async fn talk(
                         match serde_json::from_str(&raw) {
                             Ok(Control::Start) => session.start(now),
                             Ok(Control::Leave) => return End::Left,
+                            Ok(Control::Tv { allow, listed }) => {
+                                if let Err(refusal) = session.consent(allow, listed, now) {
+                                    return End::Refused(refusal);
+                                }
+                            }
                             Err(_) => return End::Refused(Refusal::BadRequest),
                         }
                     }
