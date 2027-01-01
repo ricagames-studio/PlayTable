@@ -1,0 +1,66 @@
+{
+  "complete": false,
+  "files": {
+    "spectator/jogos_spectator_connect_four.gd": {
+      "sha256": "47e88e150b75f2b707fd26c4ba77667803d3110490d2d20082b77fba3bb1def0",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_protocol.gd": {
+      "sha256": "431e65dd46d5961881635d73107254c8d4cdc2794931cfd1cbe672ffe6375204",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_publisher.gd": {
+      "sha256": "4e5c691cfb19c88f16207962cbe7f3192e9b2f6b84407c53d7d9eac979049006",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_reader.gd": {
+      "sha256": "cd8f403c2cca60c0da535d73ea784d1eaa8abd80a40a0310f8974e7e71f914bc",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_archive.gd": {
+      "sha256": "c66e0fee37d51269f34935cf343d1568768b8ea636d3dc61aae0f6139e6862a9",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_clip.gd": {
+      "sha256": "bc2f1fbca71e6e568234a30a5e2b1f52161933558d12aba1b318d3e77f51a65c",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_file.gd": {
+      "sha256": "95802075ac67c412da88995a50da7fc509537a8060b398b700aebd0280de6cdb",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_format.gd": {
+      "sha256": "296cc4ff0fcea534439bbd10554324c83f60b899ae3b96d03dbcc6e58e40001c",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_grant.gd": {
+      "sha256": "ea758cfdd1b47e42412b960151b33042f312dd2ad8248f531e252859c5258afd",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_player.gd": {
+      "sha256": "2c504abc9769dda48291909a8f2e0597d0384e0ba01c754395e898829890d354",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_recorder.gd": {
+      "sha256": "83f2f9b4f2b0abbff50db17ef8c4d79a23fab851c25f35f01d85e3adf3546d01",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_replay_store.gd": {
+      "sha256": "49cc40dff230a5f6398847d0c0cbe7693f5a55ac2f23ebd216a34ab1b8774bb0",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_schema.gd": {
+      "sha256": "15fd7acebcf797ffe23efbc958a111ac455e56e485fd1b87dfcf8ea4e89311ac",
+      "version": "d092ec8-local.8d7bb347f1af"
+    },
+    "spectator/jogos_spectator_session.gd": {
+      "sha256": "acf37d284581a8b9da5cb74dd71bcf5b06fd153a184d8159640c9854de87e0ca",
+      "version": "d092ec8-local.8d7bb347f1af"
+    }
+  },
+  "global_version": "c6801f9",
+  "modules": {
+    "spectator": "d092ec8-local.8d7bb347f1af"
+  },
+  "schema": 1
+}
