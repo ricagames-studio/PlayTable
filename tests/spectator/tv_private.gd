@@ -263,11 +263,11 @@ func _links() -> bool:
 	return true
 
 
-## As cenas de verdade, sem entrar na árvore: nenhum `_ready()` roda.
+## Em _ready, os elementos da cena ganham um pai e são liberados junto dela.
 func _scenes() -> bool:
 	var kinds: Array = []
 	for path: String in protocol.KINDS:
-		var scene: Node = load(path).instantiate()
+		var scene: Node = await open(path)
 		var kind: int = protocol.kind_of(scene)
 		kinds.append(kind)
 		var needs: Array = ["locked", "_next_submit_ms"]

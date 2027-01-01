@@ -33,10 +33,20 @@ Compile os binários de desenvolvimento das salas e da TV. No diretório do Play
 cargo build --locked --manifest-path rust/rooms/Cargo.toml
 cargo build --locked --manifest-path ../RicaGames/rust/tv/Cargo.toml
 python3 -B tests/spectator/all_games.py --export .gut_report/mesas.json
+python3 -B tests/spectator/visual_loop.py .gut_report/mesas.json
 node tests/spectator/preview45.mjs .gut_report/mesas.json
 ```
 
 [O teste de contrato](../tests/spectator/all_games.py) compara as chaves das amostras com o catálogo do PlayTable, usa o servidor local, confere os estados, valida os leitores e testa a retirada dos convites. [A verificação no navegador](../tests/spectator/preview45.mjs) monta as mesas com os componentes da TV, percorre as posições e confere os rótulos, o tamanho e a ausência de comandos nas mesas privadas. São amostras de posições, incluindo estados controlados e vetores do jogos-core. Para executar partidas com dois processos do PlayTable, consulte [o piloto de integração](../tests/spectator/pilot.py).
+
+## Evidência local em 01/01/2027
+
+- [x] Confirmar a igualdade dos 45 identificadores e testar 257 posições com o serviço local e o validador web. O total de estados distintos varia com as cartas e a animação das cenas.
+- [x] No [emissor nativo de convites](../tests/spectator/visual_loop.gd), comparar 109 posições recebidas por WebSocket e HTTP nos 17 jogos. [O leitor de teste](../tests/spectator/visual_loop.py) conferiu que cada convite ficou fora da lista, terminou com 4410 e deixou de fornecer a mesa.
+- [x] Conferir o envio, a retirada de consentimento e o limite de uma partida nas 28 modalidades de sala. Conferir os controles da TV em 154 verificações, os convites em 266 e os painéis privados em 634 verificações de simulações e 600 de jogos individuais.
+- [x] Validar as 257 posições no Chrome em 390 × 844, 844 × 390, 1440 × 900 e 1920 × 1080. A varredura verifica a montagem e a atualização de cada mesa, sem substituir a homologação em aparelho.
+
+Durante a revisão, o teste de Poker usava o projetor antes da retirada das fichas. Tanto o serviço como o navegador recusaram a amostra. O ensaio passou a usar a saída da sala e confirmar o placar anonimizado. As partidas de teste terminadas também passaram a ter concessões independentes. Nenhuma regra de privacidade ou de frequência foi relaxada.
 
 ## Sessões do Claude Opus no terminal em 01/01/2027
 
