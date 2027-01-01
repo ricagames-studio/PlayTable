@@ -80,9 +80,9 @@ class Sheet extends Control:
 
 func rules() -> String:
 	return local_text(
-		"Cada pessoa começa com as faces de 1 a 6 e só pode usar cada uma uma vez. A soma dos dados mostra quantos pontos a rodada vale. Todos escolhem em segredo. As três escolhas aparecem juntas. Faces repetidas se anulam e a maior das restantes pontua. Se as três forem iguais, ninguém pontua. Vence a maior soma em seis rodadas.",
-		"Each player has faces 1 to 6 to use once each. The sum of the dice determines the round's points. Everyone chooses in secret. All faces are revealed together. Repeated faces cancel out and the highest remaining face wins the points. If all match, no one scores. Highest total after six rounds wins.",
-		"Cada persona puede usar cada cara del 1 al 6 una vez. La suma de los dados indica los puntos de la ronda. Todos eligen en secreto. Se revelan las tres caras a la vez. Las repetidas se anulan y la mayor de las restantes suma los puntos. Si todas son iguales, no puntúa nadie. Gana el total más alto tras seis rondas."
+		"Os dois dados mostram quantos pontos a rodada vale: 5 e 4 valem 9 pontos.\n\nPara disputar esses pontos, cada pessoa escolhe em segredo um número de 1 a 6. Os três números aparecem juntos, e o maior que ninguém repetiu leva todos os pontos da rodada.\n\nExemplo: com 5, 3 e 2, ganha o 5. Com 6, 6 e 2, os dois 6 se anulam e ganha o 2. Se os três forem iguais, ninguém pontua.\n\nCada número só pode ser usado uma vez na partida, mesmo que você perca a rodada. O número escolhido não soma pontos: só decide quem leva os pontos dos dados.\n\nDepois de seis rodadas, vence quem tiver mais pontos.",
+		"The two dice show how many points the round is worth: 5 and 4 are worth 9 points.\n\nTo compete for those points, each player secretly picks a number from 1 to 6. All three numbers are revealed together, and the highest one that nobody repeated takes all the points for the round.\n\nExample: with 5, 3 and 2, the 5 wins. With 6, 6 and 2, the two 6s cancel out and the 2 wins. If all three match, no one scores.\n\nEach number can be used only once per game, even if you lose the round. The number you pick adds no points: it only decides who takes the points on the dice.\n\nAfter six rounds, the player with the most points wins.",
+		"Los dos dados muestran cuántos puntos vale la ronda: 5 y 4 valen 9 puntos.\n\nPara disputar esos puntos, cada persona elige en secreto un número del 1 al 6. Los tres números se revelan a la vez, y el mayor que nadie haya repetido se lleva todos los puntos de la ronda.\n\nEjemplo: con 5, 3 y 2, gana el 5. Con 6, 6 y 2, los dos 6 se anulan y gana el 2. Si los tres son iguales, no puntúa nadie.\n\nCada número solo se puede usar una vez por partida, aunque pierdas la ronda. El número elegido no suma puntos: solo decide quién se lleva los puntos de los dados.\n\nDespués de seis rondas, gana quien tenga más puntos."
 	)
 
 
@@ -276,8 +276,9 @@ func _roll() -> void:
 	_prize.points = int(state.points)
 	_prize.pulse()
 	_prize.queue_redraw()
-	_info.text = local_text("Escolha uma face. Repetidas se anulam.", "Pick a face. Duplicates cancel out.",
-		"Elige una cara. Las repetidas se anulan.")
+	_info.text = local_text("A rodada vale %d pontos. Escolha um número.\nO maior que ninguém repetiu ganha.",
+		"This round is worth %d points. Pick a number.\nThe highest one nobody repeated wins.",
+		"La ronda vale %d puntos. Elige un número.\nGana el mayor que nadie haya repetido.") % state.points
 	_show_hand(true)
 
 
@@ -358,7 +359,7 @@ func _reveal() -> void:
 	for face_value in state.picks:
 		var count: int = state.picks.count(face_value)
 		if count > 1:
-			_info.text = local_text("%d×%d anulados", "%d×%d cancelled", "%d×%d anulados") % [count, face_value] + "  ·  "
+			_info.text = local_text("%d repetido, anulado", "Repeated %d cancelled", "%d repetido, anulado") % face_value + "  ·  "
 			break
 	_info.text += (local_text("Sem pontos", "No points", "Sin puntos")
 		if state.winner == null else "%s +%d" % [_names[int(state.winner)], state.points])
