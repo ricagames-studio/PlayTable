@@ -3,6 +3,8 @@ use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::LazyLock};
 
 mod bridge;
+mod pace;
+use pace::{Mode, Pace, Route};
 #[cfg(test)]
 mod tests;
 
@@ -18,11 +20,13 @@ static DICTIONARY: LazyLock<BTreeMap<Text, Entry>> = LazyLock::new(|| {
         .lines()
         .filter(|line| !line.starts_with('#'))
         .map(|line| {
-            let mut fields = line.split('\t').skip(1);
+            let mut fields = line.split('\t');
+            let rarity = fields.next().unwrap().parse().unwrap();
             let key = fields.next().unwrap();
             (
                 key,
                 Entry {
+                    rarity,
                     key,
                     text: fields.next().unwrap(),
                     meaning: fields.next().unwrap(),
@@ -34,6 +38,8 @@ static DICTIONARY: LazyLock<BTreeMap<Text, Entry>> = LazyLock::new(|| {
 
 #[derive(Serialize, Copy, Clone)]
 struct Entry {
+    #[serde(skip)]
+    rarity: u8,
     key: Text,
     text: Text,
     meaning: Text,
@@ -59,7 +65,7 @@ impl Board {
         let rack = parts.next()?;
         let mut width = 0;
         let mut height = 0;
-        let mut words = Vec::new();
+        let mut words = Vec::with_capacity(rack.len());
         for part in parts {
             let (key, coords) = part.split_at(part.len().checked_sub(3)?);
             let mut chars = coords.chars();
@@ -90,6 +96,14 @@ impl Board {
 #[derive(Serialize, Deserialize, Default, Clone)]
 struct Progress {
     level: usize,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    route: Option<Route>,
+    #[serde(default)]
+    pace: Pace,
+    #[serde(default)]
+    misses_in_row: u32,
+    #[serde(default)]
+    free_used: u8,
     coins: u32,
     found: Vec<usize>,
     extras: Vec<String>,
@@ -110,7 +124,6 @@ struct Game {
     bonus: Text,
     finished: bool,
     total: usize,
-    price: u32,
     flight_ms: u32,
     preview_ms: u32,
     preview_coins: u32,
@@ -143,26 +156,29 @@ fn unique<T: PartialEq>(values: &[T]) -> bool {
 
 impl Game {
     fn new(level: usize, coins: u32) -> Option<Self> {
-        let board = Board::load(level)?;
+        Self::open(Progress {
+            level,
+            coins,
+            ..Progress::default()
+        })
+    }
+
+    fn open(mut progress: Progress) -> Option<Self> {
+        let level = progress.level;
+        let board = Board::load(progress.puzzle()?)?;
         let bonus = match level {
             1 => "",
             n if n % 3 == 2 => "ufo",
             n if n % 3 == 0 => "fuse",
             _ => "monster",
         };
-        let progress = Progress {
-            level,
-            coins,
-            order: board.rack.into(),
-            ..Progress::default()
-        };
+        progress.order = board.rack.into();
         Some(Self {
             board,
             progress,
             bonus,
             finished: false,
             total: LEVELS.len(),
-            price: PRICE,
             flight_ms: FLIGHT_MS,
             preview_ms: PREVIEW_MS,
             preview_coins: PREVIEW_COINS,
@@ -172,9 +188,17 @@ impl Game {
 
     fn restore(save: &str) -> Option<Self> {
         let p: Progress = serde_json::from_str(save).ok()?;
-        let mut game = Self::new(p.level, p.coins)?;
+        let mut game = Self::open(Progress {
+            level: p.level,
+            route: p.route,
+            ..Progress::default()
+        })?;
         let b = &game.board;
-        if p.order.len() != b.rack.len()
+        if !(-2..=4).contains(&p.pace.momentum)
+            || p.misses_in_row > p.mistakes
+            || p.free_used > 2
+            || usize::from(p.free_used) > p.revealed.len()
+            || p.order.len() != b.rack.len()
             || !fits(b.rack, &p.order)
             || p.found.len() > b.words.len()
             || !unique(&p.found)
@@ -194,7 +218,8 @@ impl Game {
             || p.streak as usize > p.found.len() + p.extras.len()
             || p.caught > 2
             || p.bonus_left > game.bonus_limit()
-            || (p.bonus_left > 0 && p.found.is_empty())
+            || (p.bonus_left > 0
+                && (!p.pace.bonuses || p.found.is_empty() || p.found.len() == b.words.len()))
         {
             return None;
         }
@@ -207,9 +232,43 @@ impl Game {
         if !self.finished {
             return false;
         }
-        let level = self.progress.level % self.total + 1;
-        *self = Self::new(level, self.progress.coins).unwrap();
+        let p = &self.progress;
+        let mut pace = p.pace;
+        let route = p.next_route();
+        if route.is_none() {
+            pace.momentum = 0;
+        }
+        *self = Self::open(Progress {
+            level: p.level % self.total + 1,
+            coins: p.coins,
+            pace,
+            route,
+            ..Progress::default()
+        })
+        .expect("valid campaign route");
         true
+    }
+
+    fn configure(&mut self, mode: &str, support: bool, bonuses: bool) -> bool {
+        let Some(mode) = Mode::parse(mode) else {
+            return false;
+        };
+        let p = &mut self.progress;
+        p.pace.mode = mode;
+        p.pace.support = support;
+        p.pace.bonuses = bonuses;
+        if !bonuses {
+            p.bonus_left = 0;
+        }
+        true
+    }
+
+    fn hint_price(&self) -> u32 {
+        if !self.finished && self.progress.free_hint() {
+            0
+        } else {
+            PRICE
+        }
     }
 
     fn earn(&mut self, n: u32) {
@@ -227,7 +286,7 @@ impl Game {
     }
 
     fn hint(&mut self, target: usize) -> Text {
-        if self.finished {
+        if self.finished || self.watched.is_some() {
             return "ignored";
         }
         let find = |i: usize| {
@@ -242,10 +301,15 @@ impl Game {
         let Some(cell) = find(target).or_else(|| (0..self.board.words.len()).find_map(find)) else {
             return "shown";
         };
-        if self.progress.coins < PRICE {
+        let price = self.hint_price();
+        if self.progress.coins < price {
             return "empty";
         }
-        self.progress.coins -= PRICE;
+        self.progress.coins -= price;
+        if price == 0 {
+            self.progress.free_used += 1;
+        }
+        self.progress.misses_in_row = 0;
         self.progress.revealed.push(cell);
         self.progress.streak = 0;
         "hint"
@@ -283,8 +347,10 @@ impl Game {
         if !DICTIONARY.contains_key(key.as_str()) {
             self.progress.streak = 0;
             self.progress.mistakes = self.progress.mistakes.saturating_add(1);
+            self.progress.misses_in_row = self.progress.misses_in_row.saturating_add(1);
             return "miss";
         }
+        self.progress.misses_in_row = 0;
         self.progress.streak += 1;
         let combo = self.progress.streak.min(5) - 1;
         let Some(i) = target else {
@@ -301,13 +367,14 @@ impl Game {
         self.progress.score = self.progress.score.saturating_add(points + combo);
         self.progress.found.push(i);
         self.earn(1 + combo);
-        if self.progress.found.len() == 1 {
+        if self.progress.found.len() == 1 && self.progress.pace.bonuses {
             self.progress.bonus_left = self.bonus_limit();
         }
         if self.progress.found.len() == self.board.words.len() {
             self.finished = true;
             self.progress.bonus_left = 0;
             self.earn(5);
+            self.progress.record_result();
         }
         "found"
     }

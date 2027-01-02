@@ -11,6 +11,23 @@ Em **Jogos**, procure por **Giro de Palavras** ou **palavras cruzadas**. A campa
 3. Toque no **A** de MAR para ler as pistas de MAR e AMOR. Consultar uma pista é grátis. O botão **Dica** revela uma letra por 12 moedas, dando preferência à palavra consultada. Toque no centro da roda sem letras selecionadas para embaralhar.
 4. Complete AMOR e RAMO. Consulte as grafias em **Dicionário** ou avance. A roda ignora os acentos e usa C no lugar de Ç. Por exemplo, SOFA vale SOFÁ. Cada peça pode ser usada uma vez por tentativa.
 
+## Escolha o ritmo
+
+Toque no botão com três controles deslizantes ao lado de **Dicionário**. Selecione o ritmo e toque em **Aplicar**. Fechar pelo X ou voltar descarta a alteração. A grade em andamento, o saldo e os acertos ficam preservados. A escolha de grade passa a valer na próxima fase.
+
+| Ritmo | Como funciona |
+|---|---|
+| **Adaptativo** (padrão) | Começa com quatro fases de apresentação. Acertos com poucas tentativas antecipam grades maiores. Muitos erros ou dicas reduzem o ritmo. |
+| **Leve** | Percorre as grades restantes na ordem original. Com a ajuda ligada, já oferece uma letra grátis no início de cada fase. |
+| **Clássico** | Percorre as grades restantes na ordem original, com dicas de 12 moedas. |
+| **Desafio** | Antecipa grades maiores e palavras menos frequentes. Intercala grades mais curtas. As dicas custam 12 moedas. |
+
+No adaptativo, quatro vitórias seguidas sem erros ou dicas trazem uma roda de cinco letras na quinta fase. Se você precisar de duas dicas em cada uma das duas fases seguintes, a sétima volta a ter quatro letras. Não há cronômetro para resolver a grade. Ler o dicionário, interromper o jogo, desfazer o gesto, repetir uma palavra ou achar uma extra não acrescenta erros.
+
+**Oferecer dicas grátis** pode ser desligado no adaptativo e no leve. No adaptativo, três erros seguidos liberam a oferta. Se as últimas fases deram trabalho, a primeira oferta já aparece no começo e bastam dois erros para a segunda, como no leve. Cada fase permite até duas dicas grátis. Toque em **Grátis** para usar uma. A dica tem o mesmo efeito no placar de uma dica paga. Você nunca gasta moedas automaticamente.
+
+**Bônus na partida** controla o OVNI, a dinamite e o monstro em todos os ritmos. Desligar encerra o bônus ativo. Abrir os ajustes, o dicionário ou as regras pausa a contagem do OVNI e do monstro.
+
 ## Recompensas
 
 Comece com 36 moedas de dica. Cada resposta vale uma moeda, cada extra vale três e concluir uma fase rende mais cinco. A sequência acrescenta uma moeda por acerto anterior, até quatro por palavra. Um erro ou uma dica interrompe a sequência.
@@ -44,6 +61,8 @@ A [projeção do Giro](../../core/spectator/TVSolo.gd) mostra o formato da grade
 
 ## Campanha offline
 
+A fase no alto da tela conta seu avanço. Em qualquer ritmo há 21.000 grades distintas até o fim. Esta tabela mostra a ordem clássica. Quando você antecipa uma grade, o jogo marca a resposta da fase e guarda as outras grades para depois. Mudar de ritmo não repete vitórias.
+
 | Fases | Peças | Respostas |
 |---|---:|---:|
 | 1 a 45 | 4 | 3 |
@@ -55,6 +74,8 @@ A [projeção do Giro](../../core/spectator/TVSolo.gd) mostra o formato da grade
 | 17.201 a 21.000 | 9 | 9 |
 
 O [motor Rust](../../rust/src/crosswords/mod.rs) incorpora o [dicionário](../../rust/src/crosswords/pt.tsv) e as [grades](../../rust/src/crosswords/levels.txt) na extensão. Cada linha de fase começa pela ordem das peças e continua com as respostas, orientação horizontal ou vertical e coordenadas x e y em hexadecimal, a partir de zero. Cada grade cabe em 11 × 11. A [cena](../../games/palavras_cruzadas/CrosswordsGame.gd) guarda o progresso em `crosswords_pt_v1`. Para trocar a ordem das grades ou a grafia das respostas, preserve a correspondência dos índices dos salvamentos existentes ou crie uma nova edição da campanha.
+
+O [seletor de dificuldade](../../rust/src/crosswords/pace.rs) mantém sete contadores e um conjunto de oito posições por grupo. Para decidir a próxima grade, ele consulta no máximo oito candidatas. Quando a roda já chegou ao limite de letras, o vocabulário ainda varia em função do número de letras distintas, do comprimento das respostas e da faixa de frequência do dicionário. Um salvamento da versão 0.16.0 retoma a mesma grade. O jogo calcula os contadores anteriores a partir da fase gravada.
 
 ### Preparação e testes
 
@@ -68,7 +89,10 @@ cmp "$saida/fases.txt" rust/src/crosswords/levels.txt
 cargo test --locked --manifest-path rust/Cargo.toml --lib crosswords
 scripts/build_casino.sh
 tools/test_only.sh test_crosswords test_catalog test_coin_games test_hub
+tools/one_godot.sh giro-tempo -- --headless --path . -s tools/crosswords/benchmark.gd
 tools/one_godot.sh giro -- --path . -s tools/crosswords/showcase.gd -- "$saida"
 ```
+
+O [teste de desempenho](../../tools/crosswords/benchmark.gd) compara a leitura da grade completa com a leitura incremental do progresso nas fases 1, 476 e 21.000. Mede 1.000 amostras por fase após aquecimento. A medição cobre a troca de dados entre o motor e o Godot, sem desenho ou gravação em disco.
 
 O [teste nativo](../../rust/src/crosswords/tests.rs) reconstitui todas as sequências horizontais e verticais, verifica a conectividade, rejeita conjuntos de respostas ou rodas repetidos e joga uma palavra extra e todas as respostas em cada fase. O [teste de cena](../../tests/gdscript/integration/test_crosswords.gd) usa toque e mouse simulados e confere o progresso. O [roteiro visual](../../tools/crosswords/showcase.gd) abre fases específicas em perfil temporário. No aparelho, confira também o teclado na pesquisa, a retomada após segundo plano, os bônus e o modo avião.

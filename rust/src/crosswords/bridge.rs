@@ -26,6 +26,18 @@ impl PlayTableCrosswords {
     }
 
     #[func]
+    fn configure(&mut self, mode: GString, support: bool, bonuses: bool) -> bool {
+        self.game
+            .as_mut()
+            .is_some_and(|g| g.configure(&mode.to_string(), support, bonuses))
+    }
+
+    #[func]
+    fn hint_price(&self) -> i32 {
+        self.game.as_ref().map_or(0, |g| g.hint_price() as i32)
+    }
+
+    #[func]
     fn checkpoint(&self) -> GString {
         json(self.game.as_ref().map(|g| &g.progress))
     }

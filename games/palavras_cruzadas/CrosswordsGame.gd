@@ -4,6 +4,7 @@ const Board := preload("res://games/palavras_cruzadas/CrosswordBoard.gd")
 const Wheel := preload("res://games/palavras_cruzadas/LetterWheel.gd")
 const Track := preload("res://games/palavras_cruzadas/BonusTrack.gd")
 const Preview := preload("res://games/palavras_cruzadas/PracticePreview.gd")
+const PaceSheet := preload("res://games/palavras_cruzadas/PaceSheet.gd")
 const Sheet := preload("res://core/telas/HubSheet.gd")
 const UI := preload("res://core/telas/HubUI.gd")
 const SAVE := "crosswords_pt_v1"
@@ -18,6 +19,7 @@ var _engine: RefCounted
 var _sheet: Sheet
 var _coins: Button
 var _book: Button
+var _pace: Button
 var _hint: Button
 var _watching := false
 var _watch_bar: ProgressBar
@@ -85,8 +87,10 @@ func _build() -> void:
 	wheel.shuffle_requested.connect(_shuffle)
 	track.caught.connect(_catch)
 	_row.add_theme_constant_override("separation", 10)
+	_pace = _button("Ritmo", "", _settings)
+	TableGlyph.apply(_pace, TableGlyph.Kind.FILTER, PaceSheet.caption("title"))
 	_book = _button("Dicionario", tr("CW_BOOK"), _dictionary)
-	track.custom_minimum_size = Vector2(170, UIKit.TOQUE_MIN)
+	track.custom_minimum_size = Vector2(100, UIKit.TOQUE_MIN)
 	track.size_flags_horizontal = SIZE_EXPAND_FILL
 	_row.add_child(track)
 	_coins = _button("Moedas", "", _refill)
@@ -132,6 +136,7 @@ func _start_new_game() -> void:
 	_clue = -1
 	game_over = false
 	_summary.hide()
+	state = {}
 	_refresh()
 
 
@@ -156,22 +161,47 @@ func _notification(what: int) -> void:
 
 
 func _refresh(reveal := false, spin := false) -> void:
-	state = JSON.parse_string(_engine.snapshot())
-	_save()
+	# A grade e os verbetes só mudam na troca de fase. Nas jogadas, basta
+	# ler o mesmo progresso que vai para o salvamento.
+	var initial := state.is_empty()
+	var checkpoint: String = _engine.checkpoint()
+	var score_changed := initial
+	var hint_changed := false
+	if initial:
+		state = JSON.parse_string(_engine.snapshot())
+	else:
+		var progress: Dictionary = JSON.parse_string(checkpoint)
+		score_changed = state.progress.score != progress.score
+		hint_changed = state.progress.revealed.size() != progress.revealed.size()
+		state.progress = progress
+		state.finished = progress.found.size() == state.board.words.size()
+	state.price = _engine.hint_price()
+	SaveManager.set_setting(SAVE, checkpoint)
 	var p: Dictionary = state.progress
-	board.load_state(state, reveal)
+	if initial:
+		board.load_state(state)
+	elif reveal:
+		board.show_answer()
+	elif hint_changed:
+		board.queue_redraw()
 	track.set_progress(state)
 	if wheel.letters != p.order:
 		wheel.set_letters(p.order, spin)
 	wheel.visible = not state.finished
-	_hint.text = "%s  %d" % [tr("BTN_HINT_ICON"), state.price]
+	_pace.accessibility_name = PaceSheet.caption("title") + " · " + PaceSheet.caption(p.pace.mode)
+	_pace.tooltip_text = _pace.accessibility_name
+	_hint.text = PaceSheet.caption("free") if state.price == 0 else "%s  %d" % [tr("BTN_HINT_ICON"), state.price]
+	_hint.accessibility_name = PaceSheet.caption("offer") if state.price == 0 else tr("CW_HINT") + " " + str(state.price)
 	_hint.disabled = state.finished
 	_coins.text = "%d +" % p.coins if not state.finished else str(int(p.coins))
+	_coins.add_theme_font_size_override("font_size", 20 if p.coins >= 10000 else 26)
 	_coins.disabled = state.finished
 	_coins.accessibility_name = "%s %d" % [tr("CW_COINS"), p.coins]
-	set_counters([{"value": int(p.level), "label": "CW_STAGE"},
-		{"value": int(p.score), "label": "SCORE_POINTS"}])
-	_arrange()
+	if score_changed:
+		set_counters([{"value": int(p.level), "label": "CW_STAGE"},
+			{"value": int(p.score), "label": "SCORE_POINTS"}])
+	if initial:
+		_arrange()
 	_instruction()
 
 
@@ -199,6 +229,8 @@ func _instruction() -> void:
 			"fuse": _show_text(tr("CW_FUSE") % p.bonus_left if p.bonus_left > 1 else tr("CW_FUSE_LAST"), TableStyle.GOLD)
 	elif p.level == 1 and 1.0 not in p.found:
 		_show_text(tr("CW_FIRST"))
+	elif state.price == 0:
+		_show_text(PaceSheet.caption("offer"), TableStyle.GOLD)
 	elif p.found.is_empty():
 		_show_text(tr("CW_TRACE"))
 	else:
@@ -242,7 +274,10 @@ func _play(path: PackedInt32Array) -> void:
 		return
 	if result == "miss":
 		AudioManager.play_error()
-		_notice(tr("CW_EXPIRED" if fuse and not p.bonus_left else "CW_MISS"), TableStyle.RED)
+		if state.price == 0:
+			_notice(PaceSheet.caption("offer"))
+		else:
+			_notice(tr("CW_EXPIRED" if fuse and not p.bonus_left else "CW_MISS"), TableStyle.RED)
 		return
 	var label: String
 	if result == "extra":
@@ -336,6 +371,21 @@ func _new_sheet(title: String) -> void:
 	wheel.cancel()
 	_sheet = Sheet.new()
 	_sheet.title = title
+
+
+func _settings() -> void:
+	wheel.cancel()
+	var panel := PaceSheet.new()
+	_sheet = panel
+	panel.applied.connect(_set_pace)
+	panel.display(self, state)
+
+
+func _set_pace(mode: String, support: bool, bonuses: bool) -> void:
+	if _engine.configure(mode, support, bonuses):
+		_refresh()
+		if not state.finished:
+			_notice(PaceSheet.caption("title") + " · " + PaceSheet.caption(mode))
 
 
 func _lookup(value: String) -> Dictionary:

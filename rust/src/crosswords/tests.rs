@@ -196,3 +196,185 @@ fn flight_chase_fuse_and_reward_only_once() {
     assert_eq!(g.tap(), "ignored");
     assert_eq!(g.progress.coins, 11 + PREVIEW_COINS);
 }
+
+fn solve(game: &mut Game) {
+    for i in 0..game.board.words.len() {
+        if !game.progress.found.contains(&i) {
+            let key = game.board.words[i].entry.key;
+            assert_eq!(trace(game, key), "found");
+        }
+    }
+    assert!(game.finished);
+}
+
+fn reload(game: &Game) -> Game {
+    let checkpoint = serde_json::to_string(&game.progress).unwrap();
+    Game::restore(&checkpoint).unwrap()
+}
+
+#[test]
+fn all_routes_cover_every_puzzle_exactly_once_including_switches() {
+    assert_eq!(pace::ENDS.last(), Some(&LEVELS.len()));
+    for mode in ["adaptive", "relaxed", "classic", "challenge", "mixed"] {
+        let mut seen = vec![false; LEVELS.len()];
+        let mut p = Progress {
+            level: 1,
+            ..Progress::default()
+        };
+        for level in 1..=LEVELS.len() {
+            let name = if mode == "mixed" {
+                ["classic", "challenge", "adaptive", "relaxed"][(level / 11) % 4]
+            } else {
+                mode
+            };
+            p.pace.mode = Mode::parse(name).unwrap();
+            p.pace.momentum = if mode == "mixed" {
+                (level % 7) as i8 - 2
+            } else {
+                4
+            };
+            let id = p.puzzle().unwrap();
+            assert!(!seen[id - 1], "{mode} repeated {id} at {level}");
+            seen[id - 1] = true;
+            if matches!(mode, "classic" | "relaxed") {
+                assert_eq!(id, level);
+            }
+            p.route = p.next_route();
+            p.level += 1;
+            assert_eq!(p.route.is_none(), level == LEVELS.len());
+        }
+        assert!(seen.into_iter().all(|v| v));
+    }
+}
+
+#[test]
+fn vocabulary_adapts_even_in_the_final_chapter() {
+    let mut p = Progress {
+        level: 17208,
+        ..Progress::default()
+    };
+    let scores: Vec<_> = (17209..=17216).map(pace::difficulty).collect();
+    p.pace.momentum = -2;
+    let easy = p.next_route().unwrap().puzzle(17209).unwrap();
+    p.pace.momentum = 4;
+    let hard = p.next_route().unwrap().puzzle(17209).unwrap();
+    assert_eq!(pace::difficulty(easy), *scores.iter().min().unwrap());
+    assert_eq!(pace::difficulty(hard), *scores.iter().max().unwrap());
+    assert_ne!(easy, hard);
+    p.route = p.next_route();
+    p.level += 1;
+    let mut g = Game::open(p).unwrap();
+    assert!(g.configure("classic", true, true));
+    let resumed = reload(&g);
+    assert_eq!(resumed.progress.puzzle(), Some(hard));
+    let next = resumed
+        .progress
+        .next_route()
+        .unwrap()
+        .puzzle(17210)
+        .unwrap();
+    assert_eq!(next, if hard == 17209 { 17210 } else { 17209 });
+}
+
+#[test]
+fn clean_wins_accelerate_struggles_ease_and_resume_never_regrades() {
+    let mut g = Game::new(1, 36).unwrap();
+    for level in 1..=4 {
+        assert_eq!(g.progress.puzzle(), Some(level));
+        solve(&mut g);
+        let momentum = g.progress.pace.momentum;
+        g = reload(&g);
+        assert_eq!(g.progress.pace.momentum, momentum);
+        assert!(g.next());
+    }
+    assert_eq!(g.progress.level, 5);
+    assert_eq!(g.progress.puzzle(), Some(46));
+    assert_eq!(g.board.rack.len(), 5);
+    let first = g.board.words[0].entry.key;
+    trace(&mut g, first);
+    g.shuffle();
+    let resumed = reload(&g);
+    assert_eq!(resumed.progress.order, g.progress.order);
+    assert_eq!(resumed.board.words[0].entry.key, first);
+    assert_eq!(resumed.progress.found, [0]);
+    g = resumed;
+    for _ in 0..2 {
+        assert_eq!(g.hint(1), "hint");
+    }
+    solve(&mut g);
+    assert_eq!(g.progress.pace.momentum, 2);
+    assert!(g.next());
+    assert_eq!(g.progress.puzzle(), Some(47));
+    for _ in 0..2 {
+        assert_eq!(g.hint(0), "hint");
+    }
+    solve(&mut g);
+    assert!(g.next());
+    assert_eq!(g.progress.puzzle(), Some(5));
+    assert_eq!(g.board.rack.len(), 4);
+}
+
+#[test]
+fn assistance_is_limited_optional_and_never_spends_coins_automatically() {
+    let mut g = Game::new(1, 0).unwrap();
+    assert_eq!(g.hint(0), "empty");
+    for _ in 0..2 {
+        for _ in 0..3 {
+            assert_eq!(trace(&mut g, "RMO"), "miss");
+        }
+        g = reload(&g);
+        assert_eq!(g.hint_price(), 0);
+        assert!(g.configure("adaptive", false, true));
+        assert_eq!(g.hint(0), "empty");
+        assert!(g.configure("adaptive", true, true));
+        assert_eq!(g.hint(0), "hint");
+        assert_eq!(g.progress.coins, 0);
+        assert_eq!(g.hint_price(), PRICE);
+    }
+    assert!(!g.configure("invalid", false, false));
+    assert!(g.configure("relaxed", true, false));
+    assert_eq!(g.hint_price(), PRICE);
+    solve(&mut g);
+    assert!(g.next());
+    assert_eq!(g.hint_price(), 0);
+    assert_eq!(trace(&mut g, "GATO"), "found");
+    assert_eq!(g.progress.bonus_left, 0);
+    assert_eq!(g.tap(), "ignored");
+    assert_eq!(g.hint(1), "hint");
+    assert!(g.configure("classic", true, true));
+    assert_eq!(g.hint_price(), PRICE);
+    solve(&mut g);
+    assert!(g.next());
+    trace(&mut g, "DIA");
+    assert_eq!(g.progress.bonus_left, 3);
+    assert!(g.configure("challenge", true, false));
+    assert_eq!(reload(&g).progress.bonus_left, 0);
+}
+
+#[test]
+fn legacy_checkpoints_keep_indices_and_new_routes_are_validated() {
+    let mut g = Game::restore(r#"{"level":476,"coins":23,"found":[0],"extras":[],"revealed":[],"streak":1,"mistakes":0,"score":12,"bonus_left":6500,"caught":0,"earned":1,"order":"ALSOHF"}"#).unwrap();
+    assert_eq!(g.board.words[0].entry.key, "FOLHAS");
+    assert_eq!(g.progress.pace.mode, Mode::Adaptive);
+    assert_eq!(g.progress.bonus_left, 6500);
+    assert!(g.configure("classic", false, false));
+    solve(&mut g);
+    assert!(g.next());
+    assert_eq!(g.progress.puzzle(), Some(477));
+    let mut value = serde_json::to_value(&g.progress).unwrap();
+    value["route"]["chapter"] = serde_json::json!(99);
+    assert!(Game::restore(&value.to_string()).is_none());
+    value["route"]["chapter"] = serde_json::json!(2);
+    value["route"]["done"][0] = serde_json::json!(0);
+    assert!(Game::restore(&value.to_string()).is_none());
+    let mut last = Game::new(21000, 120).unwrap();
+    last.configure("relaxed", true, false);
+    solve(&mut last);
+    let coins = last.progress.coins;
+    let mut last = reload(&last);
+    assert!(last.next());
+    assert_eq!(last.progress.level, 1);
+    assert_eq!(last.board.rack, "MAOR");
+    assert_eq!(last.progress.pace.mode, Mode::Relaxed);
+    assert_eq!(last.progress.coins, coins);
+}

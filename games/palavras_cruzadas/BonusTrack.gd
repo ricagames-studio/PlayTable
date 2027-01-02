@@ -8,6 +8,7 @@ var remaining := 0
 var duration := 1
 var second := false
 var count := ""
+var short_count := ""
 var ratio := 0.0
 var _back := TableStyle.plate(Color("10181ced"), Color("956b45"), 17)
 
@@ -28,6 +29,7 @@ func set_progress(state: Dictionary) -> void:
 	second = p.caught > 0
 	ratio = float(p.found.size()) / state.board.words.size()
 	count = tr("CW_PROGRESS") % [p.found.size(), state.board.words.size()]
+	short_count = "%d / %d" % [p.found.size(), state.board.words.size()]
 	accessibility_name = count if kind.is_empty() else tr("CW_" + kind.to_upper())
 	if kind == "fuse":
 		accessibility_name = tr("CW_FUSE") % remaining if remaining > 1 else tr("CW_FUSE_LAST")
@@ -68,8 +70,9 @@ func _draw() -> void:
 	var bar := Rect2(12, size.y - 14, size.x - 24, 7)
 	if kind.is_empty():
 		var width := font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
-		var px := clampi(floori(28 * (size.x - 4) / maxf(width, 1.0)), 22, 28)
-		draw_string(font, Vector2(0, 51), count, HORIZONTAL_ALIGNMENT_CENTER, size.x, px, TableStyle.CREAM)
+		var px := mini(floori(28 * (size.x - 8) / maxf(width, 1.0)), 28)
+		var compact := px < 22
+		draw_string(font, Vector2(0, 51), short_count if compact else count, HORIZONTAL_ALIGNMENT_CENTER, size.x, 28 if compact else px, TableStyle.CREAM)
 	else:
 		var rect := target()
 		var art: int = ART[kind]
@@ -77,7 +80,7 @@ func _draw() -> void:
 		var source := Rect2(half * Vector2(art % 2, int(art >= 2)), half)
 		draw_texture_rect_region(ATLAS, rect, source)
 		if kind == "fuse":
-			draw_string(font, Vector2(rect.end.x, 54), str(remaining), HORIZONTAL_ALIGNMENT_LEFT, -1, 32, TableStyle.GOLD)
+			draw_string(font, Vector2(minf(rect.end.x, size.x - 24), 54), str(remaining), HORIZONTAL_ALIGNMENT_LEFT, -1, 32, TableStyle.GOLD)
 	draw_rect(bar, Color("0f1c20"))
 	bar.size.x *= ratio if kind.is_empty() else float(remaining) / duration
 	draw_rect(bar, Color("85e7ce") if kind.is_empty() else TableStyle.AMBER)

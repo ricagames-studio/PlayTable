@@ -25,7 +25,7 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 
 
-func load_state(data: Dictionary, animate := false) -> void:
+func load_state(data: Dictionary) -> void:
 	state = data
 	_cells.clear()
 	_owners.clear()
@@ -47,8 +47,18 @@ func load_state(data: Dictionary, animate := false) -> void:
 	if _tween:
 		_tween.kill()
 	_fraction = 1.0
-	if animate and not solved.is_empty() and not Quality3D.reduced_motion():
-		_last = state.board.words[int(solved[-1])].cells
+	queue_redraw()
+
+
+func show_answer() -> void:
+	var index := int(state.progress.found[-1])
+	_last = state.board.words[index].cells
+	for cell in _last:
+		_solved[int(cell)] = true
+	if _tween:
+		_tween.kill()
+	_fraction = 1.0
+	if not Quality3D.reduced_motion():
 		_fraction = 0
 		_tween = create_tween()
 		_tween.tween_method(_reveal, 0.0, 1.0, 0.4)

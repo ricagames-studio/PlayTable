@@ -303,6 +303,110 @@ func test_all_straight_swipes_skip_intermediate_tiles() -> void:
 				Pointer.press(vp, b, 0, false, true)
 
 
+func test_pace_preferences_preserve_current_grid_and_skip_no_rewards() -> void:
+	_trace("MAR")
+	var before: Dictionary = game.state.progress.duplicate(true)
+	_tap(game._pace)
+	await wait_process_frames(5)
+	var panel = game._sheet
+	assert_eq(panel.title, "Ritmo de jogo")
+	_tap(panel.content.get_node("Modos/challenge"))
+	assert_true(game.voltar_do_aparelho())
+	await wait_process_frames(3)
+	assert_eq(game.state.progress, before)
+	_tap(game._pace, -1)
+	await wait_process_frames(5)
+	panel = game._sheet
+	_tap(panel.content.get_node("bonuses/Escolha").get_child(1))
+	await wait_process_frames(2)
+	assert_true(panel.content.get_node("bonuses/Escolha").get_child(1).button_pressed)
+	assert_false(panel.content.get_node("bonuses/Escolha").get_child(0).button_pressed)
+	_tap(panel.content.get_node("Modos/relaxed"))
+	await wait_process_frames(2)
+	assert_true(panel.content.get_node("Modos/relaxed").button_pressed)
+	assert_false(panel.content.get_node("Modos/adaptive").button_pressed)
+	_tap(panel.footer.get_node("Aplicar"))
+	await wait_process_frames(4)
+	assert_eq(game.state.progress.pace.mode, "relaxed")
+	assert_false(game.state.progress.pace.bonuses)
+	assert_eq(game.state.progress.found, before.found)
+	assert_eq(game.wheel.letters, "MAOR")
+	assert_eq(game._hint.text, "Grátis")
+	_tap(game._hint)
+	assert_eq(game.state.progress.coins, before.coins)
+	assert_eq(game.state.progress.revealed.size(), 1)
+	assert_eq(game.state.price, 12)
+	await _mount()
+	assert_eq(game.state.progress.pace.mode, "relaxed")
+	assert_eq(int(game.state.progress.free_used), 1)
+	assert_eq(game.state.price, 12)
+	_trace("AMOR")
+	_trace("RAMO")
+	await wait_process_frames(4)
+	await _next()
+	assert_eq(game.state.price, 0)
+	_trace("GATO")
+	assert_eq(game.track.kind, "")
+
+
+func test_adaptation_misses_no_time_penalty_and_fast_track() -> void:
+	for i in 2:
+		_trace("RMO")
+	game._process(120.0)
+	assert_eq(game.state.price, 12)
+	_trace("RMO")
+	assert_eq(game.state.price, 0)
+	assert_eq(game.state.progress.revealed, [])
+	_tap(game._pace)
+	await wait_process_frames(5)
+	var panel = game._sheet
+	_tap(panel.content.get_node("support/Escolha").get_child(1))
+	_tap(panel.footer.get_node("Aplicar"))
+	await wait_process_frames(3)
+	assert_eq(game.state.price, 12)
+	await _mount()
+	assert_false(game.state.progress.pace.support)
+	_tap(game._pace)
+	await wait_process_frames(5)
+	panel = game._sheet
+	_tap(panel.content.get_node("Modos/challenge"))
+	await wait_process_frames(3)
+	assert_false(panel.content.get_node("support").visible)
+	_tap(panel.footer.get_node("Aplicar"))
+	await wait_process_frames(3)
+	assert_eq(game.state.progress.pace.mode, "challenge")
+	await _finish()
+	await _next()
+	assert_eq(int(game.state.progress.level), 2)
+	assert_eq(game.wheel.letters.length(), 6)
+	var rack: String = game.wheel.letters
+	_trace(game.state.board.words[0].entry.key)
+	await _mount()
+	assert_eq(game.wheel.letters, rack)
+	assert_eq(game.state.progress.found.size(), 1)
+	assert_eq(game.track.kind, "ufo")
+	game._settings()
+	var remaining: int = game.track.remaining
+	game._process(0.2)
+	assert_eq(game.track.remaining, remaining)
+	assert_true(game.voltar_do_aparelho())
+
+
+func test_adaptive_order_resumes_after_four_clean_wins() -> void:
+	for i in 4:
+		await _finish()
+		await _next()
+	assert_eq(int(game.state.progress.level), 5)
+	assert_eq(game.wheel.letters, "DREEV")
+	_trace("DEVER")
+	assert_eq(game.board._solved.size(), 5)
+	await _mount()
+	assert_eq(game.board._solved.size(), 5)
+	assert_eq(game.wheel.letters, "DREEV")
+	_trace("VERDE")
+	assert_eq(game.state.progress.found.size(), 2)
+
+
 func test_late_game_and_responsive_layout() -> void:
 	var save: String = game._engine.checkpoint()
 	save = save.replace('"level":1,', '"level":21000,').replace("MAOR", "IOVGETRRS")
@@ -312,11 +416,18 @@ func test_late_game_and_responsive_layout() -> void:
 		await _mount()
 		assert_eq(int(game.state.progress.level), 21000)
 		assert_eq(game.wheel.letters.length(), 9)
+		game._settings()
+		await wait_process_frames(4)
+		assert_eq(game._sheet.title, {"pt_BR": "Ritmo de jogo", "en": "Game pace", "es": "Ritmo de juego"}[lang])
 		for extent in [Vector2i(720, 1280), Vector2i(720, 1560), Vector2i(1280, 720),
 				Vector2i(1024, 1366), Vector2i(1366, 1024), Vector2i(1920, 1080), Vector2i(960, 960)]:
 			vp.size = extent
 			await wait_process_frames(4)
 			var area: Rect2 = game.mobile_hud_metrics.content_rect
+			var panel = game._sheet
+			assert_true(panel._panel.get_global_rect().encloses(panel.footer.get_global_rect()))
+			assert_lte(panel.content.size.x, panel._scroll.size.x + 1)
+			assert_gte(game._pace.size.x, 88.0)
 			var nodes := [game._row, game._banner, game.wheel, game.board]
 			for i in nodes.size():
 				var bounds: Rect2 = nodes[i].get_global_rect()
@@ -326,6 +437,8 @@ func test_late_game_and_responsive_layout() -> void:
 			assert_gt(game.board.spacing(), 25.0)
 			for cell in game.board._cells:
 				assert_eq(game.board._cell_at(game.board.center_of(cell)), cell)
+		assert_true(game.voltar_do_aparelho())
+		await wait_process_frames(2)
 	_trace("REGISTRO")
 	assert_eq(game.state.progress.found.size(), 1)
 	for word in game.state.board.words.slice(1):
