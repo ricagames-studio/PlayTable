@@ -204,8 +204,16 @@ func test_raise_shortcuts_count_the_call_and_hide_illegal_amounts() -> void:
 func test_double_tap_on_bet_does_not_confirm() -> void:
 	var table = game.holdem
 	await _my_turn(27, 0, 92)
-	await _tap_button(table.raise_bet)
-	await _tap_button(table.confirm)
+	# Os dois botões dividem o mesmo ponto. Esperar quadros intermediários
+	# pode transformar o toque duplo em dois toques separados sob carga.
+	assert_true(table.raise_bet.is_visible_in_tree())
+	assert_false(table.raise_bet.disabled)
+	var point: Vector2 = table.raise_bet.get_global_rect().get_center()
+	_touch(point, point)
+	assert_true(table.confirm.is_visible_in_tree())
+	assert_false(table.confirm.disabled)
+	_touch(point, point)
+	await wait_process_frames(3)
 	assert_true(table._raising)
 	assert_eq(table.game.seats[0].bet, 0)
 
