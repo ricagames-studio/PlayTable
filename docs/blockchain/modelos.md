@@ -28,9 +28,9 @@ Em [B6](../ricagames-web3/21-ensaios.md#b--reservas-e-liquidação), uma compara
 | Vitória da primeira pessoa | 13 | 7 | 0 | 20 |
 | Empate | 10 | 10 | 0 | 20 |
 
-**Verificação adicional de C.** O compilador Solidity gerou 3.113 bytes de código de execução. A EVM executou cinco trajetórias três vezes, com 267 chamadas incluindo leituras e 138 recusas esperadas. A adesão terminou no instante 10. A decisão foi permitida a partir de 50 e antes de 100. Sem decisão até 100, uma conta externa ao par pediu a devolução. Na disputa revisada com vitória da segunda pessoa, as posições terminaram em 7 e 13. Os números são instantes fictícios.
+**Verificação adicional de C.** O compilador Solidity gerou 3.113 bytes de código de execução. A EVM executou cinco trajetórias três vezes, com 273 chamadas incluindo leituras e 144 recusas esperadas. A adesão terminou no instante 10. A decisão foi permitida a partir de 50 e antes de 100. Sem decisão até 100, uma conta externa ao par pediu a devolução. Na disputa revisada com vitória da segunda pessoa, as posições terminaram em 7 e 13. Os números são instantes fictícios.
 
-O contrato de laboratório fixa dois participantes e um árbitro. Ele trata saldos como contadores internos, sem movimentar ERC-20. O executor fornece remetente e tempo. O árbitro informa a revisão. Ainda não há verificador de prova dentro do contrato. Os protótipos Python e Solidity compartilham cenários, com níveis de detalhe distintos. Por exemplo, o contrato exige contestação antes de 50. O simulador Python permite abrir a disputa durante a partida sem conferir esse limite. Unificar essa regra antes de integrar.
+O contrato de laboratório fixa dois participantes e um árbitro. Ele trata saldos como contadores internos, sem movimentar ERC-20. O executor fornece remetente e tempo. O árbitro informa a revisão. Ainda não há verificador de prova dentro do contrato. Na primeira comparação, o simulador Python permitia abrir a disputa depois da janela aceita em Solidity. Corrigimos a regra e repetimos o lote. Os dois recusaram a contestação no instante 50.
 
 ## Partidas
 
