@@ -58,7 +58,7 @@ var btn_undo: Button
 var btn_moves: Button
 var btn_view: Button
 var classic_view := false
-var assento := TableSeat.new()
+@onready var assento := TableSeat.new()
 ## Codigos das pecas capturadas, na ordem em que sairam da mesa.
 var capturadas: Array[int] = []
 @onready var bandeja := Node3D.new()
