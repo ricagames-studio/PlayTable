@@ -33,7 +33,7 @@ func _mount(id: String) -> void:
 	assert_false(_game.rules().is_empty())
 
 
-func _tap(id: String) -> void:
+func _tap(id: String, taps := 1) -> void:
 	var b := _game.find_child(id, true, false) as Button
 	assert_not_null(b, id)
 	if not b:
@@ -42,12 +42,16 @@ func _tap(id: String) -> void:
 	assert_true(b.is_visible_in_tree(), id)
 	var point := b.get_global_rect().get_center()
 	assert_true(_viewport.get_visible_rect().has_point(point), "%s at %s" % [id, point])
-	for down in [true, false]:
-		var event := InputEventScreenTouch.new()
-		event.position = point
-		event.pressed = down
-		_viewport.push_input(event)
-		await wait_process_frames(1)
+	# A trava de toque duplo usa tempo real. Um quadro sob carga pode
+	# durar mais de 220 ms, então envie o par antes de ceder o controle.
+	for tap in taps:
+		for down in [true, false]:
+			var event := InputEventScreenTouch.new()
+			event.position = point
+			event.pressed = down
+			_viewport.push_input(event)
+			if taps == 1:
+				await wait_process_frames(1)
 	await wait_process_frames(4)
 
 
@@ -147,7 +151,7 @@ func test_stop_private_input_timeout_and_category_review() -> void:
 	await wait_process_frames(6)
 	assert_lte(_game._entries[3].get_global_rect().end.y, 1280.0 - 700.0)
 	_game._reserve_keyboard(0.0)
-	# Dois toques no mesmo ponto em menos de 300 ms contam como um só.
+	# Dois toques seguidos em Confirmar devem avançar uma única categoria.
 	await wait_seconds(0.32)
 	await _tap("Submit")
 	assert_eq(_game.state.answers[1].points, 5)
@@ -156,15 +160,8 @@ func test_stop_private_input_timeout_and_category_review() -> void:
 	for i in 4:
 		await wait_seconds(0.32)
 		assert_eq(int(_game.state.category), i)
-		await _tap("Confirm")
+		await _tap("Confirm", 2 if i == 0 else 1)
 		if i == 0:
-			var next := _game.find_child("Confirm", true, false) as Button
-			var point := next.get_global_rect().get_center()
-			for down in [true, false]:
-				var event := InputEventScreenTouch.new()
-				event.position = point
-				event.pressed = down
-				_viewport.push_input(event)
 			assert_eq(int(_game.state.category), 1)
 	assert_eq(_game.state.scores, [10, 0])
 	await wait_seconds(0.32)
