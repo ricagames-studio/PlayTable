@@ -2,9 +2,8 @@ extends GutTest
 
 ## O contrato das salas, com sockets de verdade em loopback.
 ##
-## As mesmas situações passam pela sala do aparelho (`LanHub`) e, quando
-## `PLAYTABLE_API` aponta para um servidor (`tests/run_rooms_network.py`), pelo
-## servidor da internet. É o que garante que o jogo não perceba a diferença.
+## A LAN entrega mensagens dos aparelhos. A internet aceita intenções
+## e devolve apenas os eventos validados da própria sala.
 
 const Wire := preload("res://core/net/RoomWire.gd")
 const RoomLink := preload("res://core/net/RoomLink.gd")
@@ -24,7 +23,8 @@ class Phone:
 
 	func _init() -> void:
 		link.room_updated.connect(func(info: Dictionary) -> void: room = info)
-		link.message.connect(func(from: int, payload: Dictionary) -> void: heard.append([from, payload.get("x")]))
+		link.message.connect(func(from: int, payload: Dictionary) -> void:
+			heard.append([from, payload if from == Wire.ROOM else payload.get("x")]))
 		link.seat_left.connect(func(seat: int, host: int) -> void:
 			left.append([seat, host])
 			heard.append([0, "left %d" % seat]))
@@ -76,12 +76,12 @@ func _doors() -> Array:
 	return ["lan", "server"] if OS.get_environment("PLAYTABLE_API") != "" else ["lan"]
 
 
-func _seat(door: String, cap: int, count: int) -> Array[Phone]:
+func _seat(door: String, cap: int, count: int, game := "ludo") -> Array[Phone]:
 	after_each()
 	_table = RoomTable.new()
 	if door == "lan":
 		_table.hub = LanHub.new()
-		assert_true(_table.hub.open(48600, "ludo", cap, 2))
+		assert_true(_table.hub.open(48600, game, cap, 2))
 		_table.url = "ws://127.0.0.1:%d" % _table.hub.port
 	else:
 		_table.url = NetworkManager.api_base().replace("http", "ws") + "/rooms/play"
@@ -89,7 +89,7 @@ func _seat(door: String, cap: int, count: int) -> Array[Phone]:
 		var phone := Phone.new()
 		_table.phones.append(phone)
 		if i == 0:
-			phone.link.open(_table.url, {"op": "create", "game": "ludo", "name": "P1", "seats": cap})
+			phone.link.open(_table.url, {"op": "create", "game": game, "name": "P1", "seats": cap})
 		else:
 			phone.link.open(_table.url, {"op": "join", "code": _table.phones[0].room["code"], "name": "P%d" % (i + 1)})
 		assert_true(await wait_until(func() -> bool: return not phone.room.is_empty(), 5.0), "%s: entrou" % door)
@@ -105,8 +105,16 @@ func _all(ready: Callable, what: String) -> void:
 
 func test_oito_aparelhos_ouvem_a_mesma_ordem() -> void:
 	for door in _doors():
-		var p := await _seat(door, 8, 8)
+		var p := await _seat(door, 8, 8, "sinuca")
 		assert_eq(p.map(func(x: Phone) -> int: return x.room["seat"]), [1, 2, 3, 4, 5, 6, 7, 8])
+		if door == "server":
+			assert_true(p.all(func(x: Phone) -> bool: return x.room.authority and x.room.seed == 0))
+			assert_true(p.all(func(x: Phone) -> bool: return x.room.state == p[0].room.state))
+			for phone in p:
+				phone.link.send({"r": 1, "s": 0, "p": {"winner": 1}}, Wire.EVERYONE)
+			await _all(func(x: Phone) -> bool: return x.heard.size() == 1, "recusas individuais")
+			assert_true(p.all(func(x: Phone) -> bool: return x.heard[0][1].op == "denied"))
+			continue
 		assert_true(p.all(func(x: Phone) -> bool: return x.room["seed"] == p[0].room["seed"] and x.room["seed"] != 0))
 		for phone in p:
 			for i in 5:
@@ -117,6 +125,14 @@ func test_oito_aparelhos_ouvem_a_mesma_ordem() -> void:
 
 func test_a_mensagem_reservada_chega_so_ao_destino() -> void:
 	for door in _doors():
+		if door == "server":
+			var naval := await _seat(door, 2, 2, "batalha_naval")
+			naval[0].link.send({"r": 1, "s": 0, "p": {"t": "random"}}, Wire.EVERYONE)
+			assert_true(await wait_until(func() -> bool: return naval[0].heard.size() == 1, 5.0))
+			assert_eq(naval[0].heard[0][1].op, "private")
+			assert_eq(naval[0].heard[0][1].state.proposal.size(), 5)
+			assert_eq(naval[1].heard, [])
+			continue
 		var p := await _seat(door, 3, 3)
 		p[0].link.send({"x": "segredo"}, 2)
 		p[0].link.send({"x": "todos"})
@@ -128,6 +144,16 @@ func test_a_mensagem_reservada_chega_so_ao_destino() -> void:
 
 func test_a_queda_nao_perde_nem_repete_jogada_dos_dois_lados() -> void:
 	for door in _doors():
+		if door == "server":
+			var cards := await _seat(door, 2, 2, "memoria")
+			cards[0].link.send({"r": 1, "s": 0, "p": {"card": 0}}, Wire.EVERYONE)
+			await _all(func(x: Phone) -> bool: return x.heard.size() == 1, "primeira carta")
+			cards[1].cut()
+			cards[0].link.send({"r": 1, "s": 1, "p": {"card": 1}}, Wire.EVERYONE)
+			await _all(func(x: Phone) -> bool: return x.heard.size() == 2, "segunda carta")
+			assert_eq(cards[0].heard, cards[1].heard)
+			assert_eq(cards[1].heard[1][1].s, 2)
+			continue
 		var p := await _seat(door, 2, 2)
 		p[0].link.send({"x": "a"})
 		await wait_until(func() -> bool: return p[1].heard.size() == 1, 5.0)
@@ -146,6 +172,16 @@ func test_a_queda_nao_perde_nem_repete_jogada_dos_dois_lados() -> void:
 func test_a_saida_entra_na_ordem_das_jogadas_e_troca_o_anfitriao() -> void:
 	for door in _doors():
 		var p := await _seat(door, 3, 3)
+		if door == "server":
+			p[0].link.send({"r": 1, "s": 0, "p": {"t": "roll"}}, Wire.EVERYONE)
+			await _all(func(x: Phone) -> bool: return x.heard.size() == 1, "lançamento")
+			_table.parting.append(p[0].link.leave())
+			assert_true(await wait_until(func() -> bool: return p[2].heard.size() >= 3, 5.0))
+			assert_eq(p[2].heard[0][1].op, "play")
+			assert_eq(p[2].heard[1], [0, "left 1"])
+			assert_eq(p[2].heard[2][1].op, "departed")
+			assert_eq(p[2].left, [[1, 2]])
+			continue
 		p[2].cut()
 		await wait_until(func() -> bool: return p[2].drops == 1, 5.0)
 		p[0].link.send({"x": "ultima"})

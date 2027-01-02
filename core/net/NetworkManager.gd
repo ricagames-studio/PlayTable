@@ -12,12 +12,12 @@ extends Node
 ##     rápida. Sem servidor o estado vira `ONLINE_UNAVAILABLE` e o resto do
 ##     aplicativo segue inteiro (`docs/server/salas.md`).
 ##
-## As duas falam o mesmo contrato por `RoomLink`, e o jogo não sabe por onde a
-## jogada viajou: `send_move()` de um lado vira `move_received` nos outros, na
-## mesma ordem para todos.
+## Na internet, `send_move()` pede um lance à sala e `move_received` entrega
+## o evento validado. Cada cadeira recebe apenas sua visão em `server_view`.
 ##
 ## Lugares vão de 1 a N. O anfitrião (`host_seat`) é o 1 até sair; depois, o
-## primeiro que ficou. É ele quem calcula a máquina e abre a próxima rodada.
+## primeiro que ficou. Na LAN ele controla as máquinas e abre a próxima
+## rodada. Na internet essas decisões pertencem ao servidor.
 ##
 ## A fila de entrada (`_inbox`) espera a cena estar pronta e parada
 ## (`BaseGame.net_busy()`): sem ela, a jogada que chega durante a troca de cena
@@ -39,6 +39,9 @@ signal link_changed(online: bool)
 signal failed(reason_key: String)
 ## Mudou o pedido, o estado (`tv_status`) ou o link da transmissão.
 signal tv_changed
+## Mesa de campeonato: a entrega do registro andou. `notice_key` é o aviso da
+## vez, ou vazio; quem ouve relê o estado oficial.
+signal official_changed(notice_key: String)
 
 ## `HOSTING` e `WAITING` são a sala antes do começo, para quem abriu e para
 ## quem entrou.
@@ -64,6 +67,11 @@ const TV_BASE := "https://games.ricasolucoes.com.br"
 ## limite geral e a folga depois que o serviço confirmou a última posição.
 const TV_LAST_MS := 8000
 const TV_LINGER_MS := 2000
+## Carregado só quando alguém entra por bilhete: fora de campeonato este
+## arquivo não depende de nada de lá.
+const CHAMPIONSHIP_TABLE := "res://core/net/ChampionshipTable.gd"
+## Entrada a frio: tempo para a sala devolver as jogadas do próprio lugar.
+const REPLAY_WAIT_MS := 5000
 
 const REASONS := {
 	"room_not_found": "NET_ROOM_NOT_FOUND",
@@ -73,6 +81,8 @@ const REASONS := {
 	"idle": "NET_ROOM_EXPIRED",
 	"lost": "NET_CONNECTION_LOST",
 	"host_left": "NET_HOST_LEFT",
+	"replaced": "CHAMP_TABLE_REPLACED",
+	"closed": "CHAMP_TABLE_CLOSED",
 }
 
 var state: int = State.OFFLINE
@@ -85,9 +95,18 @@ var room_code: String = ""
 var players: Array = []
 var room: Dictionary = {}
 
-## A rodada em andamento e o sorteio dela, iguais em todos os aparelhos.
+## A rodada atual. Só a LAN usa uma semente compartilhada para sortear.
 var round_number: int = 0
 var round_seed: int = 0
+## Na internet só a sala pode alterar a posição ou encerrar a partida.
+var server_view: Dictionary = {}
+var _join_generation := 0
+var server_revision := 0
+var _pending := false
+
+
+func authoritative() -> bool:
+	return transport == Transport.RELAY and room.get("authority", false) == true
 
 ## Quem mandou a jogada que `move_received` está entregando.
 var move_sender: int = 0
@@ -103,6 +122,11 @@ var opponent_name: String:
 ## Por que a partida terminou, quando não foi a saída de alguém.
 var end_reason_key: String = ""
 
+## A mesa oficial de campeonato em que este aparelho está: `{slug, division,
+## match_id, game_id, game, table, seat, deadline_at, names, ...}`. Vazio fora
+## de campeonato. Fica só na memória e some ao sair da sala.
+var official: Dictionary = {}
+
 ## Jogadas enviadas sem ligação nenhuma -- só na suíte, com `_test_activate()`.
 var sent_moves: Array[Dictionary] = []
 
@@ -115,6 +139,12 @@ var _parting: Array = []   # [WebSocketPeer, tempo]
 var _http: HTTPRequest = null
 ## Um convidado pediu outra partida.
 var _again := false
+## Quem cuida do registro e da volta de uma mesa oficial. Continua valendo
+## depois da saída da sala, até a cena da partida fechar.
+var _desk: Node = null
+## Jogadas do próprio lugar que a sala ainda vai devolver a quem entrou a frio.
+var _replay := 0
+var _replay_until := 0
 
 ## "off", "waiting" (falta alguém aceitar) ou "live". Só a sala muda para live.
 var tv_status := "off"
@@ -185,7 +215,8 @@ func is_host() -> bool:
 
 
 func can_start() -> bool:
-	return state == State.HOSTING and players.size() >= int(room.get("min", 2))
+	# A mesa oficial começa sozinha, com os dois presentes.
+	return official.is_empty() and state == State.HOSTING and players.size() >= int(room.get("min", 2))
 
 
 ## Lugares com gente, inclusive quem está reconectando.
@@ -356,7 +387,104 @@ func _go_online(p_game_id: String, hello: Dictionary) -> void:
 	room_code = str(hello.get("code", ""))
 	hello["name"] = player_name()
 	_set_state(State.JOINING)
+	if PlayerProfile.server_owned:
+		var generation := _join_generation
+		if WalletService.network == null:
+			_fail("NET_ERROR_JOIN")
+			return
+		var credential := await WalletService.network.seat_pass()
+		if generation != _join_generation or state != State.JOINING:
+			return
+		if credential.is_empty():
+			_fail("NET_ERROR_JOIN")
+			return
+		hello["profile"] = credential
 	_open_link(api_base().replace("http", "ws") + "/rooms/play", hello)
+
+
+# --------------------------------------------------------------- mesa oficial
+
+## Entra na mesa reservada de uma partida de campeonato. `ticket` é o bilhete
+## que o RicaGames assinou para esta conta: diz a mesa, o jogo e o lugar, e o
+## nome na mesa sai dele. `context` é a resposta de `POST /matches/{id}/access`
+## com `slug`, `division` e `match_id`.
+##
+## Na mesa em que o aparelho já está, não faz nada: um segundo toque não pode
+## derrubar a partida.
+func connect_ticket(context: Dictionary, ticket: String) -> void:
+	var script: GDScript = load(CHAMPIONSHIP_TABLE)
+	var seat: Dictionary = script.read_sealed(ticket)
+	var table := str(seat.get("table", ""))
+	if table == "" or GameCatalog.net_game(str(seat.get("game", ""))) == null:
+		failed.emit("CHAMP_TABLE_TICKET")
+		return
+	if official.get("table", "") == table and _link != null and _link.phase != RoomLink.Phase.ENDED:
+		return
+	if not official.is_empty() and _link != null:
+		# Despedir-se de uma mesa oficial depois do começo é abandonar a partida.
+		# Daqui ela só vê uma queda.
+		_link.drop()
+		_link = null
+	leave()
+	transport = Transport.RELAY
+	official = context.duplicate(true)
+	official.merge({"table": table, "game": str(seat["game"]), "seat": int(seat.get("seat", 0)),
+		"names": seat.get("names", [])}, true)
+	# O acesso pode vir sem prazo; o do bilhete é o que a sala confere.
+	var deadline: Variant = official.get("deadline_at")
+	official["deadline_at"] = int(deadline) if deadline is int or deadline is float else int(seat.get("deadline", 0))
+	_desk = script.new()
+	_desk.name = "ChampionshipTable"
+	_desk.open(self, official)
+	add_child(_desk, true)
+	_set_state(State.JOINING)
+	var url := str(context.get("rooms_url", ""))
+	if not (url.begins_with("wss://") or url.begins_with("ws://")):
+		url = api_base().replace("http", "ws") + "/rooms/play"
+	_open_link(url, {"op": "seat", "ticket": ticket, "seen": 0})
+
+
+func is_official() -> bool:
+	return not official.is_empty()
+
+
+## Quem cuida da mesa oficial de agora ou da que acabou de terminar, ou `null`.
+func official_desk() -> Node:
+	return _desk if is_instance_valid(_desk) else null
+
+
+## A cena `table` é de uma partida de campeonato, mesmo já fora da sala?
+func official_table(table: Node) -> bool:
+	return is_instance_valid(_desk) and _desk.owns(table)
+
+
+## A cena de uma partida de campeonato pediu para sair. `true` quando a mesa
+## oficial assumiu a saída: ela confirma o abandono e volta ao campeonato.
+func official_exit(table: Node) -> bool:
+	return is_instance_valid(_desk) and _desk.exit_from(table)
+
+
+## Pede à sala o registro assinado da mesa oficial.
+func ask_record() -> bool:
+	return is_official() and _link != null and _link.ask_record()
+
+
+## A mesa oficial ainda está refazendo a posição de quem entrou a frio: até
+## acabar, o toque daqui não pode virar jogada.
+func catching_up() -> bool:
+	if not is_official():
+		return false
+	if _replay > 0 and Time.get_ticks_msec() >= _replay_until:
+		_replay = 0
+	return _replay > 0 or _inbox.any(func(item: Dictionary) -> bool: return item.has("p"))
+
+
+## A partida oficial parou, e o aparelho continua na sala: é por ela que o
+## registro assinado chega.
+func official_stop(reason_key: String = "") -> void:
+	end_reason_key = reason_key
+	peer_left.emit()
+	end_reason_key = ""
 
 
 ## Pede a lista de salas públicas, de todos os jogos ou de um só; sai em
@@ -398,7 +526,13 @@ func _open_link(url: String, hello: Dictionary) -> void:
 	_link.link_changed.connect(func(online: bool) -> void: link_changed.emit(online))
 	_link.ended.connect(_on_ended)
 	_link.tv_updated.connect(_on_tv)
+	_link.record_received.connect(_on_record)
 	_link.open(url, hello)
+
+
+func _on_record(record: String) -> void:
+	if is_instance_valid(_desk) and is_official():
+		_desk.take_record(record)
 
 
 ## Quem abriu a sala começa sem esperar a mesa encher.
@@ -408,6 +542,9 @@ func start_match() -> void:
 
 
 func _on_room(info: Dictionary) -> void:
+	if transport == Transport.RELAY and not info.get("reserved", false) and (info.get("authority") != true or (PlayerProfile.server_owned and info.get("ranked") != true)):
+		_fail("NET_VERSION_MISMATCH")
+		return
 	var fresh := room.is_empty()
 	room = info
 	var listed: Array = info["players"] if info.get("players") is Array else []
@@ -426,6 +563,14 @@ func _on_room(info: Dictionary) -> void:
 	if def == null or seat < 1 or seat > listed.size() or listed.size() > def.net_max:
 		_fail("NET_ERROR_JOIN")
 		return
+	if is_official():
+		# A sala tem de ser a do bilhete: reservada, com o jogo e o lugar dele.
+		if not bool(info.get("reserved", false)) or seat != int(official["seat"]) \
+				or str(info["game"]) != str(official["game"]):
+			_fail("NET_ERROR_JOIN")
+			return
+		_replay = int(info.get("got", 0)) if bool(info.get("started", false)) else 0
+		_replay_until = Time.get_ticks_msec() + REPLAY_WAIT_MS
 	game_id = str(info["game"])
 	local_seat = seat
 	host_seat = info["host"]
@@ -435,6 +580,9 @@ func _on_room(info: Dictionary) -> void:
 	if str(info.get("code", "")) != "":
 		room_code = str(info["code"])
 	if bool(info.get("started", false)):
+		_adopt_server_view(info.get("state", {}))
+		server_revision = 0
+		_pending = false
 		_begin(info["seed"])
 		return
 	_set_state(State.HOSTING if is_host() else State.WAITING)
@@ -465,6 +613,13 @@ func _on_presence(seat: int, on: bool) -> void:
 
 
 func _on_ended(reason: String) -> void:
+	if is_official() and not is_active() and is_instance_valid(_desk):
+		# Antes do começo quem responde é a mesa oficial: pede outro bilhete,
+		# entrega o registro de uma mesa encerrada ou diz o motivo.
+		var desk := _desk
+		leave()
+		desk.refused(reason)
+		return
 	if is_active():
 		var why: String = REASONS.get(reason, "NET_CONNECTION_LOST")
 		if not _inbox.is_empty():
@@ -483,6 +638,7 @@ func _on_ended(reason: String) -> void:
 
 ## Sai da sala, seja qual for o estado. Os outros são avisados.
 func leave() -> void:
+	_join_generation += 1
 	var before := state
 	_close_all()
 	state = State.OFFLINE
@@ -494,11 +650,19 @@ func leave() -> void:
 	round_number = 0
 	round_seed = 0
 	_again = false
+	_replay = 0
+	if not official.is_empty():
+		official = {}
+		if is_instance_valid(_desk):
+			_desk.released()
 	if before != State.OFFLINE:
 		state_changed.emit(state)
 
 
 func _close_all() -> void:
+	server_view = {}
+	server_revision = 0
+	_pending = false
 	_tv_reset()
 	if _link != null:
 		_part(_link.leave())
@@ -532,13 +696,22 @@ func detach(table: BaseGame) -> void:
 		_table = null
 
 
-## Manda a jogada aos outros aparelhos. O formato é do jogo: um dicionário de
-## tipos simples. `to` escolhe um lugar só.
+## Uma intenção por vez até a confirmação ou recusa da sala.
+func awaiting_reply() -> bool:
+	return authoritative() and _pending
+
+
+## Na internet só a sala escolhe os destinatários da resposta.
 func send_move(payload: Dictionary, to: int = Wire.OTHERS) -> void:
 	if not is_active():
 		return
 	if _link == null:
 		sent_moves.append(payload.duplicate(true))
+		return
+	if authoritative():
+		if not _pending:
+			_pending = true
+			_link.send({"r": round_number, "s": server_revision, "p": payload}, Wire.EVERYONE)
 		return
 	_link.send({"k": "m", "r": round_number, "p": payload}, to)
 
@@ -557,7 +730,12 @@ func send_ordered(payload: Dictionary) -> void:
 ## Pede uma rodada nova. Quem abre é sempre o anfitrião: dois toques ao mesmo
 ## tempo em aparelhos diferentes viram uma rodada só.
 func request_restart() -> void:
-	if not is_active():
+	# Partida de campeonato não tem revanche: cada partida da série é outra mesa.
+	if not is_active() or is_official():
+		return
+	if authoritative():
+		if server_view.get("won") is bool:
+			send_move({"restart": true})
 		return
 	if is_host():
 		var seed_value := maxi(1, randi())
@@ -585,6 +763,20 @@ func _open_round(number: int, seed_value: int) -> void:
 func _on_message(from: int, payload: Dictionary) -> void:
 	if not is_active():
 		return
+	if authoritative():
+		if from == Wire.ROOM:
+			_inbox.append({"server": payload})
+		return
+	if is_official():
+		if not is_instance_valid(_desk):
+			return
+		if not _desk.canonical(game_id, payload):
+			# Rodada nova, revanche ou jogada fora da forma: nada disso existe
+			# numa partida de campeonato, e nada disso chega ao tabuleiro.
+			_desk.irregular(from)
+			return
+		if from == local_seat:
+			_replay = maxi(0, _replay - 1)
 	var number := int(payload.get("r", 0))
 	match str(payload.get("k", "")):
 		"m":
@@ -618,7 +810,9 @@ func _deliver() -> void:
 		if not is_instance_valid(_table) or _table.net_busy():
 			return
 		var item: Dictionary = _inbox.pop_front()
-		if item.has("ended"):
+		if item.has("server"):
+			_server_event(item.server)
+		elif item.has("ended"):
 			end_reason_key = item["ended"]
 			_table_over()
 		elif item.has("left"):
@@ -632,6 +826,33 @@ func _deliver() -> void:
 			move_sender = 0
 
 
+func _adopt_server_view(view: Dictionary) -> void:
+	server_view = view
+	if view.get("won") is bool and WalletService.network != null:
+		WalletService.network.refresh_profile(true)
+
+
+func _server_event(event: Dictionary) -> void:
+	if event.op == "denied":
+		_pending = false
+		_table.net_denied()
+		return
+	_adopt_server_view(event.state)
+	server_revision = event.s
+	if event.op == "round":
+		_pending = false
+		_open_round(event.r, 0)
+		return
+	if event.op == "departed":
+		_table.net_departed(event.from)
+		return
+	move_sender = event.from
+	if move_sender == local_seat:
+		_pending = false
+	move_received.emit(event.p)
+	move_sender = 0
+
+
 func _drop_player(seat: int, new_host: int) -> void:
 	if not has_human(seat):
 		return
@@ -641,6 +862,13 @@ func _drop_player(seat: int, new_host: int) -> void:
 	host_seat = new_host
 	if _again and new_host != old_host and not is_host() and _link != null:
 		_link.send({"k": "again", "r": round_number}, host_seat)
+	if is_official() and is_instance_valid(_desk):
+		# O aparelho não sai junto: a sala manda o registro assinado logo depois
+		# deste aviso, e sair agora fecharia a ligação por onde ele vem.
+		players_changed.emit()
+		official_stop()
+		_desk.gone(seat)
+		return
 	var def := GameCatalog.net_game(game_id)
 	if def != null and (def.net_bots or (def.net_knockout and players.size() > 2)):
 		players_changed.emit()
@@ -854,6 +1082,19 @@ func _test_activate(p_game_id: String, seat: int, seats: int = 2) -> void:
 	round_seed = 12345
 	sent_moves.clear()
 	_set_state(State.CONNECTED)
+
+
+## Põe o gerente numa partida de campeonato sem ligação nenhuma, com a mesa
+## oficial de verdade por cima. Devolve a mesa.
+func _test_official(context: Dictionary, seat: int = 1) -> Node:
+	_test_activate(str(context.get("game", "")), seat)
+	official = context.duplicate(true)
+	official["seat"] = seat
+	room = {"reserved": true}
+	_desk = load(CHAMPIONSHIP_TABLE).new()
+	_desk.open(self, official)
+	add_child(_desk, true)
+	return _desk
 
 
 ## Entrega uma jogada como se viesse do lugar `from`, sem passar pela fila.

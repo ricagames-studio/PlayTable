@@ -18,6 +18,8 @@ signal link_changed(online: bool)
 signal ended(reason: String)
 ## A sala respondeu sobre a transmissão que este aparelho pediu.
 signal tv_updated(info: Dictionary)
+## Mesa reservada: o registro assinado da partida, a pedido ou por conta da sala.
+signal record_received(record: String)
 
 enum Phase { IDLE, CONNECTING, OPEN, WAITING, ENDED }
 
@@ -49,11 +51,14 @@ var _unacked: Array = []   # [n, quadro]
 ## responder a ele. Vazio: nunca pediu, ou já acabou.
 var _tv_ask: Dictionary = {}
 var _tv_heard := false
+## Entrou com bilhete, numa mesa reservada de campeonato.
+var _reserved := false
 
 
 func open(url: String, hello: Dictionary) -> void:
 	_url = url
-	_hello = hello.merged({"v": Wire.PROTOCOL}, true)
+	_reserved = str(hello.get("op", "")) == "seat"
+	_hello = hello.merged({"v": Wire.CHAMPIONSHIP_PROTOCOL if _reserved else Wire.PROTOCOL}, true)
 	_connect()
 
 
@@ -106,7 +111,7 @@ func online() -> bool:
 func send(payload: Dictionary, to: int = Wire.OTHERS) -> void:
 	if phase == Phase.ENDED or not playing():
 		return
-	var body := Wire.pack(payload)
+	var body := JSON.stringify(payload, "", false, true).to_utf8_buffer() if room.get("authority", false) else Wire.pack(payload)
 	if body.size() + Wire.HEADER > Wire.MAX_FRAME:
 		push_error("Mensagem de %d bytes não cabe na sala" % body.size())
 		return
@@ -122,6 +127,15 @@ func send(payload: Dictionary, to: int = Wire.OTHERS) -> void:
 func start() -> void:
 	if phase == Phase.OPEN:
 		_ws.send_text('{"op":"start"}')
+
+
+## Pede o registro assinado da mesa reservada. A sala atende um pedido a cada
+## dois segundos por lugar e ignora os outros; quem pede é que espera.
+func ask_record() -> bool:
+	if not _reserved or phase != Phase.OPEN or _ws.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		return false
+	_ws.send_text('{"op":"record"}')
+	return true
 
 
 ## A sala sabe transmitir? Sala antiga e rede local não dizem nada, e por isso
@@ -176,6 +190,15 @@ func leave() -> WebSocketPeer:
 	return ws
 
 
+## Fecha sem se despedir: para a sala é uma queda, e o lugar fica guardado.
+## Numa mesa reservada a despedida depois do começo conta como abandono.
+func drop() -> void:
+	if _ws != null:
+		_ws.close()
+		_ws = null
+	phase = Phase.ENDED
+
+
 ## O aplicativo voltou do fundo. O sistema pode ter cortado a conexão sem
 ## avisar, e esperar a batida custaria até vinte segundos.
 func refresh() -> void:
@@ -197,7 +220,7 @@ func _connect() -> void:
 	_timer = CONNECT_TIMEOUT
 	phase = Phase.CONNECTING
 	if _joined:
-		_hello = {"op": "resume", "v": Wire.PROTOCOL, "code": room["code"],
+		_hello = {"op": "resume", "v": _hello["v"], "code": room["code"],
 			"token": room["token"], "seen": _seen}
 	if _ws.connect_to_url(_url) != OK:
 		_dropped()
@@ -256,13 +279,23 @@ func _control(info: Dictionary) -> void:
 			seat_presence.emit(int(info.get("seat", 0)), bool(info.get("on", false)))
 		"tv":
 			_on_tv(info)
+		"record":
+			if _reserved and info.get("record") is String:
+				record_received.emit(info["record"])
 
 
 func _on_room(info: Dictionary) -> void:
+	if info.has("state"):
+		Wire.numbers(info["state"])
+		_mark_deadline(info)
 	for key in ["cap", "min", "seat", "host", "got", "seed"]:
 		info[key] = int(info.get(key, 0))
 	room = info
 	_joined = true
+	if _reserved:
+		# Quem reabre o aplicativo no meio da partida entra sem memória, e a sala
+		# recusa o quadro cujo número não continua o último que ela aceitou.
+		_sent = maxi(_sent, int(info["got"]))
 	if phase == Phase.CONNECTING:
 		phase = Phase.OPEN
 		_unacked = _unacked.filter(func(entry: Array) -> bool: return entry[0] > int(info["got"]))
@@ -274,6 +307,14 @@ func _on_room(info: Dictionary) -> void:
 			_send_tv()
 		link_changed.emit(true)
 	room_updated.emit(room)
+
+
+## O tempo para carregar a cena também conta. Esta marca só orienta a
+## contagem na tela. Quem fecha a etapa é a sala, inclusive durante quedas.
+func _mark_deadline(info: Dictionary) -> void:
+	var state: Variant = info.get("state")
+	if state is Dictionary and state.has("remaining_ms"):
+		state.deadline_ms = Time.get_ticks_msec() + int(state.remaining_ms)
 
 
 func _move(packet: PackedByteArray) -> void:
@@ -288,5 +329,10 @@ func _move(packet: PackedByteArray) -> void:
 		var info := Wire.parse(body.get_string_from_utf8())
 		if info.get("op", "") == "left":
 			seat_left.emit(int(info["seat"]), int(info["host"]))
+		elif room.get("authority", false) and info.get("op") in ["play", "private", "denied", "departed", "round"]:
+			_mark_deadline(info)
+			message.emit(Wire.ROOM, Wire.numbers(info))
+		return
+	if room.get("authority", false):
 		return
 	message.emit(packet[0], Wire.unpack(body))

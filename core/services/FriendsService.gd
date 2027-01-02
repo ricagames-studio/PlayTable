@@ -86,6 +86,11 @@ func has_account() -> bool:
 	return _token != ""
 
 
+## O segredo da conta, para outro serviço do RicaGames montar o `Authorization`.
+func bearer() -> String:
+	return _token
+
+
 func is_online(id: String) -> bool:
 	return online.has(id)
 

@@ -128,7 +128,7 @@ func is_host() -> bool:
 ## Este aparelho pensa pela maquina desta cadeira? Fora da rede, sempre; em
 ## rede, so quem abriu a sala.
 func ai_runs_here(i: int) -> bool:
-	return is_ai(i) and (not online() or is_host())
+	return is_ai(i) and (not online() or (is_host() and not NetworkManager.authoritative()))
 
 
 ## Este aparelho produz a jogada desta cadeira (pessoa daqui, pessoa ao lado

@@ -42,7 +42,9 @@ func _ready() -> void:
 	body.size_flags_horizontal = SIZE_EXPAND_FILL
 	body.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.add_child(body)
-	if ClassDB.class_exists("SocialMatch"):
+	if net_server():
+		restart()
+	elif ClassDB.class_exists("SocialMatch"):
 		_native = ClassDB.instantiate("SocialMatch")
 		restart()
 	if state.is_empty():
@@ -89,6 +91,9 @@ func _open_table() -> void:
 	game_over = false
 	_actions_done = 0
 	_waiting_echo = false
+	if net_server():
+		_server_state()
+		return
 	if not net_active():
 		_adopt(_native.start(game_id))
 		return
@@ -117,6 +122,11 @@ func play(action: String) -> bool:
 	if net_active():
 		if _waiting_echo or (action == "next" and Time.get_ticks_msec() - _changed_at < READ_MS):
 			return false
+		if net_server():
+			_waiting_echo = true
+			_local_action = action
+			net_send({"a": action})
+			return false
 		var command: String = _native.prepare(action)
 		if command != ".":
 			_waiting_echo = command != ""
@@ -143,11 +153,35 @@ func _report_outcome() -> void:
 
 # ---------------------------------------------------------------------- rede
 
+var _local_action := ""
+
+
+func net_denied() -> void:
+	_waiting_echo = false
+
+
+func _server_state() -> void:
+	previous = state
+	state = NetworkManager.server_view
+	_changed_at = Time.get_ticks_msec()
+
+
+func net_departed(_seat: int) -> void:
+	_server_state()
+	_report_outcome()
+	_redraw("left", false)
+
+
 func _on_net_move(payload: Dictionary) -> void:
 	var sender: int = NetworkManager.move_sender
 	var mine := sender == net_seat()
 	if mine:
 		_waiting_echo = false
+	if net_server():
+		_server_state()
+		_report_outcome()
+		_redraw(_local_action if mine else str(payload.get("a", "")), mine)
+		return
 	var command := str(payload.get("a", ""))
 	if command in STEP_BOUND and payload.get("s") != _actions_done:
 		return
@@ -179,6 +213,8 @@ func net_waiting_me() -> bool:
 
 
 func _on_net_player_left(seat: int) -> void:
+	if net_server():
+		return
 	_native.vacate(seat)
 	_actions_done += 1
 	_adopt(_native.view())

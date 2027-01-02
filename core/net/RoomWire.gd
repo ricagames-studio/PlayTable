@@ -1,19 +1,18 @@
 extends RefCounted
 
-## O que viaja entre o aparelho e a sala, igual no Wi-Fi e na internet.
+## Cabeçalho comum à LAN e à internet.
 ##
 ## Controle é texto (JSON); jogada é binário, com cinco bytes na frente:
 ##
 ##   sobe:  [para: u8] [n: u32]   [carga]
 ##   desce: [de:   u8] [seq: u32] [carga]
 ##
-## O contrato completo está em `docs/server/salas.md`. O servidor
-## (`rust/rooms`) e a sala da rede local (`LanHub.gd`) são duas implementações
-## dele, e `test_rooms.gd` passa as mesmas situações pelas duas.
+## A sala na internet recebe intenções JSON e responde com visões da
+## partida. A LAN troca Variant entre aparelhos. Veja `docs/server/salas.md`.
 
-## Muda quando o contrato OU a regra de um jogo em rede muda: os aparelhos
-## calculam a mesma partida, e versões diferentes chegariam a mesas diferentes.
-const PROTOCOL := 3
+## Os bilhetes assinados dos duelos oficiais têm versão independente.
+const PROTOCOL := 4
+const CHAMPIONSHIP_PROTOCOL := 3
 const MAX_SEATS := 8
 const HEADER := 5
 const MAX_FRAME := 16384
@@ -41,6 +40,20 @@ static func frame(head: int, number: int, body: PackedByteArray) -> PackedByteAr
 
 static func pack(payload: Dictionary) -> PackedByteArray:
 	return var_to_bytes(payload)
+
+
+## O JSON do Godot lê números como float. Mantemos a precisão da física e
+## restauramos os índices inteiros usados pelas cenas.
+static func numbers(value: Variant) -> Variant:
+	if value is float and value == floor(value) and absf(value) < 9007199254740992.0:
+		return int(value)
+	if value is Dictionary:
+		for key in value:
+			value[key] = numbers(value[key])
+	elif value is Array:
+		for i in value.size():
+			value[i] = numbers(value[i])
+	return value
 
 
 ## `bytes_to_var` não constrói objetos, então uma mensagem forjada vira no

@@ -213,6 +213,18 @@ func net_active() -> bool:
 	return NetworkManager != null and NetworkManager.is_active() and NetworkManager.game_id == game_id
 
 
+func net_server() -> bool:
+	return net_active() and NetworkManager.authoritative()
+
+
+func net_denied() -> void:
+	pass
+
+
+func net_departed(_seat: int) -> void:
+	pass
+
+
 ## O lugar deste aparelho na partida em rede, de 1 a N. Quem abriu a sala é o 1.
 ## Zero fora da rede.
 func net_seat() -> int:
@@ -780,6 +792,11 @@ func _on_back_pressed() -> void:
 
 
 func go_back_to_menu() -> void:
+	# Partida de campeonato: a mesa oficial confirma o abandono e leva de volta
+	# à tela do campeonato, e não ao menu da categoria.
+	if NetworkManager != null and NetworkManager.official_exit(self):
+		play_click()
+		return
 	_result_reported = true
 	play_click()
 	if NetworkManager != null and NetworkManager.state != NetworkManager.State.OFFLINE:
@@ -865,6 +882,9 @@ func _confirm_restart(action: Callable) -> void:
 
 func restart_game() -> void:
 	play_click()
+	# Partida de campeonato não recomeça, nem depois de a sala fechar.
+	if NetworkManager != null and NetworkManager.official_table(self):
+		return
 	# Em rede quem abre a rodada é o anfitrião, para todos ao mesmo tempo. O
 	# pedido volta por `_on_net_restart()`.
 	if net_active():
@@ -892,6 +912,13 @@ func _start_new_game() -> void:
 ## Fecha a partida: trava a entrada, anuncia o resultado, libera o reiniciar e
 ## comemora quando o jogador venceu.
 func finish_game(message: String, player_won: bool = false, extra: Dictionary = {}) -> void:
+	if net_server():
+		var verdict := NetworkManager.server_view
+		if not verdict.get("won") is bool:
+			return
+		player_won = verdict.won
+		extra["draw"] = verdict.get("draw", false)
+		extra["mode"] = "online"
 	game_over = true
 	set_status(message)
 	report_match_result(player_won, extra)
@@ -947,11 +974,19 @@ func begin_match(mode: String = "solo") -> void:
 func report_match_result(player_won: bool, extra: Dictionary = {}) -> void:
 	if _result_reported:
 		return
+	if net_server():
+		if not NetworkManager.server_view.get("won") is bool:
+			return
+		player_won = NetworkManager.server_view.won
+		extra["draw"] = NetworkManager.server_view.get("draw", false)
+		extra["mode"] = "online"
 	_result_reported = true
 	if GameEventBus == null:
 		return
 	var payload := extra.duplicate()
 	payload["win"] = player_won
+	if NetworkManager != null and NetworkManager.official_table(self):
+		payload["official"] = true
 	# A escada mede a pessoa contra a máquina. Ganhar ou perder de outra pessoa
 	# vale XP, mas não muda o degrau.
 	if payload.get("mode") == "online":
