@@ -3,6 +3,7 @@ use super::{Crew, Match, random, shuffle, verdict};
 use serde_json::{Value, json};
 
 mod stop;
+pub use stop::Stop;
 #[cfg(test)]
 mod tests;
 

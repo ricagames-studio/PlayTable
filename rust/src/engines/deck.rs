@@ -25,11 +25,10 @@ impl Shoe {
     pub fn new(decks: u8) -> Self {
         let mut cards = Vec::with_capacity(usize::from(decks) * 52);
         for _ in 0..decks {
-            for suit in ['S', 'H', 'D', 'C'] {
-                for rank in 1..=13 {
-                    cards.push(Card { rank, suit });
-                }
-            }
+            cards.extend(crate::standard_deck().map(|[rank, suit]| Card {
+                rank: if rank == 14 { 1 } else { rank },
+                suit: ['H', 'D', 'C', 'S'][usize::from(suit - 1)],
+            }));
         }
         Self(cards)
     }

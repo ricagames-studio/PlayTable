@@ -1,24 +1,48 @@
+#[cfg(feature = "client")]
 use godot::prelude::*;
+#[cfg(feature = "client")]
 use std::path::Path;
 
+#[cfg(feature = "client")]
 mod chess;
+#[cfg(feature = "client")]
 mod crosswords;
+#[cfg(any(feature = "client", feature = "server", test))]
 pub mod economy;
+#[cfg(any(feature = "client", feature = "server", test))]
 mod engines;
-mod pool;
+#[cfg(any(feature = "client", feature = "server", test))]
 pub mod ledger;
+pub mod pool;
+#[cfg(any(feature = "client", feature = "server", test))]
 pub mod roulette;
 pub mod social;
+#[cfg(any(feature = "server", feature = "rooms", test))]
+pub mod verified;
+#[cfg(any(feature = "server", test))]
+pub mod progress;
+
+/// Um baralho francês, sem curingas. Valores de 2 a 14 (ás) e naipes
+/// copas, ouros, paus e espadas. Cada mesa cuida do próprio embaralhamento.
+pub fn standard_deck() -> impl Iterator<Item = [u8; 2]> {
+    (1..=4).flat_map(|suit| (2..=14).map(move |rank| [rank, suit]))
+}
+
+#[cfg(feature = "client")]
 mod word_search;
 
+#[cfg(feature = "client")]
 use economy::{Error, Wallet};
 
+#[cfg(feature = "client")]
 struct PlayTableCasino;
 
+#[cfg(feature = "client")]
 #[gdextension]
 unsafe impl ExtensionLibrary for PlayTableCasino {}
 
 /// A cena entrega apenas posições. A busca roda em um worker sem acessar nós.
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init, base=RefCounted)]
 struct PlayTableChess {
@@ -26,6 +50,7 @@ struct PlayTableChess {
     ponder: Option<chess::Ponder>,
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl PlayTableChess {
     #[func]
@@ -82,22 +107,26 @@ impl PlayTableChess {
 }
 
 /// Adaptador local. Não expõe ajuste, sorteio determinístico ou crédito livre.
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init, base=RefCounted)]
 struct PlayTableWallet {
     inner: Option<Wallet>,
 }
 
+#[cfg(feature = "client")]
 fn json(data: impl serde::Serialize) -> GString {
     GString::from(&serde_json::to_string(&data).unwrap_or_default())
 }
 
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init, base=RefCounted)]
 struct PlayTableWordSearch {
     game: Option<word_search::Game>,
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl PlayTableWordSearch {
     #[func]
@@ -164,6 +193,7 @@ impl PlayTableWordSearch {
     }
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl PlayTableWallet {
     #[func]

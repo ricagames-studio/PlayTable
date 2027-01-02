@@ -1,6 +1,6 @@
 use super::physics::*;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Game {
     pub balls: Balls,
     pub turn: usize,
@@ -8,7 +8,7 @@ pub struct Game {
     pub groups: [usize; 2],
     pub run: u32,
     pub best: [u32; 2],
-    pub foul: &'static str,
+    pub foul: String,
     pub winner: usize,
     pub hand: bool,
     pub practice: bool,
@@ -22,7 +22,7 @@ impl Default for Game {
             groups: [0; 2],
             run: 0,
             best: [0; 2],
-            foul: "",
+            foul: String::new(),
             winner: 0,
             hand: false,
             practice: false,
@@ -106,7 +106,7 @@ impl Game {
             return None;
         }
         self.balls[0].v = d.unit() * (0.12 + power * (2.05 + power * 3.3));
-        self.foul = "";
+        self.foul.clear();
         self.hand = false;
         Some(Stroke {
             english: side,
@@ -189,15 +189,15 @@ impl Game {
             "POOL_RAIL"
         } else {
             ""
-        };
+        }.to_owned();
         if let Some(&(_, hole)) = eight {
             if opening {
                 self.spot(8)
             } else {
                 if before != 8 {
-                    self.foul = "POOL_EARLY"
+                    self.foul = "POOL_EARLY".into()
                 } else if self.foul.is_empty() && call != hole as i32 {
-                    self.foul = "POOL_BAD_CALL"
+                    self.foul = "POOL_BAD_CALL".into()
                 }
                 self.winner = if self.foul.is_empty() {
                     self.score_shot();

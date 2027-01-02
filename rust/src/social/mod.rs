@@ -1,10 +1,7 @@
 //! Jogos por pontos. Não têm referência à carteira, saldos ou recibos.
 //!
-//! O mesmo motor serve à partida contra a máquina e à partida em rede. Em rede
-//! cada aparelho roda o jogo inteiro com a mesma semente e aplica as mesmas
-//! ações na mesma ordem; `view(me)` mostra só o que a pessoa daquela cadeira
-//! pode ver. Qualquer decisão da máquina ou sorteio tem de sair de `random`,
-//! ou os aparelhos se separam.
+//! Na internet só a sala instancia a partida. O gerador reproduzível da
+//! extensão serve à LAN. O servidor usa a fonte do sistema.
 pub mod bluff;
 mod crew;
 mod party;
@@ -12,7 +9,9 @@ mod rummy;
 mod tricks;
 
 use crew::Crew;
+#[cfg(feature = "client")]
 use godot::prelude::*;
+pub use party::Stop;
 use serde_json::{Value, json};
 use std::cell::Cell;
 
@@ -59,7 +58,7 @@ fn shuffle<T>(items: &mut [T]) {
 }
 
 /// O que um toque vira antes de mudar a partida.
-enum Intent {
+pub enum Intent {
     Refused,
     /// Só a tela de quem tocou muda: marcar carta, ordenar a mão, pedir dica.
     Local,
@@ -67,7 +66,7 @@ enum Intent {
     Act(String),
 }
 
-trait Match {
+pub trait Match: Send {
     /// Aplica a ação da cadeira. Recusada, não muda nada.
     fn act(&mut self, seat: usize, action: &str) -> bool;
     /// A mesa como a pessoa da cadeira `me` a vê.
@@ -79,7 +78,7 @@ trait Match {
     }
 }
 
-fn deal(id: &str, people: Option<Vec<String>>) -> Option<Box<dyn Match>> {
+pub fn deal(id: &str, people: Option<Vec<String>>) -> Option<Box<dyn Match>> {
     // Pessoas a mais que as cadeiras do jogo nunca chegam aqui pela sala.
     let crew = |low: usize, high: usize| match &people {
         None => Crew::solo(low),
@@ -104,7 +103,7 @@ fn deal(id: &str, people: Option<Vec<String>>) -> Option<Box<dyn Match>> {
 }
 
 /// Quantas pessoas cabem numa partida em rede.
-fn seats(id: &str) -> usize {
+pub fn seats(id: &str) -> usize {
     match id {
         "dados_blefe" | "stop" => 6,
         "purrinha" | "batalha_dados" => 3,
@@ -113,6 +112,7 @@ fn seats(id: &str) -> usize {
     }
 }
 
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init, base=RefCounted)]
 struct SocialMatch {
@@ -121,6 +121,7 @@ struct SocialMatch {
     shared: Option<u64>,
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl SocialMatch {
     /// Partida contra a máquina, ou passando o aparelho no Stop.
@@ -213,6 +214,7 @@ impl SocialMatch {
     }
 }
 
+#[cfg(feature = "client")]
 impl SocialMatch {
     /// Empresta o sorteio da partida em rede enquanto `run` executa.
     fn with_shared<T>(&mut self, run: impl FnOnce(&mut Self) -> T) -> T {

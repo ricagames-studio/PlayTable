@@ -13,13 +13,16 @@ path = "server/main.rs"
 required-features = ["server"]
 
 [features]
+default = ["client"]
+client = ["dep:godot"]
+rooms = []
 server = ["dep:axum", "dep:tokio"]
 
 [dependencies]
 cozy-chess = "0.3.4"
 axum = { version = "0.7", optional = true, default-features = false, features = ["http1", "tokio", "json"] }
 tokio = { version = "1", optional = true, features = ["rt-multi-thread", "macros", "net", "time"] }
-godot = { version = "=0.5.5", default-features = false, features = ["api-4-6"] }
+godot = { version = "=0.5.5", optional = true, default-features = false, features = ["api-4-6"] }
 getrandom = "0.3"
 hmac = "0.12"
 sha2 = "0.10"

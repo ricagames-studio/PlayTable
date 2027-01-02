@@ -1,14 +1,18 @@
 //! Bola 8. O motor recebe o comando da tacada e avança em passos fixos.
 mod ai;
-mod cup;
-mod game;
-mod physics;
+pub mod cup;
+pub mod game;
+pub mod physics;
 #[cfg(test)]
 mod tests;
 
+#[cfg(feature = "client")]
 use game::Game;
+#[cfg(feature = "client")]
 use godot::prelude::*;
+#[cfg(feature = "client")]
 use physics::*;
+#[cfg(feature = "client")]
 use serde_json::json;
 
 // Mesmo sorteio em todas as plataformas, sem usar o RNG global do jogo.
@@ -19,6 +23,7 @@ fn shuffle<T>(values: &mut [T], rng: &mut u64) {
     }
 }
 
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init,base=RefCounted)]
 struct PlayTablePool {
@@ -30,8 +35,26 @@ struct PlayTablePool {
     impact: [f64; 3],
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl PlayTablePool {
+    /// A simulação local anima a tacada. A posição para a próxima é a
+    /// da sala, inclusive se os arredondamentos de duas CPUs divergirem.
+    #[func]
+    fn load_table(&mut self, raw: GString) -> bool {
+        let Ok(game) = serde_json::from_str::<Game>(&raw.to_string()) else {
+            return false;
+        };
+        if !(1..=2).contains(&game.turn) || game.practice || game.winner > 2 {
+            return false;
+        }
+        self.game = game;
+        self.previous = None;
+        self.stroke = None;
+        self.impact = [0.; 3];
+        true
+    }
+
     #[func]
     fn new_rack(&mut self, practice: bool, seed: i64) {
         self.game = Game {

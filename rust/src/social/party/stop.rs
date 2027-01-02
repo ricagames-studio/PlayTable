@@ -37,7 +37,7 @@ fn normalize(raw: &str) -> String {
 /// No mesmo aparelho as pessoas escrevem uma de cada vez, passando o telefone.
 /// Em rede (`apart`) todas escrevem juntas, cada uma no seu.
 #[derive(Default)]
-pub(super) struct Stop {
+pub struct Stop {
     apart: Option<Crew>,
     sent: Vec<bool>,
     step: Step,
@@ -48,9 +48,44 @@ pub(super) struct Stop {
     bonus: Vec<usize>,
     category: usize,
     approved: Vec<bool>,
+    // Só na sala de internet. Na LAN e no aparelho compartilhado permanece
+    // a conferência em grupo, sem depender de um relógio remoto.
+    votes: Option<Votes>,
+}
+
+#[derive(Default)]
+struct Votes {
+    ballots: Vec<Vec<bool>>,
+    confirmed: Vec<bool>,
+    voters: usize,
 }
 
 impl Stop {
+    pub fn online(people: Vec<String>) -> Self {
+        let mut game = Self::apart(people);
+        game.votes = Some(Votes::default());
+        game
+    }
+
+    /// A identidade da etapa não muda quando outra pessoa envia a folha ou vota.
+    pub fn timed_phase(&self) -> Option<(usize, u64)> {
+        let base = self.round * (CATEGORIES + 1);
+        match self.step {
+            // 45 s para escrever, mais a apresentação da letra e trânsito da resposta.
+            Step::Write => Some((base, 48)),
+            Step::Review => Some((base + 1 + self.category, 30)),
+            _ => None,
+        }
+    }
+
+    pub fn expire(&mut self) {
+        match self.step {
+            Step::Write => self.review(),
+            Step::Review => self.finish_category(),
+            _ => (),
+        }
+    }
+
     pub(super) fn apart(people: Vec<String>) -> Self {
         let seats = people.len();
         let mut game = Self {
@@ -89,9 +124,12 @@ impl Stop {
         }
     }
 
-    /// Quem confere as respostas em rede: uma pessoa só, para duas não
-    /// marcarem a mesma palavra ao mesmo tempo.
     fn judges(&self, seat: usize) -> bool {
+        if let Some(votes) = &self.votes {
+            return self.step == Step::Review
+                && !votes.confirmed[seat]
+                && !self.apart.as_ref().unwrap().bot(seat);
+        }
         self.apart.as_ref().is_none_or(|crew| crew.lead() == seat)
     }
 
@@ -101,14 +139,17 @@ impl Stop {
             && normalize(raw).starts_with(self.letters[self.round] as char)
     }
 
-    fn points(&self, player: usize) -> usize {
-        if !self.approved[player] {
+    fn points(&self, player: usize, approved: &[bool]) -> usize {
+        if !approved[player] {
             return 0;
         }
         let key = normalize(&self.words[player][self.category]);
-        if self.words.iter().enumerate().any(|(i, words)| {
-            i != player && self.approved[i] && key == normalize(&words[self.category])
-        }) {
+        if self
+            .words
+            .iter()
+            .enumerate()
+            .any(|(i, words)| i != player && approved[i] && key == normalize(&words[self.category]))
+        {
             5
         } else {
             10
@@ -118,6 +159,42 @@ impl Stop {
     fn review(&mut self) {
         self.step = Step::Review;
         self.approved = (0..self.words.len()).map(|i| self.eligible(i)).collect();
+        if let Some(votes) = &mut self.votes {
+            let crew = self.apart.as_ref().unwrap();
+            votes.voters = (0..crew.len()).filter(|&i| !crew.bot(i)).count();
+            votes.ballots = vec![self.approved.clone(); crew.len()];
+            votes.confirmed = vec![false; crew.len()];
+        }
+    }
+
+    fn finish_category(&mut self) {
+        if let Some(votes) = &self.votes {
+            // O quórum fica fixo durante a categoria, inclusive após uma saída.
+            // Abstenção e empate preservam a validação automática da inicial.
+            for (i, approved) in self.approved.iter_mut().enumerate() {
+                let against = votes
+                    .ballots
+                    .iter()
+                    .zip(&votes.confirmed)
+                    .filter(|(ballot, confirmed)| **confirmed && !ballot[i])
+                    .count();
+                if against >= 2 && 2 * against > votes.voters {
+                    *approved = false;
+                }
+            }
+        }
+        for i in 0..self.scores.len() {
+            self.bonus[i] += self.points(i, &self.approved);
+        }
+        self.category += 1;
+        if self.category == CATEGORIES {
+            for (score, bonus) in self.scores.iter_mut().zip(self.bonus.iter()) {
+                *score += bonus;
+            }
+            self.step = Step::Result;
+        } else {
+            self.review();
+        }
     }
 
     fn read(&self, me: usize) -> Value {
@@ -138,7 +215,10 @@ impl Stop {
         if let Some(crew) = &self.apart {
             view["names"] = json!(crew.names(me));
             view["sent"] = json!(self.sent[me]);
-            view["reviewer"] = json!(crew.from(crew.lead(), me));
+            let reviewer = (0..crew.len())
+                .find(|&i| self.judges(i))
+                .unwrap_or(crew.lead());
+            view["reviewer"] = json!(crew.from(reviewer, me));
         }
         if self.step == Step::Pass {
             view["player"] = json!(self.words.len());
@@ -148,11 +228,15 @@ impl Stop {
         }
         if self.step == Step::Review {
             view["category"] = json!(self.category);
+            let ballot = self
+                .votes
+                .as_ref()
+                .map_or(&self.approved, |v| &v.ballots[me]);
             view["answers"] = around
                 .iter()
                 .map(|&i| {
                     json!({"word":self.words[i][self.category], "eligible":self.eligible(i),
-                    "points":self.points(i), "approved":self.approved[i]})
+                    "points":self.points(i, ballot), "approved":ballot[i]})
                 })
                 .collect();
         }
@@ -178,6 +262,12 @@ impl Match for Stop {
             crew.leave(seat);
         }
         self.collect();
+        if self.votes.is_some()
+            && self.step == Step::Review
+            && !(0..self.scores.len()).any(|i| self.judges(i))
+        {
+            self.finish_category();
+        }
     }
 
     fn act(&mut self, seat: usize, action: &str) -> bool {
@@ -223,23 +313,22 @@ impl Match for Stop {
                 if !self.eligible(i) {
                     return false;
                 }
-                self.approved[i] = !self.approved[i];
+                let ballot = self
+                    .votes
+                    .as_mut()
+                    .map_or(&mut self.approved, |v| &mut v.ballots[seat]);
+                ballot[i] = !ballot[i];
             }
-            (Step::Review, "confirm") if self.judges(seat) => {
-                for i in 0..self.scores.len() {
-                    self.bonus[i] += self.points(i);
-                }
-                self.category += 1;
-                if self.category == CATEGORIES {
-                    for (score, bonus) in self.scores.iter_mut().zip(self.bonus.iter()) {
-                        *score += bonus;
+            (Step::Review, "confirm") if self.judges(seat) && action == "confirm" => {
+                if let Some(votes) = &mut self.votes {
+                    votes.confirmed[seat] = true;
+                    if (0..self.scores.len()).any(|i| self.judges(i)) {
+                        return true;
                     }
-                    self.step = Step::Result;
-                } else {
-                    self.review();
                 }
+                self.finish_category();
             }
-            (Step::Result, "next") if self.round + 1 < ROUNDS => {
+            (Step::Result, "next") if self.round + 1 < ROUNDS && action == "next" => {
                 self.round += 1;
                 self.open_round();
             }

@@ -1,26 +1,27 @@
 //! Chave eliminatória. A ordem de chegada de duas tacadas de mesas
 //! diferentes não deve mudar o próximo cruzamento.
+#[cfg(feature = "client")]
 use godot::prelude::*;
 use serde::Serialize;
 
 #[derive(Clone, Copy, Serialize)]
-struct Duel {
+pub struct Duel {
     stage: u8, // 0 = quartas, 1 = semi, 2 = final
-    seats: [i32; 2],
-    winner: i32, // zero = em curso, -1 = ambos saíram
+    pub seats: [i32; 2],
+    pub winner: i32, // zero = em curso, -1 = ambos saíram
     walkover: bool,
 }
 
 #[derive(Default, Serialize)]
-struct Draw {
-    matches: Vec<Duel>,
-    champion: i32,
+pub struct Draw {
+    pub matches: Vec<Duel>,
+    pub champion: i32,
     #[serde(skip)]
     gone: [bool; 9],
 }
 
 impl Draw {
-    fn start(seats: &[i32], seed: i64) -> Self {
+    pub fn start(seats: &[i32], seed: i64) -> Self {
         let mut draw = Self::default();
         let mut order = Vec::with_capacity(8);
         for &seat in seats {
@@ -92,7 +93,7 @@ impl Draw {
         }
     }
 
-    fn finish(&mut self, index: usize, side: i32) -> bool {
+    pub fn finish(&mut self, index: usize, side: i32) -> bool {
         let Some(duel) = self.matches.get_mut(index) else {
             return false;
         };
@@ -104,14 +105,14 @@ impl Draw {
         true
     }
 
-    fn withdraw(&mut self, id: i32) {
+    pub fn withdraw(&mut self, id: i32) {
         if (1..=8).contains(&id) && self.champion == 0 {
             self.gone[id as usize] = true;
             self.advance();
         }
     }
 
-    fn table_for(&self, seat: i32) -> i32 {
+    pub fn table_for(&self, seat: i32) -> i32 {
         self.matches
             .iter()
             .position(|d| d.winner == 0 && d.seats.contains(&seat))
@@ -120,12 +121,14 @@ impl Draw {
     }
 }
 
+#[cfg(feature = "client")]
 #[derive(GodotClass)]
 #[class(init, base=RefCounted)]
 struct PlayTablePoolCup {
     draw: Draw,
 }
 
+#[cfg(feature = "client")]
 #[godot_api]
 impl PlayTablePoolCup {
     #[func]

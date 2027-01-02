@@ -1,5 +1,5 @@
-//! O cliente informa fatos da partida e posições. Valores, sorteio e liquidação
-//! pertencem ao perfil local, independentemente do tempo da animação.
+//! Diário da carteira. No servidor, progresso e créditos de uma partida
+//! são o mesmo evento. A versão local não autoriza o serviço a pagar.
 use crate::{
     engines::{self, ROULETTE},
     ledger::Journal,
@@ -168,6 +168,12 @@ pub struct Transaction {
 
 #[derive(Serialize, Deserialize)]
 struct Event {
+    #[cfg(any(feature = "server", test))]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    progress: Option<crate::progress::Profile>,
+    #[cfg(any(feature = "server", test))]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    result_id: Option<String>,
     #[serde(default)]
     report: Option<Match>,
     id: u64,
@@ -197,6 +203,10 @@ pub struct Status {
 
 #[derive(Default)]
 struct State {
+    #[cfg(any(feature = "server", test))]
+    progress: crate::progress::Profile,
+    #[cfg(any(feature = "server", test))]
+    results: BTreeSet<String>,
     timeline: Vec<installation::Entry>,
     receipts: BTreeMap<String, usize>,
     recent: BTreeMap<String, VecDeque<usize>>,
@@ -217,6 +227,17 @@ impl State {
         s.revision = event.id;
         self.timeline
             .push(installation::Entry::from_event(&event, s));
+        #[cfg(any(feature = "server", test))]
+        {
+            if let Some(id) = event.result_id
+                && !self.results.insert(id)
+            {
+                return Err(io::ErrorKind::InvalidData.into());
+            }
+            if let Some(profile) = event.progress {
+                self.progress = profile;
+            }
+        }
         if let Some(report) = event.report {
             self.reports.push(report);
             s.matches += 1;
@@ -351,6 +372,62 @@ fn authenticate(index: usize, result: &Match, secret: &str) -> Option<Hmac<Sha25
     Some(mac)
 }
 
+#[cfg(any(feature = "server", test))]
+impl Wallet {
+    pub fn progress(&self) -> &crate::progress::Profile {
+        &self.state.progress
+    }
+
+    pub fn visit(&mut self, at: u64) -> Result<bool> {
+        let mut profile = self.state.progress.clone();
+        if !profile.visit(at) {
+            return Ok(false);
+        }
+        let mut event = self.new_event();
+        event.timestamp = at;
+        for id in profile.unlock() {
+            if !self.state.claimed.contains(&id) {
+                self.post(&mut event, "achievement_reward", &id, REWARDS.achievement)?;
+            }
+        }
+        event.progress = Some(profile);
+        self.commit(event)?;
+        Ok(true)
+    }
+
+    pub fn settle_match(&mut self, user: &str, game: &crate::verified::Finished) -> Result<bool> {
+        let seat = game
+            .seats
+            .iter()
+            .find(|s| s.user == user)
+            .ok_or(Error::Invalid)?;
+        if !crate::progress::known(&game.game) || seat.score > 100_000 {
+            return Err(Error::Invalid);
+        }
+        if self.state.results.contains(&game.id) {
+            return Ok(false);
+        }
+        let mut profile = self.state.progress.clone();
+        let report = profile.finish(game, seat);
+        let mut event = match self.reward_event(report, game.at, true) {
+            Ok(mut e) => {
+                e.progress = Some(profile);
+                e
+            }
+            Err(Error::Rate) => {
+                // Persiste a recusa também. Repetir o recibo não muda o limite.
+                let mut e = self.new_event();
+                e.timestamp = game.at;
+                e
+            }
+            Err(e) => return Err(e),
+        };
+        event.result_id = Some(game.id.clone());
+        self.commit(event)?;
+        Ok(true)
+    }
+}
+
 fn valid_id(id: &str) -> bool {
     (1..=96).contains(&id.len())
         && id
@@ -431,6 +508,10 @@ impl Wallet {
 
     fn new_event(&self) -> Event {
         Event {
+            #[cfg(any(feature = "server", test))]
+            progress: None,
+            #[cfg(any(feature = "server", test))]
+            result_id: None,
             report: None,
             id: self.status().revision + 1,
             timestamp: now(),
@@ -576,6 +657,12 @@ impl Wallet {
         {
             return Err(Error::Invalid);
         }
+        let e = self.reward_event(result, at, paced)?;
+        self.commit(e)
+    }
+
+    fn reward_event(&self, result: Match, at: u64, paced: bool) -> Result<Event> {
+        let game = result.game.clone();
         let mut e = self.new_event();
         e.timestamp = at;
         // Persiste entre reaberturas, inclusive em mãos curtas de cartas.
@@ -620,7 +707,7 @@ impl Wallet {
                 }
             }
         }
-        self.commit(e)
+        Ok(e)
     }
 
     pub fn accept(&mut self) -> Result<()> {

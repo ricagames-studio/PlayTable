@@ -66,7 +66,6 @@ struct Line {
 /// O que é só da tela de quem segura este aparelho e não viaja em rede.
 #[derive(Default)]
 struct Desk {
-    seat: usize,
     selected: Vec<Card>,
     by_rank: bool,
 }
@@ -85,7 +84,7 @@ pub struct Rummy {
     round: usize,
     // A compra de uma só carta aberta não pode ser imediatamente devolvida.
     blocked: Option<Card>,
-    desk: Desk,
+    desks: [Desk; 4],
     log: Vec<Line>,
     result: String,
     /// Quem bateu, ou nulo se o monte acabou antes.
@@ -117,7 +116,7 @@ impl Rummy {
             scores: [0; 4],
             round: 0,
             blocked: None,
-            desk: Desk::default(),
+            desks: Default::default(),
             log: vec![],
             result: String::new(),
             winner: None,
@@ -135,7 +134,9 @@ impl Rummy {
         self.winning_groups.clear();
         self.log.clear();
         self.blocked = None;
-        self.desk.selected.clear();
+        for desk in &mut self.desks {
+            desk.selected.clear();
+        }
         self.deck = (0..104).map(Card).collect();
         shuffle(&mut self.deck);
         let count = if self.game == Game::Buraco { 11 } else { 9 };
@@ -159,7 +160,7 @@ impl Rummy {
     /// A mão na ordem em que a pessoa a arrumou. A ordem guardada no jogo é a
     /// mesma em todos os aparelhos, porque a máquina decide a partir dela.
     fn arranged(&self, me: usize) -> Vec<Card> {
-        let by_rank = self.desk.seat == me && self.desk.by_rank;
+        let by_rank = self.desks[me].by_rank;
         let mut hand = self.hands[me].clone();
         hand.sort_by_key(|c| {
             if by_rank {
@@ -172,11 +173,7 @@ impl Rummy {
     }
 
     fn selected(&self, me: usize) -> &[Card] {
-        if self.desk.seat == me {
-            &self.desk.selected
-        } else {
-            &[]
-        }
+        &self.desks[me].selected
     }
 
     fn wild(&self) -> Option<u8> {
@@ -298,11 +295,11 @@ impl Rummy {
         }
     }
 
-    fn toggle(&mut self, id: &str) -> bool {
-        let Some(card) = parse_card(id).filter(|c| self.hands[self.desk.seat].contains(c)) else {
+    fn toggle(&mut self, me: usize, id: &str) -> bool {
+        let Some(card) = parse_card(id).filter(|c| self.hands[me].contains(c)) else {
             return false;
         };
-        let selected = &mut self.desk.selected;
+        let selected = &mut self.desks[me].selected;
         if selected.contains(&card) {
             selected.retain(|&c| c != card);
         } else {
@@ -375,7 +372,7 @@ impl Rummy {
             }
         }
         buttons.push(button(
-            if self.desk.seat == me && self.desk.by_rank {
+            if self.desks[me].by_rank {
                 "Por naipe"
             } else {
                 "Por valor"
@@ -402,9 +399,8 @@ impl Rummy {
 
 impl Match for Rummy {
     fn intent(&mut self, me: usize, action: &str) -> Intent {
-        self.desk.seat = me;
         if action == "sort" {
-            self.desk.by_rank = !self.desk.by_rank;
+            self.desks[me].by_rank = !self.desks[me].by_rank;
             return Intent::Local;
         }
         if self.phase != Phase::Play || self.turn != me {
@@ -417,14 +413,14 @@ impl Match for Rummy {
                 .collect::<Vec<_>>()
                 .join(",")
         };
-        let selected = &self.desk.selected;
+        let selected = &self.desks[me].selected;
         let done = match action {
             "clear" => {
-                self.desk.selected.clear();
+                self.desks[me].selected.clear();
                 true
             }
             "hint" => {
-                self.desk.selected = if self.game == Game::Buraco {
+                self.desks[me].selected = if self.game == Game::Buraco {
                     self.buraco_hint(me)
                 } else {
                     vec![Groups::new(&self.hands[me], self.wild()).discard(self.blocked)]
@@ -439,7 +435,7 @@ impl Match for Rummy {
                 return Intent::Act(format!("{action}:{}", ids(selected)));
             }
             _ => match action.strip_prefix("card:") {
-                Some(id) => self.toggle(id),
+                Some(id) => self.toggle(me, id),
                 None => return Intent::Act(action.to_owned()),
             },
         };
@@ -506,9 +502,7 @@ impl Match for Rummy {
         } else {
             return false;
         }
-        if self.desk.seat == seat {
-            self.desk.selected.clear();
-        }
+        self.desks[seat].selected.clear();
         self.bots();
         true
     }

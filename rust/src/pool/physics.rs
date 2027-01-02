@@ -14,7 +14,7 @@ pub const POCKETS: [V; 6] = [
     V(1., 0.5),
 ];
 
-#[derive(Clone, Copy, Default, Debug, PartialEq, Serialize)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Serialize, serde::Deserialize)]
 pub struct V(pub f64, pub f64);
 impl Add for V {
     type Output = V;
@@ -57,7 +57,7 @@ impl V {
         self.0.abs() <= 1. - R && self.1.abs() <= 0.5 - R && pocket(self).is_none()
     }
 }
-#[derive(Clone, Copy, Default, Debug)]
+#[derive(Clone, Copy, Default, Debug, Serialize, serde::Deserialize)]
 pub struct Ball {
     pub p: V,
     pub v: V,
