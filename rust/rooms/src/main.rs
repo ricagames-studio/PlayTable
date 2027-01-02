@@ -1,6 +1,7 @@
 use playtable_rooms::{App, Config, keep_time, router};
 use std::{env, io, net::SocketAddr, str::FromStr, time::Duration};
 use tokio::signal::unix::{SignalKind, signal};
+use std::{fs, io::{BufReader, BufWriter, Write}, os::unix::fs::{OpenOptionsExt, PermissionsExt}, path::PathBuf};
 
 fn setting<T: FromStr>(name: &str, default: T) -> T {
     match env::var(name) {
@@ -52,6 +53,27 @@ async fn run() -> io::Result<()> {
         eprintln!("TV_PORT sem TV_INTERNAL_SECRET utilizável: TV desligada");
     }
     let listener = tokio::net::TcpListener::bind((host.as_str(), port)).await?;
+    // Este diretório é privado e exclusivo de uma instância. Nunca fica
+    // dentro da raiz pública do servidor web.
+    let handoff = env::var_os("ROOMS_RESTART_DIR").filter(|v| !v.is_empty()).map(PathBuf::from);
+    if let Some(dir) = &handoff {
+        let meta = fs::symlink_metadata(dir)?;
+        if !meta.is_dir() || meta.permissions().mode() & 0o077 != 0 {
+            return Err(io::Error::other("ROOMS_RESTART_DIR precisa ser um diretório privado (0700)"));
+        }
+        let path = dir.join("rooms-v4.handoff");
+        if path.try_exists()? {
+            let meta = fs::symlink_metadata(&path)?;
+            if !meta.is_file() || meta.permissions().mode() & 0o077 != 0 {
+                return Err(io::Error::other("Arquivo de reinício inválido"));
+            }
+            let offline = meta.modified()?.elapsed().unwrap_or(Duration::MAX);
+            if offline < playtable_rooms::room::MATCH_GRACE {
+                app.hub.restore(BufReader::new(fs::File::open(&path)?), offline)?;
+            }
+            fs::remove_file(&path)?;
+        }
+    }
     println!("rooms listening on {}", listener.local_addr()?);
     tokio::spawn(keep_time(app.clone()));
 
@@ -76,9 +98,19 @@ async fn run() -> io::Result<()> {
     let listener = listener.tap_io(|tcp| {
         let _ = tcp.set_nodelay(true);
     });
-    let service = router(app).into_make_service_with_connect_info::<SocketAddr>();
+    let service = router(app.clone()).into_make_service_with_connect_info::<SocketAddr>();
     tokio::select! {
         served = async { axum::serve(listener, service).await } => served,
-        () = stop => Ok(()),
+        () = stop => {
+            if let Some(dir) = handoff {
+                let tmp = dir.join(format!("rooms-{}.tmp", std::process::id()));
+                let mut out = BufWriter::new(fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&tmp)?);
+                app.hub.handoff(&mut out)?;
+                out.flush()?;
+                out.get_ref().sync_all()?;
+                fs::rename(tmp, dir.join("rooms-v4.handoff"))?;
+            }
+            Ok(())
+        },
     }
 }

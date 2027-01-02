@@ -255,6 +255,10 @@ impl Room {
 
     /// Liga uma conexão nova a um lugar que já tem dono e manda o que faltou.
     fn rebind(&mut self, seat: usize, seen: u32, link: u64, tx: Tx, now: Instant) -> Pass {
+        self.bind_with_view(seat, seen, link, tx, now, None)
+    }
+
+    fn bind_with_view(&mut self, seat: usize, seen: u32, link: u64, tx: Tx, now: Instant, view: Option<Value>) -> Pass {
         self.touched = now;
         self.now = now;
         self.displace(seat);
@@ -265,7 +269,7 @@ impl Room {
             m.lost_at = None;
             m.id
         };
-        let mut batch = vec![text(&self.view(seat))];
+        let mut batch = vec![text(&view.unwrap_or_else(|| self.view(seat)))];
         batch.extend(
             self.log
                 .iter()

@@ -4,6 +4,11 @@ use super::*;
 use crate::matches::{self, Event, Game};
 use playtable_casino::verified::{self, Finished, Outcome, Standing};
 use serde::Deserialize;
+use playtable_casino::social::draws;
+
+#[path = "recovery.rs"]
+mod recovery;
+use recovery::{History, Step};
 
 #[cfg(test)]
 #[path = "authority_tests.rs"]
@@ -18,6 +23,7 @@ struct Command {
 }
 
 pub(super) struct Live {
+    history: History,
     game: Box<dyn Game>,
     round: u32,
     revision: u32,
@@ -58,12 +64,15 @@ impl Live {
 impl Room {
     pub(super) fn open_game(&mut self, round: u32) -> bool {
         let names = self.members.iter().map(|m| m.name.clone()).collect();
-        let Some(mut game) = matches::open(&self.game, names, round) else {
+        let (game, numbers) = draws::scoped(None, || matches::open(&self.game, names, round));
+        let Some(mut game) = game else {
             return false;
         };
+        let mut history = History::new(numbers, self.seq);
         for (i, m) in self.members.iter().enumerate() {
             if m.gone {
-                game.vacate(i)
+                let (_, numbers) = draws::scoped(None, || game.vacate(i));
+                history.push(Step::Leave(i), numbers);
             }
         }
         let views = if game.public_position() && !game.over() {
@@ -81,6 +90,7 @@ impl Room {
             })
             .collect();
         let mut live = Live {
+            history,
             game,
             round,
             revision: 0,
@@ -151,9 +161,11 @@ impl Room {
         let Some(live) = &mut self.live else {
             return false;
         };
-        let Some(event) = live.game.play(seat, p) else {
+        let (event, numbers) = draws::scoped(None, || live.game.play(seat, p));
+        let Some(event) = event else {
             return false;
         };
+        live.history.push(Step::Play(seat, p.clone()), numbers);
         match event {
             Event::Public(data) => self.publish(seat + 1, "play", data, None),
             Event::Private => self.publish(seat + 1, "private", p.clone(), Some(seat)),
@@ -163,7 +175,8 @@ impl Room {
     fn expire_phase(&mut self) {
         let Some(live) = &mut self.live else { return };
         if live.deadline.is_some_and(|(_, end)| self.now >= end) {
-            live.game.expire();
+            let (_, numbers) = draws::scoped(None, || live.game.expire());
+            live.history.push(Step::Expire, numbers);
             self.publish(0, "play", json!({"a":"timeout"}), None);
         }
     }
@@ -183,7 +196,8 @@ impl Room {
     pub(super) fn vacate_game(&mut self, seat: usize) {
         let Some(live) = &mut self.live else { return };
         if !live.over {
-            live.game.vacate(seat);
+            let (_, numbers) = draws::scoped(None, || live.game.vacate(seat));
+            live.history.push(Step::Leave(seat), numbers);
             self.publish(seat + 1, "departed", Value::Null, None);
         }
     }
@@ -218,6 +232,9 @@ impl Room {
             if shared {
                 break;
             }
+        }
+        if op == "round" {
+            self.live.as_mut().unwrap().history.start = self.seq;
         }
     }
     // Uma partida inclui todas as cadeiras, mesmo se o aparelho caiu
@@ -265,6 +282,8 @@ impl Room {
                         0
                     },
                     royal: view["royal"] == true,
+                    perfect: view["perfect"] == true,
+                    close_call: view["close_call"] == true,
                     pool: live.game.career(i),
                 });
             }

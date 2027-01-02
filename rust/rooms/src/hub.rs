@@ -89,6 +89,42 @@ impl Hub {
         self
     }
 
+    /// Último passo da parada assistida, com as conexões drenadas.
+    pub fn handoff(&self, mut out: impl std::io::Write) -> std::io::Result<()> {
+        let now = Instant::now();
+        let rooms: Vec<_> = lock(&self.directory).rooms.values().cloned().collect();
+        for shared in rooms {
+            if let Some(bytes) = lock(&shared).handoff(now) {
+                out.write_all(&bytes)?;
+                out.write_all(b"\n")?;
+            }
+        }
+        Ok(())
+    }
+
+    pub fn restore(&self, input: impl std::io::BufRead, offline: Duration) -> std::io::Result<()> {
+        let now = Instant::now();
+        let mut directory = lock(&self.directory);
+        for bytes in input.split(b'\n').take(self.max_rooms) {
+            let bytes = bytes?;
+            let recovered = std::panic::catch_unwind(|| {
+                Room::restore(&bytes, now, offline, self.progress.is_some())
+            });
+            let Ok(Some(mut room)) = recovered else {
+                eprintln!("Sala expirada ou incompatível no reinício");
+                continue;
+            };
+            room.progress = self.progress.clone();
+            if let Some(tv) = &self.tv {
+                room.offer_tv(tv);
+            }
+            if room.tick(Instant::now()) {
+                directory.rooms.insert(room.code.clone(), Arc::new(Mutex::new(room)));
+            }
+        }
+        Ok(())
+    }
+
     /// Sem segredo, nenhum bilhete de mesa reservada é aceito. `max_tables` é
     /// o teto de mesas reservadas vivas ao mesmo tempo.
     pub fn with_reserved(mut self, secret: &Secret, max_tables: usize) -> Self {
@@ -191,6 +227,11 @@ impl Hub {
             Hello::Join { code, name, .. } => {
                 let room = self.find(&code, version)?;
                 let pass = lock(&room).join_profile(clean_name(&name), user, link, tx, now)?;
+                Ok(Session { room, pass })
+            }
+            Hello::Reopen { code, token, .. } => {
+                let room = self.find(&code, version)?;
+                let pass = lock(&room).reopen(&token, link, tx, now)?;
                 Ok(Session { room, pass })
             }
             Hello::Resume {

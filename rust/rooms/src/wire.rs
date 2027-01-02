@@ -66,6 +66,11 @@ pub enum Hello {
         #[serde(default)]
         profile: String,
     },
+    Reopen {
+        v: u32,
+        code: String,
+        token: String,
+    },
     Resume {
         v: u32,
         code: String,
@@ -93,6 +98,7 @@ impl Hello {
             Self::Create { v, .. }
             | Self::Quick { v, .. }
             | Self::Join { v, .. }
+            | Self::Reopen { v, .. }
             | Self::Resume { v, .. }
             | Self::Seat { v, .. } => *v,
         }
