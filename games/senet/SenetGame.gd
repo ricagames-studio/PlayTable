@@ -349,6 +349,9 @@ func _refresh_table() -> void:
 
 func _on_btn_cast_sticks_pressed() -> void:
 	if not can_throw or game_over or (em_rede and not _vez_humana()): return
+	if net_server():
+		net_send({"t": "roll"})
+		return
 	var lance := _cast_sticks()
 	if em_rede:
 		net_send({"sticks": lance["faces"]})
@@ -356,7 +359,7 @@ func _on_btn_cast_sticks_pressed() -> void:
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or _vez_humana():
+	if not em_rede or game_over or (_vez_humana() and not net_server()):
 		return
 	if can_throw:
 		var faces: Variant = payload.get("sticks")
@@ -482,6 +485,8 @@ func _on_square_clicked(sq_num: int) -> void:
 		if m["from"] == sq_num:
 			if em_rede:
 				net_send({"from": sq_num})
+				if net_server():
+					return
 			_execute_move(_lado(), m["from"], m["to"])
 			return
 

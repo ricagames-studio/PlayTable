@@ -96,9 +96,11 @@ func hand_area(side: int) -> Rect2:
 
 
 ## A casa vira a carta fechada.
-func reveal() -> void:
+func reveal(hidden: Card = null) -> void:
 	for piece: MesaCard in _hands[HOUSE]:
 		if not piece.open:
+			if hidden != null:
+				piece.card = {"rank": (hidden.value - 1) % 13 + 1, "suit": CardArt2D.suit_code(hidden.get_suit_symbol())}
 			piece.open = true
 			if Quality3D.reduced_motion():
 				piece.turn = 1.0

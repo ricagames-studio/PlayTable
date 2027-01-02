@@ -61,6 +61,24 @@ func _init() -> void:
 		seats.append(Seat.new())
 
 
+## Atualiza a mesa sem instanciar o baralho da sala. Mãos fechadas só
+## reservam os espaços que o feltro precisa para desenhar os versos.
+func project(view: Dictionary) -> void:
+	if deck == null:
+		deck = Deck.new()
+	for key in ["button", "small", "big", "actor", "street", "price", "last_raise", "number", "finished", "showdown"]:
+		set(key, view[key])
+	board = MatchSync.standard(view.board)
+	order.assign(view.order)
+	winners.assign(view.winners)
+	for i in COUNT:
+		var data: Dictionary = view.seats[i]
+		for key in ["stack", "paid", "bet", "acted_at", "folded", "action", "score", "prize"]:
+			seats[i].set(key, data[key])
+		seats[i].hand = MatchSync.standard(data.get("hand", []))
+		seats[i].hand.resize(data.count)
+
+
 func pot() -> int:
 	var total := 0
 	for seat in seats:

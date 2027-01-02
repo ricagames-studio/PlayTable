@@ -602,14 +602,20 @@ func _lower_all_pieces() -> void:
 ## O lance da pessoa daqui. Em rede ele viaja salto a salto, como e jogado.
 func _jogar_daqui(from_pos: Vector2i, move_dict: Dictionary) -> void:
 	var to_pos: Vector2i = move_dict["to"]
+	if net_server():
+		net_send({"from": [from_pos.x, from_pos.y], "to": [to_pos.x, to_pos.y]})
+		return
 	if em_rede:
 		net_send({"from": from_pos, "to": to_pos})
 	_execute_player_move(from_pos, move_dict)
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or is_player_turn:
+	if not em_rede or game_over or (is_player_turn and not net_server()):
 		return
+	if net_server():
+		for key in ["from", "to"]:
+			payload[key] = Vector2i(payload[key][0], payload[key][1])
 	if not (payload.get("from") is Vector2i and payload.get("to") is Vector2i):
 		return
 	# No meio de uma captura em cadeia so a peca que esta comendo pode andar.

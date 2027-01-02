@@ -33,6 +33,11 @@ var memories: Array[Dictionary] = []
 
 
 func _init(seats: int, rng: RandomNumberGenerator) -> void:
+	if rng == null:
+		for i in seats:
+			var hidden: Array[Dictionary] = []
+			hands.append(hidden)
+		return
 	boneyard = DominoRules.generate_boneyard_28()
 	MatchSync.shuffle_with(boneyard, rng)
 	for i in seats:
@@ -42,6 +47,31 @@ func _init(seats: int, rng: RandomNumberGenerator) -> void:
 		hands.append(hand)
 		memories.append(DominoAI.nova_memoria())
 	_open()
+
+
+func project(view: Dictionary, me: int) -> void:
+	turn = view.turn
+	opener = view.opener
+	passes = view.passes
+	winners.assign(view.winners)
+	blocked = passes == hands.size()
+	boneyard.resize(view.stock)
+	_show(chain, view.chain)
+	left_end = chain.front().a
+	right_end = chain.back().b
+	for i in hands.size():
+		if i == me:
+			_show(hands[i], view.hand)
+		elif view.has("remaining"):
+			_show(hands[i], view.remaining[i])
+		else:
+			hands[i].resize(view.counts[i])
+
+
+func _show(slot: Array, tiles: Array) -> void:
+	slot.clear()
+	for tile in tiles:
+		slot.append({"a": tile[0], "b": tile[1]})
 
 
 ## A bucha mais alta das mãos abre a mesa. Sem bucha nenhuma, a primeira cadeira

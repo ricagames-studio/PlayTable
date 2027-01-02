@@ -225,11 +225,16 @@ func _start_online_round() -> void:
 	table = SeatTable.for_game(self, net_seats())
 	sync = MatchSync.new(self, table)
 	sync.start()
-	deck = Deck.create_standard_52()
-	sync.shuffle_cards(deck)
+	if net_server():
+		match_table = BlackjackTable.new(net_seats(), null)
+		match_table.project(NetworkManager.server_view)
+		deck = match_table.deck
+	else:
+		deck = Deck.create_standard_52()
+		sync.shuffle_cards(deck)
+		match_table = BlackjackTable.new(net_seats(), deck)
 	if AudioManager:
 		AudioManager.play_shuffle()
-	match_table = BlackjackTable.new(net_seats(), deck)
 	player_hand = match_table.hands[table.local_index()]
 	dealer_hand = match_table.dealer
 	for i in 2:
@@ -275,7 +280,7 @@ func _show_others(final: bool = false) -> void:
 ## Passa a vez adiante. Quem saiu para na hora, no mesmo ponto em todos os
 ## aparelhos.
 func _next_turn() -> void:
-	while match_table.turn >= 0 and table.is_ai(match_table.turn):
+	while not net_server() and match_table.turn >= 0 and table.is_ai(match_table.turn):
 		match_table.stand(match_table.turn)
 	_show_others()
 	if match_table.turn < 0:
@@ -292,15 +297,17 @@ func _play_here(hit: bool) -> void:
 	if _moving or match_table.turn != seat:
 		return
 	sync.send(seat, {"hit": hit})
+	if net_server():
+		return
 	_apply_play(seat, hit)
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not online or game_over or _moving or not payload.get("seat") is int:
+	if not online or game_over or _moving or (not net_server() and not payload.get("seat") is int):
 		return
 	var act := sync.accept(payload)
 	# A cadeira de quem saiu para sozinha; ninguém joga por ela.
-	if act.is_empty() or act["seat"] != match_table.turn or not table.is_remote(act["seat"]):
+	if act.is_empty() or act["seat"] != match_table.turn or (not net_server() and not table.is_remote(act["seat"])):
 		return
 	var hit: Variant = act["a"].get("hit")
 	if hit is bool:
@@ -311,8 +318,10 @@ func _apply_play(seat: int, hit: bool) -> void:
 	var round_id := _round_serial
 	_moving = true
 	_set_actions_disabled(true)
+	if net_server():
+		match_table.project(NetworkManager.server_view)
 	if hit:
-		var card := match_table.hit(seat)
+		var card: Card = match_table.hands[seat].cards.back() if net_server() else match_table.hit(seat)
 		if table.is_local(seat):
 			stage.deal(Stage.PLAYER, card)
 		_show_others()
@@ -325,7 +334,7 @@ func _apply_play(seat: int, hit: bool) -> void:
 			await get_tree().create_timer(0.9).timeout
 			if not _still_playing(round_id):
 				return
-	else:
+	elif not net_server():
 		match_table.stand(seat)
 	_next_turn()
 
@@ -335,15 +344,17 @@ func _play_dealer() -> void:
 	_moving = true
 	_set_actions_disabled(true)
 	set_status(tr("BLACKJACK_DEALER_TURN"))
-	stage.reveal()
+	stage.reveal(dealer_hand.get_card(0) if net_server() else null)
 	await get_tree().create_timer(0.6).timeout
 	if not _still_playing(round_id):
 		return
-	while match_table.dealer_draws():
+	var shown := 2
+	while (shown < dealer_hand.size() if net_server() else match_table.dealer_draws()):
 		await get_tree().create_timer(0.6).timeout
 		if not _still_playing(round_id):
 			return
-		stage.deal(Stage.HOUSE, match_table.dealer_hit())
+		stage.deal(Stage.HOUSE, dealer_hand.get_card(shown) if net_server() else match_table.dealer_hit())
+		shown += 1
 		await _wait_for_deal()
 		if not _still_playing(round_id):
 			return

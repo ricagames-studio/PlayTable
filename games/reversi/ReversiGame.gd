@@ -249,16 +249,22 @@ func _on_cell_clicked(r: int, c: int) -> void:
 	
 	if em_rede:
 		net_send({"r": r, "c": c})
+		if net_server():
+			return
 	_aplicar_jogada(pos, eu)
 	_after_player_move()
 
 
 ## A jogada do outro aparelho. So na vez dele, e so se for legal aqui tambem.
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or is_player_turn:
+	if not em_rede or game_over or (is_player_turn and not net_server()):
 		return
 	var pos := Vector2i(int(payload.get("r", -1)), int(payload.get("c", -1)))
 	if not grid_data.is_valid(pos.x, pos.y) or int(grid_data.get_cell(pos.x, pos.y)) != 0:
+		return
+	if is_player_turn:
+		_aplicar_jogada(pos, _meu())
+		_after_player_move()
 		return
 	var rival := _rival()
 	if ReversiRules.get_flipped_pieces(grid_data, pos, rival).size() == 0:

@@ -806,7 +806,9 @@ func _net_comecar() -> void:
 	table = SeatTable.for_game(self, net_seats())
 	sync = MatchSync.new(self, table)
 	sync.start()
-	mesa = DominoTable.new(table.count, sync.rng)
+	mesa = DominoTable.new(table.count, null if net_server() else sync.rng)
+	if net_server():
+		mesa.project(NetworkManager.server_view, table.local_index())
 	player_hand = mesa.hands[table.local_index()]
 	ai_hand = []
 	boneyard = mesa.boneyard
@@ -820,6 +822,8 @@ func _net_comecar() -> void:
 ## mesa pelo mesmo caminho das que chegam.
 func _net_jogar(lance: Dictionary) -> void:
 	sync.send(mesa.turn, lance)
+	if net_server():
+		return
 	_net_aplicar(mesa.turn, lance)
 
 
@@ -841,6 +845,26 @@ func _net_aplicar(seat: int, lance: Dictionary) -> void:
 	var lado: Variant = lance.get("side")
 	var compra: Variant = lance.get("draw")
 	var passe: Variant = lance.get("pass")
+	if net_server():
+		if idx is int:
+			if table.is_local(seat):
+				selected_tile_idx = idx
+				_launch_from_hand()
+			else:
+				_launch_from_seat(posmod(seat - table.local_index(), table.count) - 1)
+		mesa.project(NetworkManager.server_view, table.local_index())
+		if idx is int:
+			_last_side = lado
+			if lado == "left":
+				_left_count += 1
+			var tile: Dictionary = board_chain.front() if lado == "left" else board_chain.back()
+			_net_mostrar("%s: %d–%d" % [nome, tile.a, tile.b], true)
+		elif compra == true:
+			_show_draws(posmod(seat - table.local_index(), table.count) - 1, 1)
+			_net_mostrar("%s +1" % nome, false, table.is_local(seat))
+		else:
+			_net_mostrar(tr("DOMINO_YOU_PASSED") if table.is_local(seat) else tr("NET_THEY_PASS") % nome)
+		return
 	if idx is int and lado is String and mesa.can_play(seat, idx, lado):
 		if table.is_local(seat):
 			selected_tile_idx = idx

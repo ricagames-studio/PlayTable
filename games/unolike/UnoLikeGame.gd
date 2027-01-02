@@ -564,7 +564,9 @@ func _net_comecar() -> void:
 	table = SeatTable.for_game(self, net_seats())
 	sync = MatchSync.new(self, table)
 	sync.start()
-	mesa = UnoTable.new(table.count, sync.rng)
+	mesa = UnoTable.new(table.count, null if net_server() else sync.rng)
+	if net_server():
+		mesa.project(NetworkManager.server_view, table.local_index())
 	player_hand = mesa.hands[table.local_index()]
 	ai_hand = CardHand.new()
 	draw_pile = mesa.draw_pile
@@ -593,6 +595,8 @@ func _net_tocar_carta(idx: int) -> void:
 ## mesa pelo mesmo caminho das que chegam.
 func _net_jogar(lance: Dictionary) -> void:
 	sync.send(mesa.turn, lance)
+	if net_server():
+		return
 	_net_aplicar(mesa.turn, lance)
 
 
@@ -611,6 +615,19 @@ func _net_aplicar(seat: int, lance: Dictionary) -> void:
 	var compra: Variant = lance.get("draw")
 	var idx: Variant = lance.get("card")
 	var cor: Variant = lance.get("color", Card.ColorType.NONE)
+	if net_server():
+		mesa.project(NetworkManager.server_view, table.local_index())
+		if compra == true:
+			_comprar_na_vista(_lugar(seat), lance.drew)
+			_net_mostrar("%s +%d" % [table.display_name(seat, self), lance.drew])
+		else:
+			if table.is_local(seat):
+				_esperar_queda()
+			lance.card = discard_pile.peek()
+			_baixar_na_vista(lance.card, _lugar(seat))
+			_net_animar_efeito(lance)
+			_net_mostrar(_net_efeito(lance))
+		return
 	if compra is bool and compra:
 		var vieram := mesa.draw(seat)
 		_comprar_na_vista(_lugar(seat), vieram)

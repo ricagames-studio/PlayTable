@@ -233,7 +233,10 @@ func _deal_online() -> void:
 	_waiting = false
 	_countdown = 0.0
 	_initial = game.seats[me].stack
-	game.start_hand(sync.rng)
+	if NetworkManager.authoritative():
+		game.project(NetworkManager.server_view)
+	else:
+		game.start_hand(sync.rng)
 	AudioManager.play_shuffle()
 	felt.distribute()
 	_sync()
@@ -247,6 +250,18 @@ func busy() -> bool:
 
 
 func receive(payload: Dictionary) -> void:
+	if online and not _closed and NetworkManager.authoritative():
+		if payload.has("next"):
+			_deal_online()
+			return
+		var previous_street := game.street
+		game.project(NetworkManager.server_view)
+		_after_action(NetworkManager.move_sender - 1)
+		if game.street != previous_street:
+			felt.distribute()
+		if game.finished:
+			_finish()
+		return
 	if not online or _closed or busy() or not payload.get("seat") is int:
 		return
 	var act := sync.accept(payload)
@@ -280,7 +295,7 @@ func _between_hands(delta: float) -> void:
 		return
 	if game.table_over():
 		_finish_online()
-	elif chairs.is_host() or not chairs.online():
+	elif not NetworkManager.authoritative() and (chairs.is_host() or not chairs.online()):
 		sync.send(me, {"next": game.number + 1})
 		_deal_online()
 
@@ -434,6 +449,10 @@ func _play(move: String) -> void:
 	if not _can_act() or (move == "raise" and not _raising):
 		return
 	var target := int(slider.value)
+	if online and NetworkManager.authoritative():
+		_raising = false
+		sync.send(me, {"move": move, "to": target if move == "raise" else 0})
+		return
 	if not game.act(me, move, target):
 		return
 	if online:
@@ -485,6 +504,7 @@ func _process(delta: float) -> void:
 
 
 func _finish() -> void:
+	_waiting = false
 	felt.show_result()
 	if online:
 		_pause = NET_PAUSE

@@ -661,6 +661,9 @@ func _on_btn_roll_dice_pressed() -> void:
 	if AudioManager:
 		AudioManager.play_click()
 
+	if net_server():
+		net_send({"t": "roll"})
+		return
 	var rolagem := Rules.roll_dice()
 	if em_rede:
 		net_send({"t": "roll", "d1": rolagem["d1"], "d2": rolagem["d2"]})
@@ -888,11 +891,13 @@ func _clear_all_highlights() -> void:
 func _jogar_daqui(from_pos: int, move_data: Dictionary) -> void:
 	if em_rede:
 		net_send({"t": "move", "from": from_pos, "die": int(move_data["die"])})
+		if net_server():
+			return
 	_execute_player_move(from_pos, move_data)
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or net_busy() or _minha_vez():
+	if not em_rede or game_over or net_busy() or (_minha_vez() and not net_server()):
 		return
 	match payload.get("t"):
 		"roll":
@@ -907,6 +912,9 @@ func _on_net_move(payload: Dictionary) -> void:
 				return
 			for lance in Rules.get_turn_moves(game_state, current_player, available_moves):
 				if lance["from"] == de and lance["die"] == dado:
+					if _minha_vez():
+						_execute_player_move(de, lance)
+						return
 					_jogar_de_la(lance)
 					return
 

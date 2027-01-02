@@ -444,7 +444,7 @@ func _sink(board: Board3D, ship: Dictionary) -> void:
 func _update_fleet_status_labels() -> void:
 	level_label.text = DifficultyManager.label_for(game_id)
 	if em_rede:
-		var outro_pronto := fase == Fase.POSICIONANDO and not ai_ships.is_empty()
+		var outro_pronto := fase == Fase.POSICIONANDO and _rival_ready()
 		level_label.text = tr("BATTLESHIP_THEY_READY" if outro_pronto else "NET_MODE_LABEL") % net_opponent_name()
 	if fase != Fase.BATALHA:
 		set_counter("%d/5" % player_ships.size(), "BATTLESHIP_PLACED")
@@ -793,6 +793,9 @@ func _on_btn_rotate_pressed() -> void:
 func _on_btn_random_pressed() -> void:
 	if game_over or fase != Fase.POSICIONANDO:
 		return
+	if net_server():
+		net_send({"t": "random"})
+		return
 	_audio.play(NavalAudio.Cue.PLACE)
 	player_ships = BattleshipRules.place_all_ships_random(player_grid)
 	_redesenhar_frota()
@@ -802,6 +805,8 @@ func _on_btn_random_pressed() -> void:
 
 
 func _on_btn_start_pressed() -> void:
+	if NetworkManager.awaiting_reply():
+		return
 	if game_over or fase != Fase.POSICIONANDO or player_ships.size() != BattleshipRules.SHIP_DEFS.size():
 		return
 	_audio.play(NavalAudio.Cue.SONAR)
@@ -815,9 +820,13 @@ func _on_btn_start_pressed() -> void:
 ## comeca; senao, espera.
 func _mandar_frota() -> void:
 	_end_drag()
-	net_send({"t": "fleet", "ships": BattleshipRules.fleet_to_wire(player_ships)})
+	var ships := BattleshipRules.fleet_to_wire(player_ships)
+	if net_server():
+		for entry in ships:
+			entry[0] = [entry[0].x, entry[0].y]
+	net_send({"t": "fleet", "ships": ships})
 	fase = Fase.ESPERANDO
-	if not ai_ships.is_empty():
+	if not net_server() and not ai_ships.is_empty():
 		_comecar_batalha()
 		return
 	_clear_preview()
@@ -845,6 +854,9 @@ func _comecar_batalha() -> void:
 func _on_net_move(payload: Dictionary) -> void:
 	if not em_rede or game_over:
 		return
+	if net_server():
+		_server_move(payload)
+		return
 	match str(payload.get("t", "")):
 		"fleet":
 			_guardar_frota(payload.get("ships"))
@@ -856,8 +868,55 @@ func _on_net_move(payload: Dictionary) -> void:
 				_anunciar_tiro(at)
 
 
-## A frota do outro fica so nas regras. Nada dela vai para o radar antes de um
-## tiro acertar.
+func _rival_ready() -> bool:
+	return NetworkManager.server_view.ready if net_server() else not ai_ships.is_empty()
+
+
+func net_denied() -> void:
+	if fase == Fase.ESPERANDO:
+		fase = Fase.POSICIONANDO
+		setup_bar.visible = true
+		_anunciar_posicionamento()
+
+
+func _server_move(payload: Dictionary) -> void:
+	var view := NetworkManager.server_view
+	if payload.t == "random":
+		var ships: Array = view.proposal.duplicate(true)
+		for entry in ships:
+			entry[0] = Vector2i(entry[0][0], entry[0][1])
+		player_ships = BattleshipRules.fleet_from_wire(ships, player_grid)
+		_redesenhar_frota()
+		_navio_atual = _primeiro_faltando()
+		_clear_preview()
+		_anunciar_posicionamento()
+		return
+	if payload.t == "fleet":
+		if view.ready and fase == Fase.ESPERANDO:
+			_comecar_batalha()
+		else:
+			_update_fleet_status_labels()
+		return
+	var pos := Vector2i(payload.at[0], payload.at[1])
+	var outgoing := NetworkManager.move_sender == net_seat()
+	var grid := ai_grid if outgoing else player_grid
+	grid.set_cell(pos.x, pos.y, 3 if payload.hit else 2)
+	var sunk: Dictionary = {}
+	if payload.sunk != null:
+		if outgoing:
+			var entry: Array = payload.sunk[1]
+			sunk = BattleshipRules.SHIP_DEFS[payload.sunk[0]].duplicate()
+			sunk.cells = BattleshipRules.cells_for(entry[0][0], entry[0][1], sunk["size"], entry[1])
+			ai_ships.append(sunk)
+		else:
+			sunk = player_ships[_navio_em(pos.x, pos.y)]
+		sunk.sunk = true
+	is_player_turn = false
+	set_status(tr("BATTLESHIP_FIRING" if outgoing else "BATTLESHIP_INCOMING") % NavalHUD.coordinate(pos))
+	_fire(pos, {"is_hit": payload.hit, "all_sunk": view.get("won") is bool, "sunk_ship": sunk}, outgoing)
+
+
+## A troca direta da frota completa é exclusiva da LAN.
 func _guardar_frota(ships: Variant) -> void:
 	if not ai_ships.is_empty():
 		return
@@ -1114,6 +1173,12 @@ func _on_radar_cell_clicked(r: int, c: int) -> void:
 	if not _can_shoot():
 		return
 	var pos := Vector2i(r, c)
+	if net_server():
+		if int(ai_grid.get_cell_pos(pos)) < 2:
+			net_send({"t": "shot", "at": [r, c]})
+		else:
+			set_status(tr("BATTLESHIP_ALREADY_SHOT"))
+		return
 	var result := BattleshipRules.register_shot(ai_grid, pos, ai_ships)
 	if not result.valid:
 		set_status(tr("BATTLESHIP_ALREADY_SHOT"))

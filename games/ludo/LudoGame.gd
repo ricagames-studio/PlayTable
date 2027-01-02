@@ -1019,7 +1019,7 @@ func _cheer_arrival(p: int) -> void:
 func _on_btn_dice_pressed() -> void:
 	if not can_roll or game_over or not _vez_humana(): return
 	if em_rede:
-		_net_jogar({"roll": randi_range(1, 6)})
+		_net_jogar({"t": "roll"} if net_server() else {"roll": randi_range(1, 6)})
 		return
 	can_roll = false
 	btn_dice.disabled = true
@@ -1248,6 +1248,8 @@ func _check_win(p: int) -> bool:
 ## mesa pelo mesmo caminho das que chegam.
 func _net_jogar(lance: Dictionary) -> void:
 	sync.send(current_turn, lance)
+	if net_server():
+		return
 	_net_aplicar(current_turn, lance)
 
 
@@ -1304,10 +1306,22 @@ func _net_dado_parou() -> void:
 func _net_mover(peao: int) -> void:
 	var cor := current_turn
 	_espera = Espera.NADA
-	players_pawns[cor][peao] = LudoAI.destino(players_pawns[cor][peao], last_roll)
+	var old: Array = players_pawns.duplicate(true) if net_server() else []
+	if net_server():
+		players_pawns = NetworkManager.server_view.pawns.duplicate(true)
+	else:
+		players_pawns[cor][peao] = LudoAI.destino(players_pawns[cor][peao], last_roll)
 	if AudioManager:
 		AudioManager.play_piece_place()
-	var aviso := _check_captures(cor, peao)
+	var aviso := ""
+	if net_server():
+		for i in 4:
+			if i != cor and old[i] != players_pawns[i]:
+				aviso = tr("LUDO_CAPTURED") + " "
+				AudioManager.play_capture()
+				break
+	else:
+		aviso = _check_captures(cor, peao)
 	_sync_pawns_positions()
 	if _check_win(cor):
 		return

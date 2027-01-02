@@ -30,6 +30,11 @@ var _rng: RandomNumberGenerator
 
 
 func _init(seats: int, rng: RandomNumberGenerator) -> void:
+	if rng == null:
+		draw_pile = Deck.new()
+		for i in seats:
+			hands.append(CardHand.new())
+		return
 	_rng = rng
 	draw_pile = Deck.create_uno_deck()
 	_shuffle()
@@ -46,6 +51,29 @@ func _init(seats: int, rng: RandomNumberGenerator) -> void:
 		first = draw_pile.draw()
 	discard_pile.push(first)
 	active_color = first.color_type
+
+
+func project(view: Dictionary, me: int) -> void:
+	turn = view.turn
+	active_color = view.color
+	direction = view.direction
+	winner = -1 if view.winner == null else view.winner
+	stuck = view.draw
+	draw_pile.cards.resize(view.stock)
+	discard_pile.clear()
+	discard_pile.push(_shown(view.top))
+	for i in hands.size():
+		if i == me:
+			hands[i].clear()
+			for c in view.hand:
+				hands[i].add(_shown(c))
+		else:
+			hands[i].cards.resize(view.counts[i])
+
+
+func _shown(c: Array) -> Card:
+	var kinds := {10: "skip", 11: "reverse", 12: "draw2", 50: "wild", 54: "wild4"}
+	return Card.new(c[0], Card.Suit.NONE, c[1], kinds.get(c[0], "number"))
 
 
 ## A cadeira que joga `steps` vezes depois da atual, no sentido da mesa. Com

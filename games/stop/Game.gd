@@ -19,6 +19,11 @@ var _seconds: int
 
 
 func rules() -> String:
+	if net_server():
+		return local_text(
+			"Escreva quatro palavras em 45 segundos. Na revisão, cada pessoa tem 30 segundos por categoria para votar em segredo e confirmar. Só a maioria pode rejeitar uma resposta. Em caso de empate, ela vale. Resposta em branco ou com outra inicial vale zero. Uma palavra única vale 10 e uma repetida vale 5. Acentos não diferenciam palavras. Vence o maior total em três rodadas.",
+			"Write four words in 45 seconds. Each player has 30 seconds per category to vote privately and confirm. A majority is required to reject an answer. Ties keep it. Blank answers and wrong initials score zero. Unique answers earn 10, duplicates earn 5. Accents are ignored. Highest total after three rounds wins.",
+			"Escribe cuatro palabras en 45 segundos. Cada persona tiene 30 segundos por categoría para votar en secreto y confirmar. Se necesita mayoría para rechazar una respuesta. En caso de empate, cuenta. Las respuestas vacías o con otra inicial valen cero. Una palabra única vale 10 y una repetida 5. Se ignoran los acentos. Gana la mayor suma en tres rondas.")
 	if net_active():
 		return local_text(
 			"Cada pessoa joga no próprio aparelho. São 45 segundos para escrever quatro palavras com a letra sorteada, ou encerre antes com STOP! Quando todos entregam, uma pessoa confere as respostas e aceita ou rejeita cada uma. Iniciais erradas e espaços vazios valem zero. Uma palavra única vale 10, repetida vale 5. Acentos não diferenciam palavras. Vence o maior total em três rodadas.",
@@ -168,6 +173,9 @@ func _write() -> void:
 	_primary("Submit", "STOP!", _submit)
 	_seconds = SECONDS
 	_deadline = Time.get_ticks_msec() + int((SECONDS + (SPIN if animated else 0.0)) * 1000)
+	if net_server() and state.has("deadline_ms"):
+		# Envie antes do limite da sala para dar tempo à rede.
+		_deadline = mini(_deadline, int(state.deadline_ms) - 1500)
 	_update_clock()
 	set_process(true)
 
@@ -254,6 +262,9 @@ func _update_clock() -> void:
 
 
 func _process(_delta: float) -> void:
+	if state.get("stage") == "review" and net_server():
+		_show_review_time()
+		return
 	if state.get("stage") != "write":
 		return
 	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
@@ -299,6 +310,11 @@ func _submit() -> void:
 	_act("send/" + JSON.stringify(words))
 
 
+func _show_review_time() -> void:
+	var left := maxi(0, ceili((_deadline - Time.get_ticks_msec()) / 1000.0))
+	top_bar.game_title = local_text("Votação", "Voting", "Votación") + " · %d s" % left
+
+
 func _review() -> void:
 	var top := UIKit.hbox(16)
 	_page.add_child(top)
@@ -313,7 +329,14 @@ func _review() -> void:
 		int(state.category) + 1, _categories.size()], 24, Pieces.PENCIL))
 	var hint := local_text("Toquem nas respostas válidas para rejeitar ou aceitar.",
 		"Tap valid answers to reject or approve.", "Toquen las respuestas válidas para rechazarlas o aceptarlas.")
-	if not state.judge:
+	if net_server() and state.has("deadline_ms"):
+		_deadline = int(state.deadline_ms)
+		_show_review_time()
+		set_process(true)
+		hint = local_text("Vote e confirme. Só a maioria pode rejeitar.", "Vote and confirm. Only a majority can reject.",
+			"Vota y confirma. Solo la mayoría puede rechazar.") if state.judge else local_text(
+			"Voto confirmado. Aguardando a mesa.", "Vote confirmed. Waiting for other players.", "Voto confirmado. Esperando al resto.")
+	elif not state.judge:
 		hint = local_text("%s confere as respostas.", "%s reviews the answers.", "%s revisa las respuestas.") % _who(int(state.reviewer))
 	_page.add_child(_ink(hint, 26, Pieces.PENCIL))
 	var grid := GridContainer.new()

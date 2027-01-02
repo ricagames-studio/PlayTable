@@ -300,7 +300,10 @@ func _generate_deck() -> void:
 	grid_container.columns = board_size.x
 	var card_size := _card_size_for_board(board_size)
 	var symbol_pool := MemoryRules.symbol_pool_for_pairs(TOTAL_PAIRS)
-	sync.shuffle(symbol_pool)
+	if net_server():
+		symbol_pool.fill(0)
+	else:
+		sync.shuffle(symbol_pool)
 	
 	for symbol in symbol_pool:
 		var card := Control.new()
@@ -363,6 +366,8 @@ func _on_card_clicked(card: Control) -> void:
 	if not mesa.acts_here(current_player - 1) or not _pode_virar(card):
 		return
 	sync.send(current_player - 1, {"card": cards.find(card)})
+	if net_server():
+		return
 	_virar(card)
 
 
@@ -374,6 +379,8 @@ func _on_net_move(payload: Dictionary) -> void:
 		return
 	var index: Variant = act["a"].get("card")
 	if index is int and index >= 0 and index < cards.size() and _pode_virar(cards[index]):
+		if net_server():
+			cards[index].symbol_type = act.a.symbol
 		_virar(cards[index])
 
 
@@ -430,7 +437,8 @@ func _check_match() -> void:
 	var b := second_card
 	is_checking = true
 	
-	if MemoryRules.symbols_match(first_card.symbol_type, second_card.symbol_type):
+	var paired: bool = NetworkManager.server_view.pairs[current_player - 1] > pairs_by_seat[current_player - 1] if net_server() else MemoryRules.symbols_match(first_card.symbol_type, second_card.symbol_type)
+	if paired:
 		# Match found!
 		pairs_found += 1
 		if _em_disputa():
@@ -473,7 +481,7 @@ func _check_match() -> void:
 		second_card = null
 		is_checking = false
 		if _em_disputa():
-			current_player = _proxima_cadeira(current_player)
+			current_player = NetworkManager.server_view.turn + 1 if net_server() else _proxima_cadeira(current_player)
 			_update_ui()
 			set_status(_frase_da_vez())
 		else:

@@ -566,11 +566,13 @@ func _on_btn_confirm_move_pressed() -> void:
 	play_click()
 	if em_rede:
 		net_send({"heap": selected_heap, "take": selected_take_count})
+		if net_server():
+			return
 	_execute_move_animated(selected_heap, selected_take_count, current_turn)
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or is_animating or _vez_daqui():
+	if not em_rede or game_over or is_animating or (_vez_daqui() and not net_server()):
 		return
 	var heap: Variant = payload.get("heap")
 	var take: Variant = payload.get("take")

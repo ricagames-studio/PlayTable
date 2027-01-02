@@ -14,11 +14,18 @@ var dealer := CardHand.new()
 var turn := 0
 
 var _stopped: Array[bool] = []
+var _results: Array = []
 
 
 ## Um baralho basta: seis mãos que param no estouro somam no máximo 180 dos 340
 ## pontos que ele tem.
 func _init(people: int, p_deck: Deck) -> void:
+	if p_deck == null:
+		deck = Deck.new()
+		for i in people:
+			hands.append(CardHand.new())
+			_stopped.append(false)
+		return
 	deck = p_deck
 	for i in people:
 		hands.append(CardHand.new())
@@ -28,6 +35,17 @@ func _init(people: int, p_deck: Deck) -> void:
 			hand.add(deck.draw())
 		dealer.add(deck.draw())
 	_settle_turn()
+
+
+func project(view: Dictionary) -> void:
+	turn = view.turn
+	_results = view.get("results", [])
+	for i in hands.size():
+		hands[i].cards = MatchSync.standard(view.hands[i])
+		_stopped[i] = turn < 0 or i < turn
+	dealer.cards = MatchSync.standard(view.dealer)
+	if turn >= 0:
+		dealer.cards.push_front(Card.new())
 
 
 func score(seat: int) -> int:
@@ -86,6 +104,8 @@ func dealer_hit() -> Card:
 
 ## O resultado da cadeira contra a banca, no formato de `BlackjackRules`.
 func result(seat: int) -> Dictionary:
+	if not _results.is_empty():
+		return _results[seat]
 	return BlackjackRules.evaluate_match(hands[seat].get_all(), dealer.get_all())
 
 

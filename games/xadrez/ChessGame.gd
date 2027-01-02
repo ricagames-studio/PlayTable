@@ -755,6 +755,8 @@ func _confirmar_humano(m: Dictionary) -> void:
 			"perdi": _perdi_peca, "fatos": _fatos.duplicate(), "capturadas": capturadas.size()})
 	if em_rede:
 		net_send({"from": int(m["from"]), "to": int(m["to"]), "promo": ChessRules.promo_letter(int(m["promo"]))})
+		if net_server():
+			return
 	_aplicar(m)
 	_depois_do_lance()
 
@@ -966,7 +968,7 @@ func _on_net_peer_left() -> void:
 
 ## A jogada do outro aparelho. So na vez dele, e so se for legal aqui tambem.
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or int(estado["turn"]) == _meu():
+	if not em_rede or game_over or (not net_server() and int(estado["turn"]) == _meu()):
 		return
 	var from := int(payload.get("from", -1))
 	var to := int(payload.get("to", -1))

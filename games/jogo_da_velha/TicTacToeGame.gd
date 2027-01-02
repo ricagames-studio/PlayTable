@@ -300,6 +300,8 @@ func _on_cell_pressed(idx: int) -> void:
 	# Em rede, este aparelho so joga pelo proprio assento.
 	if em_rede and not NetworkManager.is_my_turn(player_id):
 		return
+	if _catching_up():
+		return
 	if board.cells[idx] != 0:
 		piece_nodes[idx].nudge()
 		_notice_id += 1
@@ -311,6 +313,8 @@ func _on_cell_pressed(idx: int) -> void:
 		return
 	if em_rede:
 		net_send({"idx": idx})
+		if net_server():
+			return
 	_place_move(idx, player_id)
 
 
@@ -322,9 +326,24 @@ func _on_net_move(payload: Dictionary) -> void:
 	if idx < 0 or idx >= 9 or board.cells[idx] != 0:
 		return
 	var lado := _lado_da_vez()
-	if lado != NetworkManager.remote_side():
+	if lado != _sender_side():
 		return
 	_place_move(idx, lado)
+
+
+## Mesa de campeonato: a sala devolve a partida inteira a quem reabriu o
+## aplicativo. Até a posição estar refeita, o toque daqui não vira jogada.
+func _catching_up() -> bool:
+	return em_rede and bool(NetworkManager.room.get("reserved", false)) and NetworkManager.catching_up()
+
+
+## O lado de quem mandou a jogada que está chegando. Só a mesa de campeonato
+## devolve as jogadas deste aparelho; fora dela toda jogada é do outro lado.
+func _sender_side() -> int:
+	if (net_server() or bool(NetworkManager.room.get("reserved", false))) and NetworkManager.move_sender == NetworkManager.local_seat:
+		return NetworkManager.local_side()
+	return NetworkManager.remote_side()
+
 
 func _place_move(idx: int, player_id: int) -> void:
 	_notice_id += 1

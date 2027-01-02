@@ -342,11 +342,13 @@ func _on_player_pit_clicked(pit_idx: int) -> void:
 
 	if em_rede:
 		net_send({"pit": pit_idx})
+		if net_server():
+			return
 	_jogar(pit_idx)
 
 
 func _on_net_move(payload: Dictionary) -> void:
-	if not em_rede or game_over or is_player_turn:
+	if not em_rede or game_over or (is_player_turn and not net_server()):
 		return
 	var cova: Variant = payload.get("pit")
 	if cova is int and cova in COVAS and _dono_da_cova(cova) == _lado() and pits[cova] > 0:

@@ -150,6 +150,8 @@ func _ler_modo_de_rede() -> void:
 	em_rede = net_active()
 	if em_rede:
 		vs_ai = false
+	# Partida de campeonato não tem revanche: cada partida da série é outra mesa.
+	$WinModal/Panel/Box/BtnPlayAgain.visible = not (em_rede and bool(NetworkManager.room.get("reserved", false)))
 	if btn_mode_toggle:
 		btn_mode_toggle.visible = false
 	if top_bar != null:
@@ -474,6 +476,8 @@ func _on_col_pressed(col: int) -> void:
 		return
 	if em_rede and not NetworkManager.is_my_turn(_lado_da_vez()):
 		return
+	if _catching_up():
+		return
 	if not ConnectFourRules.can_drop(board, col):
 		_refuse_column(col)
 		set_status(tr("CONNECT4_COLUMN_FULL") % (col + 1))
@@ -484,6 +488,8 @@ func _on_col_pressed(col: int) -> void:
 	var player_id := 1 if vs_ai or is_player_turn else 2
 	if em_rede:
 		net_send({"col": col})
+		if net_server():
+			return
 	_make_move(col, player_id)
 
 
@@ -500,9 +506,24 @@ func _on_net_move(payload: Dictionary) -> void:
 	if col < 0 or col >= COLS or not ConnectFourRules.can_drop(board, col):
 		return
 	var lado := _lado_da_vez()
-	if lado != NetworkManager.remote_side():
+	if lado != _sender_side():
 		return
 	_make_move(col, lado)
+
+
+## Mesa de campeonato: a sala devolve a partida inteira a quem reabriu o
+## aplicativo. Até a posição estar refeita, o toque daqui não vira jogada.
+func _catching_up() -> bool:
+	return em_rede and bool(NetworkManager.room.get("reserved", false)) and NetworkManager.catching_up()
+
+
+## O lado de quem mandou a jogada que está chegando. Só a mesa de campeonato
+## devolve as jogadas deste aparelho; fora dela toda jogada é do outro lado.
+func _sender_side() -> int:
+	if (net_server() or bool(NetworkManager.room.get("reserved", false))) and NetworkManager.move_sender == NetworkManager.local_seat:
+		return NetworkManager.local_side()
+	return NetworkManager.remote_side()
+
 
 func _make_move(col: int, player_id: int) -> void:
 	var round_id := _round_serial
