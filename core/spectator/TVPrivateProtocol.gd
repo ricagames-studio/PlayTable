@@ -3,7 +3,7 @@ extends RefCounted
 ## O que sai do aparelho no acompanhamento privado, e nada além disso.
 ##
 ## v1: o tipo do simulador (1 a 7) e a fase genérica da rodada (0 a 2).
-## v2: o id de um dos 17 jogos só por convite e a `view` pública inteira, no
+## v2: o id de um dos 18 jogos só por convite e a `view` pública inteira, no
 ## formato de `TVBoardView`, montada por `TVSolo` ou `TVSimTable`.
 ##
 ## A fase vem só de atributos de andamento da cena. Fichas, escolhas, cartas,
@@ -41,6 +41,7 @@ const SOLO := {
 	"res://games/sudoku/SudokuGame.tscn": "sudoku",
 	"res://games/caca_palavras/WordSearchGame.tscn": "caca_palavras",
 	"res://games/palavras_cruzadas/CrosswordsGame.tscn": "palavras_cruzadas",
+	"res://games/cruzadinha_express/ExpressGame.tscn": "cruzadinha_express",
 	"res://games/hanoi/HanoiGame.tscn": "hanoi",
 	"res://games/caminho_numerico/NumberPathGame.tscn": "caminho_numerico",
 	"res://games/paciencia/KlondikeGame.tscn": "paciencia",
@@ -54,7 +55,7 @@ static func kind_of(scene: Node) -> int:
 	return KINDS.get(scene.scene_file_path, Kind.NONE)
 
 
-## Vazio para qualquer cena que não seja um dos dez jogos individuais.
+## Vazio para qualquer cena que não seja um dos onze jogos individuais.
 static func solo_of(scene: Node) -> String:
 	return SOLO.get(scene.scene_file_path, "")
 
@@ -65,7 +66,7 @@ static func sim_of(kind: int) -> String:
 	return str(path).get_base_dir().get_file() if path != null else ""
 
 
-## Os 17 jogos da v2, pelo id curto.
+## Os 18 jogos da v2, pelo id curto.
 static func is_visual(game_id: String) -> bool:
 	return SOLO.values().has(game_id) \
 		or KINDS.values().any(func(kind: int) -> bool: return sim_of(kind) == game_id)

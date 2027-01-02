@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## O que o público pode ver de uma tentativa individual ou de um desafio, no
-## formato `view` do perfil v1. Cobre os dez jogos solo do catálogo, sem os
+## formato `view` do perfil v1. Cobre os onze jogos solo do catálogo, sem os
 ## simuladores.
 ##
 ## Só lê a cena, e nada aqui liga transmissão ou mexe em progresso. Cada jogo
@@ -22,6 +22,7 @@ const NEEDS := {
 	"sudoku": ["cells_2d", "shell"],
 	"caca_palavras": ["state"],
 	"palavras_cruzadas": ["state"],
+	"cruzadinha_express": ["state"],
 	"hanoi": ["pegs", "disk_count", "move_count", "is_auto_solving", "_manual_pegs", "shell"],
 	"caminho_numerico": ["num_board", "current_puzzle", "total_score", "time_remaining"],
 	"paciencia": ["stock", "waste", "foundations", "tableau", "moves_count"],
@@ -71,12 +72,54 @@ static func project(game_id: String, table: Node) -> Dictionary:
 		"sudoku": view = _sudoku(table)
 		"caca_palavras": view = _caca_palavras(table)
 		"palavras_cruzadas": view = _palavras_cruzadas(table)
+		"cruzadinha_express": view = _express(table)
 		"hanoi": view = _hanoi(table)
 		"caminho_numerico": view = _caminho_numerico(table)
 		"paciencia": view = Cards.paciencia(table)
 		"paciencia_spider": view = Cards.paciencia_spider(table)
 		"onde_esta_as": view = Cards.onde_esta_as(table)
 	return view if View.is_valid(view) else {}
+
+
+## Os valores representam casas e marcas públicas. Letras, pistas, soluções,
+## pacote, calendário e histórico pessoal nunca saem do aparelho.
+static func _express(table: Node) -> Dictionary:
+	var state: Variant = table.state
+	if not state is Dictionary or not state.get("finished") is bool:
+		return {}
+	var rows := _whole(state.get("height"), 9)
+	var cols := _whole(state.get("width"), 9)
+	if not ((rows == 5 and cols == 6) or (rows >= 7 and rows == cols)):
+		return {}
+	var letters: Variant = state.get("letters")
+	var marks: Variant = state.get("marks")
+	var words: Variant = state.get("words")
+	var size := rows * cols
+	if not letters is String or not marks is String or letters.length() != size or marks.length() != size:
+		return {}
+	if not words is Array or words.is_empty() or words.size() > size:
+		return {}
+	var solved := _whole(state.get("solved"), words.size())
+	var score := _whole(state.get("score"), 100)
+	if solved < 0 or score < 0 or state.finished != (solved == words.size()):
+		return {}
+	var cells: Array = []
+	cells.resize(size)
+	cells.fill(CROSS_OUTSIDE)
+	for word: Variant in words:
+		if not word is Dictionary:
+			return {}
+		var places: Variant = _wholes(word.get("cells"), size - 1)
+		if places == null or places.size() < 2:
+			return {}
+		for at: int in places:
+			match marks[at]:
+				" ": cells[at] = CROSS_CLOSED if letters[at] == " " else 3
+				"?": cells[at] = CROSS_HINT
+				"+": cells[at] = CROSS_FOUND
+				"!": cells[at] = 4
+				_: return {}
+	return View.make("grid", rows, cols, cells, 1, [solved, words.size(), score], state.finished)
 
 
 ## 7 × 7: -1 fora da cruz, 0 furo vazio e 1 esfera. Desfazer volta a posição.
