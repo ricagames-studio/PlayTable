@@ -1,12 +1,12 @@
 # O que descentralizar no RicaGames
 
-[Caderno de ensaios](../ricagames-web3/21-ensaios.md) · [Modelo A arquivado](arquivo-modelo-a.md) · [Condições de continuidade](../ricagames-web3/21-ensaios.md#d-e-e--resultados-e-continuidade)
+[Resultados](README.md) · [Modelo A arquivado](arquivo-modelo-a.md) · [Condições de continuidade](continuidade.md)
 
 **Decisão da etapa 2, em 2 de janeiro de 2027.** Manter B e C em avaliação nas duas frentes. A letra do modelo identifica a arquitetura. Os códigos A1 a E2 identificam testes do [caderno original](../ricagames-web3/21-ensaios.md). Os oito testes de acesso seguem necessários em todas as arquiteturas.
 
 ## Conta e recuperação
 
-A pessoa cria o perfil com um provedor fictício. O cofre em memória gera o segredo e libera uma cópia de 12 palavras mediante autorização separada. Perdido o provedor, o outro cliente deriva a chave, assina um desafio e recupera a mesma identidade. No ensaio [A1](../ricagames-web3/21-ensaios.md#a--conta-e-recuperação), a fase 85 reapareceu e a 86 continuou na fila do primeiro aparelho. O diretório continua necessário para conferir revogações e buscar progresso.
+A pessoa cria o perfil com um provedor fictício. O cofre em memória gera o segredo e libera uma cópia de 12 palavras mediante autorização separada. Perdido o provedor, o outro cliente deriva a chave, assina um desafio e recupera a mesma identidade. No ensaio [A1](casos/A1.md), a fase 85 reapareceu e a 86 continuou na fila do primeiro aparelho. O diretório continua necessário para conferir revogações e buscar progresso.
 
 Na guarda pessoal, o servidor recebe a chave pública. Adicionar um provedor abre o perfil. A conta não ganha uma cópia recuperável no cofre. Trocar de guarda exige uma nova raiz. Uma frase conhecida pelo RicaGames fica restrita à identidade. Para valores futuros, prever uma carteira independente e uma autorização específica.
 
@@ -19,7 +19,7 @@ Na guarda pessoal, o servidor recebe a chave pública. Adicionar um provedor abr
 | O que acontece sem árbitro? | A reserva segue pendente até a volta da autoridade. | Qualquer chamador do ensaio pôde acionar a devolução após o prazo. É preciso executar essa chamada. |
 | O que falta provar? | Lastro frente ao total de obrigações, recuperação durável, segregação, governança e saída na falha do operador. | Token, cobertura, verificação da decisão, administração, bloqueios, relógio, custos e execução externa. |
 
-Em [B6](../ricagames-web3/21-ensaios.md#b--reservas-e-liquidação), uma comparação usou participante e cobertura do operador em B e dois participantes em C. Em [B7](../ricagames-web3/21-ensaios.md#b--reservas-e-liquidação), repetimos os mesmos quatro desfechos com duas pessoas também no livro de custódia para comparar as posições. Cada modelo usou um conjunto independente de 20 unidades fictícias. Somar os dois livros duplicaria o valor do exemplo.
+Em [B6](casos/B6.md), uma comparação usou participante e cobertura do operador em B e dois participantes em C. Em [B7](casos/B7.md), repetimos os mesmos quatro desfechos com duas pessoas também no livro de custódia para comparar as posições. Cada modelo usou um conjunto independente de 20 unidades fictícias. Somar os dois livros duplicaria o valor do exemplo.
 
 | Cenário de B7 | Pessoa 1 | Pessoa 2 | Reserva | Total |
 |---|---:|---:|---:|---:|

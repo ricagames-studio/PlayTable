@@ -1,6 +1,6 @@
 # Modelo A arquivado para o futuro distante
 
-[Caderno de ensaios](../ricagames-web3/21-ensaios.md) · [Comparação ativa de B e C](modelos.md)
+[Resultados](README.md) · [Caderno de ensaios](../ricagames-web3/21-ensaios.md) · [Comparação ativa de B e C](modelos.md)
 
 **Decisão em 2 de janeiro de 2027.** Retirar A do plano ativo nas duas frentes. Preservar a hipótese e as condições de revisão. Não há data prevista para retomada. Os códigos A1 a A8 continuam designando testes de conta.
 
