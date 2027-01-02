@@ -217,6 +217,114 @@ func test_touch_mouse_cancel_and_single_release() -> void:
 	assert_ne(game.points[1], Vector2(0.5,0))
 
 
+func _double_down(vp: Viewport, point: Vector2, finger: int) -> void:
+	if finger < 0:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.button_mask = MOUSE_BUTTON_MASK_LEFT
+		click.double_click = true
+		click.position = point
+		click.pressed = true
+		vp.push_input(click, true)
+	else:
+		var touch := InputEventScreenTouch.new()
+		touch.index = finger
+		touch.double_tap = true
+		touch.position = point
+		touch.pressed = true
+		vp.push_input(touch, true)
+
+
+func test_quick_second_drag_on_cloth_aims_instead_of_zooming() -> void:
+	var game = await _game()
+	var vp: SubViewport = game.get_viewport()
+	for dims in [Vector2i(720, 1560), Vector2i(1560, 720)]:
+		vp.size = dims
+		await wait_process_frames(3)
+		for finger in [0, -1]:
+			var ball: Vector2 = game.points[0]
+			var start: Vector2 = game.table.project(ball + Vector2(0.5, 0))
+			Pointer.tap(vp, start, finger)
+			_double_down(vp, start, finger)
+			var previous := start
+			for offset in [Vector2(0.5, 0.1), Vector2(0.36, -0.27), Vector2(0, -0.22)]:
+				var current: Vector2 = game.table.project(ball + offset)
+				Pointer.move(vp, previous, current, finger)
+				assert_almost_eq(game.aim, offset.normalized(), Vector2.ONE * 0.0001)
+				previous = current
+			Pointer.press(vp, previous, finger, false)
+			assert_false(game.table.zoomed)
+			assert_false(game.busy())
+			game.table.reset_zoom()
+
+
+func test_drag_on_cloth_just_in_front_of_white_ball_only_aims() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	var ball: Vector2 = game.points[0]
+	var before: float = game.power
+	var start: Vector2 = game.table.project(ball + Vector2(0.06, 0.04))
+	var end: Vector2 = game.table.project(ball + Vector2(0.3, 0.0))
+	Pointer.press(vp, start, 0)
+	Pointer.move(vp, start, end, 0)
+	assert_almost_eq(game.aim, Vector2.RIGHT, Vector2.ONE * 0.0001)
+	assert_eq(game.power, before)
+	Pointer.press(vp, end, 0, false)
+	assert_false(game.busy(), "mirar no pano não pode disparar")
+
+
+func test_cloth_aim_follows_pointer_next_to_ball_and_beyond_table() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	var ball: Vector2 = game.points[0]
+	var start: Vector2 = game.table.project(ball + Vector2(0.4, 0.1))
+	var near: Vector2 = game.table.project(ball + Vector2(0, 0.035))
+	var outside: Vector2 = game.table.project(ball + Vector2(0.3, -0.8))
+	Pointer.press(vp, start, 0)
+	Pointer.move(vp, start, near, 0)
+	assert_almost_eq(game.aim, Vector2.DOWN, Vector2.ONE * 0.0001)
+	Pointer.move(vp, near, outside, 0)
+	assert_almost_eq(game.aim, Vector2(0.3, -0.8).normalized(), Vector2.ONE * 0.0001)
+	Pointer.press(vp, outside, 0, false)
+	assert_false(game.busy())
+
+
+func test_zoomed_cloth_accepts_drag_in_the_visible_side_margin_and_spares_controls() -> void:
+	var game = await _game()
+	var vp: SubViewport = game.get_viewport()
+	vp.size = Vector2i(1560, 720)
+	await wait_process_frames(3)
+	var field: Rect2 = game.table.field
+	_double_down(vp, field.get_center(), 0)
+	Pointer.press(vp, field.get_center(), 0, false)
+	assert_true(game.table.zoomed)
+	var start := Vector2(field.end.x + 30, field.get_center().y)
+	assert_lt(absf(game.table.pick(start).x), 1.0)
+	var end := start + Vector2(0, -120)
+	Pointer.drag(vp, start, end, 0)
+	var cue: Vector2 = game.table.project(game.points[0])
+	assert_almost_eq(game.aim, cue.direction_to(end), Vector2.ONE * 0.0001)
+	var before: Vector2 = game.aim
+	Pointer.tap(vp, game.hud.meter.get_global_rect().get_center(), 0)
+	assert_between(game.power, 0.30, 0.65)
+	assert_eq(game.aim, before)
+	assert_false(game.busy())
+
+
+func test_canceling_a_cloth_drag_restores_aim_and_does_not_lock_the_next_touch() -> void:
+	var game = await _game()
+	var vp: Viewport = game.get_viewport()
+	var ball: Vector2 = game.points[0]
+	var start: Vector2 = game.table.project(ball + Vector2(0.5, 0.12))
+	var end: Vector2 = game.table.project(ball + Vector2(0.3, 0.3))
+	var before: Vector2 = game.aim
+	Pointer.drag(vp, start, end, 0, true)
+	assert_eq(game.aim, before)
+	Pointer.drag(vp, start, end, 0)
+	assert_almost_eq(game.aim, Vector2(1, 1).normalized(), Vector2.ONE * 0.0001)
+	assert_false(game.busy())
+
+
 func test_practice_replay_undo_and_position() -> void:
 	var game = await _game()
 	game.request_mode("POOL_PRACTICE")
@@ -303,11 +411,9 @@ func test_zoom_and_recovery_from_interrupted_pull() -> void:
 	assert_eq(game.power, before)
 	Pointer.press(vp, cue, 1, false)
 	assert_false(game.busy())
-	var touch := InputEventScreenTouch.new()
-	touch.pressed = true
-	touch.position = game.table.project(game.points[8])
-	touch.double_tap = true
-	vp.push_input(touch, true)
+	var target: Vector2 = game.table.project(game.points[8])
+	_double_down(vp, target, 0)
+	Pointer.press(vp, target + Vector2(1, 2), 0, false)
 	assert_true(game.table.zoomed)
 	var point: Vector2 = game.table.project(game.points[8])
 	assert_almost_eq(game.table.pick(point), game.points[8], Vector2.ONE * 0.0001)

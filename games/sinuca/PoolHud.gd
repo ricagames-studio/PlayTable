@@ -17,6 +17,7 @@ var meter := Control.new()
 var sheet: Sheet
 var seat := TableSeat.new()
 var aiming := false
+var aim_contact := Vector2.ZERO
 var arrow := 0
 var held := 0.0
 var _portrait := true
@@ -233,6 +234,8 @@ func _draw() -> void:
 	if aiming and not _guide.is_empty():
 		var ghost := table.project(_vec(_guide.at))
 		var color := Color("e4fffb") if _guide.legal else Color("ff8271")
+		if game._gesture == "aim" and game._finger >= 0 and cue.distance_to(aim_contact) > r:
+			_draw_contact(cue.angle_to_point(aim_contact), color)
 		if _prediction.is_empty() and ghost.distance_to(cue) > 2 * r:
 			var dir := cue.direction_to(ghost)
 			draw_line(cue + dir * r, ghost - dir * r, Color(0,0,0,0.28), 5, true)
@@ -263,6 +266,16 @@ func _draw() -> void:
 		var font := get_theme_default_font()
 		var fs := maxi(9, roundi(r * (0.78 if i < 10 else 0.68)))
 		draw_string(font, p + Vector2(-r, font.get_ascent(fs) - font.get_height(fs) * 0.5), str(i), HORIZONTAL_ALIGNMENT_CENTER, 2 * r, fs, Color("0e1013"))
+
+
+# Os arcos ficam fora da ponta do dedo. A abertura acompanha a direção
+# da mira, sem desenhar uma trajetória fictícia depois da primeira colisão.
+func _draw_contact(angle: float, color: Color) -> void:
+	var radius := H * 0.5
+	for side in [-PI / 2, PI / 2]:
+		var middle: float = angle + side
+		draw_arc(aim_contact, radius, middle - 0.76, middle + 0.76, 32, Color(0, 0, 0, 0.36), 5, true)
+		draw_arc(aim_contact, radius, middle - 0.76, middle + 0.76, 32, color, 2.5, true)
 
 
 # As duas fileiras seguem a ordem dos jogadores no placar. Os espaços

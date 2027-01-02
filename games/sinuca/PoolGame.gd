@@ -8,6 +8,8 @@ const NAMES := ["Yumi", "Léo", "Clara", "Raul"]
 const ROUNDS := ["POOL_ROUND", "POOL_SEMI", "POOL_FINAL"]
 const KEYS := ["pool_cloth", "pool_cue"]
 const FREE := -2
+const TAP_SLOP := 8.0
+const BALL_GRIP := 22.0
 const MIN_PULL := 0.065
 const FULL_PULL := 0.38
 const RECORDS := ["pool_matches", "pool_wins", "pool_run", "pool_titles"]
@@ -171,7 +173,14 @@ func _start_new_game() -> void:
 	hud.seat.caption = tr("POOL_LEVEL") % level
 	hud.seat.winner = false
 	cup = null
-	if net_seats() > 2 and NetworkManager.humans() >= 2:
+	if net_server():
+		if NetworkManager.server_view.cup != null:
+			cup = Tournament.new()
+			cup.project(NetworkManager.server_view, net_seat())
+			engine = cup.boards[cup.featured]
+		else:
+			_load_position()
+	elif net_seats() > 2 and NetworkManager.humans() >= 2:
 		var seats := PackedInt32Array()
 		for id in range(1, net_seats() + 1):
 			if NetworkManager.has_human(id):
@@ -218,7 +227,8 @@ func _sync_turn() -> void:
 	table.sync(points, false, state.pockets)
 	_score()
 	if cup != null and state.winner != 0:
-		cup.settle(cup.featured, int(state.winner))
+		if not net_server():
+			cup.settle(cup.featured, int(state.winner))
 		_update_cup()
 		return
 	if state.winner != 0:
@@ -439,6 +449,9 @@ func shoot() -> void:
 		NetworkManager.send_ordered(cup.packet(command, int(state.shots)))
 		preview()
 		return
+	if net_server():
+		net_send({"shot": Array(command), "turn": int(state.shots)})
+		return
 	if _strike(command) and net_active():
 		net_send({"shot":Array(command), "turn":int(state.shots)})
 
@@ -453,6 +466,15 @@ func _on_net_move(payload: Dictionary) -> void:
 		if not (value is int or value is float):
 			return
 	var sender := NetworkManager.move_sender
+	if net_server():
+		if cup != null and payload.table != cup.featured:
+			net_departed(0)
+			return
+		if cup != null:
+			cup.pending = false
+		if not _strike(PackedFloat64Array(data)):
+			_settled()
+		return
 	if cup == null:
 		if sender != net_seat() and state.turn != net_side() and payload.get("turn") == state.shots:
 			_strike(PackedFloat64Array(data))
@@ -476,9 +498,38 @@ func _on_net_move(payload: Dictionary) -> void:
 
 
 func _on_net_player_left(seat: int) -> void:
-	if cup != null and not game_over:
+	if not net_server() and cup != null and not game_over:
 		cup.withdraw(seat)
 		_update_cup()
+
+
+func net_denied() -> void:
+	if cup != null:
+		cup.pending = false
+	preview()
+
+
+func net_departed(_seat: int) -> void:
+	if cup != null and not game_over:
+		cup.project(NetworkManager.server_view, net_seat())
+		_update_cup()
+
+
+func _load_position() -> void:
+	var snapshot: Dictionary = NetworkManager.server_view.tables[0][1]
+	engine.load_table(JSON.stringify(snapshot, "", false, true))
+
+
+func _settled() -> void:
+	if net_server():
+		if cup != null:
+			cup.project(NetworkManager.server_view, net_seat())
+			if cup.champion != 0 or engine != cup.boards[cup.featured]:
+				_update_cup()
+				return
+		else:
+			_load_position()
+	_sync_turn()
 
 
 func watch_table(index: int) -> void:
@@ -597,7 +648,7 @@ func _process(delta: float) -> void:
 	if computer() and hit.z > 0:
 		hud.seat.react(1 if state.turn == 2 else -1)
 	if not _moving:
-		_sync_turn()
+		_settled()
 
 
 func undo() -> void:
@@ -631,7 +682,7 @@ func voltar_do_aparelho() -> bool:
 
 
 func cancel_input() -> void:
-	if _gesture in ["rotate", "pull"]:
+	if _gesture in ["aim", "rotate", "pull"]:
 		aim = _grab_aim
 		power = _old_power
 	if _gesture == "place":
@@ -680,20 +731,18 @@ func _input(event: InputEvent) -> void:
 			return
 		_move(screen)
 	elif event.pressed:
-		if _finger != FREE or not (table.field.has_point(screen) or _on_exposed_cue(screen)):
+		if _finger != FREE or not _on_table(screen):
 			return
-		if (mouse and event.double_click) or (not mouse and event.double_tap):
-			table.toggle_zoom(screen)
-			preview()
-		else:
-			_press(screen, finger)
+		_press(screen, finger, event.double_click if mouse else event.double_tap)
 	elif _finger == finger:
 		if event.canceled:
 			cancel_input()
 			preview()
 		else:
 			_move(screen)
-			if _gesture == "pull":
+			if _gesture == "zoom":
+				table.toggle_zoom(table.project(_origin))
+			elif _gesture == "pull":
 				if power >= MIN_PULL:
 					shoot()
 				else:
@@ -706,20 +755,25 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _on_exposed_cue(screen: Vector2) -> bool:
-	# A extremidade do taco pode ultrapassar a borda da mesa.
+func _on_table(screen: Vector2) -> bool:
+	if table.field.has_point(screen):
+		return true
+	# O taco e o pano ampliado podem ultrapassar a moldura original.
 	if not table.stick.visible or not hud.get_global_rect().has_point(screen):
 		return false
-	for control: Control in [hud.status, hud.menu, hud.spin, hud.meter, hud.left, hud.right, hud.shoot, hud.seat]:
+	for control: Control in [top_bar, hud.status, hud.menu, hud.spin, hud.meter, hud.left, hud.right, hud.shoot, hud.seat]:
 		if control.visible and control.get_global_rect().has_point(screen):
 			return false
+	var p := table.pick(screen)
+	if table.zoomed and Rect2(-Table.SIZE * 0.5, Table.SIZE).has_point(p):
+		return true
 	var tip := Vector2(table.stick.position.x, table.stick.position.z)
-	var offset := table.pick(screen) - tip
+	var offset := p - tip
 	return offset.dot(aim) <= 0 and offset.dot(aim) >= -table.cue_length and absf(offset.cross(aim)) * table.px < 32
 
 
-func _press(screen: Vector2, finger: int) -> void:
-	if state.target == 8 and not training():
+func _press(screen: Vector2, finger: int, double_tap: bool) -> void:
+	if not double_tap and state.target == 8 and not training():
 		for i in 6:
 			var hole: Array = state.pockets[i]
 			if screen.distance_to(table.project(table.pocket_center(hole))) < maxf(44, table.px * 0.09):
@@ -731,19 +785,30 @@ func _press(screen: Vector2, finger: int) -> void:
 	_before = points[0]
 	_old_power = power
 	_grab_aim = aim
+	# O Android sinaliza o toque duplo ao encostar, antes de saber se
+	# o segundo toque vai virar um arrasto. Só ampliar ao soltar.
+	_gesture = "zoom" if double_tap else _drag_kind()
+	if _gesture == "aim":
+		_move(screen)
+
+
+func _drag_kind() -> String:
 	var offset := _origin - _before
-	var near := offset.length() * table.px <= maxf(40, table.radius * table.px * 1.35)
-	if (state.hand or training()) and offset.length() * table.px <= maxf(22, table.radius * table.px * 1.35):
-		_gesture = "place"
-	elif near or (offset.dot(aim) < 0 and absf(offset.cross(aim)) * table.px < 32):
-		_gesture = "grab"
-	else:
-		_gesture = "aim"
-	_move(screen)
+	# A tolerância da haste só vale atrás da branca. O pano à frente
+	# serve para apontar, inclusive quando o alvo está perto da bola.
+	if offset.length() * table.px <= maxf(BALL_GRIP, table.radius * table.px * 1.35):
+		return "place" if state.hand or training() else "grab"
+	if offset.dot(_grab_aim) < 0 and absf(offset.cross(_grab_aim)) * table.px < 32:
+		return "grab"
+	return "aim"
 
 
 func _move(screen: Vector2) -> void:
 	var p := table.pick(screen)
+	if _gesture == "zoom":
+		if p.distance_to(_origin) * table.px < TAP_SLOP:
+			return
+		_gesture = _drag_kind()
 	match _gesture:
 		"grab", "rotate", "pull":
 			var delta := p - _origin
@@ -752,7 +817,7 @@ func _move(screen: Vector2) -> void:
 			# Ângulo e distância são independentes em cada amostra. Conservar
 			# o desvio da pega evita que o taco salte para o centro do dedo.
 			var arm := _origin - _before
-			if arm.length() * table.px < 22:
+			if arm.length() * table.px < BALL_GRIP:
 				arm = -_grab_aim * (56.0 / table.px)
 			var moved := arm + delta
 			if moved.length() * table.px > 6:
@@ -771,6 +836,7 @@ func _move(screen: Vector2) -> void:
 				points[0] = next
 				table.sync(points, false, state.pockets)
 		"aim":
-			if p.distance_to(points[0]) > 0.04:
+			hud.aim_contact = screen
+			if p.distance_to(points[0]) > table.radius:
 				aim = points[0].direction_to(p)
 	preview()

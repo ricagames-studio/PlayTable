@@ -28,6 +28,25 @@ func refresh() -> void:
 		table.new_rack(false, _seed + boards.size())
 		boards.append(table)
 	var mine: int = draw.table_for(local)
+	_focus(mine)
+
+
+## Na internet a chave e os tabuleiros são projeções da sala. Uma tacada
+## em outra mesa atualiza só a posição final, sem repetir a simulação.
+func project(view: Dictionary, seat: int) -> void:
+	local = seat
+	matches = view.cup.matches
+	champion = view.cup.champion
+	while boards.size() < matches.size():
+		boards.append(ClassDB.instantiate("PlayTablePool"))
+	for entry in view.tables:
+		boards[entry[0]].load_table(JSON.stringify(entry[1], "", false, true))
+	var mine := matches.find_custom(func(duel: Dictionary) -> bool:
+			return duel.winner == 0 and local in duel.seats)
+	_focus(mine)
+
+
+func _focus(mine: int) -> void:
 	var previous := featured
 	if champion != 0:
 		featured = matches.size() - 1
