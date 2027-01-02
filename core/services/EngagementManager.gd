@@ -23,6 +23,8 @@ var _bonus_de_hoje: int = 0
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	# Espera um quadro: PlayerProfile precisa ter carregado, e as demais
 	# engines precisam estar escutando o barramento antes do primeiro XP.
 	_conceder_bonus_diario.call_deferred()

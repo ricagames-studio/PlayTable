@@ -21,6 +21,8 @@ var _evaluating: bool = false
 
 func _ready() -> void:
 	_load_catalog()
+	if PlayerProfile.server_owned:
+		return
 	if GameEventBus:
 		GameEventBus.match_completed.connect(_on_changed_unary)
 		GameEventBus.item_collected.connect(_on_changed_binary)
@@ -64,7 +66,7 @@ func _on_changed_str(_a: String) -> void: _evaluate()
 ## nivel dispara nova avaliacao. Sem ela, `ACH_LEVEL_5` chamaria a si mesma no
 ## meio da propria concessao.
 func _evaluate() -> void:
-	if _evaluating or _defs.is_empty():
+	if PlayerProfile.server_owned or _evaluating or _defs.is_empty():
 		return
 	_evaluating = true
 

@@ -22,6 +22,8 @@ var quests: Dictionary = {}
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	_load_pool()
 	quests = PlayerProfile.get_active_quests()
 	_migrar_formato_antigo()

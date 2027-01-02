@@ -44,10 +44,11 @@ var _unmapped: Dictionary = {}
 
 func _ready() -> void:
 	_load_ids()
-	_load_queue()
+	if not PlayerProfile.server_owned:
+		_load_queue()
 	_init_plugin()
 
-	if GameEventBus:
+	if not PlayerProfile.server_owned and GameEventBus:
 		GameEventBus.achievement_unlocked.connect(_on_achievement_unlocked)
 		GameEventBus.achievement_progressed.connect(_on_achievement_progressed)
 		# LeaderboardSync envia o recorde na unidade do jogo ao concluir a partida.
@@ -204,6 +205,8 @@ func submit_event(internal_key: String, amount: int = 1) -> void:
 
 ## Envia agora se der; senao guarda para quando o login chegar.
 func _send(item: Dictionary) -> void:
+	if PlayerProfile.server_owned:
+		return
 	if not is_available() or not _logged_in:
 		_enqueue(item)
 		return
@@ -211,6 +214,8 @@ func _send(item: Dictionary) -> void:
 
 
 func _dispatch(item: Dictionary) -> void:
+	if PlayerProfile.server_owned:
+		return
 	match str(item["op"]):
 		"unlock":
 			_plugin.unlockAchievement(str(item["id"]))

@@ -34,6 +34,8 @@ const METRICAS := {
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	if GameEventBus:
 		GameEventBus.match_completed.connect(_on_match_completed)
 		GameEventBus.pgs_sign_in_changed.connect(_on_pgs_sign_in_changed)
@@ -43,6 +45,8 @@ func _on_pgs_sign_in_changed(is_signed_in: bool, _player_name: String) -> void:
 		sync_offline_scores()
 
 func sync_offline_scores() -> void:
+	if PlayerProfile.server_owned:
+		return
 	for game_id in METRICAS.keys():
 		var m: Dictionary = METRICAS[game_id]
 		var chave_local := "record_" + str(game_id)

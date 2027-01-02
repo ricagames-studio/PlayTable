@@ -21,6 +21,8 @@ var _mastery: Dictionary = {}
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	_load()
 	if GameEventBus:
 		GameEventBus.match_completed.connect(_on_match_completed)

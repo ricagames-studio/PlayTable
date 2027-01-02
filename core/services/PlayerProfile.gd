@@ -23,6 +23,13 @@ extends Node
 signal profile_loaded()
 signal level_changed(new_level: int)
 signal stats_changed()
+signal verified_updated()
+
+## O editor sem serviço continua servindo aos testes isolados de interface.
+## Uma exportação nunca muda para cálculo local quando a conexão falha.
+var server_owned := not OS.has_feature("editor") or not OS.get_environment("PLAYTABLE_CASINO_URL").is_empty()
+var verified: Dictionary = {}
+const PREFERENCES := ["nickname", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar"]
 
 const PROFILE_VERSION := 2
 
@@ -64,11 +71,13 @@ var _flush_queued: bool = false
 ## a HUD e o toast falam em "350/1000 para o proximo nivel", nao em XP total.
 var total_xp: int:
 	get:
-		return lifetime_xp - xp_total_for_level(level)
+		return int(verified.get("xp", 0)) if server_owned else lifetime_xp - xp_total_for_level(level)
 
 
 func _ready() -> void:
 	load_profile()
+	if server_owned:
+		return
 	if GameEventBus:
 		GameEventBus.xp_gained.connect(_on_xp_gained)
 		GameEventBus.achievement_unlocked.connect(_on_achievement_unlocked)
@@ -96,6 +105,8 @@ static func xp_total_for_level(l: int) -> int:
 
 ## XP que falta para o proximo nivel, e quanto o nivel atual custa no total.
 func xp_progress() -> Vector2i:
+	if server_owned:
+		return Vector2i(int(verified.get("xp", 0)), int(verified.get("xp_next", XP_BASE)))
 	return Vector2i(total_xp, xp_for_level(level))
 
 
@@ -107,7 +118,7 @@ func _level_from_xp(xp: int) -> int:
 
 
 func add_xp(amount: int) -> void:
-	if amount == 0:
+	if server_owned or amount == 0:
 		return
 	lifetime_xp = maxi(0, lifetime_xp + amount)
 	var novo := _level_from_xp(lifetime_xp)
@@ -122,6 +133,67 @@ func add_xp(amount: int) -> void:
 			# nivel" e ruido, nao comemoracao.
 			GameEventBus.player_leveled_up.emit(level)
 	_mark_dirty()
+
+
+## Substituição integral. A cópia recebida nunca é somada ao save do aparelho.
+func apply_verified(data: Dictionary) -> void:
+	if not server_owned or data == verified:
+		return
+	var was_loaded := not verified.is_empty()
+	var old_xp := lifetime_xp
+	var old_level := level
+	var old_achievements := unlocked_achievements
+	var old_quests := active_quests
+	var old_streak := current_streak
+	var old_league: String = verified.get("league", "")
+	verified = data.duplicate(true)
+	level = data.level
+	lifetime_xp = data.lifetime_xp
+	current_streak = data.current_streak
+	longest_streak = data.longest_streak
+	var previous := stats
+	stats = data.stats.duplicate(true)
+	for key in PREFERENCES:
+		if previous.has(key):
+			stats[key] = previous[key]
+	stats["match_history"] = data.history
+	stats["competitive_elo"] = data.elo
+	stats["league_floor"] = data.floor
+	stats["last_league_id"] = data.league
+	stats["elo_season"] = data.season
+	stats["game_mastery"] = data.mastery
+	for game in LeaderboardSync.METRICAS:
+		var metric: String = LeaderboardSync.METRICAS[game]["key"]
+		stats["record_" + str(game)] = data.records.get(metric, 0)
+	per_game = data.per_game
+	unlocked_achievements = data.unlocked
+	achievement_progress = data.progress
+	flags = data.flags
+	active_quests = data.quests
+	QuestEngine.quests = active_quests
+	MasteryEngine._load()
+	LeagueSystem.current_elo = data.elo
+	LeagueSystem.season = data.season
+	CollectionSystem.evaluate_unlocks()
+	if level != old_level:
+		level_changed.emit(level)
+	if was_loaded:
+		if lifetime_xp > old_xp:
+			GameEventBus.emit_xp_gained(lifetime_xp - old_xp, "match_end")
+		if level > old_level:
+			GameEventBus.player_leveled_up.emit(level)
+		if current_streak != old_streak:
+			GameEventBus.daily_streak_updated.emit(current_streak)
+		if data.league != old_league:
+			GameEventBus.league_changed.emit(data.league, LeagueSystem._index_of(data.league) > LeagueSystem._index_of(old_league))
+		for id in unlocked_achievements:
+			if id not in old_achievements:
+				GameEventBus.achievement_unlocked.emit(id)
+		for id in active_quests:
+			if active_quests[id].completed and not old_quests.get(id, {}).get("completed", false):
+				GameEventBus.quest_completed.emit(id)
+	stats_changed.emit()
+	verified_updated.emit()
 
 
 func _on_xp_gained(amount: int, _source: String) -> void:
@@ -463,6 +535,14 @@ func flush() -> void:
 func save_profile() -> void:
 	_dirty = false
 	_flush_queued = false
+	if server_owned:
+		var preferences := {}
+		for key in PREFERENCES:
+			if stats.has(key):
+				preferences[key] = stats[key]
+		SaveManager.set_setting("preferences", preferences, "Presentation")
+		SaveManager.flush()
+		return
 	SaveManager.set_setting("version", PROFILE_VERSION, "Meta")
 	SaveManager.set_setting("level", level, "Progression")
 	SaveManager.set_setting("lifetime_xp", lifetime_xp, "Progression")
@@ -480,6 +560,14 @@ func save_profile() -> void:
 
 
 func load_profile() -> void:
+	if server_owned:
+		var local: Dictionary = SaveManager.get_setting("preferences", {}, "Presentation")
+		var old: Dictionary = SaveManager.get_setting("metrics", {}, "Stats")
+		for key in PREFERENCES:
+			if local.has(key) or old.has(key):
+				stats[key] = local.get(key, old.get(key))
+		profile_loaded.emit()
+		return
 	if not SaveManager.has_section("Meta") and not SaveManager.has_section("Progression"):
 		_initialize_new_profile()
 		profile_loaded.emit()

@@ -45,6 +45,7 @@ const FELTROS := {
 }
 
 var _aba := "overview"
+var _ranking := "LB_ELO"
 var _page: PAGE
 var _cabecalho: VBoxContainer
 var _abas: HBoxContainer
@@ -69,6 +70,10 @@ func _ready() -> void:
 	_montar()
 	_page.layout_changed.connect(_montar)
 	WalletService.changed.connect(_atualizar_cabecalho)
+	if PlayerProfile.server_owned:
+		PlayerProfile.verified_updated.connect(_atualizar_perfil)
+		if WalletService.network != null:
+			WalletService.network.refresh_profile()
 	if GameEventBus:
 		GameEventBus.quest_progressed.connect(func(_a: String, _b: int, _c: int) -> void: _atualizar_cabecalho())
 		GameEventBus.achievement_unlocked.connect(func(_a: String) -> void: _atualizar_cabecalho())
@@ -85,6 +90,8 @@ func _montar() -> void:
 	var options := []
 	for aba: Array in ABAS:
 		options.append([aba[0], tr(aba[1])])
+	if PlayerProfile.server_owned:
+		options.insert(1, ["ranking", tr("PGS_LEADERBOARDS")])
 	if FriendsService.enabled():
 		options.insert(1, ["friends", tr("FRIENDS_TAB")])
 	_abas = UI.choices(options, _aba, _trocar_aba, "Aba_")
@@ -164,6 +171,7 @@ func _preencher() -> void:
 	UI.clear(_conteudo)
 	match _aba:
 		"overview": _aba_resumo()
+		"ranking": _aba_ranking()
 		"friends": _conteudo.add_child(FRIENDS.new(self))
 		"mastery": _aba_jogos()
 		"achievements": _aba_conquistas()
@@ -287,6 +295,56 @@ func _editar() -> void:
 
 # -------------------------------------------------------------------- resumo
 
+func _atualizar_perfil() -> void:
+	_atualizar_cabecalho()
+	if _aba != "friends":
+		_preencher()
+
+
+func _selecionar_ranking(key: String) -> void:
+	_ranking = key
+	_preencher()
+
+
+func _aba_ranking() -> void:
+	var boards: Dictionary = PlayerProfile.verified.get("rankings", {})
+	var choices := [["LB_ELO", "Elo"], ["LB_TOTAL_XP", "XP"], ["LB_TOTAL_WINS", tr("PROFILE_WINS")],
+		["LB_STREAK", tr("HUB_STREAK")]]
+	for key: String in boards:
+		if key.begins_with("wins/"):
+			var game = GameCatalog.find_by_id(key.trim_prefix("wins/"))
+			if game != null:
+				choices.append([key, game.display_name() + " · " + tr("PROFILE_WINS")])
+	for key: String in ["LB_POKER_BANKROLL", "LB_MEMORY_MOVES"]:
+		if boards.has(key):
+			choices.append([key, GameCatalog.find_by_id("poker" if key == "LB_POKER_BANKROLL" else "memoria").display_name()])
+	_conteudo.add_child(UI.strip(UI.choices(choices, _ranking, _selecionar_ranking, "Rank_", false)))
+	var board: Dictionary = boards.get(_ranking, {})
+	var position: Variant = board.get("rank")
+	var mine := "—" if position == null else "#%d" % int(position)
+	_conteudo.add_child(UI.section(tr("NET_ONLINE_TITLE"), "%s  %s" % [tr("NET_YOU"), mine]))
+	if PlayerProfile.verified.is_empty():
+		_conteudo.add_child(UI.paragraph(tr("NET_ONLINE_UNAVAILABLE")))
+		return
+	if board.get("top", []).is_empty():
+		_conteudo.add_child(UI.paragraph("%s · 0" % tr("PROFILE_MATCHES")))
+		return
+	var panel := UI.surface(22)
+	var list := UIKit.vbox(14)
+	panel.add_child(list)
+	for entry: Dictionary in board.top:
+		var row := UIKit.hbox(12)
+		var color := UI.ACCENT if entry.me else UI.TEXT
+		row.add_child(UI.label("#%d" % entry.rank, UIKit.FONTE_CORPO, color))
+		var name_label := UI.trimmed(tr("NET_YOU") if entry.me else str(entry.player).left(10), UIKit.FONTE_CORPO)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(name_label)
+		var value := tr("RECORD_MOVES") % entry.value if _ranking == "LB_MEMORY_MOVES" else str(entry.value)
+		row.add_child(UI.label(value, UIKit.FONTE_CORPO, color))
+		list.add_child(row)
+	_conteudo.add_child(panel)
+
+
 func _aba_resumo() -> void:
 	_conteudo.add_child(_training_summary())
 	var next: Dictionary = EngagementManager.proximo_marco()
@@ -324,6 +382,8 @@ func _aba_resumo() -> void:
 			block.add_child(_linha_jogo(id))
 		row.add_child(block)
 	row.add_child(_liga())
+	if PlayerProfile.server_owned:
+		return
 	if PlayGamesManager.is_available() or PlayGamesManager.is_logged_in():
 		row.add_child(_play_games())
 	else:

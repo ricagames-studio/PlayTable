@@ -46,6 +46,8 @@ func _ready() -> void:
 	if not server.is_empty() and not OS.get_environment("PLAYTABLE_TOKEN").is_empty():
 		_start_connection(server, false)
 	use_profile("")
+	if PlayerProfile.server_owned:
+		return
 	GameEventBus.achievement_unlocked.connect(_on_achievement)
 	GameEventBus.quest_completed.connect(_on_quest)
 
@@ -113,21 +115,17 @@ func accept_notice() -> bool:
 
 
 func _refresh() -> void:
-	if network and not network.automatic:
-		network.fetch(0)
+	if PlayerProfile.server_owned and not _test_profile:
+		if not network and _journal_ready:
+			var url := OS.get_environment("PLAYTABLE_CASINO_URL") if OS.has_feature("editor") else CASINO_SERVER
+			_start_connection(url, true)
+		if network:
+			network.refresh_profile()
 		return
 	var snapshot: String = _backend.snapshot()
 	_status = _decode(snapshot) if not snapshot.is_empty() else {}
 	if _status.is_empty():
 		Log.error("wallet", "profile_unavailable")
-	elif not network and not _test_profile and can_play():
-		# Uma instalação usa o mesmo diário de antes da atualização. Não há
-		# login nem tráfego durante os clássicos. O lobby inicia a conexão.
-		var server := OS.get_environment("PLAYTABLE_CASINO_URL")
-		if not OS.has_feature("editor"):
-			_start_connection(CASINO_SERVER, true)
-		elif server.begins_with("http://127.0.0.1:"):
-			_start_connection(server, true)
 	changed.emit()
 
 
@@ -165,6 +163,8 @@ func _active(scene: Node) -> bool:
 
 
 func begin_game(scene: Node) -> void:
+	if PlayerProfile.server_owned and not _test_profile:
+		return
 	if not _journal_ready or _busy or not _active(scene):
 		return
 	var id := GameCatalog.id_from_scene_path(scene.scene_file_path)
@@ -184,6 +184,8 @@ func begin_game(scene: Node) -> void:
 ## Chamado só por BaseGame, antes que GamificationManager avance os recordes.
 ## Um evento avulso do barramento, reload ou abandono não abre uma partida.
 func prepare_result(scene: Node, result: Dictionary) -> void:
+	if PlayerProfile.server_owned and not _test_profile:
+		return
 	if _game == null or _game.get_ref() != scene or not _pending.is_empty() or not _active(scene):
 		return
 	if not result.get("win") is bool or result.get("assisted", false) or result.get("abandoned", false):
@@ -227,6 +229,8 @@ func _on_quest(id: String) -> void:
 
 
 func finish_result(scene: Node) -> void:
+	if PlayerProfile.server_owned and not _test_profile:
+		return
 	if _game == null or _game.get_ref() != scene or _pending.is_empty() or not _active(scene):
 		return
 	var was_locked := not is_unlocked()

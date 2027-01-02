@@ -25,6 +25,8 @@ var _sync_pendente: bool = false
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	if OS.get_name() != "Android" or not Engine.has_singleton(PlayGamesManager.SINGLETON_NAME):
 		return
 	_plugin = Engine.get_singleton(PlayGamesManager.SINGLETON_NAME)
@@ -81,6 +83,8 @@ func serialize_profile() -> Dictionary:
 
 ## Aplica um perfil vindo da nuvem sobre o local, sempre por merge.
 func apply_remote(remoto: Dictionary) -> void:
+	if PlayerProfile.server_owned:
+		return
 	if int(remoto.get("schema", 0)) <= 0:
 		return
 

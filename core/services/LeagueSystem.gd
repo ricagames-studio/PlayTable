@@ -29,6 +29,8 @@ var season: String = ""
 
 
 func _ready() -> void:
+	if PlayerProfile.server_owned:
+		return
 	current_elo = int(PlayerProfile.get_stat("competitive_elo", 0))
 	season = LiveOpsManager.get_active_season() if LiveOpsManager else "default_season"
 	_check_season_reset()
@@ -65,6 +67,8 @@ func _on_match_completed(_game_id: String, result: Dictionary) -> void:
 
 
 func get_current_league() -> Dictionary:
+	if PlayerProfile.server_owned:
+		return {"id": PlayerProfile.verified.get("league", "bronze"), "min_elo": PlayerProfile.verified.get("floor", 0)}
 	var atual: Dictionary = LEAGUES[0]
 	for liga in LEAGUES:
 		if current_elo >= int(liga["min_elo"]):
@@ -73,6 +77,9 @@ func get_current_league() -> Dictionary:
 
 
 func next_league() -> Dictionary:
+	if PlayerProfile.server_owned:
+		var next: Variant = PlayerProfile.verified.get("next")
+		return {"id": next[0], "min_elo": next[1]} if next is Array else {}
 	var atual := get_current_league()
 	var i := LEAGUES.find(atual)
 	return LEAGUES[i + 1] if i >= 0 and i + 1 < LEAGUES.size() else {}

@@ -1,7 +1,7 @@
 extends Node
 
 ## Um único pedido em trânsito. Edições usam o relógio e a versão do servidor.
-## A fila de partidas é o próprio diário autenticado, não uma lista em Settings.
+## O aparelho consulta o perfil. Quem entrega a partida é a sala Rust.
 signal snapshot(data: Dictionary)
 signal connection_lost
 signal page_loaded(offset: int)
@@ -41,7 +41,11 @@ var _next := 0
 var _sent := 0
 var _edits := {}
 var _failed := false
-var _resume := 0
+var _profile_requested := true
+var _seat_pass := ""
+var _pass_until := 0
+var _expected := -1
+var _poll_until := 0
 var _retry_ms := 900
 var _fetch_requested := false
 
@@ -51,8 +55,7 @@ func start(backend: RefCounted, url: String, by_installation: bool = false) -> v
 	automatic = by_installation
 	_token = _backend.installation_token() if automatic else OS.get_environment("PLAYTABLE_TOKEN")
 	var local := url.begins_with("http://127.0.0.1:") and url.trim_prefix("http://127.0.0.1:").is_valid_int()
-	if not (url.begins_with("https://") or local) or _token.length() != 64 \
-			or (not automatic and OS.get_environment("PLAYTABLE_DEVICE_KEY").length() != 64):
+	if not (url.begins_with("https://") or local) or _token.length() != 64:
 		set_process(false)
 		Log.error("casino", "invalid_server_config")
 		return
@@ -128,24 +131,37 @@ func play(ticket: Dictionary) -> Dictionary:
 	return await round_done
 
 
+func refresh_profile(after_match: bool = false) -> void:
+	_profile_requested = true
+	_next = 0
+	if after_match:
+		_expected = maxi(_expected, int(status.get("matches", 0))) + 1
+		_poll_until = Time.get_ticks_msec() + 10000
+
+
+func seat_pass() -> String:
+	if _pass_until > Time.get_ticks_msec():
+		return _seat_pass
+	refresh_profile()
+	var deadline := Time.get_ticks_msec() + 6000
+	while is_inside_tree() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+		if _pass_until > Time.get_ticks_msec():
+			return _seat_pass
+		if _failed or (_request.is_empty() and not _profile_requested):
+			break
+	return ""
+
+
 func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
 	if _url.is_empty() or not _request.is_empty() or now < _next:
 		return
-	if automatic and not watching and not _fetch_requested and _departure.is_empty() and _play.is_empty() and _bluff.is_empty():
+	if not _profile_requested and not watching and not _fetch_requested and _notice == 0 and _command.is_empty() and _departure.is_empty() and _play.is_empty() and _bluff.is_empty() and _edits.is_empty():
 		return
-	var body := ""
-	if automatic and status.is_empty():
-		if _backend.online_profile():
-			_request = {"action":"state"}
-		else:
-			# O JSON nativo mantém inteiros e recibos exatamente como no diário.
-			var batch: String = _backend.installation_batch(_resume)
-			if batch.is_empty():
-				_error()
-				return
-			_request = {"action":"install"}
-			body = '{"action":"install","batch":' + batch + '}'
+	if _profile_requested and not _notice:
+		_request = {"action": "profile"}
+		_profile_requested = false
 	elif not _departure.is_empty():
 		_request = _departure
 		_departure = {}
@@ -172,14 +188,10 @@ func _process(_delta: float) -> void:
 			_request.revision = status.revision
 		if _page:
 			_request.page = _page
-		var proof: String = "" if _request.has("play") else _backend.report(status.matches, automatic)
-		if not proof.is_empty():
-			_request.proof = WalletService._decode(proof)
 	_sent = now
 	var scheme := "Installation " if automatic else "Bearer "
 	var headers := PackedStringArray(["Content-Type: application/json", "Authorization: " + scheme + _token])
-	if body.is_empty():
-		body = JSON.stringify(_request)
+	var body := JSON.stringify(_request)
 	_http.timeout = BLUFF_TIMEOUT_SECONDS if _request.has("bluff") else 4
 	if _http.request(_url, headers, HTTPClient.METHOD_POST, body) != OK:
 		_error()
@@ -188,11 +200,14 @@ func _process(_delta: float) -> void:
 ## O aplicativo voltou do fundo: a espera acumulada sem rede não vale mais.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_RESUMED and _request.is_empty():
+		refresh_profile()
 		_retry_ms = 900
 		_next = 0
 
 
 func _error(code: int = 0) -> void:
+	if _request.get("action") == "profile":
+		_profile_requested = true
 	if _request.has("bluff"):
 		# O servidor valida id e versão juntos. Mesmo que a resposta se perca
 		# depois da jogada, repetir a intenção original não a aplica duas vezes.
@@ -244,11 +259,6 @@ func _completed(result: int, code: int, _headers: PackedStringArray, bytes: Pack
 		_error(code)
 		return
 	var data: Variant = WalletService._decode(bytes.get_string_from_utf8())
-	if _request.action == "install" and data is Dictionary and data.get("resume") is int:
-		_resume = data.resume
-		_request = {}
-		_next = Time.get_ticks_msec() + 80
-		return
 	if not data is Dictionary or not data.has("status"):
 		_error()
 		return
@@ -259,14 +269,20 @@ func _completed(result: int, code: int, _headers: PackedStringArray, bytes: Pack
 		_error()
 		return
 	var now := Time.get_ticks_msec()
-	var visible: Dictionary = data.status
-	if automatic:
-		var saved: String = _backend.remember(JSON.stringify(data.status))
-		if saved.is_empty():
+	if _request.action == "profile":
+		if not data.get("profile") is Dictionary:
 			_error()
 			return
-		visible = WalletService._decode(saved)
-		_fetch_requested = _page > 0 or not _backend.report(data.status.matches, true).is_empty()
+		var profile: Dictionary = data.profile
+		_seat_pass = str(profile.get("pass", ""))
+		_pass_until = now + 240000 if not _seat_pass.is_empty() else 0
+		profile.erase("pass")
+		PlayerProfile.apply_verified(profile)
+		if data.status.matches >= _expected or now >= _poll_until:
+			_expected = -1
+		else:
+			_profile_requested = true
+	_fetch_requested = _page > 0
 	_retry_ms = 900
 	var old_matches: int = status.get("matches", 0)
 	var different: bool = status != data.status
@@ -284,7 +300,7 @@ func _completed(result: int, code: int, _headers: PackedStringArray, bytes: Pack
 		if data.page == _page:
 			_page = 0
 	if changed:
-		snapshot.emit(visible)
+		snapshot.emit(status)
 	if data.has("page"):
 		page_loaded.emit(data.page)
 	if data.has("room"):
@@ -313,7 +329,9 @@ func _completed(result: int, code: int, _headers: PackedStringArray, bytes: Pack
 		notify_bluff = _request.bluff.action != "leave" and _bluff.is_empty()
 	_request = {}
 	_next = now + (450 if watching else 4000)
-	if (automatic and _fetch_requested) or _notice or _page or not _departure.is_empty() or not _command.is_empty() or not _edits.is_empty() or not _play.is_empty() or not _bluff.is_empty() \
+	if _profile_requested:
+		_next = now + 500
+	if _fetch_requested or _notice or _page or not _departure.is_empty() or not _command.is_empty() or not _edits.is_empty() or not _play.is_empty() or not _bluff.is_empty() \
 			or status.matches > old_matches or not pages.has(0):
 		_next = now + 60
 	if notify_bluff:

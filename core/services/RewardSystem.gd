@@ -18,7 +18,7 @@ func _ready() -> void:
 ## Concede XP. `source` entra no log e no toast ("+400 XP · conquista").
 ## Devolve o valor efetivamente concedido -- 0 quando o anti-cheat barrou.
 func grant_xp(amount: int, source: String, aplicar_multiplicador: bool = true) -> int:
-	if amount <= 0:
+	if PlayerProfile.server_owned or amount <= 0:
 		return 0
 
 	var valor := amount
