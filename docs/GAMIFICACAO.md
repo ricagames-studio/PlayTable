@@ -4,7 +4,15 @@
 
 Uma vitória pode mudar vários números. Use **Perfil → Resumo** para consultar o progresso global e **Treine seu cérebro → Jogos** para encontrar as modalidades que contam para a meta. O placar da partida, o treino, o XP e as moedas PT têm cálculos próprios.
 
-## O que cada número representa
+## Perfil oficial
+
+Nos aplicativos distribuídos, o [serviço de progresso em Rust](server/progresso.md) decide o XP, as conquistas, as moedas e a classificação. O perfil mostra os dados confirmados pelo servidor. O ranking reúne a posição do jogador e os dez primeiros, com filtros por métrica e por jogo. Consulte o guia do serviço para os requisitos de publicação e a política de dados antigos.
+
+## Referência da simulação local no editor
+
+As seções seguintes descrevem a simulação com o editor desconectado. Os valores dessa simulação ficam fora do perfil oficial.
+
+### O que cada número representa
 
 | Indicador | Como muda | Onde conferir no código |
 |---|---|---|

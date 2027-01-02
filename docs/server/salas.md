@@ -5,7 +5,7 @@ De 2 a 8 aparelhos na mesma mesa, no Wi-Fi ou pela internet. As modalidades comp
 | | Onde roda | Código |
 |---|---|---|
 | Rede local | no aparelho de quem abriu a sala | `core/net/LanHub.gd` |
-| Internet | servidor em Rust, só em memória, sem banco | `rust/rooms` |
+| Internet | servidor em Rust, partidas em memória e recibos em fila privada | `rust/rooms` |
 
 `core/net/RoomLink.gd` cuida do transporte e `core/net/NetworkManager.gd` entrega os eventos em ordem. Na internet a sala Rust identifica a cadeira pela conexão, sorteia, valida, executa as regras e determina o resultado. Os clientes enviam escolhas e animam a resposta. Um aplicativo modificado pode falsificar a tela local, mas não define a mesa dos outros.
 
@@ -34,7 +34,7 @@ Uma posição pública pode ser serializada uma vez para toda a mesa. Com inform
 | `GET /api/v2/rooms/play` (WebSocket) | abrir, encontrar, jogar e voltar |
 | `GET /health` | contagens, só para a máquina do servidor |
 
-A sala comum exige o protocolo 4. Um cliente antigo recebe `version`. Atualize o servidor e os aplicativos de forma coordenada. Os bilhetes assinados de campeonato têm versão própria e não habilitam salas comuns antigas.
+A sala comum exige o protocolo 4. Com [progresso oficial](progresso.md), inclua o passe `profile` em `create`, `join` e `quick`. A sala confirma `ranked: true`. Um cliente antigo recebe `version`. Atualize o servidor e os aplicativos de forma coordenada. Os bilhetes assinados de campeonato têm versão própria e não habilitam salas comuns antigas.
 
 ## Conversa
 

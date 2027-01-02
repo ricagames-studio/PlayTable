@@ -1,6 +1,6 @@
 # Publicar as salas online
 
-O serviço `rust/rooms` guarda as salas na memória. Não usa banco, Redis nem disco, e não depende do RicaGames. Fica na máquina de `games.ricasolucoes.com.br`. As salas v1 e o relay foram desligados em 2026-12-24.
+O serviço `rust/rooms` guarda as salas na memória. O [progresso oficial](../../docs/server/progresso.md#ativação) exige uma fila privada em disco compartilhada com o serviço de carteiras. Configure as duas variáveis e as permissões das unidades antes de iniciar os binários. Fica na máquina de `games.ricasolucoes.com.br`. As salas v1 e o relay foram desligados em 2026-12-24.
 
 ## Compilar
 

@@ -67,7 +67,7 @@ O motor em `rust/src/roulette.rs` descreve 38 resultados como strings e 161 posi
 
 ## Carteira e jogos
 
-`WalletService` é a ponte do Godot. `BaseGame._begin_round()` abre uma partida e `report_match_result()` a fecha uma única vez. O serviço confere a origem, o ciclo de vida da cena e os campos. O barramento continua atendendo XP, conquistas e missões. Reiniciar ou sair sem concluir não concede moeda. Partidas assistidas marcadas pelo jogo também são descartadas.
+O [serviço de progresso](progresso.md) registra os resultados oficiais das salas e as recompensas de cada perfil no diário da carteira. `WalletService` apresenta o saldo confirmado e encaminha as escolhas do jogador.
 
 A política `REWARDS` em `rust/src/economy.rs` define 1 por conclusão, 3 por vitória, 2 por fase vencida, 2 por objetivo, 5 por recorde anterior superado, 5 por conquista e 1 a cada 100 pontos, com o restante acumulado. As fichas do Poker e as penalidades de Copas não entram como pontos. Novos clássicos devem constar no catálogo, herdar o fluxo de partida e fornecer fatos do resultado. Novos simuladores entram em `get_casino_games()` e usam o serviço central para registrar movimentações.
 
@@ -75,14 +75,14 @@ Ao chegar a 10, o desbloqueio fica gravado sem custo. A aceitação guarda a dat
 
 ## Modos de operação
 
-O [WalletService](../../core/services/WalletService.gd) decide a conexão. No editor, o padrão é um diário local ao lado do save. Em um pacote exportado, a carteira desbloqueada e com aviso vigente pode iniciar a [sincronização automática por instalação](cassino-instalacoes.md) mesmo sem variáveis de ambiente. O editor admite esse fluxo em loopback. Um perfil técnico com URL e credenciais explícitas segue o modo legado abaixo.
+O [WalletService](../../core/services/WalletService.gd) decide a conexão. No editor, o padrão é um diário local ao lado do save. Em um pacote exportado, o aplicativo inicia a [sincronização automática por instalação](cassino-instalacoes.md) mesmo sem variáveis de ambiente. O editor admite esse fluxo em loopback. Um perfil técnico com URL e credenciais explícitas segue o modo legado abaixo.
 
 Para a mesa compartilhada interna, compile `cargo build --manifest-path rust/Cargo.toml --locked --features server --bin casino-server`. O processo `rust/target/debug/casino-server` atende em `127.0.0.1` na porta `PLAYTABLE_PORT` (8076 por padrão). Use um diretório privado fora da raiz pública em `PLAYTABLE_STATE`, permissões 0700 e arquivos 0600. Gere cada credencial com o subcomando `device` em ambiente protegido, sem registrar a saída em logs.
 
 | Destino | Configuração |
 | --- | --- |
 | Servidor | `devices.json` em `PLAYTABLE_STATE` é um objeto que associa cada `id` gerado ao respectivo `device_key`. Defina `PLAYTABLE_METRICS_TOKEN` separado, com 32 bytes aleatórios em hexadecimal minúsculo. |
-| Instalação do Godot | `PLAYTABLE_CASINO_URL` com a origem HTTPS sem barra final, `PLAYTABLE_TOKEN` com o `token` e `PLAYTABLE_DEVICE_KEY` com o `device_key` da instalação. O modo de teste também aceita `http://127.0.0.1:8076`. |
+| Instalação do Godot | `PLAYTABLE_CASINO_URL` com a origem HTTPS sem barra final, `PLAYTABLE_TOKEN` com o `token`. O modo de teste também aceita `http://127.0.0.1:8076`. |
 | RicaGames | `PLAYTABLE_METRICS_TOKEN` igual ao do serviço. `PLAYTABLE_METRICS_URL` aponta por padrão para `http://127.0.0.1:8076/api/v1/casino/metrics`. Em ambiente não local, `RICAGAMES_ADMIN_IDS` deve conter, separados por vírgula, apenas IDs de administradores autorizados a todo o painel Filament. A lista vazia mantém o acesso fechado. |
 
 Mantenha o endpoint de métricas privado. Publique apenas a rota de sincronização sob HTTPS no proxy interno. Limite a taxa por origem também no proxy. Não grave os segredos no aplicativo, no repositório, em URLs ou em logs. O serviço carrega as credenciais na inicialização. Mantenha as identidades com rodadas pendentes até a liquidação e preserve os diários, chaves e cabeças assinadas juntos nos backups.
@@ -121,7 +121,7 @@ Implemente o contrato `Engine` e acrescente a entrada em `rust/src/engines/mod.r
 ### Mesa, carteira e administração
 
 - `POST /api/v1/casino/sync` usa `Installation` no modo automático e `Bearer` nos perfis técnicos legados, conforme [CasinoConnection](../../core/services/CasinoConnection.gd). `state` retorna a carteira e páginas de 20 itens. `notice` confirma a versão. `join`, `watch`, `set` e `leave` administram a mesa. Uma edição contém `table`, `round`, `edit` e o mapa completo `bets`. O servidor recusa alterações tardias e versões ultrapassadas. Reenviar a mesma seleção não soma fichas. Não existe comando de giro, valor de crédito, ajuste livre ou resultado fornecido pelo jogador.
-- O diário nativo serve de fila para fatos de partidas autenticados por HMAC e numerados em sequência. O servidor recalcula o crédito e rejeita mensagens sem assinatura válida, fora da ordem ou com campos extras. A chave local é específica da instalação. Uma segunda instalação não deve reutilizar a mesma identidade para gerar partidas.
+- `profile` consulta progresso e classificação, registra o acesso diário e emite o passe de sala. A fila de resultados é privada entre os serviços Rust. Nenhuma chave de assinatura das partidas vai ao aplicativo.
 - `GET /api/v1/casino/metrics` exige o token administrativo separado. O RicaGames faz a leitura no servidor, sem redirecionamento e sem compartilhar o segredo com o navegador. A página `PlayTable → Cassino` em `/admin/playtable-cassino` atualiza a cada 15 s enquanto visível. Inclui presença, acessos, duração, inatividade, pico, desbloqueios, aceites, origens de moedas, totais por jogo, rodadas, participações, modalidades, posições, resultados, horários UTC e comandos rejeitados. Cada giro conta uma vez por mesa. Cada carteira com fichas conta uma participação. As rejeições contam desde o início do serviço.
 - `rust/src/ledger.rs` grava eventos em arquivo com encadeamento HMAC, trava exclusiva, sincronização em disco e substituição atômica da cabeça assinada. Uma falha de integridade bloqueia gravações. Um evento da carteira contém o débito e eventual retorno. O diário da mesa registra o resultado antes da primeira carteira, com a chave de mesa e rodada. A recuperação conclui as carteiras faltantes antes de aceitar novos comandos. Não há migration ou escrita no banco do RicaGames.
 
@@ -129,7 +129,7 @@ Implemente o contrato `Engine` e acrescente a entrada em `rust/src/engines/mod.r
 
 No Brasil, a categoria D.7.2 do [Guia de Segurança por Design do MJSP](https://www.gov.br/mj/pt-br/assuntos/sua-protecao/sedigi/publicacoes/guia-de-seguranca-por-design.pdf/%40%40download/file#page=42) associa a simulação de jogos de azar a uma tendência de classificação de 18 anos. Isso abrange cassinos virtuais com moedas fictícias. A [Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/) associa simulação frequente a 18+ na tabela global atual, com variações por território e versão do sistema. A [política Families do Google Play](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en) considera a simulação inadequada para crianças. Essas referências orientam a avaliação do pacote final. A classificação oficial e os controles efetivos de idade continuam pendentes.
 
-O serviço atende um processo escritor por diretório. A recuperação lê o diário completo. Para operação em escala é preciso dimensionar retenção, cópias de segurança, memória, disponibilidade e credenciais. A assinatura identifica uma instalação provisionada, mas quem controla o aparelho e extrai a chave pode forjar fatos dos clássicos. A proteção local também não impede restaurar uma cópia completa do diretório. A distribuição pública exige uma decisão sobre validação de partidas em servidor ou atestação de dispositivo, autenticação dos provedores de identidade e tratamento de dados.
+O serviço atende um processo escritor por diretório. A recuperação lê o diário completo. Para operação em escala é preciso dimensionar retenção, cópias de segurança, memória, disponibilidade e credenciais. A credencial da instalação dá acesso à própria carteira. A distribuição pública ainda exige cuidados com recuperação de identidade, tratamento de dados e conluio entre instalações.
 
 A categoria depende da extensão nativa. Os workflows rodam o GUT com a biblioteca do runner e compilam os binários de distribuição antes da exportação. Valide o pacote final em aparelhos físicos.
 

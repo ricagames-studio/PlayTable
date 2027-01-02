@@ -1,5 +1,7 @@
 # Serviço de cassino
 
+Para ativar o [progresso oficial](../../docs/server/progresso.md#ativação), configure também o serviço das salas. Os dois usam a mesma fila privada e o mesmo segredo de progresso. Os arquivos de estado da carteira continuam exclusivos do serviço de cassino.
+
 Aplique os arquivos somente no host que termina o HTTPS e executa o
 `playtable-casino.service` em `127.0.0.1:8076`. Preserve o arquivo de ambiente,
 o diretório de estado e o limite de memória da unidade existente.

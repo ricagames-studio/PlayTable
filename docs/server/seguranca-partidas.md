@@ -67,21 +67,9 @@ calcula 10 pontos para resposta exclusiva e 5 para repetida, ignorando caixa,
 espaços e acentos. Resposta inválida vale zero. A classificação semântica
 depende dos participantes. A votação não protege contra conluio.
 
-## Gamificação e créditos, apenas diagnóstico
+## Gamificação e créditos
 
-Nenhuma alteração de política, saldo ou envio de placar faz parte desta revisão.
-
-Em uma execução acelerada de dez jogos com dois clientes, o modo de depuração
-registrou seis emissões de `xp_gained` em um segundo. O [monitor de eventos](../../addons/jogos_core/events/game_event_bus_autoload.gd)
-conta emissões e grava um aviso. Esse registro, sozinho, não demonstra
-duplicação de créditos. Os testes de reconexão verificam o resultado da
-partida e não fazem conciliação de XP.
-
-| Prioridade | Caminho observado | Limite atual e recomendação |
-|---|---|---|
-| Alta | [WalletService](../../core/services/WalletService.gd), [sincronização](../../core/services/CasinoConnection.gd), [importação](../../rust/src/installation.rs) e [relatórios](../../rust/src/economy.rs) | O dispositivo registra fatos como vitória, pontos, fase, recorde, conquistas e objetivos. A importação inicial também pode incluir rodadas antigas do simulador. Recalcular o prêmio e conferir a integridade do diário não comprova a origem dos fatos ou do sorteio histórico. Para uma economia competitiva, separar o saldo já reconhecido pelo serviço de novos ganhos sem prova e aceitar créditos novos apenas mediante resultado emitido pelo servidor, vinculado ao jogador e resgatável uma vez. |
-| Alta | RicaGames, `rust/src/http/handlers/games.rs` e `app/Http/Controllers/ApiController.php`, envio de placar | Os dois caminhos examinados recebem o valor informado pelo cliente. A associação ao placar não prova a partida. Antes de usar esse dado em ranking oficial ou classificação, exigir identificação autenticada e derivar o valor de um resultado verificado. A leitura do código não confirma exposição em produção nem uso desse endpoint pelo app. |
-| Média | [LeaderboardSync](../../core/services/LeaderboardSync.gd), [PlayGamesManager](../../core/services/PlayGamesManager.gd), [SecurityManager](../../core/services/SecurityManager.gd) | Recordes, XP, vitórias, sequência e Elo podem partir do perfil local. Limites e verificações do próprio aplicativo ajudam com erros locais. Não constituem prova independente para premiação. Manter métricas pessoais identificadas à parte das verificadas em servidor. |
+O [progresso oficial](progresso.md) usa o resultado assinado da sala, um evento por partida em cada carteira e placares derivados desses eventos. O serviço rejeita relatórios locais, inclusive quando assinados pelo dispositivo. A proteção abrange XP, missões, conquistas, moedas, liga e classificações. As rotas legadas de placar da RicaGames precisam ser publicadas com o bloqueio dos envios diretos do PlayTable. O histórico dessas rotas não alimenta o índice oficial.
 
 ## Como conferir localmente
 
