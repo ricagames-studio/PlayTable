@@ -2,7 +2,7 @@
 
 [← 19](19-seguranca.md) · [Índice](README.md) · [Avançar para 21 →](21-ensaios.md)
 
-**Autorização registrada.** O usuário autorizou criar worktrees para testes de viabilidade na segunda etapa. A etapa atual produz somente documentação. Nenhuma worktree ou branch experimental foi criada por este plano.
+**Etapa 2 executada em laboratório.** As quatro worktrees autorizadas foram criadas na pasta proposta. Consulte as [revisões e instruções para reproduzir](../blockchain/reproducao.md) e o [resultado dos 24 casos](../blockchain/README.md). O roteiro abaixo documenta a preparação.
 
 ## Organização sugerida para a etapa 2
 

@@ -2,7 +2,7 @@
 
 [← 20](20-worktrees.md) · [Índice](README.md)
 
-**Estado inicial de todos os casos · Pendente.** Este roteiro não comprova implementação. Usar apenas dados fictícios e registrar separadamente resultados de simulação, integração local, aparelho real e eventual rede de teste.
+**Etapa 2 · 24 casos aprovados em laboratório.** Consulte os [resultados e as pendências por plataforma](../blockchain/README.md). Este roteiro mantém os critérios originais. As letras dos blocos identificam grupos de testes. A arquitetura A foi [arquivada](../blockchain/arquivo-modelo-a.md).
 
 ## A · Conta e recuperação
 

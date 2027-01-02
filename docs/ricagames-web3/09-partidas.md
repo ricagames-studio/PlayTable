@@ -20,7 +20,7 @@ Nas [mesas reservadas](../../rust/rooms/src/reserved.rs), o RicaGames emite bilh
 
 | Família | Primeiro teste | Principal obstáculo |
 |---|---|---|
-| Tabuleiros abertos | Reexecução por dois verificadores distintos. Depois comparar contrato integral e canal de estado. | Ordem, relógio, disponibilidade do último estado e abandono. |
+| Tabuleiros abertos | [Comparar B e C](../blockchain/modelos.md) com reexecução de lances assinados e provas de computação. A execução de cada lance na blockchain ficou [arquivada](../blockchain/arquivo-modelo-a.md). | Ordem, relógio, disponibilidade do último estado e abandono. |
 | Ludo e jogos com dados | Definir o evento aleatório e a regra para desistência antes de revelar o sorteio. | Impedir escolha de resultado pelo último participante a revelar. |
 | Poker, Truco, Dominó e Batalha Naval | Estudar distribuição privada de informação e prova das ações permitidas. | Aleatoriedade pública sozinha expõe cartas ou peças. |
 | Sinuca | Medir determinismo dos motores em arquiteturas diferentes. | Física, arredondamento e custo de verificar a simulação. |

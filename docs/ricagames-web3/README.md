@@ -1,6 +1,8 @@
 # Conta RicaGames e caminho para Web3
 
-**Proposta de produto e arquitetura · 2 de janeiro de 2027 · Somente documentação**
+**Proposta de produto e arquitetura · 2 de janeiro de 2027**
+
+[Resultados da etapa 2](../blockchain/README.md) · [Modelos B e C](../blockchain/modelos.md) · [Modelo A arquivado para o futuro distante](../blockchain/arquivo-modelo-a.md)
 
 Uma pessoa começa no PlayTable pelo Google, guarda uma cópia de 12 palavras e usa essa cópia para voltar no iPhone mesmo depois de perder o Google. Anos depois, pode associar uma carteira própria e levar os registros verificáveis para outro cliente. A autorização para mover valores continua separada durante todo o percurso.
 
@@ -13,7 +15,7 @@ Uma pessoa começa no PlayTable pelo Google, guarda uma cópia de 12 palavras e 
 | Etapa do trabalho | Entrega | Como decidir se avançamos |
 |---|---|---|
 | 1 · Agora | Este conjunto de decisões, alternativas e casos de teste. | Conferir as escolhas de guarda, autoridade e recuperação, inclusive o que se perde. |
-| 2 · Viabilidade | Worktrees autorizadas para experimentos isolados. Ainda não criadas. | Exigir evidência por hipótese. Uma falha financeira não impede o login sem rede blockchain. |
+| 2 · Viabilidade | Quatro worktrees criadas. Os 24 casos passaram em laboratório. | [Ver evidências, limites e testes pendentes em aparelhos reais](../blockchain/README.md). |
 | 3 · Primeira entrega candidata | Conta e migração voluntária em um jogo, depois integração com o portal e os demais títulos. | Restaurar a mesma conta com acesso a redes blockchain bloqueado. Preservar o visitante e o legado. |
 | 4 · Expansão opcional | Controle público, dados e resultados portáveis. Em trilha separada, estudo de liquidação financeira. | Verificar cada poder transferido e cada dependência que permaneceu. Qualquer operação real depende de decisão própria. |
 
@@ -80,7 +82,7 @@ Para ver a experiência, comece em [01](01-experiencia.md). Para analisar o dinh
 |---|---|
 | [19 · Segurança e resposta a incidentes](19-seguranca.md) | Separação de poderes, perda de chaves e paralisação segura. |
 | [20 · Segunda etapa e worktrees](20-worktrees.md) | Escopo autorizado, isolamento, dependências e ordem dos estudos. |
-| [21 · Caderno de testes de viabilidade](21-ensaios.md) | Cenários, medidas, provas e critérios de decisão. Nenhum executado. |
+| [21 · Caderno de testes de viabilidade](21-ensaios.md) | Cenários, medidas, provas e critérios de decisão. [Resultados por caso](../blockchain/README.md). |
 
 ## Decisões propostas e limites
 

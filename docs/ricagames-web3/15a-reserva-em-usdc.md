@@ -12,7 +12,7 @@
 | Saldo denominado em USDC sob custódia | Custodiante detém os ativos e o livro separa as obrigações por titular. | Movimentos públicos dos endereços identificados. | Saber o saldo de uma carteira coletiva não revela o total devido aos clientes. |
 | Reserva específica em contrato | Regras do contrato controlam os valores comprometidos durante o evento. | Ativo, rede, montante, condições de saída e liquidação associada à reserva. | Verificador do resultado, administração do contrato, disponibilidade da rede e controles do emissor. |
 
-**Recomendação.** Comparar o primeiro e o terceiro modelos com o mesmo conjunto de falhas. Se o objetivo for descentralizar a garantia do pagamento, demonstrar a reserva específica. Uma retirada em USDC pelo operador só demonstra a etapa final da entrega.
+**Decisão da etapa 2.** [Comparar B e C](../blockchain/modelos.md), o segundo e o terceiro modelos da tabela. A conversão somente na saída ficou [arquivada para o futuro distante](../blockchain/arquivo-modelo-a.md). O estudo de conversão continua separado da garantia do pagamento.
 
 ## Alternativas de produto que não devem ser confundidas
 
