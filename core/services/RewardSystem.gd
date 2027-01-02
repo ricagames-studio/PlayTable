@@ -36,7 +36,7 @@ func grant_xp(amount: int, source: String, aplicar_multiplicador: bool = true) -
 ## Recompensa de resgate unico (cosmetico, moeda, congelamento de streak).
 ## Idempotente: o segundo resgate do mesmo id devolve false sem conceder nada.
 func claim_unique_reward(reward_id: String, kind: String = "generic") -> bool:
-	if claimed_rewards.has(reward_id):
+	if PlayerProfile.server_owned or claimed_rewards.has(reward_id):
 		return false
 
 	claimed_rewards.append(reward_id)

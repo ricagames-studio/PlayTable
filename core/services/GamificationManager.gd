@@ -79,6 +79,11 @@ func _record_training(game_id: String, result: Dictionary) -> void:
 	var points := training_points(game_id, result)
 	if points <= 0:
 		return
+	if PlayerProfile.server_owned:
+		var date := Time.get_date_string_from_system()
+		if date != PlayerProfile.get_stat("daily_date", ""):
+			PlayerProfile.set_stat("daily_date", date)
+			PlayerProfile.set_stat("training_today", 0)
 	var today := training_today()
 	PlayerProfile.increment_stat("training_points", points)
 	PlayerProfile.increment_stat("training_today", points)
@@ -89,6 +94,8 @@ func _record_training(game_id: String, result: Dictionary) -> void:
 
 func _ready() -> void:
 	if PlayerProfile.server_owned:
+		# Treino pessoal é uma métrica privada. Não emite conquistas, XP nem saldo.
+		GameEventBus.match_completed.connect(_record_training)
 		return
 	if GameEventBus:
 		GameEventBus.match_started.connect(_on_match_started)

@@ -29,7 +29,9 @@ signal verified_updated()
 ## Uma exportação nunca muda para cálculo local quando a conexão falha.
 var server_owned := not OS.has_feature("editor") or not OS.get_environment("PLAYTABLE_CASINO_URL").is_empty()
 var verified: Dictionary = {}
-const PREFERENCES := ["nickname", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar"]
+## Preferências e treino pessoal nunca entram em uma requisição de progresso.
+const PREFERENCES := ["nickname", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar",
+	"training_today", "training_points", "training_best", "training_days", "daily_date"]
 
 const PROFILE_VERSION := 2
 
@@ -207,13 +209,14 @@ func get_stat(key: String, default_value: Variant = 0) -> Variant:
 
 
 func set_stat(key: String, value: Variant) -> void:
+	if server_owned and key not in PREFERENCES:
+		return
 	stats[key] = value
 	_mark_dirty()
 
 
 func increment_stat(key: String, amount: int = 1) -> void:
-	stats[key] = int(get_stat(key, 0)) + amount
-	_mark_dirty()
+	set_stat(key, int(get_stat(key, 0)) + amount)
 
 
 ## Marca `key` como no minimo `value` -- usado por recorde (menor tempo, maior
@@ -361,7 +364,7 @@ func has_flag(flag: String) -> bool:
 
 
 func set_flag(flag: String) -> bool:
-	if flags.has(flag):
+	if server_owned or flags.has(flag):
 		return false
 	flags.append(flag)
 	_mark_dirty()
