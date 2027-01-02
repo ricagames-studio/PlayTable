@@ -18,22 +18,21 @@ impl Arena {
         .unwrap()
     }
     fn fund(&self, casino: &mut Casino, user: &str) {
-        let mut device = Wallet::open(&self.0.join(format!("device-{user}"))).unwrap();
-        device.begin("memoria".into());
-        device
-            .finish(Match {
-                game: "memoria".into(),
-                points: 9900,
-                ..Default::default()
-            })
-            .unwrap();
+        // Saldo de teste criado no servidor, sem confiar em um relatório do aparelho.
+        let w = casino.wallets.get_mut(user).unwrap();
+        w.begin("memoria".into());
+        w.finish(Match {
+            game: "memoria".into(),
+            points: 9900,
+            ..Default::default()
+        })
+        .unwrap();
         for _ in 0..2 {
             let state = casino
                 .request(
                     user,
                     Command {
                         action: "state".into(),
-                        proof: device.report(0, &hash(user)),
                         notice: 1,
                         ..Default::default()
                     },
@@ -219,7 +218,7 @@ fn server_rejects_client_results_and_unsigned_credits() {
     ] {
         assert!(serde_json::from_str::<Command>(body).is_err());
     }
-    let device = Wallet::open(&root.0.join("device-1")).unwrap();
+    let device = root.device("device-1", 1);
     let proof = device.report(0, &hash("1"));
     assert!(
         c.request(
@@ -504,6 +503,106 @@ fn install(w: &Wallet, start: usize) -> Command {
 }
 
 #[test]
+fn profile_rejects_claims_and_a_replayed_result_cannot_pay_twice_even_after_a_crash() {
+    use playtable_casino::verified::{Channel, Finished, Outcome, Standing};
+    for field in [
+        "score",
+        "elo",
+        "xp",
+        "balance",
+        "win",
+        "achievements",
+        "rank",
+        "report",
+        "pass",
+    ] {
+        let body = json!({"action":"profile", field:1});
+        assert!(serde_json::from_value::<Command>(body).is_err());
+    }
+    let root = Arena::new();
+    let a = root.device("alice", 1);
+    let b = root.device("bob", 1);
+    let now = crate::clock();
+    let mut svc = root.service(now);
+    let channel = Channel::new(secret().unwrap(), root.0.clone()).unwrap();
+    svc.casino.enable(channel.clone()).unwrap();
+    let mut seat = |w, outcome, moves| {
+        let first = send(&mut svc, w, action("profile", 0)).unwrap();
+        let second = send(&mut svc, w, action("profile", 0)).unwrap();
+        assert_eq!(first["status"], second["status"]);
+        assert_eq!(first["status"]["balance"], 0);
+        assert_eq!(
+            first["profile"]["lifetime_xp"],
+            second["profile"]["lifetime_xp"]
+        );
+        let pass = first["profile"]["pass"].as_str().unwrap();
+        let time = svc.now / 1000;
+        let user = channel.identify(pass, time).unwrap();
+        assert!(channel.identify(pass, time + 300).is_none());
+        assert!(
+            channel
+                .identify(&pass.replace(&user, &"0".repeat(64)), time)
+                .is_none()
+        );
+        Standing {
+            user,
+            outcome,
+            score: 0,
+            moves,
+            royal: false,
+        }
+    };
+    let mut game = Finished {
+        id: "a".repeat(32),
+        game: "memoria".into(),
+        at: now / 1000,
+        seconds: 48,
+        seats: vec![seat(&a, Outcome::Win, 16), seat(&b, Outcome::Loss, 16)],
+    };
+    let id = &game.seats[0].user;
+    channel.publish(&game).unwrap();
+    // Interrupção entre a gravação do primeiro perfil e a do segundo.
+    let wallet = svc.casino.wallets.get_mut(id).unwrap();
+    assert!(wallet.settle_match(id, &game).unwrap());
+    let balance = wallet.status().balance;
+    drop(svc);
+    let mut svc = root.service(now);
+    svc.casino.enable(channel.clone()).unwrap();
+    svc.casino.collect(now).unwrap();
+    assert!(channel.pending().unwrap().is_empty());
+    let won = send(&mut svc, &a, action("profile", 0)).unwrap();
+    let lost = send(&mut svc, &b, action("profile", 0)).unwrap();
+    assert_eq!(won["status"]["balance"], balance);
+    assert!(balance > 0);
+    assert_eq!(won["profile"]["stats"]["total_matches"], 1);
+    assert_eq!(won["profile"]["elo"], 25);
+    assert_eq!(won["profile"]["mastery"]["memoria"]["xp"], 150);
+    assert_eq!(won["profile"]["records"]["LB_MEMORY_MOVES"], 16);
+    assert_eq!(lost["profile"]["stats"]["total_losses"], 1);
+    assert_eq!(lost["profile"]["rankings"]["LB_ELO"]["rank"], 2);
+    assert_eq!(lost["profile"]["rankings"]["LB_MEMORY_MOVES"]["players"], 1);
+    assert!(!lost["profile"]["rankings"].to_string().contains(id));
+    channel.publish(&game).unwrap();
+    svc.casino.collect(now).unwrap();
+    game.id = "b".repeat(32);
+    channel.publish(&game).unwrap();
+    let path = &channel.pending().unwrap()[0];
+    let mut modified: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+    modified["data"]["seats"][1]["outcome"] = json!("Win");
+    fs::write(path, modified.to_string()).unwrap();
+    svc.casino.collect(now).unwrap();
+    assert!(path.with_extension("invalid").is_file());
+    for (device, prior) in [(&a, won), (&b, lost)] {
+        let after = send(&mut svc, device, action("profile", 0)).unwrap();
+        assert_eq!(after["status"], prior["status"]);
+        assert_eq!(
+            after["profile"]["lifetime_xp"],
+            prior["profile"]["lifetime_xp"]
+        );
+    }
+}
+
+#[test]
 fn installation_and_manual_credentials_have_isolated_profiles_and_permissions() {
     let root = Arena::new();
     let alice = root.device("alice", 1);
@@ -525,21 +624,16 @@ fn installation_and_manual_credentials_have_isolated_profiles_and_permissions() 
         Err(Code::UNAUTHORIZED)
     );
     assert_eq!(
-        send(&mut svc, &alice, action("install", 0)),
-        Err(Code::BAD_REQUEST)
+        send(&mut svc, &alice, install(&alice, 0)),
+        Err(Code::FORBIDDEN)
     );
-    let mixed = Command {
-        notice: 1,
-        ..install(&alice, 0)
-    };
-    assert_eq!(send(&mut svc, &alice, mixed), Err(Code::BAD_REQUEST));
-    let state = send(&mut svc, &alice, install(&alice, 0)).unwrap();
-    assert_eq!(state["status"], json!(alice.status()));
+    let initial = send(&mut svc, &alice, action("profile", 0)).unwrap();
+    assert_eq!(initial["status"]["balance"], 0);
     assert_eq!(
         send(&mut svc, &bob, action("state", 0)),
         Err(Code::UNAUTHORIZED)
     );
-    send(&mut svc, &bob, install(&bob, 0)).unwrap();
+    send(&mut svc, &bob, action("profile", 0)).unwrap();
     let proof = alice.report(0, &installation_key(&token));
     let wrong = Command {
         proof,
@@ -547,7 +641,7 @@ fn installation_and_manual_credentials_have_isolated_profiles_and_permissions() 
     };
     assert_eq!(send(&mut svc, &bob, wrong), Err(Code::FORBIDDEN));
     let state = send(&mut svc, &bob, action("state", 0)).unwrap();
-    assert_eq!(state["status"], json!(bob.status()));
+    assert_eq!(state["status"]["balance"], 0);
     let (user, key) = crate::identity(headers("Bearer", &token)).unwrap();
     assert_eq!(
         svc.handle(user.clone(), key, action("state", 0))
@@ -563,58 +657,50 @@ fn installation_and_manual_credentials_have_isolated_profiles_and_permissions() 
         limits: Default::default(),
         now: 0,
     };
-    let manual = svc.handle(user.clone(), None, action("state", 0)).unwrap();
+    let manual = svc.handle(user.clone(), false, action("state", 0)).unwrap();
     assert_eq!(manual.0["status"]["balance"], 0);
     assert_eq!(
-        svc.handle(user, None, install(&alice, 0)).unwrap_err(),
+        svc.handle(user, false, install(&alice, 0)).unwrap_err(),
         Code::FORBIDDEN
     );
     let active = send(&mut svc, &alice, action("state", 0)).unwrap();
-    assert_eq!(active["status"], json!(alice.status()));
+    assert_eq!(active["status"], initial["status"]);
 }
 
 #[test]
-fn installation_resumes_after_lost_responses_and_checks_the_final_status() {
+fn local_installation_and_even_correctly_signed_local_reports_never_create_credit() {
     let root = Arena::new();
     let mut w = root.device("long-history", 19);
     w.spin(bet("00").bets, w.status().revision).unwrap();
-    let expected = json!(w.status());
-    let mut svc = root.service(0);
-    for offset in [0, 0, 18] {
+    for _ in 0..2 {
+        let mut svc = root.service(0);
+        let profile = send(&mut svc, &w, action("profile", 0)).unwrap();
+        for offset in [0, 16] {
+            assert_eq!(
+                send(&mut svc, &w, install(&w, offset)),
+                Err(Code::FORBIDDEN)
+            );
+        }
+        let proof = w.report(0, &installation_key(&w.installation_token()));
+        assert!(proof.is_some());
         assert_eq!(
-            send(&mut svc, &w, install(&w, offset)),
-            Ok(json!({"resume":16}))
+            send(
+                &mut svc,
+                &w,
+                Command {
+                    proof,
+                    ..action("state", 0)
+                }
+            ),
+            Err(Code::FORBIDDEN)
         );
-    }
-    drop(svc);
-    let mut svc = root.service(0);
-    assert_eq!(
-        send(&mut svc, &w, action("join", 0)),
-        Err(Code::UNAUTHORIZED)
-    );
-    let mut bad = json!(w.batch(16).unwrap());
-    bad["checksum"] = json!("wrong");
-    let corrupt = Command {
-        batch: Some(serde_json::from_value(bad).unwrap()),
-        ..action("install", 0)
-    };
-    assert_eq!(send(&mut svc, &w, corrupt), Err(Code::CONFLICT));
-    assert_eq!(
-        send(&mut svc, &w, action("state", 0)),
-        Err(Code::UNAUTHORIZED)
-    );
-    let next = send(&mut svc, &w, install(&w, 0)).unwrap()["resume"]
-        .as_u64()
-        .unwrap();
-    let state = send(&mut svc, &w, install(&w, next as usize)).unwrap();
-    assert_eq!(state["status"], expected);
-    assert_eq!(state["history"][0]["result"], w.history(0)[0].result);
-    drop(svc);
-    let mut svc = root.service(0);
-    for offset in [16, 0] {
-        let state = send(&mut svc, &w, install(&w, offset)).unwrap();
-        assert_eq!(state["status"], expected);
-        assert_eq!(state["history"].as_array().unwrap().len(), 1);
+        let after = send(&mut svc, &w, action("profile", 0)).unwrap();
+        assert_eq!(after["status"], profile["status"]);
+        assert_eq!(after["status"]["balance"], 0);
+        assert_eq!(after["status"]["matches"], 0);
+        assert_eq!(after["status"]["rounds"], 0);
+        assert_eq!(after["profile"]["lifetime_xp"], 100);
+        assert_eq!(after["profile"]["unlocked"], json!([]));
     }
 }
 
@@ -638,7 +724,10 @@ fn installed_players_share_both_tables_and_settle_once_before_reconnecting() {
             ..bet(position)
         };
         for w in &devices {
-            send(&mut svc, w, install(w, 0)).unwrap();
+            send(&mut svc, w, action("profile", 0)).unwrap();
+            let (id, _) =
+                crate::identity(headers("Installation", &w.installation_token())).unwrap();
+            root.fund(&mut svc.casino, &id);
             let join = Command {
                 game,
                 ..action("join", 0)
@@ -667,7 +756,7 @@ fn installed_players_share_both_tables_and_settle_once_before_reconnecting() {
             assert_eq!(view["history"][0]["result"], result);
             assert_eq!(view["status"]["rounds"], 1);
             assert_eq!(view["status"]["spent"], 10);
-            let duplicate = send(&mut svc, w, install(w, 0)).unwrap();
+            let duplicate = send(&mut svc, w, action("profile", 0)).unwrap();
             assert_eq!(duplicate["status"], view["status"]);
             assert_eq!(duplicate["history"], view["history"]);
         }

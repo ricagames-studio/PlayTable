@@ -20,6 +20,8 @@ mod tests;
 
 #[path = "bluff.rs"]
 mod bluff;
+#[path = "standings.rs"]
+mod standings;
 
 pub const LAUNCH: u64 = 10_000;
 pub const FLIGHT: u64 = 10_000;
@@ -264,7 +266,8 @@ pub struct Casino {
     bluff: bluff::Lobby,
     profiles: PathBuf,
     active: BTreeMap<Id, u64>,
-    importing: BTreeMap<Id, (u64, Wallet)>,
+    channel: Option<playtable_casino::verified::Channel>,
+    rankings: standings::Rankings,
     floor: Floor,
     log: Journal,
     wallets: BTreeMap<Id, Wallet>,
@@ -304,7 +307,8 @@ impl Casino {
             bluff: bluff::Lobby::default(),
             profiles,
             active,
-            importing: BTreeMap::new(),
+            channel: None,
+            rankings: Default::default(),
             floor,
             log,
             wallets,
@@ -321,56 +325,24 @@ impl Casino {
     pub fn connect(
         &mut self,
         user: &str,
-        key: String,
-        cmd: &mut Command,
+        profile: bool,
         now: u64,
-    ) -> std::result::Result<Option<Value>, Code> {
-        let install = cmd.action == "install";
-        if install != cmd.batch.is_some()
-            || (install && (cmd.proof.is_some() || cmd.play.is_some() || cmd.notice != 0))
-        {
-            return Err(Code::BAD_REQUEST);
-        }
+    ) -> std::result::Result<(), Code> {
         if !self.wallets.contains_key(user) {
             let path = self.profiles.join(user);
-            if !path.try_exists().map_err(|_| Code::SERVICE_UNAVAILABLE)? {
-                let batch = cmd.batch.take().ok_or(Code::UNAUTHORIZED)?;
-                let staging = self.profiles.join(format!("pending-{user}"));
-                // Evita reler o diário inteiro a cada página de um histórico longo.
-                // O diretório temporário também permite retomar após uma queda.
-                let mut wallet = match self.importing.remove(user) {
-                    Some((_, wallet)) => wallet,
-                    None => Wallet::open(&staging).map_err(|_| Code::SERVICE_UNAVAILABLE)?,
-                };
-                // A resposta pode ter se perdido. Retomar do primeiro evento
-                // ainda não confirmado, sem creditar os anteriores de novo.
-                if batch.start != wallet.status().revision
-                    || !wallet.replay_batch(batch).map_err(|_| Code::CONFLICT)?
-                {
-                    let resume = wallet.status().revision;
-                    if self.importing.len() < 32 {
-                        self.importing.insert(user.into(), (now, wallet));
-                    }
-                    return Ok(Some(json!({"resume": resume})));
-                }
-                drop(wallet);
-                fs::rename(&staging, &path)
-                    .and_then(|_| fs::File::open(&self.profiles)?.sync_all())
-                    .map_err(|_| Code::SERVICE_UNAVAILABLE)?;
-            }
             if !path.join("head").is_file() {
-                return Err(Code::SERVICE_UNAVAILABLE);
+                if !profile {
+                    return Err(Code::UNAUTHORIZED);
+                }
+                if path.exists() {
+                    return Err(Code::SERVICE_UNAVAILABLE);
+                }
             }
             let wallet = Wallet::open(&path).map_err(|_| Code::SERVICE_UNAVAILABLE)?;
             self.wallets.insert(user.into(), wallet);
         }
         self.active.insert(user.into(), now);
-        self.keys.insert(user.into(), key);
-        if install {
-            cmd.action = "state".into();
-            cmd.batch = None;
-        }
-        Ok(None)
+        Ok(())
     }
     fn save(&mut self, e: Event) -> Result<()> {
         if self.failed
@@ -461,8 +433,6 @@ impl Casino {
             self.wallets.remove(user);
             false
         });
-        self.importing
-            .retain(|_, (seen, _)| now.saturating_sub(*seen) < 30_000);
         Ok(())
     }
     fn join(&mut self, user: &str, game: TableGame, table: u64, now: u64) -> Result<()> {
@@ -501,8 +471,21 @@ impl Casino {
             at: now,
         })
     }
-    pub fn request(&mut self, user: &str, cmd: Command, now: u64) -> Result<Value> {
+    pub fn request(&mut self, user: &str, mut cmd: Command, now: u64) -> Result<Value> {
+        if cmd.proof.is_some() || cmd.batch.is_some() || cmd.action == "install" {
+            return Err("proof");
+        }
         self.tick(now)?;
+        let profile = if cmd.action == "profile" {
+            if cmd.play.is_some() || cmd.bluff.is_some() || !cmd.bets.is_empty() || cmd.notice != 0
+            {
+                return Err("invalid");
+            }
+            cmd.action = "state".into();
+            Some(self.profile(user, now / 1000)?)
+        } else {
+            None
+        };
         if (cmd.action == "play") != cmd.play.is_some()
             || (cmd.action == "bluff") != cmd.bluff.is_some()
         {
@@ -510,10 +493,6 @@ impl Casino {
         }
         let mut receipt = None;
         let w = self.wallets.get_mut(user).ok_or("unauthorized")?;
-        if let Some(proof) = cmd.proof {
-            w.import_report(proof, &self.keys[user])
-                .map_err(|_| "proof")?;
-        }
         if cmd.notice != 0 {
             if cmd.notice != NOTICE {
                 return Err("notice");
@@ -601,6 +580,9 @@ impl Casino {
         }
         let w = &self.wallets[user];
         let mut response = json!({"status":w.status()});
+        if let Some(profile) = profile {
+            response["profile"] = profile;
+        }
         if let Some(round) = receipt {
             response["receipt"] = json!(round);
         }

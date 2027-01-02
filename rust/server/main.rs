@@ -48,7 +48,7 @@ fn bearer(headers: HeaderMap) -> Result<String, Code> {
 
 // Credenciais de instalações têm outro namespace. Não autorizam métricas
 // nem dão acesso aos dispositivos provisionados manualmente.
-fn identity(headers: HeaderMap) -> Result<(String, Option<String>), Code> {
+fn identity(headers: HeaderMap) -> Result<(String, bool), Code> {
     if let Some(token) = headers
         .get("Authorization")
         .and_then(|v| v.to_str().ok())
@@ -57,12 +57,9 @@ fn identity(headers: HeaderMap) -> Result<(String, Option<String>), Code> {
         if token.len() != 64 || !token.bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(Code::UNAUTHORIZED);
         }
-        return Ok((
-            format!("i-{}", hash(token)),
-            Some(playtable_casino::economy::installation_key(token)),
-        ));
+        return Ok((format!("i-{}", hash(token)), true));
     }
-    Ok((bearer(headers)?, None))
+    Ok((bearer(headers)?, false))
 }
 impl Service {
     fn advance(&mut self) -> Result<u64, Code> {
@@ -75,11 +72,11 @@ impl Service {
     fn handle(
         &mut self,
         user: String,
-        key: Option<String>,
-        mut cmd: Command,
+        installation: bool,
+        cmd: Command,
     ) -> Result<Json<Value>, Code> {
         let second = clock() / 1000;
-        if key.is_none() && !self.casino.provisioned(&user) {
+        if !installation && !self.casino.provisioned(&user) {
             return Err(Code::UNAUTHORIZED);
         }
         if self.limits.len() >= 4096 {
@@ -98,12 +95,13 @@ impl Service {
             return Err(Code::TOO_MANY_REQUESTS);
         }
         self.now = self.now.max(clock());
-        if let Some(key) = key {
-            if let Some(progress) = self.casino.connect(&user, key, &mut cmd, self.now)? {
-                return Ok(Json(progress));
-            }
-        } else if cmd.batch.is_some() || cmd.action == "install" {
+        // Uma assinatura criada no dispositivo não comprova a partida.
+        if cmd.proof.is_some() || cmd.batch.is_some() || cmd.action == "install" {
             return Err(Code::FORBIDDEN);
+        }
+        if installation {
+            self.casino
+                .connect(&user, cmd.action == "profile", self.now)?;
         }
         self.casino
             .request(&user, cmd, self.now)
@@ -127,12 +125,12 @@ async fn sync(
     headers: HeaderMap,
     Json(cmd): Json<Command>,
 ) -> Result<Json<Value>, Code> {
-    let (user, key) = identity(headers)?;
+    let (user, installation) = identity(headers)?;
     tokio::task::spawn_blocking(move || {
         service
             .lock()
             .map_err(|_| Code::SERVICE_UNAVAILABLE)?
-            .handle(user, key, cmd)
+            .handle(user, installation, cmd)
     })
     .await
     .map_err(|_| Code::SERVICE_UNAVAILABLE)?
@@ -201,9 +199,13 @@ async fn main() -> io::Result<()> {
     {
         return Err(io::ErrorKind::InvalidInput.into());
     }
+    let mut casino = Casino::open(Path::new(&dir), keys)?;
+    if let Some(channel) = playtable_casino::verified::Channel::configured()? {
+        casino.enable(channel)?;
+    }
     let service = Arc::new(Mutex::new(Service {
         limits: BTreeMap::new(),
-        casino: Casino::open(Path::new(&dir), keys)?,
+        casino,
         admin: hash(&admin),
         now: clock(),
     }));
@@ -215,10 +217,23 @@ async fn main() -> io::Result<()> {
     let ticker = service.clone();
     std::thread::spawn(move || {
         let mut failures = 0;
+        let mut next_results = 0;
         loop {
             // Uma gravação que falhou só se resolve relendo os diários. Encerrar
             // deixa o systemd reabrir o serviço, que retoma do que foi gravado.
-            match ticker.lock().map(|mut service| service.advance().is_ok()) {
+            match ticker.lock().map(|mut service| {
+                let Ok(now) = service.advance() else {
+                    return false;
+                };
+                if now >= next_results {
+                    next_results = now + 250;
+                    if let Err(err) = service.casino.collect(now) {
+                        eprintln!("Fila de resultados: {err}");
+                        return false;
+                    }
+                }
+                true
+            }) {
                 Ok(true) => failures = 0,
                 Ok(false) => {
                     failures += 1;
