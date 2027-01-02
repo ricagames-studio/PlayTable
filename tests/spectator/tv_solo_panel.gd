@@ -83,6 +83,8 @@ func _change(scene: Node, id: String) -> void:
 			scene._history.append(true)
 		"caca_palavras":
 			scene.state.finished = true
+		"cruzadinha_express":
+			scene._play("hint")
 		_:
 			scene.game_over = true
 
@@ -90,6 +92,8 @@ func _change(scene: Node, id: String) -> void:
 func _changed(view: Dictionary, id: String) -> bool:
 	if view.is_empty():
 		return false
+	if id == "cruzadinha_express":
+		return view.cells.has(1.0)  # JSON.parse_string lê os números da grade como float.
 	return int(view.scores[0]) == 1 if id == "onde_esta_as" else view.finished
 
 

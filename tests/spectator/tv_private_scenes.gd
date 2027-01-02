@@ -53,6 +53,11 @@ func _initialize() -> void:
 		return
 	OS.unset_environment("PLAYTABLE_TOKEN")
 	OS.unset_environment("PLAYTABLE_DEVICE_KEY")
+	OS.unset_environment("PLAYTABLE_CASINO_URL")
+	# PlayerProfile leu o ambiente ao ser instanciado, antes deste _initialize.
+	# Aqui só há o diário descartável. Não inicie sincronização no _ready.
+	if OS.has_feature("editor"):
+		root.get_node("PlayerProfile").server_owned = false
 	OS.set_environment("PLAYTABLE_FRIENDS", "0")
 	OS.set_environment("PLAYTABLE_API", "http://127.0.0.1:1/api/v2")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_folder))

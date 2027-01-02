@@ -47,6 +47,10 @@ func _initialize() -> void:
 		return
 	for variable: String in ["PLAYTABLE_TOKEN", "PLAYTABLE_DEVICE_KEY", "PLAYTABLE_CASINO_URL"]:
 		OS.unset_environment(variable)
+	# PlayerProfile leu o ambiente ao ser instanciado, antes deste _initialize.
+	# Aqui só há o diário descartável. Não inicie sincronização no _ready.
+	if OS.has_feature("editor"):
+		root.get_node("PlayerProfile").server_owned = false
 	OS.set_environment("PLAYTABLE_FRIENDS", "0")
 	OS.set_environment("PLAYTABLE_API", "http://127.0.0.1:1/api/v2")
 	OS.set_environment("PLAYTABLE_TV_BASE", "http://127.0.0.1:1")
