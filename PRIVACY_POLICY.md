@@ -1,5 +1,7 @@
 # Política de Privacidade do PlayTable
 
+[Português](https://games.ricasolucoes.com.br/games/playtable/privacy/) · [English](https://games.ricasolucoes.com.br/games/playtable/privacy/en/) · [Español](https://games.ricasolucoes.com.br/games/playtable/privacy/es/)
+
 **Vigência:** 24 de dezembro de 2026  
 **Aplicativo:** PlayTable (org.playtable.app), Android e iOS  
 
@@ -24,6 +26,8 @@ O apelido do perfil não é enviado ao nosso servidor nem aos outros jogadores. 
 ## RicaGames TV a partir da versão 0.17.0
 
 Transmitir é opcional. Em uma sala pela internet, todos precisam autorizar a transmissão a cada partida. Qualquer participante pode interrompê-la. A mesa só aparece na lista pública quando todos também autorizam a divulgação.
+
+O portal pode indicar que há jogadores online quando recebe a presença de uma sala ou de Amigos. Esse indicador não exibe nomes, contagens nem mesas privadas.
 
 Nos desafios individuais e nas simulações, somente quem tem o link pode assistir. Qualquer pessoa com o link pode repassá-lo enquanto estiver ativo. O convite dura até 30 minutos. Você pode encerrar a transmissão a qualquer momento. Sair da mesa ou suspender o aplicativo também encerra o convite.
 
@@ -95,6 +99,8 @@ Solo games work offline and without an account. Solo game data stays on your dev
 **RicaGames TV starting with version 0.17.0**
 
 Broadcasting is optional. Everyone in an internet room must agree for each match. Anyone in the room can stop the broadcast. Listing the match publicly requires everyone’s separate permission.
+
+The portal can indicate that players are online based on connections to rooms or Friends. This indicator does not show names, counts or private tables.
 
 Solo challenges and simulations are available only through an invitation link. Anyone with the link can pass it on while it is active. These invitations last up to 30 minutes. You can stop sharing at any time. Leaving the table or suspending the app also ends the invitation.
 

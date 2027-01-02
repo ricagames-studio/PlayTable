@@ -35,6 +35,6 @@ Antes de promover para produção, conferir à mão, porque nenhum script preenc
 
 1. Play Console: Segurança dos dados (conta, IDs, interações no app, exclusão), classificação etária e público-alvo.
 2. App Store Connect: privacidade do app e classificação etária.
-3. A política em `https://ricasolucoes.com.br/privacidade/`, igual a `PRIVACY_POLICY.md`.
+3. Verifique a [política do PlayTable na RicaGames](https://games.ricasolucoes.com.br/games/playtable/privacy/) e as traduções em [inglês](https://games.ricasolucoes.com.br/games/playtable/privacy/en/) e [espanhol](https://games.ricasolucoes.com.br/games/playtable/privacy/es/). Compare os dados compartilhados, a revogação e o procedimento de exclusão com [a política do app](../../PRIVACY_POLICY.md).
 
 Para desligar no servidor, esvazie o segredo nos dois lugares e reinicie as salas sem partidas em andamento: a presença responde 503, e a lista de amigos continua.

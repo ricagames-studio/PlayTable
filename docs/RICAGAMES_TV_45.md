@@ -42,9 +42,11 @@ node tests/spectator/tv_watch_catalog.mjs .gut_report/mesas.json chromium
 
 ## Aceite da versão 0.17.0 em 02/01/2027
 
-- [x] Abrir as 45 [páginas de quem assiste](../tests/spectator/tv_watch_catalog.mjs) no Chrome e no WebKit com o servidor local. Comparar a posição recebida por WebSocket, o conteúdo do tabuleiro e duas capturas após estabilizar a imagem. Recarregar na posição mais recente e revogar o acesso. Alternar as salas entre listadas e privadas. Manter os 17 convites fora da lista.
+- [x] Abrir as 45 [páginas de quem assiste](../tests/spectator/tv_watch_catalog.mjs) no Chrome, no Firefox e no WebKit com o servidor local. Comparar a posição recebida por WebSocket, o conteúdo do tabuleiro e duas capturas após estabilizar a imagem. Recarregar na posição mais recente e revogar o acesso. Alternar as salas entre listadas e privadas. Manter os 17 convites fora da lista.
 - [x] Repetir a montagem das 257 posições em quatro tamanhos de tela nos três motores e o envio de 109 posições nos 17 jogos por convite pelo emissor do PlayTable.
 - [x] Conferir em produção 134 posições recebidas por WSS em 45 transmissões sintéticas privadas. Verificar o encerramento 4410 nas 45. As 28 salas usaram dois participantes de teste. As dez modalidades individuais e as sete de cassino usaram a versão 2 do convite.
+- [x] No Chrome em produção, conferir as 45 modalidades pela página real do espectador, incluindo alteração da mesa, recarga com a posição mais recente, ausência no catálogo e retirada da mesa após encerrar. Ao final, havia zero sessões e espectadores. Nenhum convite temporário foi guardado como exemplo.
+- [x] Validar a [política do PlayTable](https://games.ricasolucoes.com.br/games/playtable/privacy/#tv) no site da RicaGames em português, inglês e espanhol e conferir os endereços regionais dos metadados da App Store.
 
 O teste de página inicia um serviço local e aceita também `webkit` ou `firefox`. O emissor usa `ws` para se comportar como o aplicativo. O navegador mantém a conexão de espectador. A sessão Opus `90043937-1e6d-4375-980d-f54df1907e0a` iniciou o teste. A revisão corrigiu a abertura nativa do convite e isolou a consulta de presença.
 

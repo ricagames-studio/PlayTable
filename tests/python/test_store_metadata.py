@@ -42,6 +42,13 @@ class StoreMetadataTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 self.field(FASTLANE / "testflight" / locale, "what_to_test", 4000)
 
+    def test_apple_privacy_links_point_to_the_localized_playtable_policy(self):
+        base = "https://games.ricasolucoes.com.br/games/playtable/privacy/"
+        for locale in APPLE_LOCALES:
+            with self.subTest(locale=locale):
+                suffix = {"pt": "", "es": "es/", "en": "en/"}[locale.split("-")[0]]
+                self.assertEqual(self.field(METADATA / locale, "privacy_url"), base + suffix)
+
     def test_regional_apple_listings_match_play_and_include_screenshots(self):
         for locale in APPLE_LOCALES:
             with self.subTest(locale=locale):
