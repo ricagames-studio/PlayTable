@@ -59,6 +59,7 @@ const TVNetworkView := preload("res://core/spectator/TVNetworkView.gd")
 const PROTOCOL := Wire.PROTOCOL
 const PORT := 47474
 const API_BASE := "https://games.ricasolucoes.com.br/api/v2"
+const RETURN_FILE := "user://room-return.json"
 const LIST_TIMEOUT := 10.0
 ## Tempo para o aviso de saída terminar de deixar o aparelho.
 const PARTING := 1.5
@@ -157,7 +158,6 @@ var _tv_deadline := 0
 var _tv_sample_at := 0
 var _last_poll_ms := 0
 var _catch_up := 0
-const RETURN_FILE := "user://room-return.json"
 
 
 func _ready() -> void:
@@ -177,6 +177,8 @@ func resume_saved_room() -> bool:
 		return false
 	var saved := Wire.parse(FileAccess.get_file_as_string(RETURN_FILE))
 	if saved.get("api") != api_base() or GameCatalog.net_game(str(saved.get("game", ""))) == null:
+		return false
+	if not saved.get("code") is String or saved.code.length() != 5:
 		return false
 	var token := str(saved.get("token", ""))
 	if token.length() != 32 or not token.is_valid_hex_number():
@@ -207,8 +209,9 @@ func _remember_room() -> void:
 
 
 func _forget_room() -> void:
-	if FileAccess.file_exists(RETURN_FILE):
-		DirAccess.remove_absolute(RETURN_FILE)
+	for path: String in [RETURN_FILE, RETURN_FILE + ".tmp"]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 
 
 func _process(delta: float) -> void:
@@ -756,7 +759,7 @@ func detach(table: BaseGame) -> void:
 ## Uma intenção por vez até a confirmação ou recusa da sala.
 func awaiting_reply() -> bool:
 	if _catch_up > 0 and _link != null:
-		if _link._seen < _catch_up or not _inbox.is_empty():
+		if not _link.received_through(_catch_up) or not _inbox.is_empty():
 			return true
 		_catch_up = 0
 	return authoritative() and _pending

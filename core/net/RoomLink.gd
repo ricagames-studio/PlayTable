@@ -64,15 +64,19 @@ func open(url: String, hello: Dictionary) -> void:
 
 ## Uma volta de leitura. Chamada a cada quadro por quem é dono da ligação.
 func poll(delta: float) -> void:
+	if phase in [Phase.CONNECTING, Phase.WAITING] and (_joined or _hello.get("op") == "reopen"):
+		# Uma tentativa de conexão também consome a janela de retorno.
+		_down_for += delta
+		var in_match: bool = playing() or _hello.get("op") == "reopen"
+		if _down_for >= (GIVE_UP_PLAYING if in_match else GIVE_UP_LOBBY):
+			_end("unavailable")
+			return
 	match phase:
 		Phase.IDLE, Phase.ENDED:
 			return
 		Phase.WAITING:
-			_down_for += delta
 			_timer -= delta
-			if _down_for > (GIVE_UP_PLAYING if playing() else GIVE_UP_LOBBY):
-				_end("unavailable")
-			elif _timer <= 0.0:
+			if _timer <= 0.0:
 				_connect()
 			return
 	_ws.poll()
@@ -106,6 +110,10 @@ func playing() -> bool:
 
 func online() -> bool:
 	return phase == Phase.OPEN
+
+
+func received_through(sequence: int) -> bool:
+	return _seen >= sequence
 
 
 func send(payload: Dictionary, to: int = Wire.OTHERS) -> void:

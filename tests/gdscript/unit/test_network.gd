@@ -364,6 +364,41 @@ func _expect_refused_socket() -> void:
 			err.handled = true
 
 
+func test_reabrir_a_sala_conta_conexao_e_espera_no_mesmo_prazo() -> void:
+	var link := NetworkManager.RoomLink.new()
+	link._hello = {"op": "reopen"}
+	link.phase = link.Phase.WAITING
+	link._timer = 4.0
+	link._down_for = 87.0
+	link.poll(2.0)
+	assert_eq(link.phase, link.Phase.WAITING)
+	link.phase = link.Phase.CONNECTING
+	link.poll(1.0)
+	assert_eq(link.phase, link.Phase.ENDED)
+
+
+func test_credencial_de_retorno_fica_na_api_da_partida_e_some_ao_sair() -> void:
+	var antes := OS.get_environment("PLAYTABLE_API")
+	OS.set_environment("PLAYTABLE_API", "http://127.0.0.1:45999/api/v2")
+	NetworkManager._test_activate("jogo_da_velha", 1)
+	NetworkManager.transport = NetworkManager.Transport.RELAY
+	NetworkManager.room_code = "ABCDE"
+	NetworkManager.room = {"token": "a".repeat(32), "state": {"private": true}}
+	NetworkManager._remember_room()
+	var saved := FileAccess.get_file_as_string(NetworkManager.RETURN_FILE)
+	assert_false(saved.contains("private"))
+	assert_true(saved.contains("ABCDE"))
+	NetworkManager._close_all()
+	NetworkManager.state = NetworkManager.State.OFFLINE
+	OS.set_environment("PLAYTABLE_API", "http://127.0.0.1:45998/api/v2")
+	assert_false(NetworkManager.resume_saved_room())
+	assert_null(NetworkManager._link)
+	NetworkManager.state = NetworkManager.State.JOINING
+	NetworkManager.leave()
+	assert_false(FileAccess.file_exists(NetworkManager.RETURN_FILE))
+	OS.set_environment("PLAYTABLE_API", antes)
+
+
 func test_servidor_fora_do_ar_derruba_so_o_online() -> void:
 	# A porta 45999 nao tem ninguem ouvindo: e a recusa mais rapida que existe,
 	# e para o jogador ela vale o mesmo que DNS que nao resolve (contrato, secao 4).
