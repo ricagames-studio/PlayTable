@@ -102,8 +102,7 @@ def match(godot, game, door, people, options, api, progress=None):
                 env["PLAYTABLE_API"] = api
             if progress:
                 url, credentials = progress
-                token, key = credentials[seat - 1]
-                env.update(PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url)
+                env.update(PLAYTABLE_TOKEN=credentials[seat - 1], PLAYTABLE_CASINO_URL=url)
             log = open(Path(tmp) / f"{seat}.log", "w")
             args = [godot, "--headless", "--path", str(ROOT)]
             if options.verbose:

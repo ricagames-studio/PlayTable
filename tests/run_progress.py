@@ -25,7 +25,7 @@ def run(godot, games):
             assert initial["status"]["balance"] == 0
             for start in range(0, len(games), 5):
                 group = games[start:start + 5]
-                issues = match(godot, ",".join(group), "server", 2, options, api, (url, clients))
+                issues = match(godot, ",".join(group), "server", 2, options, api, (url, [token for token, _ in clients]))
                 assert not issues, issues
                 expected = set(games[:start + len(group)])
                 for token, _ in clients:

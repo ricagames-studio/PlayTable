@@ -130,7 +130,7 @@ def run_rounds(godot):
         with serving(path, token, private) as (url, initial):
             assert initial["status"]["balance"] == 0
             env = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home), XDG_DATA_HOME=str(home),
-                       PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url,
+                       PLAYTABLE_TOKEN=token, PLAYTABLE_CASINO_URL=url,
                        PLAYTABLE_API=api, PLAYTABLE_TEST_CASINO=url, PLAYTABLE_CHECK_RANKING="1")
             with drop_first_receipt(url, token) as relay:
                 env["PLAYTABLE_CASINO_URL"] = relay

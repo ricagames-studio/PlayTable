@@ -63,15 +63,15 @@ def run_table(godot, game):
                 raise AssertionError("Player accessed administrative data")
             except urllib.error.HTTPError as exc:
                 assert exc.code == 403
-            for i, (token, key) in enumerate(devices.items()):
+            for i, token in enumerate(devices):
                 home = str(path / str(i))
                 Path(home).mkdir()
                 env = dict(os.environ, HOME=home, CFFIXED_USER_HOME=home, XDG_DATA_HOME=home,
-                           PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url,
+                           PLAYTABLE_TOKEN=token, PLAYTABLE_CASINO_URL=url,
                            PLAYTABLE_API=api, PLAYTABLE_TEST_CASINO=url, PLAYTABLE_TEST_GAME=game, PLAYTABLE_TEST_SIDE=("dragon", "tie", "tiger")[i % 3])
                 if i >= 3:
                     env.pop("PLAYTABLE_TOKEN")
-                    env.pop("PLAYTABLE_DEVICE_KEY")
+                env.pop("PLAYTABLE_DEVICE_KEY", None)
                 display = ["--headless"]
                 if i == 0 and env.get("PLAYTABLE_SCREENSHOTS"):
                     display = ["--audio-driver", "Dummy", "--resolution", "720x1280"]
