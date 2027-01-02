@@ -53,7 +53,7 @@ func test_rodada_nova_descarta_resultado_e_ia_pendentes() -> void:
 
 func test_alvos_coincidem_com_as_colunas() -> void:
 	var jogo = add_child_autofree(GameScene.instantiate())
-	await wait_frames(3)
+	await wait_physics_frames(3)
 	for c in COLS:
 		var alvo: Control = jogo.col_buttons_container.get_child(c)
 		assert_eq(alvo.position.x, c * jogo.CELL_SIZE)

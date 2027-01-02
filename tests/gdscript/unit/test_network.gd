@@ -408,7 +408,7 @@ func test_servidor_fora_do_ar_derruba_so_o_online() -> void:
 	NetworkManager.connect_online("jogo_da_velha")
 	assert_eq(NetworkManager.state, NetworkManager.State.JOINING, "pediu a sala")
 	while NetworkManager.state == NetworkManager.State.JOINING:
-		await wait_frames(1)
+		await wait_physics_frames(1)
 
 	assert_eq(NetworkManager.state, NetworkManager.State.ONLINE_UNAVAILABLE, "o online sai de cena")
 	assert_false(NetworkManager.is_active(), "e ninguem fica em partida")
@@ -428,7 +428,7 @@ func test_sem_servidor_a_procura_no_wifi_continua() -> void:
 	assert_not_null(NetworkManager._beacon, "a tela procura salas ao abrir")
 	NetworkManager.connect_online("jogo_da_velha")
 	while NetworkManager.state == NetworkManager.State.JOINING:
-		await wait_frames(1)
+		await wait_physics_frames(1)
 	assert_eq(NetworkManager.state, NetworkManager.State.ONLINE_UNAVAILABLE)
 	assert_not_null(NetworkManager._beacon, "e volta a procurar quando a internet falha")
 	assert_true(tela.is_inside_tree())
