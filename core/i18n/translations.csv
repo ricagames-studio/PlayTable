@@ -1012,6 +1012,52 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 GAME_NUMBER_PATH,Caminho Numérico,Number Path,Camino Numérico
 GAME_WORD_SEARCH,Caça-Palavras,Word Search,Sopa de letras
 GAME_CROSSWORDS,Giro de Palavras,Word Wheel,Giro de Palabras
+GAME_EXPRESS,Cruzadinha Express,Express Crossword,Crucigrama Exprés
+GAME_DESC_EXPRESS,"Uma cruzadinha por dia e quatro temas em português. Jogue só ou em dupla em 3 a 6 minutos.","One daily crossword and four themes in Portuguese. Play alone or together in 3 to 6 minutes.","Un crucigrama diario y cuatro temas en portugués. Juega a solas o en pareja en 3 a 6 minutos."
+CE_DAILY,Cruzadinha de hoje,Today's crossword,Crucigrama de hoy
+CE_DIA,Hoje,Today,Hoy
+CE_MINI,Miniatura,Mini puzzle,Miniatura
+CE_FUTEBOL,Futebol,Football,Fútbol
+CE_COMIDA,Comida,Food,Comida
+CE_CINEMA,Cinema,Movies,Cine
+CE_BRASIL,Brasil,Brazil,Brasil
+CE_THEMES,Temas,Themes,Temas
+CE_MENU,Temas e modos,Themes and modes,Temas y modos
+CE_SOLO,Sozinho,Single player,En solitario
+CE_DUO,Dupla no mesmo aparelho,Pair on one device,Pareja en el mismo dispositivo
+CE_TURN,Vez de %d,Player %d,Turno de %d
+CE_DAYS,Dias seguidos,Day streak,Días seguidos
+CE_ONE_DAY,Dia seguido,Day streak,Día seguido
+CE_CLUES,Pistas,Clues,Pistas
+CE_LENGTH,%d letras,%d letters,%d letras
+CE_NEXT,Próxima pista,Next clue,Siguiente pista
+CE_PREV,Pista anterior,Previous clue,Pista anterior
+CE_CHECK,Conferir,Check,Comprobar
+CE_REVEAL,Revelar letra,Reveal letter,Revelar letra
+CE_CLEAR,Limpar,Clear,Borrar
+CE_CONFIRM,Limpar a grade?,Clear the grid?,¿Borrar la cuadrícula?
+CE_WARNING,As letras reveladas e o desconto de pontos permanecem.,Revealed letters and their cost will stay.,Se mantienen las letras reveladas y su coste.
+CE_ERASE,Apagar letra,Delete letter,Borrar letra
+CE_OK,Tudo certo até aqui!,All correct so far!,¡Todo bien hasta aquí!
+CE_WRONG,Corrija as letras com um X.,Correct the letters marked X.,Corrige las letras con una X.
+CE_BLANK,Digite uma letra para conferir.,Type a letter to check.,Escribe una letra para comprobar.
+CE_DONE,Grade completa!,Puzzle complete!,¡Crucigrama completo!
+CE_RESULT,%d pontos  ·  %d letras reveladas,%d points  ·  %d letters revealed,%d puntos  ·  %d letras reveladas
+CE_RESULT_ONE,%d pontos  ·  1 letra revelada,%d points  ·  1 letter revealed,%d puntos  ·  1 letra revelada
+CE_TOMORROW,Amanhã tem outra. Que tal um tema?,A new one tomorrow. Try a theme?,Mañana hay otro. ¿Probamos un tema?
+CE_MORE,Próxima grade,Next puzzle,Siguiente crucigrama
+CE_REPLAY,Jogar de novo,Play again,Jugar de nuevo
+CE_TRAIN,Prática de 4 palavras,4-word practice,Práctica de 4 palabras
+CE_FINISH_PACK,Você completou o pacote!,You finished this pack!,¡Completaste el paquete!
+CE_SWITCH,A cada palavra certa é a vez da outra pessoa.,Take turns after each correct word.,Cambien de turno con cada acierto.
+RULES_CE_GOAL,Resolva as pistas em português e complete a grade em 3 a 6 minutos. Sem limite de tempo.,Solve the Portuguese clues in 3 to 6 minutes. There is no time limit.,Resuelve las pistas en portugués en 3 a 6 minutos. No hay límite de tiempo.
+RULES_CE_PLAY,Como preencher,How to play,Cómo jugar
+RULES_CE_TYPE,"Toque numa casa ou escolha uma pista. Repita o toque num cruzamento para mudar a direção. Digite sem acentos e use C para Ç.","Tap a square or pick a clue. Tap an intersection again to change direction. Skip accents and use C for Ç.","Toca una casilla o elige una pista. Toca de nuevo un cruce para cambiar de dirección. Omite las tildes y usa C para Ç."
+RULES_CE_CHECK,Conferir marca os erros com X e fixa os acertos. Uma palavra certa se completa sozinha. Limpar mantém as letras reveladas.,Check marks mistakes with X and locks correct letters. Correct words lock automatically. Clear keeps revealed letters.,Comprobar marca errores con X y fija los aciertos. Las palabras correctas se fijan solas. Borrar conserva las letras reveladas.
+RULES_CE_DAILY,Pontos e sequência,Points and streak,Puntos y racha
+RULES_CE_SCORE,Comece com 100 pontos. Revelar a letra selecionada custa 5 pontos. A ajuda continua disponível ao chegar a zero.,Start with 100 points. Reveal the selected letter for 5 points. Help is still available at zero.,Empiezas con 100 puntos. Revelar la letra seleccionada cuesta 5 puntos. Puedes pedir ayuda incluso al llegar a cero.
+RULES_CE_PACKS,Complete a grade de hoje em dias seguidos. Em Temas você pode trocar de pacote ou jogar em dupla. Cada grade fica salva.,Finish the daily puzzle on consecutive days. Open Themes to change packs or play as a pair. Each puzzle is saved.,Completa el crucigrama diario en días consecutivos. En Temas puedes cambiar de paquete o jugar en pareja. Se guarda cada partida.
+RULES_CE_TIP,Experimente a miniatura em Temas. São quatro palavras para praticar sem alterar o treino ou a sequência.,Try the mini puzzle under Themes. Practice four words without affecting your training or streak.,Prueba la miniatura en Temas. Practica con cuatro palabras sin afectar el entrenamiento ni la racha.
 GAME_DESC_CROSSWORDS,Ligue letras em 21 mil cruzadas em português. Consulte o dicionário offline.,"Solve 21,000 Portuguese crosswords with a built-in offline dictionary.",Resuelve 21.000 crucigramas en portugués con diccionario sin conexión.
 ACH_CROSSWORDS_NAME,Primeiro giro,First spin,Primer giro
 ACH_CROSSWORDS_DESC,Complete uma fase de Giro de Palavras.,Complete a Word Wheel puzzle.,Completa un nivel de Giro de Palabras.
@@ -1826,3 +1872,191 @@ NET_IDLE_LEFT,"Você saiu da mesa por ficar 3 minutos sem jogar.","You left the 
 "POOL_SPOT","Reposicione a branca","Reposition the cue ball","Coloca la blanca"
 "POOL_EXIT","Fechar","Close","Cerrar"
 "POOL_PLAYING","%s · Tacada em curso","%s · Shooting","%s · Tiro en curso"
+"CHAMP_TITLE","Campeonatos","Championships","Campeonatos"
+"CHAMP_DOOR_LINE","Inscrição, chave e partidas oficiais","Sign-up, bracket and official matches","Inscripción, llave y partidas oficiales"
+"CHAMP_TAB_OPEN","Abertos","Open","Abiertos"
+"CHAMP_TAB_MINE","Meus campeonatos","My championships","Mis campeonatos"
+"CHAMP_LOADING","Carregando…","Loading…","Cargando…"
+"CHAMP_OFFLINE","Sem conexão com o servidor.","No connection to the server.","Sin conexión con el servidor."
+"CHAMP_RETRY","Tentar de novo","Try again","Reintentar"
+"CHAMP_REFRESH","Atualizar","Refresh","Actualizar"
+"CHAMP_EMPTY_OPEN","Nenhum campeonato com inscrição aberta agora.","No championship is open for sign-up right now.","Ningún campeonato con inscripción abierta ahora."
+"CHAMP_EMPTY_MINE","Você ainda não se inscreveu em nenhum campeonato.","You have not signed up for any championship yet.","Todavía no te inscribiste en ningún campeonato."
+"CHAMP_MINE_NO_ACCOUNT","Suas inscrições ficam na conta Rica Games deste aparelho.","Your sign-ups are kept in this device's Rica Games account.","Tus inscripciones quedan en la cuenta Rica Games de este dispositivo."
+"CHAMP_ACTIVATE","Ativar conta Rica Games","Turn on Rica Games account","Activar cuenta Rica Games"
+"CHAMP_ACCOUNT_NEEDED","Para se inscrever é preciso uma conta Rica Games neste aparelho.","Signing up needs a Rica Games account on this device.","Para inscribirte necesitas una cuenta Rica Games en este dispositivo."
+"CHAMP_NO_DIVISIONS","Este campeonato ainda não tem divisões publicadas.","This championship has no published divisions yet.","Este campeonato todavía no tiene divisiones publicadas."
+"CHAMP_DIVISIONS_COUNT","%d divisões","%d divisions","%d divisiones"
+"CHAMP_FORMAT_KNOCKOUT","Mata-mata melhor de %d","Knockout, best of %d","Eliminatoria al mejor de %d"
+"CHAMP_FORMAT_KNOCKOUT_SINGLE","Mata-mata em partida única","Knockout, single game","Eliminatoria a partida única"
+"CHAMP_FORMAT_LEAGUE","Pontos corridos","Round-robin","Todos contra todos"
+"CHAMP_FORMAT_LEAGUE_SERIES","Pontos corridos melhor de %d","Round-robin, best of %d","Todos contra todos al mejor de %d"
+"CHAMP_SEATS","%d de %d","%d of %d","%d de %d"
+"CHAMP_SEATS_QUEUE","%d na fila","%d waiting","%d en espera"
+"CHAMP_SEATS_LINE","Vagas: %s","Seats: %s","Cupos: %s"
+"CHAMP_FACT_GAME","Jogo","Game","Juego"
+"CHAMP_FACT_FORMAT","Formato","Format","Formato"
+"CHAMP_FACT_SEATS","Vagas","Seats","Cupos"
+"CHAMP_FACT_START","Início","Start","Inicio"
+"CHAMP_FACT_REGISTRATION","Inscrições","Sign-up","Inscripciones"
+"CHAMP_FACT_PRESENCE","Presença","Check-in","Presencia"
+"CHAMP_FACT_LEVEL","Nível","Level","Nivel"
+"CHAMP_FACT_EDITION","Edição","Edition","Edición"
+"CHAMP_FACT_ROUND","Rodada","Round","Ronda"
+"CHAMP_FACT_TIME","Horário","Time","Horario"
+"CHAMP_FACT_SERIES","Série","Series","Serie"
+"CHAMP_FACT_SCORE","Placar","Score","Marcador"
+"CHAMP_TIME_NOTE","Horários no fuso deste aparelho.","Times are shown in this device's time zone.","Horarios en la zona horaria de este dispositivo."
+"CHAMP_TOLERANCE_NOTE","Tolerância para entrar na mesa: %d min.","Grace period to join the table: %d min.","Tolerancia para entrar en la mesa: %d min."
+"CHAMP_DATE_OPEN","A definir","To be set","Por definir"
+"CHAMP_MONTH_1","jan","Jan","ene"
+"CHAMP_MONTH_2","fev","Feb","feb"
+"CHAMP_MONTH_3","mar","Mar","mar"
+"CHAMP_MONTH_4","abr","Apr","abr"
+"CHAMP_MONTH_5","mai","May","may"
+"CHAMP_MONTH_6","jun","Jun","jun"
+"CHAMP_MONTH_7","jul","Jul","jul"
+"CHAMP_MONTH_8","ago","Aug","ago"
+"CHAMP_MONTH_9","set","Sep","sep"
+"CHAMP_MONTH_10","out","Oct","oct"
+"CHAMP_MONTH_11","nov","Nov","nov"
+"CHAMP_MONTH_12","dez","Dec","dic"
+"CHAMP_MAIN_REGISTER","Inscrever-me","Sign me up","Inscribirme"
+"CHAMP_MAIN_WAITLIST","Entrar na fila de espera","Join the waiting list","Entrar en la lista de espera"
+"CHAMP_MAIN_WAITLISTED","Na fila de espera","On the waiting list","En la lista de espera"
+"CHAMP_MAIN_REGISTERED","Inscrição confirmada","Sign-up confirmed","Inscripción confirmada"
+"CHAMP_MAIN_PRESENCE","Confirmar presença","Confirm check-in","Confirmar presencia"
+"CHAMP_MAIN_AWAITING","Aguardando adversário","Waiting for opponent","Esperando rival"
+"CHAMP_MAIN_TABLE","Entrar na mesa","Join the table","Entrar en la mesa"
+"CHAMP_MAIN_REVIEW","Em análise","Under review","En revisión"
+"CHAMP_MAIN_OVER","Encerrado","Finished","Finalizado"
+"CHAMP_MAIN_WITHDRAWN","Você desistiu","You withdrew","Te retiraste"
+"CHAMP_MAIN_REMOVED","Inscrição removida","Sign-up removed","Inscripción retirada"
+"CHAMP_MAIN_NO_SHOW","Presença não confirmada","Check-in missed","Presencia no confirmada"
+"CHAMP_MAIN_SOON","Inscrições em breve","Sign-up opens soon","Inscripciones pronto"
+"CHAMP_MAIN_CLOSED","Inscrições encerradas","Sign-up closed","Inscripciones cerradas"
+"CHAMP_REG_UNTIL","Inscrições até %s","Sign-up until %s","Inscripciones hasta %s"
+"CHAMP_REG_OPENS","Inscrições abrem em %s","Sign-up opens on %s","Las inscripciones abren el %s"
+"CHAMP_REG_CLOSED_HINT","O prazo de inscrição desta divisão terminou.","The sign-up period for this division is over.","El plazo de inscripción de esta división terminó."
+"CHAMP_WAITLIST_HINT","As vagas acabaram. A fila de espera segue a ordem de chegada.","All seats are taken. The waiting list follows arrival order.","Los cupos se agotaron. La lista de espera sigue el orden de llegada."
+"CHAMP_QUEUE_POSITION","Posição %d na fila de espera","Position %d on the waiting list","Posición %d en la lista de espera"
+"CHAMP_PRESENCE_OPENS_IN","Presença abre em %s","Check-in opens in %s","La presencia abre en %s"
+"CHAMP_PRESENCE_UNTIL","Confirme até %s","Confirm by %s","Confirma hasta %s"
+"CHAMP_PRESENT_HINT","Presença confirmada. A chave sai depois do fecho da presença.","Check-in confirmed. The bracket comes out after check-in closes.","Presencia confirmada. La llave sale al cerrar la presencia."
+"CHAMP_AWAITING_HINT","Seu próximo adversário ainda não está definido.","Your next opponent is not set yet.","Tu próximo rival todavía no está definido."
+"CHAMP_NEXT_AT","Próxima partida: %s","Next match: %s","Próxima partida: %s"
+"CHAMP_STARTS_IN","Começa em %s","Starts in %s","Empieza en %s"
+"CHAMP_TOLERANCE","Tolerância: %s","Grace period: %s","Tolerancia: %s"
+"CHAMP_REVIEW_HINT","O resultado está com a arbitragem.","The result is with the referees.","El resultado está con los árbitros."
+"CHAMP_FINAL_RANK","Posição final: %d","Final position: %d","Posición final: %d"
+"CHAMP_ELIMINATED_HINT","Você foi eliminado desta divisão.","You were eliminated from this division.","Quedaste eliminado de esta división."
+"CHAMP_FINISHED_HINT","Esta divisão terminou.","This division is over.","Esta división terminó."
+"CHAMP_WITHDRAWN_HINT","Você abriu mão da vaga nesta divisão.","You gave up your seat in this division.","Renunciaste a tu cupo en esta división."
+"CHAMP_REMOVED_HINT","A organização removeu a sua inscrição.","The organizers removed your sign-up.","La organización retiró tu inscripción."
+"CHAMP_NO_SHOW_HINT","A presença não foi confirmada dentro do prazo.","Check-in was not confirmed in time.","La presencia no se confirmó dentro del plazo."
+"CHAMP_MY_MATCH","Minha partida","My match","Mi partida"
+"CHAMP_MATCH_TITLE","Minha próxima partida","My next match","Mi próxima partida"
+"CHAMP_OPPONENT","Adversário","Opponent","Rival"
+"CHAMP_BEST_OF","Melhor de %d","Best of %d","Al mejor de %d"
+"CHAMP_SERIES_SCORE","Você %d × %d adversário","You %d × %d opponent","Tú %d × %d rival"
+"CHAMP_DRAW_ONE","1 empate","1 draw","1 empate"
+"CHAMP_DRAW_MANY","%d empates","%d draws","%d empates"
+"CHAMP_REGULATION","Regulamento","Rules","Reglamento"
+"CHAMP_REGULATION_VERSION","Versão %d","Version %d","Versión %d"
+"CHAMP_REGULATION_EMPTY","O regulamento ainda não foi publicado.","The rules have not been published yet.","El reglamento todavía no se publicó."
+"CHAMP_READ_REGULATION","Ler o regulamento","Read the rules","Leer el reglamento"
+"CHAMP_REGISTRATION","Inscrição","Sign-up","Inscripción"
+"CHAMP_ACCEPT","Li e aceito o regulamento, versão %d","I have read and accept the rules, version %d","Leí y acepto el reglamento, versión %d"
+"CHAMP_TV_SECTION","Transmissão","Broadcast","Transmisión"
+"CHAMP_TV_HINT","As duas escolhas são suas e podem ser mudadas depois.","Both choices are yours and can be changed later.","Las dos opciones son tuyas y puedes cambiarlas después."
+"CHAMP_TV_BROADCAST","Permitir a transmissão das minhas partidas na RicaGames TV","Allow my matches to be broadcast on RicaGames TV","Permitir la transmisión de mis partidas en RicaGames TV"
+"CHAMP_TV_LISTED","Aparecer na lista pública de transmissões","Appear in the public list of broadcasts","Aparecer en la lista pública de transmisiones"
+"CHAMP_TV_OPTIONS","Opções de transmissão","Broadcast options","Opciones de transmisión"
+"CHAMP_ON","marcado","checked","marcado"
+"CHAMP_OFF","desmarcado","unchecked","desmarcado"
+"CHAMP_SAVE","Salvar","Save","Guardar"
+"CHAMP_BRACKET","Chave","Bracket","Llave"
+"CHAMP_STANDINGS","Classificação","Standings","Clasificación"
+"CHAMP_ROUNDS","Rodadas","Rounds","Rondas"
+"CHAMP_SHARE","Compartilhar","Share","Compartir"
+"CHAMP_SHARED","Link copiado","Link copied","Enlace copiado"
+"CHAMP_WITHDRAW","Desistir","Withdraw","Retirarme"
+"CHAMP_WITHDRAW_TEXT","Você abre mão da vaga, e ela passa para o primeiro da fila de espera.","You give up your seat, and it goes to the first person on the waiting list.","Renuncias a tu cupo, y pasa al primero de la lista de espera."
+"CHAMP_WITHDRAW_PLAYING","A disputa já começou. Ao desistir, você perde por W.O. os confrontos que faltam.","Play has already started. If you withdraw, you forfeit your remaining matches.","La disputa ya empezó. Si te retiras, pierdes por W.O. los cruces que faltan."
+"CHAMP_STAGE_EMPTY","A chave sai depois do fecho da presença.","The bracket comes out after check-in closes.","La llave sale al cerrar la presencia."
+"CHAMP_STANDINGS_EMPTY","A classificação aparece depois do primeiro resultado homologado.","Standings appear after the first official result.","La clasificación aparece después del primer resultado oficial."
+"CHAMP_ROUND_FINAL","Final","Final","Final"
+"CHAMP_ROUND_SEMI","Semifinal","Semifinal","Semifinal"
+"CHAMP_ROUND_QUARTER","Quartas de final","Quarterfinals","Cuartos de final"
+"CHAMP_ROUND_16","Oitavas de final","Round of 16","Octavos de final"
+"CHAMP_ROUND_N","Rodada %d","Round %d","Ronda %d"
+"CHAMP_SLOT_BYE","Avanço direto","Bye","Pase directo"
+"CHAMP_SLOT_OPEN","A definir","To be decided","Por definir"
+"CHAMP_PAIR_OFFICIAL","Homologado","Official","Oficial"
+"CHAMP_PAIR_LIVE","Em jogo","In play","En juego"
+"CHAMP_PAIR_VOID","Anulado","Voided","Anulado"
+"CHAMP_PAIR_WALKOVER","Decidido por W.O.","Decided by walkover","Decidido por W.O."
+"CHAMP_COL_RANK","#","#","#"
+"CHAMP_COL_NAME","Nome","Name","Nombre"
+"CHAMP_COL_PLAYED","J","P","J"
+"CHAMP_COL_WINS","V","W","G"
+"CHAMP_COL_DRAWS","E","D","E"
+"CHAMP_COL_LOSSES","D","L","P"
+"CHAMP_COL_BALANCE","S","+/-","Dif"
+"CHAMP_COL_POINTS","P","Pts","Pts"
+"CHAMP_TABLE_LEGEND","J: jogos · V: vitórias · E: empates · D: derrotas · S: saldo de partidas · P: pontos","P: played · W: wins · D: draws · L: losses · +/-: game difference · Pts: points","J: jugados · G: ganados · E: empates · P: perdidos · Dif: diferencia de partidas · Pts: puntos"
+"CHAMP_YOU","%s (você)","%s (you)","%s (tú)"
+"CHAMP_APPEAL","Contestar","Contest","Impugnar"
+"CHAMP_APPEAL_TITLE","Contestar resultado","Contest the result","Impugnar el resultado"
+"CHAMP_APPEAL_HINT","Diga o que aconteceu. O confronto fica em análise até a arbitragem decidir.","Say what happened. The match stays under review until the referees decide.","Cuenta qué pasó. El cruce queda en revisión hasta que los árbitros decidan."
+"CHAMP_APPEAL_REASON","Motivo","Reason","Motivo"
+"CHAMP_APPEAL_SEND","Enviar recurso","Send appeal","Enviar recurso"
+"CHAMP_APPEAL_EMPTY","Escreva o motivo do recurso.","Write the reason for the appeal.","Escribe el motivo del recurso."
+"CHAMP_APPEAL_SENT","Recurso enviado. O confronto fica em análise.","Appeal sent. The match is now under review.","Recurso enviado. El cruce queda en revisión."
+"CHAMP_OPENING_TABLE","Abrindo a mesa…","Opening the table…","Abriendo la mesa…"
+"CHAMP_RECORD_SENT","Registro da partida entregue.","Match record delivered.","Registro de la partida entregado."
+"CHAMP_RESEND_RECORD","Reenviar registro da partida","Resend the match record","Reenviar el registro de la partida"
+"CHAMP_UNCERTAIN","O envio saiu, mas a resposta não chegou. Recarregue para ver o que o servidor registrou.","The request went out, but no answer came back. Reload to see what the server recorded.","El envío salió, pero la respuesta no llegó. Recarga para ver lo que registró el servidor."
+"CHAMP_RELOAD","Recarregar o estado oficial","Reload the official state","Recargar el estado oficial"
+"CHAMP_ERR_ACCOUNT","Ative a conta Rica Games para continuar.","Turn on the Rica Games account to continue.","Activa la cuenta Rica Games para continuar."
+"CHAMP_ERR_FORBIDDEN","Esta ação não é permitida para a sua conta.","This action is not allowed for your account.","Esta acción no está permitida para tu cuenta."
+"CHAMP_ERR_TABLE","A mesa ainda não está disponível.","The table is not available yet.","La mesa todavía no está disponible."
+"CHAMP_ERR_GAME_OVER","Esta partida já terminou.","This game is already over.","Esta partida ya terminó."
+"CHAMP_ERR_OFF","Campeonatos indisponíveis no momento.","Championships are unavailable right now.","Campeonatos no disponibles en este momento."
+"CHAMP_ERR_FULL","As vagas acabaram e esta divisão não tem fila de espera.","All seats are taken and this division has no waiting list.","Los cupos se agotaron y esta división no tiene lista de espera."
+"CHAMP_ERR_REGULATION","O regulamento mudou. Leia a versão nova antes de aceitar.","The rules changed. Read the new version before accepting.","El reglamento cambió. Lee la versión nueva antes de aceptar."
+"CHAMP_ERR_OTHER_DIVISION","Você já está em outra divisão deste campeonato.","You are already in another division of this championship.","Ya estás en otra división de este campeonato."
+"CHAMP_ERR_STALE","A situação mudou no servidor. Atualize e tente de novo.","Things changed on the server. Refresh and try again.","La situación cambió en el servidor. Actualiza e inténtalo de nuevo."
+"CHAMP_ERR_SESSION","O servidor não reconheceu a conta deste aparelho.","The server did not recognize this device's account.","El servidor no reconoció la cuenta de este dispositivo."
+"CHAMP_ERR_NOT_FOUND","Campeonato não encontrado.","Championship not found.","Campeonato no encontrado."
+"CHAMP_ERR_INVALID","O servidor recusou o envio.","The server refused the request.","El servidor rechazó el envío."
+"CHAMP_ERR_RATE","Muitas tentativas. Espere um pouco.","Too many attempts. Wait a moment.","Demasiados intentos. Espera un momento."
+"CHAMP_ERR_SERVER","Não deu para falar com o servidor.","Could not reach the server.","No se pudo hablar con el servidor."
+"CHAMP_TABLE_READY_HINT","Sua mesa está pronta.","Your table is ready.","Tu mesa está lista."
+"CHAMP_ERR_VERSION","Atualize o PlayTable para jogar esta partida.","Update PlayTable to play this match.","Actualiza PlayTable para jugar esta partida."
+"CHAMP_TABLE_WAITING","Aguardando %s entrar na mesa.","Waiting for %s to join the table.","Esperando a que %s entre en la mesa."
+"CHAMP_TABLE_DEADLINE","Prazo do adversário: %s","Opponent's deadline: %s","Plazo del rival: %s"
+"CHAMP_TABLE_DEADLINE_OVER","O prazo do adversário terminou. Conferindo o registro da mesa.","The opponent's deadline has passed. Checking the table record.","El plazo del rival terminó. Comprobando el registro de la mesa."
+"CHAMP_TABLE_STAY_HINT","A partida abre sozinha quando os dois estiverem na mesa. Fique nesta tela.","The game opens on its own once both players are at the table. Stay on this screen.","La partida se abre sola cuando los dos estén en la mesa. Quédate en esta pantalla."
+"CHAMP_TABLE_LEAVE","Sair da mesa","Leave the table","Salir de la mesa"
+"CHAMP_TABLE_LEAVE_WAITING","A partida só começa com os dois na mesa. Você pode voltar a entrar pelo mesmo botão.","The game only starts with both players at the table. You can join again with the same button.","La partida solo empieza con los dos en la mesa. Puedes volver a entrar con el mismo botón."
+"CHAMP_TABLE_ABANDON","Sair agora conta como abandono.","Leaving now counts as a forfeit.","Salir ahora cuenta como abandono."
+"CHAMP_TABLE_STAY","Continuar jogando","Keep playing","Seguir jugando"
+"CHAMP_TABLE_BACK","Voltar ao campeonato","Back to the championship","Volver al campeonato"
+"CHAMP_TABLE_CLAIM","Pedir vitória por tempo","Claim win on time","Pedir victoria por tiempo"
+"CHAMP_TABLE_CLAIM_HINT","%s está há %d min sem jogar.","%s has gone %d min without playing.","%s lleva %d min sin jugar."
+"CHAMP_TABLE_CLAIMING","Pedindo o registro da partida…","Requesting the match record…","Pidiendo el registro de la partida…"
+"CHAMP_TABLE_CLAIM_EARLY","O servidor ainda não conta o tempo da vez como vencido. A partida segue.","The server does not count the turn time as expired yet. The game goes on.","El servidor todavía no da por vencido el tiempo del turno. La partida sigue."
+"CHAMP_TABLE_TIME_WIN","Registro enviado. O resultado está em análise.","Record sent. The result is under review.","Registro enviado. El resultado está en revisión."
+"CHAMP_TABLE_SENDING","Enviando o resultado…","Sending the result…","Enviando el resultado…"
+"CHAMP_TABLE_SENT","Resultado enviado ao campeonato.","Result sent to the championship.","Resultado enviado al campeonato."
+"CHAMP_TABLE_RETRYING","Sem conexão com o campeonato. O envio se repete sozinho.","No connection to the championship. Sending will be retried automatically.","Sin conexión con el campeonato. El envío se repite solo."
+"CHAMP_TABLE_REFUSED","O campeonato recusou o registro desta partida.","The championship refused this match record.","El campeonato rechazó el registro de esta partida."
+"CHAMP_TABLE_REBUILDING","Recuperando a partida…","Restoring the match…","Recuperando la partida…"
+"CHAMP_TABLE_IRREGULAR","Chegou uma jogada fora das regras. A partida foi para análise.","A move outside the rules arrived. The match went to review.","Llegó una jugada fuera de las reglas. La partida pasó a revisión."
+"CHAMP_TABLE_REPLACED","Esta mesa foi aberta em outro aparelho.","This table was opened on another device.","Esta mesa se abrió en otro dispositivo."
+"CHAMP_TABLE_LATE","O prazo para entrar na mesa terminou.","The deadline to join the table has passed.","El plazo para entrar en la mesa terminó."
+"CHAMP_TABLE_CLOSED","Esta mesa já foi encerrada.","This table is already closed.","Esta mesa ya está cerrada."
+"CHAMP_TABLE_TICKET","A entrada na mesa não foi aceita. Tente de novo.","The table entry was not accepted. Try again.","La entrada a la mesa no fue aceptada. Inténtalo de nuevo."
+"CHAMP_TABLE_UNAVAILABLE","Não deu para abrir a mesa agora. Tente de novo.","Could not open the table right now. Try again.","No se pudo abrir la mesa ahora. Inténtalo de nuevo."
+"CHAMP_TABLE_NO_SHOW","O adversário não entrou no prazo. O registro da mesa foi enviado.","Your opponent did not join in time. The table record was sent.","Tu rival no entró a tiempo. El registro de la mesa fue enviado."
