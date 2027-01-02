@@ -90,9 +90,8 @@ func _ready() -> void:
 	NetworkManager.players_changed.connect(_refrescar)
 	NetworkManager.failed.connect(_on_failed)
 	_escolher(_jogo_escolhido, false)
-	_filtrar(_filtro)
 	NetworkManager.start_scan()
-	_refrescar()
+	_filtrar(_filtro)
 	if _entrar_em != "":
 		NetworkManager.connect_online("", _entrar_em)
 
@@ -574,7 +573,7 @@ func _filtrar(id: String) -> void:
 	_escolha.close_sheet()
 	_btn_filtro.text = tr("NET_FILTER") if id == "" else GameCatalog.net_game(id).display_name()
 	_btn_filtro.accessibility_name = tr("NET_FILTER") + ("" if id == "" else ": " + _btn_filtro.text)
-	_on_rooms_changed(NetworkManager.rooms())
+	_refrescar()
 	_buscar_publicas()
 
 

@@ -17,6 +17,8 @@ const VERSUS := 2
 
 func after_each() -> void:
 	NetworkManager.leave()
+	await wait_process_frames(2)
+	assert_no_new_orphans()
 
 
 func _jogo() -> Node:

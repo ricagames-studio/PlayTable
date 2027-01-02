@@ -18,6 +18,8 @@ const LanBeacon := preload("res://core/net/LanBeacon.gd")
 
 func after_each() -> void:
 	NetworkManager.leave()
+	# O lobby retira o estado da sala agora e libera os controles no fim do quadro.
+	await wait_process_frames(2)
 
 
 # ------------------------------------------------------------------ protocolo

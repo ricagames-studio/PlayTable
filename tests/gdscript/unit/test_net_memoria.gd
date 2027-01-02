@@ -8,6 +8,8 @@ const GameScene := preload("res://games/memoria/MemoryGame.tscn")
 
 func after_each() -> void:
 	NetworkManager.leave()
+	await wait_process_frames(2)
+	assert_no_new_orphans()
 
 
 func _mesa(lugar: int, pessoas: int = 3) -> Node:

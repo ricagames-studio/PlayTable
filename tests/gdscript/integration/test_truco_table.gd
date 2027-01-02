@@ -81,6 +81,8 @@ func test_partidas_ao_acaso_leem_a_vista_e_podem_ser_apressadas() -> void:
 		var resting := _laid_out()
 		_screen._refresh("resize")
 		assert_eq(_laid_out(), resting, id)
+		await wait_process_frames(2)
+		assert_no_new_orphans(id)
 
 
 func test_soltar_a_carta_de_volta_na_mao_desiste_da_jogada() -> void:

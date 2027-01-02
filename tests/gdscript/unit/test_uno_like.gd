@@ -14,6 +14,11 @@ const AMARELO := Card.ColorType.YELLOW
 const CURINGA := Card.ColorType.WILD
 
 
+func after_each() -> void:
+	await wait_process_frames(2)
+	assert_no_new_orphans()
+
+
 func _numero(valor: int, cor: Card.ColorType) -> Card:
 	return Card.new(valor, Card.Suit.NONE, cor, "number")
 

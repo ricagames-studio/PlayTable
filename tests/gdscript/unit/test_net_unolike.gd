@@ -12,6 +12,8 @@ const CURINGA := Card.ColorType.WILD
 
 func after_each() -> void:
 	NetworkManager.leave()
+	await wait_process_frames(2)
+	assert_no_new_orphans()
 
 
 func _regra(cadeiras: int, semente := 7) -> UnoTable:

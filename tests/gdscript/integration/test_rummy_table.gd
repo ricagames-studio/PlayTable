@@ -78,6 +78,8 @@ func test_a_partida_inteira_fica_igual_a_vista_do_motor() -> void:
 				_check("%s %d" % [id, i])
 		assert_true(_screen.state.over, id)
 		_check(id + " fim")
+		await wait_process_frames(2)
+		assert_no_new_orphans(id)
 
 
 func test_a_animacao_do_descarte_termina_sozinha() -> void:

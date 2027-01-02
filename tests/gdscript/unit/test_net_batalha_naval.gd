@@ -20,6 +20,8 @@ func before_each() -> void:
 
 func after_each() -> void:
 	NetworkManager.leave()
+	await wait_process_frames(2)
+	assert_no_new_orphans()
 	Quality3D.set_reduced_motion(_motion)
 
 
