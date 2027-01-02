@@ -59,7 +59,6 @@ var _flights := Control.new()
 @onready var btn_mode_toggle: Button = $VBoxContainer/ControlsContainer/BtnModeToggle
 
 func _ready() -> void:
-	menu_scene_path = MENU_CARTAS
 	var shell = $GameShell
 	status_label = shell.status_label
 	btn_restart = shell.btn_restart

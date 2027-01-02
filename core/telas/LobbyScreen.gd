@@ -76,7 +76,7 @@ func on_scene_args(args: Dictionary) -> void:
 	if GameCatalog.net_game(str(args.get("game_id", ""))) != null:
 		_jogo_escolhido = str(args["game_id"])
 		_filtro = _jogo_escolhido
-		_lugares = 0
+		_lugares = int(args.get("players", 0))
 	_entrar_em = str(args.get("join", ""))
 
 
@@ -548,7 +548,7 @@ func _novo_jogo() -> void:
 	if _filtro == "":
 		_abrir_escolha(false)
 	else:
-		_escolher(_filtro, true)
+		_escolher(_filtro, _filtro != _jogo_escolhido)
 		_novo.open(self)
 
 

@@ -21,13 +21,13 @@ extends Control
 
 const MENU_TABULEIRO := "res://core/telas/MenuTabuleiro.tscn"
 const MENU_CARTAS := "res://core/telas/MenuCartas.tscn"
-const MENU_FESTA := "res://core/telas/MenuFesta.tscn"
+const MENU_TREINO := "res://core/telas/MenuTreino.tscn"
 const MENU_CASSINO := "res://core/telas/MenuCassino.tscn"
 
 ## Camada do salão pintado, atrás do mundo 3D e de toda a interface.
 const CAMADA_SALAO := -2
 
-## Menu para onde o botão voltar leva. Os jogos de cartas trocam para MENU_CARTAS.
+## Resolvido pelo catálogo na entrada. O Poker também pode vir do cassino.
 var menu_scene_path: String = MENU_TABULEIRO
 
 ## Verdadeiro depois que a partida termina. Trava a entrada de jogadas.
@@ -105,6 +105,9 @@ func _init() -> void:
 ## visual, e `finish_game()` passa a publicar o resultado da partida.
 func _enter_tree() -> void:
 	game_id = _derive_game_id()
+	menu_scene_path = GameCatalog.menu_of(game_id)
+	if game_id in GamificationManager.TRAINING_GAMES and not net_active():
+		PlayerProfile.set_stat("last_training_game", game_id)
 	# O Blackjack pode terminar durante a distribuição inicial em _ready().
 	_begin_round()
 	if get_node_or_null("RewardToast") == null:

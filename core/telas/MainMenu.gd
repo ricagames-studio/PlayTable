@@ -14,7 +14,7 @@ extends Control
 const PERFIL := "res://core/telas/PerfilScreen.tscn"
 const MENU_TABULEIRO := "res://core/telas/MenuTabuleiro.tscn"
 const MENU_CARTAS := "res://core/telas/MenuCartas.tscn"
-const MENU_FESTA := "res://core/telas/MenuFesta.tscn"
+const MENU_TREINO := "res://core/telas/MenuTreino.tscn"
 const MENU_CASSINO := "res://core/telas/MenuCassino.tscn"
 const LOBBY := "res://core/telas/LobbyScreen.tscn"
 const CHAMPIONSHIPS := "res://core/telas/ChampionshipScreen.tscn"
@@ -39,8 +39,8 @@ const SIDE_COLUMN := 480.0
 
 ## A capa de cada categoria é a do jogo que melhor a representa.
 const CAPA_TABULEIRO := "xadrez"
-const CAPA_CARTAS := "poker"
-const CAPA_FESTA := "dados_blefe"
+const CAPA_CARTAS := "truco_paulista"
+const CAPA_TREINO := "palavras_cruzadas"
 
 ## Quem ainda não jogou nada recebe um destes, um por dia.
 const DESTAQUES := ["xadrez", "sinuca", "poker", "damas", "domino", "gamao", "truco_paulista", "batalha_naval"]
@@ -127,6 +127,7 @@ func _montar() -> void:
 	var fresh := _novos()
 
 	var doors := UIKit.vbox(16)
+	doors.add_child(_porta_amigos())
 	doors.add_child(_porta_online())
 	if CHAMPIONSHIP_SERVICE.enabled():
 		doors.add_child(_porta_campeonatos())
@@ -343,14 +344,42 @@ func _categorias() -> Control:
 	block.add_child(UI.section(tr("HUB_CATEGORIES")))
 	var grid := UI.grid(3, 12)
 	for entry: Array in [
+		[CAPA_TREINO, "TRAINING_TITLE", GameCatalog.get_training_games(), MENU_TREINO],
 		[CAPA_TABULEIRO, "MENU_CAT_BOARD", GameCatalog.get_board_games(), MENU_TABULEIRO],
 		[CAPA_CARTAS, "MENU_CAT_CARDS", GameCatalog.get_card_games(), MENU_CARTAS],
-		[CAPA_FESTA, "MENU_CAT_PARTY", GameCatalog.get_party_games(), MENU_FESTA],
 	]:
-		grid.add_child(CARD.build(tr(entry[1]), UI.counted("FILTER_COUNT_ONE", "FILTER_COUNT", entry[2].size()),
-			CARD.art_of(GameCatalog.find_by_id(entry[0])), _ir.bind(entry[3]), ALTURA_CATEGORIA - CARD.BAND))
+		var card := CARD.build(tr(entry[1]), UI.counted("FILTER_COUNT_ONE", "FILTER_COUNT", entry[2].size()),
+			CARD.art_of(GameCatalog.find_by_id(entry[0])), _open_category.bind(entry[3]), ALTURA_CATEGORIA - CARD.BAND)
+		card.name = "Categoria_" + str(entry[2][0].category)
+		# Em retrato o título de treino ocupa duas linhas, sem reticências.
+		var title := card.find_child("Nome", true, false) as Label
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.max_lines_visible = 2
+		if _largura_principal() < 1040:
+			card.custom_minimum_size.y += 36
+		grid.add_child(card)
 	block.add_child(grid)
 	return block
+
+
+func _open_category(path: String) -> void:
+	SceneManager.goto_scene(path, {"args": {"clear_filters": true}})
+
+
+func _porta_amigos() -> Button:
+	var host := UI.pressable(func() -> void:
+		SceneManager.goto_scene("res://core/telas/MenuJogos.tscn", {"args": {"friends": true}}), 20)
+	host.name = "BtnComAmigos"
+	var row := UIKit.hbox(20)
+	row.add_child(UI.icon(Glyph.PEOPLE, 64, UI.ACCENT))
+	var texts := UIKit.vbox(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.add_child(UI.trimmed(tr("HUB_PLAY_FRIENDS"), UI.FONT_SECTION))
+	texts.add_child(UI.paragraph(tr("HUB_FRIENDS_LINE")))
+	row.add_child(texts)
+	row.add_child(UI.icon(Glyph.NEXT, 28))
+	UI.fill(host, row, "%s. %s" % [tr("HUB_PLAY_FRIENDS"), tr("HUB_FRIENDS_LINE")])
+	return host
 
 
 func _porta_online() -> Button:

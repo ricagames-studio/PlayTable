@@ -16,100 +16,96 @@ const IA := GameDefinition.Mode.AI
 const DUPLA := GameDefinition.Mode.VERSUS
 
 
-## Returns all board game definitions.
+static func get_training_games() -> Array[GameDefinition]:
+	return [
+		GameDefinition.create("GAME_CROSSWORDS", "Ab", "res://games/palavras_cruzadas/CrosswordsGame.tscn", &"training", "GAME_DESC_CROSSWORDS")
+			.tagged("GENRE_WORDS", SOLO, "MENU_SEC_WORDS"),
+		GameDefinition.create("GAME_EXPRESS", "A+", "res://games/cruzadinha_express/ExpressGame.tscn", &"training", "GAME_DESC_EXPRESS")
+			.tagged("GENRE_WORDS", SOLO | DUPLA, "MENU_SEC_WORDS"),
+		GameDefinition.create("GAME_WORD_SEARCH", "Aa", "res://games/caca_palavras/WordSearchGame.tscn", &"training", "GAME_DESC_WORD_SEARCH")
+			.tagged("GENRE_WORDS", SOLO | IA, "MENU_SEC_WORDS"),
+		GameDefinition.create("SOCIAL_STOP", "Ab", "res://games/stop/Game.tscn", &"training", "SOCIAL_DESC_STOP")
+			.tagged("GENRE_WORDS", DUPLA, "MENU_SEC_WORDS").networked(2, 6, true),
+		GameDefinition.create("GAME_SOLITAIRE", "🔘", "res://games/solitario/PegSolitaireGame.tscn", &"training", "GAME_DESC_PEG_SOLITAIRE")
+			.tagged("GENRE_PUZZLE", SOLO, "MENU_SEC_LOGIC"),
+		GameDefinition.create("GAME_HANOI", "🗼", "res://games/hanoi/HanoiGame.tscn", &"training", "GAME_DESC_HANOI")
+			.tagged("GENRE_LOGIC", SOLO, "MENU_SEC_LOGIC"),
+		GameDefinition.create("GAME_MINESWEEPER", "💣", "res://games/campo_minado/MinesweeperGame.tscn", &"training", "GAME_DESC_MINESWEEPER")
+			.tagged("GENRE_LOGIC", SOLO, "MENU_SEC_LOGIC"),
+		GameDefinition.create("GAME_SUDOKU", "🔢", "res://games/sudoku/SudokuGame.tscn", &"training", "GAME_DESC_SUDOKU")
+			.tagged("GENRE_LOGIC", SOLO, "MENU_SEC_NUMBERS"),
+		GameDefinition.create("GAME_NUMBER_PATH", "🛣️", "res://games/caminho_numerico/NumberPathGame.tscn", &"training", "GAME_DESC_NUMBER_PATH")
+			.tagged("GENRE_PUZZLE", SOLO, "MENU_SEC_NUMBERS"),
+		GameDefinition.create("GAME_MEMORY", "🧠", "res://games/memoria/MemoryGame.tscn", &"training", "GAME_DESC_MEMORY")
+			.tagged("GENRE_MEMORY", SOLO | DUPLA, "MENU_SEC_ATTENTION").networked(2, 4, true),
+		GameDefinition.create("SOCIAL_ONDE_ESTA_AS", "A♠", "res://games/onde_esta_as/Game.tscn", &"training", "SOCIAL_DESC_ONDE_ESTA_AS")
+			.tagged("GENRE_ATTENTION", SOLO, "MENU_SEC_ATTENTION"),
+	]
+
+
 static func get_board_games() -> Array[GameDefinition]:
 	return [
-		GameDefinition.create("GAME_CONNECT4", "🔴", "res://games/quatro_em_linha/ConnectFourGame.tscn", &"board", "GAME_DESC_CONNECT_FOUR")
-			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_TICTACTOE", "❌", "res://games/jogo_da_velha/TicTacToeGame.tscn", &"board", "GAME_DESC_TIC_TAC_TOE")
-			.tagged("GENRE_CLASSIC", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_CHECKERS", "⬛", "res://games/damas/CheckersGame.tscn", &"board", "GAME_DESC_CHECKERS")
-			.tagged("GENRE_CLASSIC", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_CHESS", "♞", "res://games/xadrez/ChessGame.tscn", &"board", "GAME_DESC_CHESS")
-			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
 		GameDefinition.create("GAME_POOL", "⑧", "res://games/sinuca/PoolGame.tscn", &"board", "GAME_DESC_POOL")
-			.tagged("GENRE_CLASSIC", SOLO | IA | DUPLA).networked(2, 8, false, true),
-		GameDefinition.create("GAME_BATTLESHIP", "🚢", "res://games/batalha_naval/BattleshipGame.tscn", &"board", "GAME_DESC_BATTLESHIP")
-			.tagged("GENRE_STRATEGY", IA).networked(),
-		GameDefinition.create("GAME_REVERSI", "⚫", "res://games/reversi/ReversiGame.tscn", &"board", "GAME_DESC_REVERSI")
-			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_MANCALA", "💎", "res://games/mancala/MancalaGame.tscn", &"board", "GAME_DESC_MANCALA")
-			.tagged("GENRE_ANCESTRAL", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_LUDO", "🎲", "res://games/ludo/LudoGame.tscn", &"board", "GAME_DESC_LUDO")
-			.tagged("GENRE_RACE", IA | DUPLA).networked(2, 4, true),
-		GameDefinition.create("GAME_SENET", "𓁹", "res://games/senet/SenetGame.tscn", &"board", "GAME_DESC_SENET")
-			.tagged("GENRE_EGYPT", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_SOLITAIRE", "🔘", "res://games/solitario/PegSolitaireGame.tscn", &"board", "GAME_DESC_PEG_SOLITAIRE")
-			.tagged("GENRE_PUZZLE", SOLO),
-		GameDefinition.create("GAME_MINESWEEPER", "💣", "res://games/campo_minado/MinesweeperGame.tscn", &"board", "GAME_DESC_MINESWEEPER")
-			.tagged("GENRE_LOGIC", SOLO),
-		GameDefinition.create("GAME_SUDOKU", "🔢", "res://games/sudoku/SudokuGame.tscn", &"board", "GAME_DESC_SUDOKU")
-			.tagged("GENRE_LOGIC", SOLO),
-		GameDefinition.create("GAME_WORD_SEARCH", "Aa", "res://games/caca_palavras/WordSearchGame.tscn", &"board", "GAME_DESC_WORD_SEARCH")
-			.tagged("GENRE_WORDS", SOLO | IA),
-		GameDefinition.create("GAME_CROSSWORDS", "Ab", "res://games/palavras_cruzadas/CrosswordsGame.tscn", &"board", "GAME_DESC_CROSSWORDS")
-			.tagged("GENRE_WORDS", SOLO),
-		GameDefinition.create("GAME_EXPRESS", "A+", "res://games/cruzadinha_express/ExpressGame.tscn", &"board", "GAME_DESC_EXPRESS")
-			.tagged("GENRE_WORDS", SOLO | DUPLA),
+			.tagged("GENRE_CLASSIC", SOLO | IA | DUPLA, "MENU_SEC_CLASSICS").networked(2, 8, false, true),
 		GameDefinition.create("GAME_DOMINO", "🁣", "res://games/domino/DominoGame.tscn", &"board", "GAME_DESC_DOMINO")
-			.tagged("GENRE_CLASSIC", IA).networked(2, 4, true),
-		GameDefinition.create("GAME_HANOI", "🗼", "res://games/hanoi/HanoiGame.tscn", &"board", "GAME_DESC_HANOI")
-			.tagged("GENRE_LOGIC", SOLO),
+			.tagged("GENRE_CLASSIC", IA, "MENU_SEC_CLASSICS").networked(2, 4, true),
+		GameDefinition.create("GAME_BATTLESHIP", "🚢", "res://games/batalha_naval/BattleshipGame.tscn", &"board", "GAME_DESC_BATTLESHIP")
+			.tagged("GENRE_STRATEGY", IA, "MENU_SEC_CLASSICS").networked(),
+		GameDefinition.create("GAME_CONNECT4", "🔴", "res://games/quatro_em_linha/ConnectFourGame.tscn", &"board", "GAME_DESC_CONNECT_FOUR")
+			.tagged("GENRE_STRATEGY", IA | DUPLA, "MENU_SEC_CLASSICS").networked(),
+		GameDefinition.create("GAME_TICTACTOE", "❌", "res://games/jogo_da_velha/TicTacToeGame.tscn", &"board", "GAME_DESC_TIC_TAC_TOE")
+			.tagged("GENRE_CLASSIC", IA | DUPLA, "MENU_SEC_CLASSICS").networked(),
+		GameDefinition.create("GAME_CHESS", "♞", "res://games/xadrez/ChessGame.tscn", &"board", "GAME_DESC_CHESS")
+			.tagged("GENRE_STRATEGY", IA | DUPLA, "MENU_SEC_STRATEGY").networked(),
+		GameDefinition.create("GAME_CHECKERS", "⬛", "res://games/damas/CheckersGame.tscn", &"board", "GAME_DESC_CHECKERS")
+			.tagged("GENRE_CLASSIC", IA | DUPLA, "MENU_SEC_STRATEGY").networked(),
+		GameDefinition.create("GAME_REVERSI", "⚫", "res://games/reversi/ReversiGame.tscn", &"board", "GAME_DESC_REVERSI")
+			.tagged("GENRE_STRATEGY", IA | DUPLA, "MENU_SEC_STRATEGY").networked(),
+		GameDefinition.create("GAME_MANCALA", "💎", "res://games/mancala/MancalaGame.tscn", &"board", "GAME_DESC_MANCALA")
+			.tagged("GENRE_ANCESTRAL", IA | DUPLA, "MENU_SEC_STRATEGY").networked(),
 		GameDefinition.create("GAME_NIM", "🪙", "res://games/nim/NimGame.tscn", &"board", "GAME_DESC_NIM")
-			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
+			.tagged("GENRE_STRATEGY", IA | DUPLA, "MENU_SEC_STRATEGY").networked(),
+		GameDefinition.create("GAME_LUDO", "🎲", "res://games/ludo/LudoGame.tscn", &"board", "GAME_DESC_LUDO")
+			.tagged("GENRE_RACE", IA | DUPLA, "MENU_SEC_RACE").networked(2, 4, true),
 		GameDefinition.create("GAME_GAMAO", "🎲", "res://games/gamao/BackgammonGame.tscn", &"board", "GAME_DESC_BACKGAMMON")
-			.tagged("GENRE_STRATEGY", IA | DUPLA).networked(),
-		GameDefinition.create("GAME_NUMBER_PATH", "🛣️", "res://games/caminho_numerico/NumberPathGame.tscn", &"board", "GAME_DESC_NUMBER_PATH")
-			.tagged("GENRE_PUZZLE", SOLO),
+			.tagged("GENRE_STRATEGY", IA | DUPLA, "MENU_SEC_RACE").networked(),
+		GameDefinition.create("GAME_SENET", "𓁹", "res://games/senet/SenetGame.tscn", &"board", "GAME_DESC_SENET")
+			.tagged("GENRE_EGYPT", IA | DUPLA, "MENU_SEC_RACE").networked(),
+		GameDefinition.create("SOCIAL_DADOS_BLEFE", "⚄", "res://games/dados_blefe/Game.tscn", &"board", "SOCIAL_DESC_DADOS_BLEFE")
+			.tagged("GENRE_BLUFF", IA | GameDefinition.Mode.TABLE, "MENU_SEC_DICE").networked(2, 6, true),
+		GameDefinition.create("SOCIAL_BATALHA_DADOS", "⚂", "res://games/batalha_dados/Game.tscn", &"board", "SOCIAL_DESC_BATALHA_DADOS")
+			.tagged("GENRE_DICE", IA, "MENU_SEC_DICE").networked(2, 3, true),
+		GameDefinition.create("SOCIAL_PURRINHA", "Ⅲ", "res://games/purrinha/Game.tscn", &"board", "SOCIAL_DESC_PURRINHA")
+			.tagged("GENRE_BLUFF", IA, "MENU_SEC_DICE").networked(2, 3, true),
 	]
 
 
-## Returns all card game definitions.
 static func get_card_games() -> Array[GameDefinition]:
 	return [
-		GameDefinition.create("GAME_KLONDIKE", "🃏", "res://games/paciencia/KlondikeGame.tscn", &"cards", "GAME_DESC_KLONDIKE")
-			.tagged("GENRE_PATIENCE", SOLO),
-		GameDefinition.create("GAME_SPIDER", "🕷️", "res://games/paciencia_spider/SpiderGame.tscn", &"cards", "GAME_DESC_SPIDER")
-			.tagged("GENRE_PATIENCE", SOLO),
-		GameDefinition.create("GAME_MEMORY", "🧠", "res://games/memoria/MemoryGame.tscn", &"cards", "GAME_DESC_MEMORY")
-			.tagged("GENRE_MEMORY", SOLO | DUPLA).networked(2, 4, true),
-		GameDefinition.create("GAME_BLACKJACK", "🂡", "res://games/blackjack/BlackjackGame.tscn", &"cards", "GAME_DESC_BLACKJACK")
-			.tagged("GENRE_CASINO", IA).networked(2, 5, true),
-		GameDefinition.create("GAME_UNOLIKE", "🌈", "res://games/unolike/UnoLikeGame.tscn", &"cards", "GAME_DESC_UNO_LIKE")
-			.tagged("GENRE_SHEDDING", IA).networked(2, 4, true),
-		GameDefinition.create("GAME_POKER", "♠", "res://games/poker/PokerGame.tscn", &"cards", "GAME_DESC_POKER")
-			.tagged("GENRE_HOLDEM", IA).networked(2, 5, true),
 		GameDefinition.create("SOCIAL_TRUCO_PAULISTA", "4♣", "res://games/truco_paulista/Game.tscn", &"cards", "SOCIAL_DESC_TRUCO_PAULISTA")
-			.tagged("GENRE_TRICKS", IA).networked(2, 4, true),
+			.tagged("GENRE_TRICKS", IA, "MENU_SEC_TRICKS").networked(2, 4, true),
 		GameDefinition.create("SOCIAL_TRUCO_MINEIRO", "7♥", "res://games/truco_mineiro/Game.tscn", &"cards", "SOCIAL_DESC_TRUCO_MINEIRO")
-			.tagged("GENRE_TRICKS", IA).networked(2, 4, true),
+			.tagged("GENRE_TRICKS", IA, "MENU_SEC_TRICKS").networked(2, 4, true),
 		GameDefinition.create("SOCIAL_FODINHA", "3♠", "res://games/fodinha/Game.tscn", &"cards", "SOCIAL_DESC_FODINHA")
-			.tagged("GENRE_TRICKS", IA).networked(2, 4, true),
+			.tagged("GENRE_TRICKS", IA, "MENU_SEC_TRICKS").networked(2, 4, true),
 		GameDefinition.create("SOCIAL_BURACO", "♦", "res://games/buraco/Game.tscn", &"cards", "SOCIAL_DESC_BURACO")
-			.tagged("GENRE_MELDS", IA).networked(2, 4, true),
+			.tagged("GENRE_MELDS", IA, "MENU_SEC_MELDS").networked(2, 4, true),
 		GameDefinition.create("SOCIAL_CACHETA", "Q♣", "res://games/cacheta/Game.tscn", &"cards", "SOCIAL_DESC_CACHETA")
-			.tagged("GENRE_MELDS", IA).networked(2, 4, true),
+			.tagged("GENRE_MELDS", IA, "MENU_SEC_MELDS").networked(2, 4, true),
 		GameDefinition.create("SOCIAL_PIFE", "J♦", "res://games/pife/Game.tscn", &"cards", "SOCIAL_DESC_PIFE")
-			.tagged("GENRE_MELDS", IA).networked(2, 4, true),
+			.tagged("GENRE_MELDS", IA, "MENU_SEC_MELDS").networked(2, 4, true),
+		GameDefinition.create("GAME_UNOLIKE", "🌈", "res://games/unolike/UnoLikeGame.tscn", &"cards", "GAME_DESC_UNO_LIKE")
+			.tagged("GENRE_SHEDDING", IA, "MENU_SEC_MELDS").networked(2, 4, true),
+		GameDefinition.create("GAME_POKER", "♠", "res://games/poker/PokerGame.tscn", &"cards", "GAME_DESC_POKER")
+			.tagged("GENRE_HOLDEM", IA, "MENU_SEC_BANKER").networked(2, 5, true),
+		GameDefinition.create("GAME_BLACKJACK", "🂡", "res://games/blackjack/BlackjackGame.tscn", &"cards", "GAME_DESC_BLACKJACK")
+			.tagged("GENRE_CASINO", IA, "MENU_SEC_BANKER").networked(2, 5, true),
 		GameDefinition.create("SOCIAL_SETE_E_MEIO", "7½", "res://games/sete_e_meio/Game.tscn", &"cards", "SOCIAL_DESC_SETE_E_MEIO")
-			.tagged("GENRE_BANKER", IA).networked(2, 4, true),
-	]
-
-
-## Jogos de bar e de roda: dados, palitos, atenção e palavras. Não são de
-## tabuleiro nem de baralho, e não apostam moeda.
-static func get_party_games() -> Array[GameDefinition]:
-	return [
-		GameDefinition.create("SOCIAL_DADOS_BLEFE", "⚄", "res://games/dados_blefe/Game.tscn", &"party", "SOCIAL_DESC_DADOS_BLEFE")
-			.tagged("GENRE_BLUFF", IA | GameDefinition.Mode.TABLE).networked(2, 6, true),
-		GameDefinition.create("SOCIAL_BATALHA_DADOS", "⚂", "res://games/batalha_dados/Game.tscn", &"party", "SOCIAL_DESC_BATALHA_DADOS")
-			.tagged("GENRE_DICE", IA).networked(2, 3, true),
-		GameDefinition.create("SOCIAL_PURRINHA", "Ⅲ", "res://games/purrinha/Game.tscn", &"party", "SOCIAL_DESC_PURRINHA")
-			.tagged("GENRE_BLUFF", IA).networked(2, 3, true),
-		GameDefinition.create("SOCIAL_ONDE_ESTA_AS", "A♠", "res://games/onde_esta_as/Game.tscn", &"party", "SOCIAL_DESC_ONDE_ESTA_AS")
-			.tagged("GENRE_ATTENTION", SOLO),
-		GameDefinition.create("SOCIAL_STOP", "Ab", "res://games/stop/Game.tscn", &"party", "SOCIAL_DESC_STOP")
-			.tagged("GENRE_WORDS", DUPLA).networked(2, 6, true),
+			.tagged("GENRE_BANKER", IA, "MENU_SEC_BANKER").networked(2, 4, true),
+		GameDefinition.create("GAME_KLONDIKE", "🃏", "res://games/paciencia/KlondikeGame.tscn", &"cards", "GAME_DESC_KLONDIKE")
+			.tagged("GENRE_PATIENCE", SOLO, "MENU_SEC_PATIENCE"),
+		GameDefinition.create("GAME_SPIDER", "🕷️", "res://games/paciencia_spider/SpiderGame.tscn", &"cards", "GAME_DESC_SPIDER")
+			.tagged("GENRE_PATIENCE", SOLO, "MENU_SEC_PATIENCE"),
 	]
 
 
@@ -145,47 +141,25 @@ static func get_casino_menu_games() -> Array[GameDefinition]:
 	return games
 
 
-## Como cada categoria se divide no menu: título da seção e os gêneros dela.
-## Gênero fora de toda seção cai na última, para jogo novo nunca sumir da lista.
-const SECTIONS := {
-	&"board": [
-		["MENU_SEC_DUEL", ["GENRE_STRATEGY", "GENRE_CLASSIC"]],
-		["MENU_SEC_PATH", ["GENRE_RACE", "GENRE_EGYPT", "GENRE_ANCESTRAL"]],
-		["MENU_SEC_SOLO", ["GENRE_PUZZLE", "GENRE_LOGIC", "GENRE_WORDS"]],
-	],
-	&"cards": [
-		["MENU_SEC_TABLE", ["GENRE_HOLDEM", "GENRE_TRICKS", "GENRE_MELDS", "GENRE_SHEDDING"]],
-		["MENU_SEC_BANK", ["GENRE_CASINO", "GENRE_BANKER"]],
-		["MENU_SEC_SOLO", ["GENRE_PATIENCE", "GENRE_MEMORY"]],
-	],
-}
-
-
-## Agrupa uma lista já filtrada: `[{"title": chave, "games": [...]}]`, sem as
-## seções vazias. Categoria sem divisão volta inteira, com título vazio.
+## As seções seguem a ordem dos jogos e desaparecem quando o filtro as esvazia.
 static func sections(games: Array[GameDefinition]) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	if games.is_empty():
-		return out
-	var layout: Array = SECTIONS.get(games[0].category, [["", []]])
-	for section in layout:
-		out.append({"title": section[0], "games": [] as Array[GameDefinition]})
+	var result: Array[Dictionary] = []
+	var by_section := {}
 	for game in games:
-		var place := layout.size() - 1
-		for i in layout.size():
-			if game.genre in layout[i][1]:
-				place = i
-				break
-		out[place].games.append(game)
-	return out.filter(func(section: Dictionary) -> bool: return not section.games.is_empty())
+		if not by_section.has(game.section):
+			var entries: Array[GameDefinition] = []
+			by_section[game.section] = entries
+			result.append({"title": game.section, "games": entries})
+		by_section[game.section].append(game)
+	return result
 
 
 ## Jogos da coleção clássica que contam para o progresso, missões e maestria.
 static func get_all_games() -> Array[GameDefinition]:
 	var all: Array[GameDefinition] = []
+	all.append_array(get_training_games())
 	all.append_array(get_board_games())
 	all.append_array(get_card_games())
-	all.append_array(get_party_games())
 	return all
 
 
@@ -227,7 +201,7 @@ static func id_from_scene_path(scene_path: String) -> String:
 	return "playtable"
 
 
-## Categoria do jogo (`board`, `cards`, `party` ou `casino`) a partir do id. Vazio quando o id não
+## Categoria do jogo (`board`, `cards`, `training` ou `casino`) a partir do id. Vazio quando o id não
 ## corresponde a nenhum jogo do catálogo.
 static func categoria(game_id: String) -> StringName:
 	var def := find_by_id(game_id)
@@ -238,7 +212,7 @@ static func categoria(game_id: String) -> StringName:
 static func menu_of(game_id: String) -> String:
 	match categoria(game_id):
 		&"cards": return BaseGame.MENU_CARTAS
-		&"party": return BaseGame.MENU_FESTA
+		&"training": return BaseGame.MENU_TREINO
 		&"casino": return BaseGame.MENU_CASSINO
 	return BaseGame.MENU_TABULEIRO
 

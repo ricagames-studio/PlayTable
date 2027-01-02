@@ -350,7 +350,7 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "QUEST_D_WIN_3","Vença 3 partidas","Win 3 matches","Gana 3 partidas"
 "QUEST_D_DISTINCT_2","Jogue 2 jogos diferentes","Play 2 different games","Juega 2 juegos distintos"
 "QUEST_D_DISTINCT_3","Jogue 3 jogos diferentes","Play 3 different games","Juega 3 juegos distintos"
-"QUEST_D_BOARD_2","Vença 2 jogos de tabuleiro","Win 2 board games","Gana 2 juegos de tablero"
+"QUEST_D_BOARD_2","Vença 2 jogos de mesa","Win 2 table games","Gana 2 juegos de mesa"
 "QUEST_D_CARDS_2","Vença 2 jogos de cartas","Win 2 card games","Gana 2 juegos de cartas"
 "QUEST_D_FAST_1","Vença em menos de 2 minutos","Win in under 2 minutes","Gana en menos de 2 minutos"
 "QUEST_D_PERFECT_1","Vença uma partida impecável","Win a flawless match","Gana una partida impecable"
@@ -358,7 +358,7 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "QUEST_W_PLAY_20","Jogue 20 partidas na semana","Play 20 matches this week","Juega 20 partidas esta semana"
 "QUEST_W_WIN_10","Vença 10 partidas na semana","Win 10 matches this week","Gana 10 partidas esta semana"
 "QUEST_W_DISTINCT_6","Jogue 6 jogos diferentes na semana","Play 6 different games this week","Juega 6 juegos distintos esta semana"
-"QUEST_W_WIN_ALL_CAT","Vença 5 jogos de tabuleiro","Win 5 board games","Gana 5 juegos de tablero"
+"QUEST_W_WIN_ALL_CAT","Vença 5 jogos de mesa","Win 5 table games","Gana 5 juegos de mesa"
 "QUEST_W_MASTERY_800","Suba 2 níveis de maestria","Gain 2 mastery levels","Sube 2 niveles de maestría"
 "QUEST_W_PERFECT_3","Vença 3 partidas impecáveis","Win 3 flawless matches","Gana 3 partidas impecables"
 "LEAGUE_BRONZE","Bronze","Bronze","Bronce"
@@ -484,7 +484,14 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "FILTER_ALL","Todos","All","Todos"
 "FILTER_SOLO","Solo","Solo","Solo"
 "FILTER_AI","Contra a IA","Vs AI","Contra la IA"
-"FILTER_VERSUS","2 Jogadores","2 Players","2 Jugadores"
+FILTER_VERSUS,Neste aparelho,One device,Un dispositivo
+FILTER_FRIENDS,Com amigos,With friends,Con amigos
+FILTER_PEOPLE,Participantes,Players,Jugadores
+FILTER_GROUP,%d pessoas,%d players,%d personas
+FILTER_LOCAL_RANGE,%d a %d neste aparelho,%d–%d on one device,%d–%d en este dispositivo
+HUB_PLAY_FRIENDS,Jogar com amigos,Play with friends,Jugar con amigos
+HUB_FRIENDS_LINE,Escolha quantas pessoas vão jogar,Choose how many people will play,Elige cuántas personas van a jugar
+HUB_FRIENDS_HINT,No mesmo aparelho ou em rede,On one device or online,En un dispositivo o en red
 "FILTER_PLAYED","Já joguei","Played","Ya jugué"
 "FILTER_UNPLAYED","Nunca joguei","Not played","Nunca jugué"
 "FILTER_CLEAR","Limpar filtros","Clear filters","Limpiar filtros"
@@ -501,7 +508,7 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "MENU_QUESTS_ALL_DONE","Tudo feito por hoje","All done for today","Todo hecho por hoy"
 "MENU_NEW_FOR_YOU","Novos para você","New for you","Nuevos para ti"
 "MENU_UNPLAYED_SUMMARY","%d de %d ainda não jogados","%d of %d not played yet","%d de %d aún no jugados"
-"MENU_CAT_BOARD","Tabuleiro","Board","Tablero"
+"MENU_CAT_BOARD","Jogos de mesa","Table games","Juegos de mesa"
 "MENU_CAT_CARDS","Cartas","Cards","Cartas"
 "GAME_DESC_CONNECT_FOUR","Alinhe quatro fichas antes do adversário.","Line up four discs before your opponent does.","Alinea cuatro fichas antes que tu rival."
 "GAME_DESC_TIC_TAC_TOE","Três em linha no tabuleiro de nove casas.","Three in a row on a nine-square grid.","Tres en raya en el tablero de nueve casillas."
@@ -1615,8 +1622,15 @@ NET_PICK_GAME,"Jogo da partida","Game to play","Juego de la partida"
 "GENRE_BLUFF","Blefe","Bluffing","Farol"
 "GENRE_ATTENTION","Atenção","Attention","Atención"
 "GENRE_WORDS","Palavras","Words","Palabras"
-"MENU_CAT_PARTY","Festa","Party","Fiesta"
-"MENU_PARTY_GAMES","Jogos de Festa","Party Games","Juegos de Fiesta"
+TRAINING_STREAK_ONE,1 dia seguido,1 day in a row,1 día seguido
+TRAINING_STREAK,%d dias seguidos,%d days in a row,%d días seguidos
+TRAINING_CHALLENGE,Desafio do dia,Daily challenge,Reto del día
+TRAINING_WIN,Vença uma partida solo de %s,Win a solo game of %s,Gana una partida individual de %s
+TRAINING_DONE,Desafio concluído,Challenge complete,Reto completado
+TRAINING_SKILLS,Por habilidade,By skill,Por habilidad
+TRAINING_SKILL_TOTAL,%d pontos · %d hoje,%d points · %d today,%d puntos · %d hoy
+TRAINING_LAST,Último treino,Last practice,Última práctica
+TRAINING_INFO,Some pontos jogando sozinho ou contra a IA. Treine em dias consecutivos para manter sua sequência.,Earn points playing solo or against the AI. Train on consecutive days to keep your streak.,Suma puntos jugando solo o contra la IA. Entrena en días consecutivos para mantener tu racha.
 "CASINO_TABLE_CHIPS","Fichas da mesa","Table chips","Fichas de la mesa"
 NET_ROOM_STARTED,"Essa partida já começou.","That match has already started.","Esa partida ya empezó."
 NET_ROOM_EXPIRED,"A sala fechou por falta de atividade.","The room closed due to inactivity.","La sala se cerró por inactividad."
@@ -1651,11 +1665,18 @@ NET_NEW_GAME,"Novo jogo","New game","Nuevo juego"
 NET_FILTER,"Filtrar","Filter","Filtrar"
 NET_ALL_GAMES,"Todos os jogos","All games","Todos los juegos"
 NET_NO_ROOMS,"Nenhuma sala aberta agora.","No open rooms right now.","No hay salas abiertas ahora."
-"MENU_SEC_DUEL","Contra um adversário","Against an opponent","Contra un rival"
-"MENU_SEC_PATH","Dados e percurso","Dice and race","Dados y recorrido"
-"MENU_SEC_SOLO","Para jogar sozinho","To play alone","Para jugar solo"
-"MENU_SEC_TABLE","Com a mesa cheia","Around the table","Con la mesa llena"
-"MENU_SEC_BANK","Contra a banca","Against the bank","Contra la banca"
+MENU_SEC_WORDS,Palavras,Words,Palabras
+MENU_SEC_LOGIC,Lógica,Logic,Lógica
+MENU_SEC_NUMBERS,Números,Numbers,Números
+MENU_SEC_ATTENTION,Memória e atenção,Memory and focus,Memoria y atención
+MENU_SEC_CLASSICS,Clássicos,Classics,Clásicos
+MENU_SEC_STRATEGY,Estratégia,Strategy,Estrategia
+MENU_SEC_RACE,Percurso,Race,Recorrido
+MENU_SEC_DICE,Dados e blefe,Dice and bluffing,Dados y faroles
+MENU_SEC_TRICKS,Truco e vazas,Truco and tricks,Truco y bazas
+MENU_SEC_MELDS,Combinações e descarte,Melds and shedding,Combinaciones y descarte
+MENU_SEC_BANKER,Poker e banca,Poker and banking,Póker y banca
+MENU_SEC_PATIENCE,Paciências,Solitaire,Solitarios
 "CASINO_MINIMUM","Mínimo %d PT","Minimum %d PT","Mínimo %d PT"
 "BATTLESHIP_WAIT_FLEET","Frota pronta. Esperando %s terminar.","Fleet ready. Waiting for %s to finish.","Flota lista. Esperando a que %s termine."
 "BATTLESHIP_THEY_READY","%s já posicionou a frota","%s has placed the fleet","%s ya colocó la flota"

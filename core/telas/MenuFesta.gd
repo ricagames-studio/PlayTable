@@ -1,8 +1,7 @@
 extends GameMenu
 
-## O catálogo aberto nos jogos de festa.
+## Compatibilidade com atalhos antigos. Abre o catálogo completo.
 
 func _ready() -> void:
-	category = &"party"
-	menu_scene_path = BaseGame.MENU_FESTA
+	category = ALL
 	super()

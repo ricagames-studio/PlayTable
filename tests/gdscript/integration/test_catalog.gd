@@ -6,59 +6,59 @@ extends GutTest
 ## se os arquivos existiam no disco. Aqui cada cena e de fato instanciada:
 ## um .tscn presente mas quebrado passava no teste Python e falha aqui.
 
-const JOGOS_DE_TABULEIRO := [
-	"res://games/jogo_da_velha/TicTacToeGame.tscn",
-	"res://games/damas/CheckersGame.tscn",
-	"res://games/sinuca/PoolGame.tscn",
-	"res://games/xadrez/ChessGame.tscn",
-	"res://games/batalha_naval/BattleshipGame.tscn",
-	"res://games/quatro_em_linha/ConnectFourGame.tscn",
-	"res://games/solitario/PegSolitaireGame.tscn",
-	"res://games/campo_minado/MinesweeperGame.tscn",
-	"res://games/domino/DominoGame.tscn",
-	"res://games/ludo/LudoGame.tscn",
-	"res://games/reversi/ReversiGame.tscn",
-	"res://games/mancala/MancalaGame.tscn",
-	"res://games/senet/SenetGame.tscn",
-	"res://games/hanoi/HanoiGame.tscn",
-	"res://games/nim/NimGame.tscn",
-	"res://games/gamao/BackgammonGame.tscn",
-	"res://games/sudoku/SudokuGame.tscn",
-	"res://games/caca_palavras/WordSearchGame.tscn",
+const JOGOS_DE_TREINO := [
 	"res://games/palavras_cruzadas/CrosswordsGame.tscn",
 	"res://games/cruzadinha_express/ExpressGame.tscn",
+	"res://games/caca_palavras/WordSearchGame.tscn",
+	"res://games/stop/Game.tscn",
+	"res://games/solitario/PegSolitaireGame.tscn",
+	"res://games/hanoi/HanoiGame.tscn",
+	"res://games/campo_minado/MinesweeperGame.tscn",
+	"res://games/sudoku/SudokuGame.tscn",
 	"res://games/caminho_numerico/NumberPathGame.tscn",
+	"res://games/memoria/MemoryGame.tscn",
+	"res://games/onde_esta_as/Game.tscn",
+]
+
+const JOGOS_DE_TABULEIRO := [
+	"res://games/sinuca/PoolGame.tscn",
+	"res://games/domino/DominoGame.tscn",
+	"res://games/batalha_naval/BattleshipGame.tscn",
+	"res://games/quatro_em_linha/ConnectFourGame.tscn",
+	"res://games/jogo_da_velha/TicTacToeGame.tscn",
+	"res://games/xadrez/ChessGame.tscn",
+	"res://games/damas/CheckersGame.tscn",
+	"res://games/reversi/ReversiGame.tscn",
+	"res://games/mancala/MancalaGame.tscn",
+	"res://games/nim/NimGame.tscn",
+	"res://games/ludo/LudoGame.tscn",
+	"res://games/gamao/BackgammonGame.tscn",
+	"res://games/senet/SenetGame.tscn",
+	"res://games/dados_blefe/Game.tscn",
+	"res://games/batalha_dados/Game.tscn",
+	"res://games/purrinha/Game.tscn",
 ]
 
 const JOGOS_DE_CARTAS := [
-	"res://games/paciencia/KlondikeGame.tscn",
-	"res://games/paciencia_spider/SpiderGame.tscn",
-	"res://games/memoria/MemoryGame.tscn",
-	"res://games/blackjack/BlackjackGame.tscn",
-	"res://games/unolike/UnoLikeGame.tscn",
-	"res://games/poker/PokerGame.tscn",
 	"res://games/truco_paulista/Game.tscn",
 	"res://games/truco_mineiro/Game.tscn",
 	"res://games/fodinha/Game.tscn",
 	"res://games/buraco/Game.tscn",
 	"res://games/cacheta/Game.tscn",
 	"res://games/pife/Game.tscn",
+	"res://games/unolike/UnoLikeGame.tscn",
+	"res://games/poker/PokerGame.tscn",
+	"res://games/blackjack/BlackjackGame.tscn",
 	"res://games/sete_e_meio/Game.tscn",
-]
-
-const JOGOS_DE_FESTA := [
-	"res://games/dados_blefe/Game.tscn",
-	"res://games/batalha_dados/Game.tscn",
-	"res://games/purrinha/Game.tscn",
-	"res://games/onde_esta_as/Game.tscn",
-	"res://games/stop/Game.tscn",
+	"res://games/paciencia/KlondikeGame.tscn",
+	"res://games/paciencia_spider/SpiderGame.tscn",
 ]
 
 const MENUS := [
 	"res://core/telas/MainMenu.tscn",
 	"res://core/telas/MenuTabuleiro.tscn",
 	"res://core/telas/MenuCartas.tscn",
-	"res://core/telas/MenuFesta.tscn",
+	"res://core/telas/MenuTreino.tscn",
 ]
 
 const COMPONENTES_3D := [
@@ -90,9 +90,9 @@ func test_os_quatro_autoloads_estao_vivos() -> void:
 # ------------------------------------------------------------------- Catalogo
 
 func test_catalogo_lista_todos_os_jogos() -> void:
-	assert_eq(GameCatalog.get_board_games().size(), 21, "21 jogos de tabuleiro")
-	assert_eq(GameCatalog.get_card_games().size(), 13, "13 jogos de cartas")
-	assert_eq(GameCatalog.get_party_games().size(), 5, "5 jogos de festa")
+	assert_eq(GameCatalog.get_board_games().size(), 16, "16 jogos de mesa")
+	assert_eq(GameCatalog.get_card_games().size(), 12, "12 jogos de cartas")
+	assert_eq(GameCatalog.get_training_games().size(), 11, "11 jogos de treino")
 	assert_eq(GameCatalog.get_all_games().size(), 39, "39 fora do cassino")
 
 
@@ -111,11 +111,11 @@ func test_catalogo_bate_com_os_arquivos_esperados() -> void:
 	for esperado in JOGOS_DE_CARTAS:
 		assert_true(esperado in cartas_no_catalogo, "%s esta no catalogo" % esperado)
 
-	var festa: Array[String] = []
-	for def in GameCatalog.get_party_games():
-		festa.append(def.scene_path)
-		assert_eq(def.category, &"party", "%s classificado como festa" % def.title)
-	assert_eq(festa, JOGOS_DE_FESTA, "os jogos de festa")
+	var treino: Array[String] = []
+	for def in GameCatalog.get_training_games():
+		treino.append(def.scene_path)
+		assert_eq(def.category, &"training", "%s classificado como treino" % def.title)
+	assert_eq(treino, JOGOS_DE_TREINO, "os jogos de treino")
 
 
 ## O cassino so guarda o que aposta. Jogo de baralho sem aposta fica em Cartas,
@@ -213,13 +213,13 @@ func _instancia(caminho: String) -> void:
 	add_child_autofree(no)
 
 
-func test_os_onze_jogos_de_tabuleiro_instanciam() -> void:
+func test_os_jogos_de_mesa_instanciam() -> void:
 	for caminho in JOGOS_DE_TABULEIRO:
 		_instancia(caminho)
 
 
-func test_os_jogos_de_cartas_e_de_festa_instanciam() -> void:
-	for caminho in JOGOS_DE_CARTAS + JOGOS_DE_FESTA:
+func test_os_jogos_de_cartas_e_de_treino_instanciam() -> void:
+	for caminho in JOGOS_DE_CARTAS + JOGOS_DE_TREINO:
 		_instancia(caminho)
 
 
@@ -277,8 +277,8 @@ func test_cada_jogo_volta_para_o_menu_da_sua_categoria() -> void:
 		esperado[definicao.scene_path] = BaseGame.MENU_TABULEIRO
 	for definicao in GameCatalog.get_card_games():
 		esperado[definicao.scene_path] = BaseGame.MENU_CARTAS
-	for definicao in GameCatalog.get_party_games():
-		esperado[definicao.scene_path] = BaseGame.MENU_FESTA
+	for definicao in GameCatalog.get_training_games():
+		esperado[definicao.scene_path] = BaseGame.MENU_TREINO
 	esperado["res://games/video_poker/VideoPokerGame.tscn"] = BaseGame.MENU_CASSINO
 	assert_eq(esperado.size(), 40, "os 39 jogos do catalogo e o Video Poker")
 
@@ -325,7 +325,7 @@ func test_o_voltar_do_aparelho_nao_fecha_o_aplicativo() -> void:
 	var telas := {
 		"res://core/telas/MenuTabuleiro.tscn": "menu de tabuleiro",
 		"res://core/telas/MenuCartas.tscn": "menu de cartas",
-		"res://core/telas/MenuFesta.tscn": "menu de festa",
+		"res://core/telas/MenuTreino.tscn": "menu de treino",
 		"res://core/telas/PerfilScreen.tscn": "perfil",
 		"res://core/telas/LobbyScreen.tscn": "sala de rede",
 		"res://core/telas/ChampionshipScreen.tscn": "campeonatos",

@@ -79,7 +79,6 @@ func _ready() -> void:
 	# O reiniciar desta cena e o da barra de acoes, sempre a vista.
 	btn_restart = $UI/Actions/BtnRestart
 	shell.restart_requested.connect(_stop_demo_or_restart)
-	menu_scene_path = BaseGame.MENU_TABULEIRO
 	
 	_setup_difficulty_buttons()
 	_setup_3d_tabletop()

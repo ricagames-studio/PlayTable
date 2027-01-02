@@ -265,12 +265,12 @@ func test_toque_na_parte_alta_da_malha_e_orientacao_apos_salto() -> void:
 	assert_eq(jogo.status_label.text, tr("PEG_START"))
 
 
-func test_voltar_do_topo_continua_levando_ao_menu_de_tabuleiro() -> void:
+func test_voltar_do_topo_leva_ao_menu_de_treino() -> void:
 	var jogo = add_child_autofree(GameScene.instantiate())
 	await wait_process_frames(3)
 	var voltar: Button = jogo.get_node("TopBar/Linha/BtnBack")
 	assert_true(voltar.is_visible_in_tree())
-	assert_eq(jogo.menu_scene_path, BaseGame.MENU_TABULEIRO)
+	assert_eq(jogo.menu_scene_path, BaseGame.MENU_TREINO)
 	assert_true(jogo.top_bar.back_pressed.is_connected(jogo.go_back_to_menu))
 	# Observa o toque sem tirar o próprio runner da árvore.
 	jogo.top_bar.back_pressed.disconnect(jogo.go_back_to_menu)

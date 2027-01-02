@@ -4,7 +4,7 @@ extends Control
 ## O catálogo: busca, categorias, favoritos e filtros, tudo a partir do
 ## GameCatalog.
 ##
-## Tabuleiro, Cartas e Festa continuam cenas próprias porque o Voltar de cada
+## Mesa, Cartas e Treino continuam cenas próprias porque o Voltar de cada
 ## jogo leva à categoria dele. As três são esta tela com outra categoria aberta,
 ## e trocar de categoria aqui dentro não troca de cena.
 ##
@@ -19,14 +19,16 @@ const UI := preload("res://core/telas/HubUI.gd")
 const PAGE := preload("res://core/telas/HubPage.gd")
 const SHEET := preload("res://core/telas/HubSheet.gd")
 const GAME_SHEET := preload("res://core/telas/GameSheet.gd")
+const TRAINING := preload("res://core/telas/TrainingPanel.gd")
 
 const ALL := &"all"
 const FAVORITES := &"favorites"
+const FRIENDS := GameDefinition.Mode.VERSUS | GameDefinition.Mode.ONLINE
 ## Tem tela própria, com carteira e aviso: a aba leva até ela.
 const CASINO := &"casino"
 const CATEGORIES := [
 	[ALL, "FILTER_ALL"], [FAVORITES, "HUB_FAVORITES"],
-	[&"board", "MENU_CAT_BOARD"], [&"cards", "MENU_CAT_CARDS"], [&"party", "MENU_CAT_PARTY"],
+	[&"training", "TRAINING_TITLE"], [&"board", "MENU_CAT_BOARD"], [&"cards", "MENU_CAT_CARDS"],
 ]
 
 ## Menor cartão em que o nome mais longo ainda cabe no piso de 26 px.
@@ -37,6 +39,10 @@ const CARD_WIDTH := 268.0
 ## jogo que sumiu do aplicativo.
 static var _saved_mode := 0
 static var _saved_progress := 0
+static var _saved_players := 0
+var filtro_pessoas := 0
+var _friends_entry := false
+var _clear_on_entry := false
 
 ## Altura desenhada da etiqueta de filtro; o toque continua com a altura mínima.
 const CHIP_HEIGHT := 60.0
@@ -63,7 +69,16 @@ var _chips: HBoxContainer
 var _typing: Timer
 
 
+func on_scene_args(args: Dictionary) -> void:
+	_friends_entry = bool(args.get("friends", false))
+	_clear_on_entry = bool(args.get("clear_filters", false))
+
+
 func _ready() -> void:
+	if _friends_entry or _clear_on_entry:
+		_saved_mode = FRIENDS if _friends_entry else 0
+		_saved_progress = 0
+		_saved_players = 0
 	_ler_filtro_salvo()
 	_page = PAGE.new()
 	_page.setup("games")
@@ -78,6 +93,8 @@ func _ready() -> void:
 	add_child(toast)
 	_montar_topo()
 	_montar_lista()
+	if _friends_entry:
+		_abrir_filtro.call_deferred()
 	_page.layout_changed.connect(func() -> void:
 		_montar_topo()
 		_montar_lista())
@@ -88,7 +105,7 @@ func list_games() -> Array[GameDefinition]:
 	match category:
 		&"board": return GameCatalog.get_board_games()
 		&"cards": return GameCatalog.get_card_games()
-		&"party": return GameCatalog.get_party_games()
+		&"training": return GameCatalog.get_training_games()
 		FAVORITES:
 			var out: Array[GameDefinition] = []
 			for id: String in PlayerProfile.get_stat("favorite_games", []):
@@ -139,6 +156,10 @@ func _montar_topo() -> void:
 		favorites.custom_minimum_size.x = UIKit.TOQUE_MIN
 		favorites.size_flags_horizontal = Control.SIZE_FILL
 	var strip := UI.strip(_tabs)
+	# Ao voltar da partida, a primeira seleção ocorre antes de a faixa ter largura.
+	# Reposicione a aba inteira depois da distribuição dos botões.
+	strip.resized.connect(func() -> void:
+		UI.select(_tabs, ALL if _search.text != "" else category), CONNECT_DEFERRED)
 	if _page.wide:
 		var line := UIKit.hbox(40)
 		strip.custom_minimum_size.x = minf(780.0, _page.content_width() * 0.58)
@@ -184,6 +205,10 @@ func _montar_lista() -> void:
 	if games.is_empty():
 		_page.body.add_child(_vazio(query))
 		return
+	if category == &"training" and query == "" and _filtros_ativos() == 0:
+		var panel := TRAINING.new()
+		panel.setup(self, _jogar, _page.wide)
+		_page.body.add_child(panel)
 	for section in _secoes(games, query):
 		var block := UIKit.vbox(16)
 		if section.title:
@@ -209,13 +234,14 @@ func _secoes(games: Array[GameDefinition], query: String) -> Array[Dictionary]:
 	return out
 
 
-func _jogos_filtrados(query: String, modo := filtro_modo, progresso := filtro_progresso) -> Array[GameDefinition]:
+func _jogos_filtrados(query: String, modo := filtro_modo, progresso := filtro_progresso,
+		pessoas := filtro_pessoas) -> Array[GameDefinition]:
 	var source := GameCatalog.get_all_games() if query != "" else list_games()
 	var out: Array[GameDefinition] = []
 	for game in source:
 		if query != "" and not _matches(game, query):
 			continue
-		if modo != 0 and not game.has_mode(modo):
+		if not game.fits_players(pessoas, modo):
 			continue
 		if not _passa_no_progresso(game, progresso):
 			continue
@@ -226,10 +252,16 @@ func _jogos_filtrados(query: String, modo := filtro_modo, progresso := filtro_pr
 ## Cada palavra vale em qualquer ordem: "poker texas" acha "Texas Hold’em".
 func _matches(game: GameDefinition, query: String) -> bool:
 	var text := _plain(game.display_name() + " " + tr(game.genre))
+	if game.section != "":
+		text += " " + _plain(tr(game.section))
+	if game.category == &"training":
+		text += " " + _plain(tr("TRAINING_TITLE"))
+	if game.title == "GAME_SOLITAIRE":
+		text += " resta 1 resta um"
 	if game.title == "GAME_CROSSWORDS":
 		text += " wow palavras cruzadas cruzadinha crossword crucigrama"
 	if game.title == "GAME_EXPRESS":
-		text += " palavras cruzadas cruzadinha express crossword crucigrama " + _plain(tr("TRAINING_TITLE"))
+		text += " palavras cruzadas cruzadinha express crossword crucigrama"
 	for word in query.split(" ", false):
 		if not text.contains(word):
 			return false
@@ -264,6 +296,17 @@ func _create_game_card(game: GameDefinition) -> Button:
 	var id := GameCatalog.game_id_of(game)
 	var locked := PlayerProfile.level < game.unlock_level
 	var line := "%s %d" % [tr("LEVEL"), game.unlock_level] if locked else tr(game.genre)
+	if not locked and (filtro_modo == FRIENDS or filtro_pessoas > 0):
+		var local := game.fits_players(filtro_pessoas, GameDefinition.Mode.VERSUS)
+		var online := game.fits_players(filtro_pessoas, GameDefinition.Mode.ONLINE)
+		if filtro_modo == GameDefinition.Mode.ONLINE or not local:
+			line = tr("FILTER_NET")
+		elif filtro_modo == GameDefinition.Mode.VERSUS or not online:
+			line = tr("FILTER_VERSUS")
+		else:
+			line = tr("FILTER_VERSUS") + " · " + tr("FILTER_NET")
+	elif id == "stop" and not locked:
+		line = tr("HUB_SEAT_RANGE") % [2, game.local_capacity()]
 	var card := CARD.build_for(game, line, _on_game_pressed.bind(game))
 	card.name = "Jogo_" + id
 	if locked:
@@ -301,9 +344,12 @@ func _vazio(query: String) -> Control:
 func _ler_filtro_salvo() -> void:
 	filtro_modo = _saved_mode
 	filtro_progresso = _saved_progress
+	filtro_pessoas = _saved_players
 
 
-func _filtrar(modo: int, progresso: int) -> void:
+func _filtrar(modo: int, progresso: int, pessoas := 0) -> void:
+	filtro_pessoas = pessoas
+	_saved_players = pessoas
 	filtro_modo = modo
 	filtro_progresso = progresso
 	_saved_mode = modo
@@ -313,7 +359,7 @@ func _filtrar(modo: int, progresso: int) -> void:
 
 
 func _filtros_ativos() -> int:
-	return int(filtro_modo != 0) + int(filtro_progresso != Progresso.TODOS)
+	return int(filtro_modo != 0) + int(filtro_progresso != Progresso.TODOS) + int(filtro_pessoas > 0)
 
 
 ## Uma etiqueta por filtro ligado, com quantos jogos restaram. Tocar nela tira
@@ -328,10 +374,13 @@ func _atualizar_filtro(count: int) -> void:
 	_chips.visible = on
 	if filtro_modo != 0:
 		_chips.add_child(_chip("FiltroModo", tr(_chave_do_modo(filtro_modo)),
-			func() -> void: _filtrar(0, filtro_progresso)))
+			func() -> void: _filtrar(0, filtro_progresso, filtro_pessoas)))
+	if filtro_pessoas > 0:
+		_chips.add_child(_chip("FiltroPessoas", tr("FILTER_GROUP") % filtro_pessoas,
+			func() -> void: _filtrar(filtro_modo, filtro_progresso)))
 	if filtro_progresso != Progresso.TODOS:
 		_chips.add_child(_chip("FiltroProgresso", tr(_chave_do_progresso(filtro_progresso)),
-			func() -> void: _filtrar(filtro_modo, Progresso.TODOS)))
+			func() -> void: _filtrar(filtro_modo, Progresso.TODOS, filtro_pessoas)))
 	var total := UI.trimmed(UI.counted("FILTER_COUNT_ONE", "FILTER_COUNT", count), UIKit.FONTE_MIUDA, UI.MUTED)
 	total.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	total.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -370,6 +419,7 @@ func _chave_do_progresso(progresso: int) -> String:
 
 func _chave_do_modo(modo: int) -> String:
 	match modo:
+		FRIENDS: return "FILTER_FRIENDS"
 		GameDefinition.Mode.SOLO: return "FILTER_SOLO"
 		GameDefinition.Mode.AI: return "FILTER_AI"
 		GameDefinition.Mode.VERSUS: return "FILTER_VERSUS"
@@ -382,7 +432,7 @@ func _chave_do_modo(modo: int) -> String:
 func _abrir_filtro() -> void:
 	var sheet := SHEET.new()
 	sheet.name = "FiltroOverlay"
-	sheet.title = tr("BTN_FILTERS")
+	sheet.title = tr("HUB_PLAY_FRIENDS" if _friends_entry else "BTN_FILTERS")
 	var clear := UI.button(tr("FILTER_CLEAR"), Callable())
 	clear.name = "BtnLimpar"
 	var done := UI.button("", sheet.close_sheet, UI.Look.PRIMARY)
@@ -395,22 +445,28 @@ func _abrir_filtro() -> void:
 		done.text = UI.counted("FILTER_SHOW_ONE", "FILTER_SHOW", count) if count > 0 else tr("FILTER_CLOSE")
 		clear.disabled = _filtros_ativos() == 0
 	var modes := [0, GameDefinition.Mode.SOLO, GameDefinition.Mode.AI,
-		GameDefinition.Mode.VERSUS, GameDefinition.Mode.ONLINE]
-	for group: Array in [["FILTER_MODE", "Modo_", modes],
-			["FILTER_PROGRESS", "Progresso_", [Progresso.TODOS, Progresso.JOGADOS, Progresso.NUNCA]]]:
+		GameDefinition.Mode.VERSUS, GameDefinition.Mode.ONLINE, FRIENDS]
+	var people := ["FILTER_PEOPLE", "Pessoas_", [0, 2, 3, 4, 5, 6, 7, 8]]
+	var mode_group := ["FILTER_MODE", "Modo_", modes]
+	var groups := [people, mode_group] if _friends_entry else [mode_group, people]
+	groups.append(["FILTER_PROGRESS", "Progresso_", [Progresso.TODOS, Progresso.JOGADOS, Progresso.NUNCA]])
+	if _friends_entry:
+		sheet.content.add_child(UI.paragraph(tr("HUB_FRIENDS_HINT")))
+	for group: Array in groups:
 		var column := UIKit.vbox(12)
 		column.add_child(UI.label(tr(group[0]), UIKit.FONTE_CORPO, UI.MUTED))
-		var grid := UI.grid(2, 10)
+		var grid := UI.grid(4 if group == people else 2, 10)
 		column.add_child(grid)
 		sheet.content.add_child(column)
-		var by_mode: bool = group[1] == "Modo_"
+		var prefix: String = group[1]
 		for value: int in group[2]:
 			var option := UI.button("", func() -> void:
-				_filtrar(value if by_mode else filtro_modo, filtro_progresso if by_mode else value)
+				var selection := _filter_values(prefix, value)
+				_filtrar(selection.x, selection.y, selection.z)
 				refresh.call())
-			option.name = group[1] + str(value)
+			option.name = prefix + str(value)
 			option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			option.set_meta(&"by_mode", by_mode)
+			option.set_meta(&"group", prefix)
 			option.set_meta(&"value", value)
 			grid.add_child(option)
 			options.append(option)
@@ -424,13 +480,34 @@ func _abrir_filtro() -> void:
 	sheet.open(self)
 
 
+func _filter_values(group: String, value: int) -> Vector3i:
+	var values := Vector3i(filtro_modo, filtro_progresso, filtro_pessoas)
+	match group:
+		"Modo_":
+			values.x = value
+			if value in [GameDefinition.Mode.SOLO, GameDefinition.Mode.AI]:
+				values.z = 0
+		"Progresso_":
+			values.y = value
+		"Pessoas_":
+			values.z = value
+			if value > 0 and values.x in [GameDefinition.Mode.SOLO, GameDefinition.Mode.AI]:
+				values.x = FRIENDS
+	return values
+
+
 func _atualizar_opcao(option: Button) -> void:
 	var value: int = option.get_meta(&"value")
-	var by_mode: bool = option.get_meta(&"by_mode")
-	var on := value == (filtro_modo if by_mode else filtro_progresso)
-	var count := _jogos_filtrados(_plain(_search.text), value if by_mode else filtro_modo,
-		filtro_progresso if by_mode else value).size()
-	option.text = "%s · %d" % [tr(_chave_do_modo(value) if by_mode else _chave_do_progresso(value)), count]
+	var group: String = option.get_meta(&"group")
+	var values := _filter_values(group, value)
+	var on := values == Vector3i(filtro_modo, filtro_progresso, filtro_pessoas)
+	var count := _jogos_filtrados(_plain(_search.text), values.x, values.y, values.z).size()
+	if group == "Pessoas_":
+		option.text = str(value) if value else tr("FILTER_ALL")
+		option.accessibility_name = tr("FILTER_GROUP") % value if value else option.text
+	else:
+		var key := _chave_do_modo(value) if group == "Modo_" else _chave_do_progresso(value)
+		option.text = "%s · %d" % [tr(key), count]
 	option.disabled = count == 0 and not on
 	UI.style(option)
 	if on:
@@ -442,7 +519,7 @@ func _atualizar_opcao(option: Button) -> void:
 
 func _on_game_pressed(game: GameDefinition) -> void:
 	var before := PlayerProfile.is_favorite(GameCatalog.game_id_of(game))
-	var sheet: Control = GAME_SHEET.open(self, game, _jogar.bind(game))
+	var sheet: Control = GAME_SHEET.open(self, game, _jogar.bind(game), filtro_pessoas, filtro_modo)
 	sheet.closed.connect(func() -> void:
 		if PlayerProfile.is_favorite(GameCatalog.game_id_of(game)) != before:
 			_montar_lista())

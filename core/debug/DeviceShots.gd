@@ -14,7 +14,7 @@ const TELAS := [
 	"res://core/telas/MainMenu.tscn",
 	"res://core/telas/MenuTabuleiro.tscn",
 	"res://core/telas/MenuCartas.tscn",
-	"res://core/telas/MenuFesta.tscn",
+	"res://core/telas/MenuTreino.tscn",
 	"res://core/telas/MenuCassino.tscn",
 	"res://core/telas/PerfilScreen.tscn",
 	"res://core/telas/LobbyScreen.tscn",

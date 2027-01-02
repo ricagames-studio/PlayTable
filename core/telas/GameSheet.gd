@@ -17,7 +17,7 @@ const MODES := [
 
 
 ## `play` abre a partida; quem chama decide o que fazer com jogo indisponível.
-static func open(host: Control, game: GameDefinition, play: Callable) -> Control:
+static func open(host: Control, game: GameDefinition, play: Callable, players := 0, mode := 0) -> Control:
 	var id := GameCatalog.game_id_of(game)
 	var sheet := SHEET.new()
 	sheet.name = "PaginaDoJogo"
@@ -62,14 +62,20 @@ static func open(host: Control, game: GameDefinition, play: Callable) -> Control
 	_paint_star(star, PlayerProfile.is_favorite(id))
 	UI.connect_action(star, func() -> void: _paint_star(star, PlayerProfile.toggle_favorite(id)))
 	sheet.footer.add_child(star)
-	if game.has_mode(GameDefinition.Mode.ONLINE):
+	var group := players > 0 or mode == (GameDefinition.Mode.VERSUS | GameDefinition.Mode.ONLINE)
+	var local := not group or (mode != GameDefinition.Mode.ONLINE and game.fits_players(players, GameDefinition.Mode.VERSUS))
+	if game.fits_players(players, GameDefinition.Mode.ONLINE) and (not group or mode != GameDefinition.Mode.VERSUS):
 		var net := UI.button(sheet.tr("HUB_ONLINE"), func() -> void:
-			SceneManager.goto_scene(LOBBY, {"args": {"game_id": id}}))
+			SceneManager.goto_scene(LOBBY, {"args": {"game_id": id, "players": players}}),
+			UI.Look.PLAIN if local else UI.Look.PRIMARY)
 		net.name = "BtnJogarOnline"
 		net.accessibility_name = sheet.tr("HUB_PLAY_ONLINE")
 		net.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sheet.footer.add_child(net)
-	var go := UI.button(sheet.tr("HUB_PLAY") if not locked else "%s %d" % [sheet.tr("LEVEL"), game.unlock_level],
+	if not local:
+		sheet.open(host)
+		return sheet
+	var go := UI.button(sheet.tr("FILTER_VERSUS" if group else "HUB_PLAY") if not locked else "%s %d" % [sheet.tr("LEVEL"), game.unlock_level],
 		play, UI.Look.PRIMARY)
 	go.name = "BtnJogar"
 	go.disabled = locked
@@ -87,7 +93,10 @@ static func facts(game: GameDefinition) -> String:
 		parts.append(TranslationServer.translate(game.genre))
 	for mode: Array in MODES:
 		if game.has_mode(mode[0]):
-			parts.append(TranslationServer.translate(mode[1]))
+			if mode[0] == GameDefinition.Mode.VERSUS and game.local_capacity() > 2:
+				parts.append(String(TranslationServer.translate("FILTER_LOCAL_RANGE")) % [2, game.local_capacity()])
+			else:
+				parts.append(TranslationServer.translate(mode[1]))
 	if game.net_max > game.net_min:
 		parts.append(String(TranslationServer.translate("HUB_NET_RANGE")) % [game.net_min, game.net_max])
 	elif game.net_max > 0:

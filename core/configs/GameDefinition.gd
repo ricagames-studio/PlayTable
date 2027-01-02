@@ -47,6 +47,8 @@ enum Mode {
 ## os subtítulos nasceram fixos em português dentro do menu e nunca mudavam de
 ## idioma junto com o resto da tela.
 @export var genre: String = ""
+## Seção da categoria e habilidade nas estatísticas de treino.
+var section: String = ""
 
 ## Bandeira de `Mode`. Zero é "não classificado", e o filtro do menu deixa a
 ## entrada passar em vez de escondê-la.
@@ -77,8 +79,9 @@ static func create(p_title: String, p_icon: String, p_scene_path: String, p_cate
 
 ## Classifica a entrada e devolve a si mesma, para o catálogo continuar sendo
 ## uma lista de uma linha por jogo.
-func tagged(p_genre: String, p_modes: int) -> GameDefinition:
+func tagged(p_genre: String, p_modes: int, p_section := "") -> GameDefinition:
 	genre = p_genre
+	section = p_section
 	modes = p_modes
 	return self
 
@@ -91,6 +94,24 @@ func networked(minimum: int = 2, maximum: int = 2, bots: bool = false, knockout:
 	net_bots = bots
 	net_knockout = knockout
 	return self
+
+
+## Stop permite passar o telefone entre mais de duas pessoas. O limite
+## da sala é independente (por exemplo, Sinuca tem dupla local e Copa em rede).
+func local_capacity() -> int:
+	if not has_mode(Mode.VERSUS):
+		return 0
+	return 6 if title == "SOCIAL_STOP" else 2
+
+
+func fits_players(players: int, mode: int = 0) -> bool:
+	if players == 0:
+		return mode == 0 or has_mode(mode)
+	if players < 2:
+		return false
+	var local := mode == 0 or (mode & Mode.VERSUS) != 0
+	var online := mode == 0 or (mode & Mode.ONLINE) != 0
+	return (local and players <= local_capacity()) or (online and players >= net_min and players <= net_max)
 
 
 ## Define o nível mínimo para desbloquear este jogo.

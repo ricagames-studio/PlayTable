@@ -333,6 +333,12 @@ func _react(card: TrackingCard) -> void:
 	_motion.parallel().tween_property(ace, "lift", 0.0, 0.2)
 
 
+func _report_outcome() -> void:
+	game_over = state.get("won") is bool
+	if game_over:
+		report_match_result(state.won, {"mode": "solo", "perfect": int(state.hits) == ROUNDS})
+
+
 func _choose(card: TrackingCard) -> void:
 	if rules_panel.is_open() or not _choosing or not play("choose/%d" % _cards.find(card)):
 		return
@@ -347,6 +353,8 @@ func _choose(card: TrackingCard) -> void:
 	_prompt.text = local_text("Acertou!", "Correct!", "¡Correcto!") if card.face == 0 else (
 		local_text("O ás estava na posição %d", "The ace was in slot %d", "El as estaba en la posición %d") % (
 			state.order.find(0) + 1))
+	if state.finished and _training_points > 0:
+		_prompt.text = tr("TRAINING_GAIN") % _training_points
 	_advance.text = local_text("Jogar de novo", "Play again", "Jugar de nuevo") if state.finished else (
 		local_text("Próxima rodada", "Next round", "Siguiente ronda"))
 	_advance.disabled = false
