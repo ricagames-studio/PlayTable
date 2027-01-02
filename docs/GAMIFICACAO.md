@@ -28,6 +28,10 @@ As seções seguintes descrevem a simulação com o editor desconectado. Os valo
 
 ## Treine seu cérebro
 
+Abra **Início → Treine seu cérebro** para acompanhar a meta e jogar o desafio do dia. Cada dia local oferece um dos dez jogos individuais em rodízio. Vença uma partida que renda pontos nesse jogo para concluir o desafio. A sequência cresce no primeiro treino pontuado de cada dia consecutivo, mesmo abaixo de 100 pontos. Ao pular um dia, o próximo treino inicia outra sequência. Essas duas marcas são pessoais e não concedem XP nem moedas adicionais.
+
+**Por habilidade** mostra pontos de hoje e acumulados para Palavras, Lógica, Números e Memória e atenção. O histórico anterior permanece no total do perfil. A divisão por habilidade começa com a primeira partida pontuada após a atualização. Stop é uma atividade em grupo e fica fora da pontuação individual. O atalho para o último treino abre o próprio jogo, que retoma o progresso quando oferece salvamento.
+
 O perfil mostra **hoje / 100**, total acumulado, melhor treino em uma partida e quantidade de dias em que a meta foi cumprida. O jogador continua acumulando pontos depois de chegar à meta.
 
 | Jogos elegíveis | Regra de treino |

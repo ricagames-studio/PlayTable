@@ -1,6 +1,6 @@
-# Jogos sociais de Cartas e Festa
+# Jogos sociais do PlayTable
 
-O [catálogo](../CATALOGO_JOGOS.md) distribui estas modalidades entre Cartas e Festa. A entrada pelo menu de clássicos dispensa o desbloqueio do cassino. A [cena compartilhada](../../shared/social/SocialScreen.gd) pode reportar o resultado clássico para [progressão e recompensas](../GAMIFICACAO.md). Jogar em [sala](salas.md) ou participar da mesa de Dados do Blefe não consome PT. A API de mesa abaixo trata especificamente do segundo caminho.
+O [catálogo](../CATALOGO_JOGOS.md) distribui estas modalidades entre Cartas, Jogos de mesa e Treine seu cérebro. A entrada pelo menu de clássicos dispensa o desbloqueio do cassino. A [cena compartilhada](../../shared/social/SocialScreen.gd) pode reportar o resultado clássico para [progressão e recompensas](../GAMIFICACAO.md). Jogar em [sala](salas.md) ou participar da mesa de Dados do Blefe não consome PT. A API de mesa abaixo trata especificamente do segundo caminho.
 
 ## Dados do Blefe
 

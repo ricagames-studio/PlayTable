@@ -6,7 +6,9 @@ A lista segue [GameCatalog.gd](../core/configs/GameCatalog.gd). Cada link abre o
 
 Consulte [o verificador](../tools/check_docs.py) para obter o total de jogos e salas por categoria na revisão em uso. A presença no catálogo não comprova publicação em uma loja.
 
-## Treino
+Em **Jogar com amigos**, escolha de duas a oito pessoas. A lista combina o limite da sala com a capacidade no mesmo aparelho. Para seis, por exemplo, Stop aceita as duas opções. Dados do Blefe e Sinuca usam a rede. Ao abrir a sala pelo jogo, o tamanho escolhido já vem preenchido.
+
+## Treine seu cérebro
 
 | Jogo | Sala | Destaque |
 |---|---|---|
@@ -22,7 +24,7 @@ Consulte [o verificador](../tools/check_docs.py) para obter o total de jogos e s
 | [Memória](../games/memoria/) | 2–4 | Encontre os pares com o menor número de jogadas. |
 | [Onde está o Ás?](../games/onde_esta_as/) | — | Acompanhe a carta em velocidade crescente. |
 
-## Tabuleiro e lógica
+## Jogos de mesa
 
 | Jogo | Sala | Destaque |
 |---|---|---|

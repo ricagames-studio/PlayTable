@@ -1,6 +1,6 @@
 # PlayTable
 
-O PlayTable reúne jogos de tabuleiro, cartas, festa e um cassino simulado. Os clássicos funcionam offline, sem cadastro obrigatório, anúncios ou compras. Há opções de IA, jogo no mesmo aparelho e salas de rede, conforme a modalidade. A interface está disponível em português, inglês e espanhol.
+O PlayTable organiza o catálogo em **Treine seu cérebro**, **Jogos de mesa** e **Cartas**, com acesso separado ao cassino simulado. Os clássicos funcionam offline, sem cadastro obrigatório, anúncios ou compras. Há opções de IA, jogo no mesmo aparelho e salas de rede, conforme a modalidade. A interface está disponível em português, inglês e espanhol.
 
 **[Índice da documentação](docs/INDEX.md)** · [Catálogo e modos](docs/CATALOGO_JOGOS.md) · [Arquitetura](docs/ARQUITETURA_E_STACK.md) · [Planos do produto](docs/ESTAGIOS_E_ROADMAP.md)
 

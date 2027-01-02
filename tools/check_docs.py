@@ -14,8 +14,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-CATEGORIES = {"Tabuleiro e lógica": "board", "Cartas": "cards",
-              "Treino": "training", "Cassino simulado": "casino"}
+CATEGORIES = {"Jogos de mesa": "board", "Cartas": "cards",
+              "Treine seu cérebro": "training", "Cassino simulado": "casino"}
 
 
 def read(path):
