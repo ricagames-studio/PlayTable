@@ -4,7 +4,9 @@ extends SceneTree
 ## rede: o aplicativo inteiro deste lado, com a sala e o serviço de TV de mentira
 ## do outro, em sockets de verdade.
 ##
+##   cargo build --locked --manifest-path rust/rooms/Cargo.toml
 ##   godot --headless --path . -s tests/net/tv_consent.gd
+## A visão inicial vem do servidor local via Python 3 com websockets.
 ##
 ## Grava perfil como uma partida comum: rode com um HOME temporário. Sai com 0
 ## quando tudo passa.
@@ -29,6 +31,7 @@ var _asks: Array[Dictionary] = []      # controles `tv` que a sala recebeu
 var _logins: Array[String] = []
 var _shown: Array[Dictionary] = []     # posições que o serviço recebeu
 var _changes := 0
+var _initial: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -38,6 +41,21 @@ func _initialize() -> void:
 func _run() -> void:
 	Engine.max_fps = 60
 	_net = root.get_node("NetworkManager")
+	var catalog: GDScript = load("res://core/configs/GameCatalog.gd")
+	var args := PackedStringArray(["-B", ProjectSettings.globalize_path("res://tests/spectator/room_views.py"), str(Wire.PROTOCOL)])
+	for game: Resource in catalog.get_net_games():
+		args.append(catalog.game_id_of(game))
+	var output: Array = []
+	var python := OS.get_environment("PYTHON")
+	if python.is_empty():
+		python = "python3"
+	var status := OS.execute(python, args, output, true)
+	if status != 0 or output.is_empty():
+		printerr("Falha ao obter as posições do servidor local (%d) %s" % [status, str(output).right(500)])
+		quit(1)
+		return
+	_initial = Wire.numbers(Wire.parse(output[0]))
+	_check(_initial.size() == 28, "a sala forneceu o estado inicial de cada mesa")
 	_net.tv_changed.connect(func() -> void: _changes += 1)
 	_check(_room.open(48780) and _service.open(48820), "servidores de teste abertos")
 	_room.text.connect(_on_room_text)
@@ -174,12 +192,20 @@ func _check_rematch() -> void:
 	_same_table(3, 1)
 	_check(_net.tv_link().ends_with(IDS[2]), "outro link")
 
-	# Recomeçar com a transmissão no ar também a encerra.
+	# A sala só aceita revanche depois do fim. Pedir antes mantém a mesa.
+	_net.request_restart()
+	await _wait(300)
+	_check(_net.round_number == 2 and _asks.size() == 5, "não reinicia antes do resultado")
+	for i in 3:
+		await _play(0)
+		await _hear(3)
+	await _until(func() -> bool: return _table.game_over and _asks.size() == 6, "fim da revanche")
+	var last := _shown.size()
 	_net.request_restart()
 	await _until(func() -> bool: return _net.round_number == 3 and _asks.size() == 6, "terceira rodada")
 	_check(_asks[-1]["allow"] == false and _net.tv_link() == "", "retirada na revanche")
 	await _wait(300)
-	_check(_shown.size() == 1, "a mesa nova não vaza no link antigo")
+	_check(_shown.size() == last, "a mesa nova não vaza no link antigo")
 	_check(_changes > 0, "a tela foi avisada")
 
 
@@ -290,7 +316,7 @@ func _hear(col: int) -> void:
 	await _until(func() -> bool: return not _table.is_animating \
 		and _table._lado_da_vez() == _net.remote_side(), "vez do outro")
 	var pieces: int = _table._pecas_no_tabuleiro()
-	_deliver(2, Wire.pack({"k": "m", "r": _net.round_number, "p": {"col": col}}))
+	_move(2, {"col": col})
 	await _until(func() -> bool: return _table._pecas_no_tabuleiro() == pieces + 1, "jogada do outro")
 
 
@@ -318,7 +344,8 @@ func _on_room_text(peer: WebSocketPeer, info: Dictionary) -> void:
 	match str(info.get("op", "")):
 		"create":
 			var view := {"op": "room", "code": "TESTE", "game": info["game"], "cap": 2, "min": 2,
-				"public": false, "started": true, "seed": 7, "seat": 1, "token": "t", "got": 0, "host": 1,
+				"public": false, "started": true, "authority": true, "state": _initial[info.game],
+				"seat": 1, "token": "a".repeat(32), "got": 0, "host": 1,
 				"players": [{"name": "Eu", "on": true, "gone": false}, {"name": "Outro", "on": true, "gone": false}]}
 			if _supported:
 				view["tv_supported"] = true
@@ -329,12 +356,25 @@ func _on_room_text(peer: WebSocketPeer, info: Dictionary) -> void:
 			peer.close()
 
 
-## Devolve ao remetente o que ele mandou para todos, na ordem da sala.
+## A sala confirma a intenção no protocolo de partidas online.
 func _on_room_binary(_peer: WebSocketPeer, packet: PackedByteArray) -> void:
 	_room_got += 1
 	_check(packet.decode_u32(1) == _room_got, "quadros em ordem")
-	if packet[0] == Wire.EVERYONE:
-		_deliver(1, packet.slice(Wire.HEADER))
+	_check(packet[0] == Wire.EVERYONE, "destinatário da intenção")
+	var action: Dictionary = Wire.numbers(Wire.parse(packet.slice(Wire.HEADER).get_string_from_utf8()))
+	_check(action.r == _net.round_number and action.s == _net.server_revision, "rodada e revisão da intenção")
+	_move(1, action.p)
+
+
+func _move(seat: int, payload: Dictionary) -> void:
+	var restart: bool = payload.get("restart", false)
+	var revision: int = 0 if restart else _net.server_revision + 1
+	var state := {"turn": revision % 2, "won": null}
+	if revision == 7:
+		state.won = seat == 1
+	var event := {"op": "round" if restart else "play", "from": seat, "p": payload,
+		"r": _net.round_number + int(restart), "s": revision, "state": state}
+	_deliver(Wire.ROOM, JSON.stringify(event).to_utf8_buffer())
 
 
 func _deliver(from: int, body: PackedByteArray) -> void:
