@@ -1,7 +1,12 @@
 use playtable_rooms::{App, Config, keep_time, router};
 use std::{env, io, net::SocketAddr, str::FromStr, time::Duration};
+use std::{
+    fs,
+    io::{BufReader, BufWriter, Write},
+    os::unix::fs::{OpenOptionsExt, PermissionsExt},
+    path::PathBuf,
+};
 use tokio::signal::unix::{SignalKind, signal};
-use std::{fs, io::{BufReader, BufWriter, Write}, os::unix::fs::{OpenOptionsExt, PermissionsExt}, path::PathBuf};
 
 fn setting<T: FromStr>(name: &str, default: T) -> T {
     match env::var(name) {
@@ -55,11 +60,15 @@ async fn run() -> io::Result<()> {
     let listener = tokio::net::TcpListener::bind((host.as_str(), port)).await?;
     // Este diretório é privado e exclusivo de uma instância. Nunca fica
     // dentro da raiz pública do servidor web.
-    let handoff = env::var_os("ROOMS_RESTART_DIR").filter(|v| !v.is_empty()).map(PathBuf::from);
+    let handoff = env::var_os("ROOMS_RESTART_DIR")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from);
     if let Some(dir) = &handoff {
         let meta = fs::symlink_metadata(dir)?;
         if !meta.is_dir() || meta.permissions().mode() & 0o077 != 0 {
-            return Err(io::Error::other("ROOMS_RESTART_DIR precisa ser um diretório privado (0700)"));
+            return Err(io::Error::other(
+                "ROOMS_RESTART_DIR precisa ser um diretório privado (0700)",
+            ));
         }
         let path = dir.join("rooms-v4.handoff");
         if path.try_exists()? {
@@ -69,7 +78,8 @@ async fn run() -> io::Result<()> {
             }
             let offline = meta.modified()?.elapsed().unwrap_or(Duration::MAX);
             if offline < playtable_rooms::room::MATCH_GRACE {
-                app.hub.restore(BufReader::new(fs::File::open(&path)?), offline)?;
+                app.hub
+                    .restore(BufReader::new(fs::File::open(&path)?), offline)?;
             }
             fs::remove_file(&path)?;
         }

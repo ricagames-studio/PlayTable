@@ -2,9 +2,9 @@
 //! sequência de uma partida comum. O log retém a máscara da visão privada.
 use super::*;
 use crate::matches::{self, Event, Game};
+use playtable_casino::social::draws;
 use playtable_casino::verified::{self, Finished, Outcome, Standing};
 use serde::Deserialize;
-use playtable_casino::social::draws;
 
 #[path = "recovery.rs"]
 mod recovery;

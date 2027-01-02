@@ -52,11 +52,34 @@ impl Table {
 #[test]
 fn restart_keeps_the_private_view_of_each_game_and_its_credentials() {
     for game in [
-        "stop", "memoria", "sinuca", "domino", "batalha_naval", "quatro_em_linha",
-        "jogo_da_velha", "xadrez", "damas", "reversi", "mancala", "nim", "ludo",
-        "gamao", "senet", "dados_blefe", "batalha_dados", "purrinha", "truco_paulista",
-        "truco_mineiro", "fodinha", "buraco", "cacheta", "pife", "unolike", "poker",
-        "blackjack", "sete_e_meio",
+        "stop",
+        "memoria",
+        "sinuca",
+        "domino",
+        "batalha_naval",
+        "quatro_em_linha",
+        "jogo_da_velha",
+        "xadrez",
+        "damas",
+        "reversi",
+        "mancala",
+        "nim",
+        "ludo",
+        "gamao",
+        "senet",
+        "dados_blefe",
+        "batalha_dados",
+        "purrinha",
+        "truco_paulista",
+        "truco_mineiro",
+        "fodinha",
+        "buraco",
+        "cacheta",
+        "pife",
+        "unolike",
+        "poker",
+        "blackjack",
+        "sete_e_meio",
     ] {
         let mut t = Table::new(game, matches::capacity(game).unwrap());
         let image = t.room.handoff(t.now).unwrap();
@@ -67,14 +90,24 @@ fn restart_keeps_the_private_view_of_each_game_and_its_credentials() {
         assert!(Room::restore(&image, t.now, Duration::ZERO, true).is_none());
         for (i, member) in t.room.members.iter().enumerate() {
             let (tx, mut rx) = mpsc::channel(8);
-            let pass = restored.reopen(&member.token, 100 + i as u64, tx, t.now).unwrap();
+            let pass = restored
+                .reopen(&member.token, 100 + i as u64, tx, t.now)
+                .unwrap();
             assert_eq!(pass.member, member.id);
-            let Out::Many(frames) = rx.try_recv().unwrap() else { panic!() };
-            let Message::Text(welcome) = &frames[0] else { panic!() };
+            let Out::Many(frames) = rx.try_recv().unwrap() else {
+                panic!()
+            };
+            let Message::Text(welcome) = &frames[0] else {
+                panic!()
+            };
             let info: Value = serde_json::from_str(welcome).unwrap();
             assert_eq!(info["seat"], i + 1);
             assert_eq!(info["token"], member.token);
-            assert_eq!(restored.live.as_ref().unwrap().game.view(i), t.view(i), "{game}");
+            assert_eq!(
+                restored.live.as_ref().unwrap().game.view(i),
+                t.view(i),
+                "{game}"
+            );
             assert!(!welcome.contains(&t.room.members[(i + 1) % t.seats.len()].token));
         }
     }
@@ -89,12 +122,21 @@ fn restart_preserves_a_roll_and_the_last_accepted_command() {
     let mut room = Room::restore(&image, t.now, Duration::ZERO, false).unwrap();
     let (tx, mut rx) = mpsc::channel(8);
     let pass = room.reopen(&token, 90, tx, t.now).unwrap();
-    let Out::Many(frames) = rx.try_recv().unwrap() else { panic!() };
-    let Message::Text(welcome) = &frames[0] else { panic!() };
+    let Out::Many(frames) = rx.try_recv().unwrap() else {
+        panic!()
+    };
+    let Message::Text(welcome) = &frames[0] else {
+        panic!()
+    };
     let info: Value = serde_json::from_str(welcome).unwrap();
     assert_eq!(info["got"], 1);
-    let Message::Binary(replay) = &frames[1] else { panic!() };
-    assert_eq!(serde_json::from_slice::<Value>(&replay[HEADER..]).unwrap(), roll);
+    let Message::Binary(replay) = &frames[1] else {
+        panic!()
+    };
+    assert_eq!(
+        serde_json::from_slice::<Value>(&replay[HEADER..]).unwrap(),
+        roll
+    );
     let mut bytes = vec![EVERYONE];
     bytes.extend(1u32.to_le_bytes());
     bytes.extend(br#"{"r":1,"s":0,"p":{"t":"roll"}}"#);
@@ -116,7 +158,10 @@ fn restart_does_not_extend_the_clock_or_a_disconnected_seat() {
     assert!(room.tick(t.now));
     assert_eq!(room.live.as_ref().unwrap().game.view(0)["stage"], "review");
     let (tx, _rx) = mpsc::channel(8);
-    assert!(room.reopen(&token, 99, tx, t.now + Duration::from_secs(40)).is_err());
+    assert!(
+        room.reopen(&token, 99, tx, t.now + Duration::from_secs(40))
+            .is_err()
+    );
 }
 
 #[test]

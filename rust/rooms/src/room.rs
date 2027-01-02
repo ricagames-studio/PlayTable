@@ -254,8 +254,10 @@ impl Room {
         self.members
             .iter()
             .position(|m| {
-                !m.gone && m.token == token
-                    && m.lost_at.is_none_or(|at| now.saturating_duration_since(at) < self.grace())
+                !m.gone
+                    && m.token == token
+                    && m.lost_at
+                        .is_none_or(|at| now.saturating_duration_since(at) < self.grace())
             })
             .ok_or(Refusal::NotFound)
     }
@@ -271,7 +273,15 @@ impl Room {
         self.bind_with_view(seat, seen, link, tx, now, None)
     }
 
-    fn bind_with_view(&mut self, seat: usize, seen: u32, link: u64, tx: Tx, now: Instant, view: Option<Value>) -> Pass {
+    fn bind_with_view(
+        &mut self,
+        seat: usize,
+        seen: u32,
+        link: u64,
+        tx: Tx,
+        now: Instant,
+        view: Option<Value>,
+    ) -> Pass {
         self.touched = now;
         self.now = now;
         self.displace(seat);

@@ -1,6 +1,6 @@
 use super::*;
-use rand::Rng;
 use playtable_casino::pool::{cup::Draw, game::Game as Table, physics::seeded_rack};
+use rand::Rng;
 
 // A chave e a física são as mesmas da extensão, sem carregar o Godot.
 // Somente o servidor cria uma nova mesa e decide quem ocupa cada lado.

@@ -48,7 +48,11 @@ pub mod draws {
             }
         }
         let reading = prior.is_some();
-        assert!(ACTIVE.replace(Some((prior.unwrap_or_default(), 0, reading))).is_none());
+        assert!(
+            ACTIVE
+                .replace(Some((prior.unwrap_or_default(), 0, reading)))
+                .is_none()
+        );
         let _reset = Reset;
         let value = run();
         let (numbers, used, _) = ACTIVE.take().unwrap();

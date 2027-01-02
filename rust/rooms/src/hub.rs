@@ -119,7 +119,9 @@ impl Hub {
                 room.offer_tv(tv);
             }
             if room.tick(Instant::now()) {
-                directory.rooms.insert(room.code.clone(), Arc::new(Mutex::new(room)));
+                directory
+                    .rooms
+                    .insert(room.code.clone(), Arc::new(Mutex::new(room)));
             }
         }
         Ok(())

@@ -1,8 +1,8 @@
 //! Ações com informação oculta. O histórico público contém só aquilo
 //! que já foi revelado, inclusive durante uma retomada de conexão.
 use super::*;
-use rand::seq::SliceRandom;
 use rand::Rng;
+use rand::seq::SliceRandom;
 
 pub fn new(id: &str, n: usize, first: usize) -> Box<dyn Game> {
     if id == "memoria" {
