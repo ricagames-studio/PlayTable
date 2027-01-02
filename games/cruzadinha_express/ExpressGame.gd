@@ -253,6 +253,7 @@ func _complete() -> void:
 		top_bar.mark_win(true)
 		return
 	finish_game(tr("CE_DONE"), true, {
+		"mode": "versus" if state.duo else "solo",
 		"score": int(state.score), "training_level": state.words.size() - 7,
 		"errors": int(state.errors), "perfect": state.errors == 0 and state.hints == 0,
 	})

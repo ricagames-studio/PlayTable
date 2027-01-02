@@ -176,8 +176,13 @@ func test_hints_duo_clear_and_separate_saves() -> void:
 func test_daily_completion_once_and_themed_progress() -> void:
 	# Uma segunda instância fornece as letras por revelação. A partida real
 	# é resolvida pelo teclado, sem acesso ao gabarito pelo snapshot.
-	for pack in ["dia", "cinema"]:
+	for pack in ["dia", "brasil", "cinema"]:
 		game._choose(pack)
+		var duo: bool = pack == "brasil"
+		if game.state.duo != duo:
+			game._play("duo")
+		assert_eq(game.state.duo, duo)
+		var previous := GamificationManager.training_today()
 		var oracle = ClassDB.instantiate("PlayTableExpress")
 		oracle.start(game._today(), game._engine.checkpoint())
 		for i in 81:
@@ -191,8 +196,12 @@ func test_daily_completion_once_and_themed_progress() -> void:
 		assert_true(game.game_over)
 		assert_true(game._result_reported)
 		assert_eq(int(game.state.streak), 1)
-		assert_gt(game._training_points, 100)
 		var earned := GamificationManager.training_today()
+		if duo:
+			assert_eq(game._training_points, 0)
+			assert_eq(earned, previous, "a dupla mantém o placar compartilhado fora do treino individual")
+		else:
+			assert_gt(game._training_points, 100)
 		await _mount()
 		assert_true(game.game_over)
 		assert_false(game._result_reported)

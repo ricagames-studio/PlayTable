@@ -12,7 +12,7 @@ Digite no teclado da tela ou no teclado físico. Escreva sem acentos e use C par
 
 Em **Temas → Miniatura**, digite SOL, depois U e A para completar LUA. O A já começa AMOR. Digite MOR e, por último, AR para terminar MAR. Essa prática tem quatro palavras e pode ser repetida à vontade.
 
-Em **Temas → Dupla no mesmo aparelho**, resolvam a mesma grade com um placar compartilhado. O aviso de vez indica quem deve continuar depois de cada acerto. O progresso fica no perfil do aparelho.
+Em **Temas → Dupla no mesmo aparelho**, resolvam a mesma grade com um placar compartilhado. O aviso de vez indica quem deve continuar depois de cada acerto. O progresso fica no perfil do aparelho. O placar da dupla fica fora da meta de treino individual.
 
 ## Pistas, pontos e sequência
 
