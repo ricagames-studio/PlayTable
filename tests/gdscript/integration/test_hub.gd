@@ -216,6 +216,8 @@ func test_busca_ignora_acento_e_categoria() -> void:
 	screen._search.text = "zzz"
 	screen._montar_lista()
 	assert_eq(_cards(screen), [])
+	await wait_process_frames(2)
+	assert_no_new_orphans("a busca libera os cartões da lista anterior")
 
 
 func test_filtro_encurta_a_lista_e_avisa() -> void:
@@ -427,6 +429,8 @@ func test_online_abre_com_as_salas_de_todos_os_jogos() -> void:
 	await _press(lobby, "BtnTodos")
 	lobby._on_public_rooms(salas)
 	assert_eq(lobby._lista_publica.get_child_count(), 2)
+	await wait_process_frames(2)
+	assert_no_new_orphans("o filtro libera a lista de salas anterior")
 
 
 func test_dentro_da_sala_so_se_sai_pelo_botao() -> void:

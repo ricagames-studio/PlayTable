@@ -300,10 +300,15 @@ func test_os_jogos_em_rede_estao_no_catalogo() -> void:
 	assert_has(ids, "xadrez", "Xadrez em rede")
 	for id in ids:
 		var cena := load(GameCatalog.find_by_id(id).scene_path) as PackedScene
-		var instance := cena.instantiate()
-		var script: Script = instance.get_script()
-		instance.free()
-		assert_true(script.has_method("_on_net_move") or _tem_metodo_proprio(script, "_on_net_move"),
+		# Algumas cenas só adotam os nós auxiliares em _ready(). Para
+		# inspecionar o script, não construa uma partida fora da árvore.
+		var estado := cena.get_state()
+		var script: Script
+		for i in estado.get_node_property_count(0):
+			if estado.get_node_property_name(0, i) == &"script":
+				script = estado.get_node_property_value(0, i) as Script
+				break
+		assert_true(script != null and _tem_metodo_proprio(script, "_on_net_move"),
 			"%s implementa _on_net_move" % id)
 
 
