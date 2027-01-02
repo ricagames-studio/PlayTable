@@ -30,7 +30,7 @@ signal verified_updated()
 var server_owned := not OS.has_feature("editor") or not OS.get_environment("PLAYTABLE_CASINO_URL").is_empty()
 var verified: Dictionary = {}
 ## Preferências e treino pessoal nunca entram em uma requisição de progresso.
-const PREFERENCES := ["nickname", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar",
+const PREFERENCES := ["nickname", "avatar", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar",
 	"training_today", "training_points", "training_best", "training_days", "daily_date"]
 
 const PROFILE_VERSION := 2
@@ -222,6 +222,8 @@ func increment_stat(key: String, amount: int = 1) -> void:
 ## Marca `key` como no minimo `value` -- usado por recorde (menor tempo, maior
 ## pontuacao). Devolve true quando o recorde de fato mudou.
 func record_max(key: String, value: int) -> bool:
+	if server_owned and key not in PREFERENCES:
+		return false
 	if value <= int(get_stat(key, 0)):
 		return false
 	stats[key] = value
@@ -231,6 +233,8 @@ func record_max(key: String, value: int) -> bool:
 
 ## Idem para recordes onde menor e melhor (tempo, numero de jogadas).
 func record_min(key: String, value: int) -> bool:
+	if server_owned and key not in PREFERENCES:
+		return false
 	var atual := int(get_stat(key, 0))
 	if atual > 0 and value >= atual:
 		return false
@@ -250,6 +254,8 @@ func game_stats(game_id: String) -> Dictionary:
 
 
 func record_match(game_id: String, won: bool) -> void:
+	if server_owned:
+		return
 	var g := game_stats(game_id)
 	g["matches"] = int(g.get("matches", 0)) + 1
 	if won:
@@ -376,6 +382,8 @@ func set_flag(flag: String) -> bool:
 ## Zera os contadores do dia quando a data virou. Chamado no inicio de cada
 ## partida, antes de qualquer contador subir.
 func roll_daily_bucket() -> void:
+	if server_owned:
+		return
 	var hoje := Time.get_date_string_from_system()
 	if str(get_stat("daily_date", "")) != hoje:
 		stats["daily_date"] = hoje
@@ -386,6 +394,8 @@ func roll_daily_bucket() -> void:
 
 
 func update_daily_streak() -> void:
+	if server_owned:
+		return
 	var hoje := Time.get_date_string_from_system()
 	if last_played_date == hoje:
 		return
@@ -482,12 +492,16 @@ static func date_offset(dias: int) -> String:
 # ------------------------------------------------------------------ conquistas
 
 func _on_achievement_unlocked(id: String) -> void:
+	if server_owned:
+		return
 	if not unlocked_achievements.has(id):
 		unlocked_achievements.append(id)
 		_mark_dirty()
 
 
 func set_achievement_progress(id: String, atual: int) -> void:
+	if server_owned:
+		return
 	if int(achievement_progress.get(id, -1)) == atual:
 		return
 	achievement_progress[id] = atual
@@ -501,6 +515,8 @@ func get_active_quests() -> Dictionary:
 
 
 func save_active_quests(quests: Dictionary) -> void:
+	if server_owned:
+		return
 	active_quests = quests
 	_mark_dirty()
 
@@ -510,6 +526,8 @@ func get_claimed_rewards() -> Array:
 
 
 func save_claimed_rewards(rewards: Array) -> void:
+	if server_owned:
+		return
 	claimed_rewards = rewards
 	_mark_dirty()
 

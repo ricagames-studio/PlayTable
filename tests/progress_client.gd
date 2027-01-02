@@ -20,6 +20,15 @@ static func prepare(tree: SceneTree) -> bool:
 	var before: int = profile.lifetime_xp
 	tree.root.get_node("CloudSaveSync").apply_remote({"schema":2, "lifetime_xp":99999999})
 	profile.add_xp(99999999)
+	profile.increment_stat("total_wins", 99999999)
+	profile.set_stat("competitive_elo", 99999999)
+	profile.set_achievement_progress("ACH_FIRST_BLOOD", 1)
+	if profile.get_stat("total_wins") != 0 or profile.get_stat("competitive_elo") != 0:
+		return false
+	if profile.achievement_progress.get("ACH_FIRST_BLOOD", 0) != 0 or profile.set_flag("perfect"):
+		return false
+	if tree.root.get_node("RewardSystem").claim_unique_reward("test", "streak_freeze"):
+		return false
 	if profile.lifetime_xp != before or tree.root.get_node("RewardSystem").grant_xp(100000, "match_win") != 0:
 		return false
 	var http := HTTPRequest.new()

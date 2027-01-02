@@ -40,6 +40,10 @@ def run(godot, games):
                     assert set(profile["per_game"]) == expected
                     assert profile["lifetime_xp"] > 100 and profile["unlocked"]
                     assert response["status"]["balance"] > 0
+                    if "sinuca" in expected:
+                        assert profile["stats"]["pool_matches"] == 1
+                        assert profile["stats"].get("pool_wins", 0) == profile["per_game"]["sinuca"]["wins"]
+                        assert "pool_run" in profile["stats"]
                     for name in expected:
                         board = profile["rankings"]["wins/" + name]
                         assert board["players"] == 2 and board["rank"] in (1, 2)

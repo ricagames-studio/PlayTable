@@ -303,7 +303,7 @@ func _who(side: int) -> String:
 # Apenas partidas completas contra a máquina ou em rede. No mesmo
 # aparelho não há como atribuir o resultado a um perfil individual.
 func _career(won: bool, title: bool, best: int) -> String:
-	if _result_reported or (not net_active() and not computer()):
+	if PlayerProfile.server_owned or _result_reported or (not net_active() and not computer()):
 		return ""
 	var locked_before: Array[int] = []
 	for i in range(3, Table.CUES.size()):
