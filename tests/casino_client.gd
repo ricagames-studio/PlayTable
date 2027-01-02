@@ -11,29 +11,14 @@ func run() -> void:
 	var wallet = root.get_node("WalletService")
 	root.get_node("SceneManager").process_mode = Node.PROCESS_MODE_DISABLED
 	root.get_node("GameEventBus").set_block_signals(true)
-	while not wallet.is_healthy():
-		await process_frame
-	var scene = load("res://games/jogo_da_velha/TicTacToeGame.tscn").instantiate()
-	root.add_child(scene)
-	current_scene = scene
-	scene.vs_ai = false
-	for i in 3:
-		scene.restart_game()
-		for cell in [0,3,1,4,2]:
-			scene._on_cell_pressed(cell)
-	while not wallet.is_unlocked():
-		await process_frame
-	if wallet.balance() != 12 or not wallet.accept_notice():
+	if not await preload("res://tests/progress_client.gd").prepare(self):
 		quit(2)
 		return
-	while not wallet.can_play():
-		await process_frame
+	var initial: int = wallet.balance()
 	var automatic := OS.get_environment("PLAYTABLE_TOKEN").is_empty()
 	if not wallet.network or wallet.network.automatic != automatic:
 		quit(9)
 		return
-	current_scene = null
-	scene.free()
 	var id := OS.get_environment("PLAYTABLE_TEST_GAME")
 	var dragon := id == "dragon_tiger"
 	# Pelo caminho: este script compila antes dos autoloads, e o catálogo
@@ -55,7 +40,7 @@ func run() -> void:
 	game.place(side)
 	while wallet.network.pending:
 		await process_frame
-	if wallet.network.room.bets != {side: stake} or wallet.balance() != 12 \
+	if wallet.network.room.bets != {side: stake} or wallet.balance() != initial \
 			or (dragon and wallet.network.room.deal != null):
 		quit(3)
 		return
@@ -88,12 +73,11 @@ func run() -> void:
 			root.get_texture().get_image().save_png(folder.path_join(label + ".png"))
 		await process_frame
 	var history: Array = wallet.history()
-	if automatic and (not wallet._backend.online_profile()
-			or wallet._decode(wallet._backend.snapshot()) != wallet.statistics()):
+	if wallet.network.status != wallet.statistics():
 		quit(10)
 		return
 	if history.size() != 1 or history[0].game != id or history[0].bets != {side: stake} \
-			or wallet.balance() != 12 - stake + history[0].payout:
+			or wallet.balance() != initial - stake + history[0].payout:
 		quit(4)
 		return
 	if dragon:

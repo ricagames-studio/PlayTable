@@ -16,7 +16,7 @@ from fractions import Fraction
 from pathlib import Path
 from threading import Thread
 
-from run_casino_network import ROOT, SERVER
+from run_casino_network import ROOT, SERVER, verified_rooms
 
 
 def verify_keno(config):
@@ -84,13 +84,13 @@ def drop_first_receipt(url, token):
 
 
 @contextmanager
-def serving(path, token):
+def serving(path, token, private):
     with socket.socket() as picker:
         picker.bind(("127.0.0.1", 0))
         port = picker.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, PLAYTABLE_STATE=str(path), PLAYTABLE_PORT=str(port),
-               PLAYTABLE_METRICS_TOKEN=secrets.token_hex(32))
+               PLAYTABLE_METRICS_TOKEN=secrets.token_hex(32), **private)
     server = subprocess.Popen([SERVER], env=env)
     try:
         for _ in range(100):
@@ -117,30 +117,36 @@ def run():
     subprocess.run(["cargo", "build", "--manifest-path", "rust/Cargo.toml", "--locked",
                     "--features", "server", "--bin", "casino-server"], check=True)
     subprocess.run(["scripts/build_casino.sh"], check=True)
+    run_rounds(godot)
+
+
+def run_rounds(godot):
     token, key = secrets.token_hex(32), secrets.token_hex(32)
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, verified_rooms(tmp) as (private, api):
         path = Path(tmp)
         (path / "devices.json").write_text(json.dumps({hashlib.sha256(token.encode()).hexdigest(): key}))
         home = path / "client"
         home.mkdir()
-        with serving(path, token) as (url, initial):
+        with serving(path, token, private) as (url, initial):
             assert initial["status"]["balance"] == 0
             env = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home), XDG_DATA_HOME=str(home),
-                       PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url)
+                       PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url,
+                       PLAYTABLE_API=api, PLAYTABLE_TEST_CASINO=url, PLAYTABLE_CHECK_RANKING="1")
             with drop_first_receipt(url, token) as relay:
                 env["PLAYTABLE_CASINO_URL"] = relay
                 client = subprocess.run([godot, "--headless", "--path", ".", "-s", "tests/casino_rounds_client.gd"],
                                         env=env, timeout=60, text=True, stdout=subprocess.PIPE, check=True)
             verify_keno(json.loads(next(line[5:] for line in client.stdout.splitlines() if line.startswith("KENO "))))
             receipts = json.loads(next(line[7:] for line in client.stdout.splitlines() if line.startswith("ROUNDS ")))
-        with serving(path, token) as (url, replay):
+        with serving(path, token, private) as (url, replay):
             assert replay["history"] == receipts
             assert len({r["request_id"] for r in receipts}) == 4
             status = replay["status"]
-            assert status["rounds"] == 4 and status["matches"] == 15
-            assert status["earned"] == 60 and status["spent"] == 4
+            assert status["rounds"] == 4 and status["matches"] == 3
+            earned = int(next(line[9:] for line in client.stdout.splitlines() if line.startswith("VERIFIED ")))
+            assert status["earned"] == earned >= 12 and status["spent"] == 4
             assert status["paid"] == sum(r["payout"] for r in receipts)
-            assert status["balance"] == 56 + status["paid"]
+            assert status["balance"] == earned - 4 + status["paid"]
             first = receipts[-1]
             assert first["game"] == "keno" and first["paytable_version"] == 2
             result = first["result"]

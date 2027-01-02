@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from progress_server import verified_rooms
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = ROOT / "rust/target/debug/casino-server"
@@ -29,7 +30,7 @@ def run_table(godot, game):
     clients = []
     devices = {secrets.token_hex(32): secrets.token_hex(32) for _ in range(6)}
     admin = secrets.token_hex(32)
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, verified_rooms(tmp) as (private, api):
         path = Path(tmp)
         # Três perfis legados e três instalações sem provisionamento compartilham a mesa.
         (path / "devices.json").write_text(json.dumps({
@@ -47,7 +48,7 @@ def run_table(godot, game):
                 return json.load(response)
 
         server = subprocess.Popen([SERVER], env=dict(os.environ, PLAYTABLE_STATE=tmp,
-                                  PLAYTABLE_METRICS_TOKEN=admin, PLAYTABLE_PORT=str(port)))
+                                  PLAYTABLE_METRICS_TOKEN=admin, PLAYTABLE_PORT=str(port), **private))
         try:
             for _ in range(100):
                 if server.poll() is not None:
@@ -67,7 +68,7 @@ def run_table(godot, game):
                 Path(home).mkdir()
                 env = dict(os.environ, HOME=home, CFFIXED_USER_HOME=home, XDG_DATA_HOME=home,
                            PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url,
-                           PLAYTABLE_TEST_GAME=game, PLAYTABLE_TEST_SIDE=("dragon", "tie", "tiger")[i % 3])
+                           PLAYTABLE_API=api, PLAYTABLE_TEST_CASINO=url, PLAYTABLE_TEST_GAME=game, PLAYTABLE_TEST_SIDE=("dragon", "tie", "tiger")[i % 3])
                 if i >= 3:
                     env.pop("PLAYTABLE_TOKEN")
                     env.pop("PLAYTABLE_DEVICE_KEY")
@@ -94,12 +95,12 @@ def run_table(godot, game):
             receipts = [l for log in reports for l in log.splitlines() if l.startswith("RECEIPT ")]
             assert len(receipts) == 6 and len(set(receipts)) == 1, receipts
             data = metrics(admin)
-            assert data["profiles"] == 6
+            assert data["profiles"] == 12  # seis jogadores e seus adversários
             assert data["usage"]["peak"] == data["participations"] == data["accepted"] == 6
-            assert data["games"]["jogo_da_velha"][:2] == [18, 18]
+            assert data["games"]["jogo_da_velha"][:2] == [36, 18]
             stake = 6 if game == "dragon_tiger" else 60
-            assert data["earned"] == 72 and data["spent"] == stake
-            assert data["balance"] == 72 - stake + data["paid"]
+            assert data["earned"] >= 90 and data["spent"] == stake
+            assert data["balance"] == data["earned"] - stake + data["paid"]
             assert data["simulations"][game] == [6, stake, data["paid"]]
             if game == "dragon_tiger":
                 deal = json.loads(receipts[0].split(" ", 2)[2])

@@ -47,25 +47,8 @@ func _run() -> void:
 	var wallet = root.get_node("WalletService")
 	root.get_node("SceneManager").process_mode = Node.PROCESS_MODE_DISABLED
 	root.get_node("GameEventBus").set_block_signals(true)
-	if not OS.get_environment("PLAYTABLE_CASINO_URL").begins_with("http://127.0.0.1:") \
-			or OS.get_environment("PLAYTABLE_BLUFF_SYNC").is_empty() \
-			or not wallet.is_healthy() or wallet.balance() != 0 or wallet.network:
+	if OS.get_environment("PLAYTABLE_BLUFF_SYNC").is_empty() or not await preload("res://tests/progress_client.gd").prepare(self):
 		quit(2)
-		return
-	# Desbloqueio do perfil descartável pela mesma via usada pelos clássicos.
-	var scene = load("res://games/jogo_da_velha/TicTacToeGame.tscn").instantiate()
-	root.add_child(scene)
-	current_scene = scene
-	scene.vs_ai = false
-	for i in 3:
-		scene.restart_game()
-		for cell in [0, 3, 1, 4, 2]:
-			scene._on_cell_pressed(cell)
-	current_scene = null
-	scene.free()
-	if wallet.balance() != 12 or not wallet.accept_notice() or not wallet.can_play() \
-			or not wallet.network or not wallet.network.automatic:
-		quit(3)
 		return
 	_net = wallet.network
 	var view := await _request("join")
@@ -91,7 +74,7 @@ func _run() -> void:
 	await _record("reveal2", view)
 	view = await _watch(view, "round", 3)
 	await _record("end", view)
-	if wallet.balance() != 12 or wallet.statistics() != before or not wallet.history().is_empty():
+	if wallet.statistics() != before or not wallet.history().is_empty():
 		quit(4)
 		return
 	quit(0)

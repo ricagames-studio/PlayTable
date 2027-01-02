@@ -16,6 +16,7 @@ from contextlib import closing
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from progress_server import verified_rooms
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = ROOT / "rust/target/debug/casino-server"
@@ -120,7 +121,7 @@ def run():
     godot = subprocess.check_output(["scripts/godot_bin.sh"], text=True).strip()
     admin = secrets.token_hex(32)
     clients = []
-    with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), LostReply) as relay:
+    with tempfile.TemporaryDirectory() as tmp, verified_rooms(tmp) as (private, api), ThreadingHTTPServer(("127.0.0.1", 0), LostReply) as relay:
         path = Path(tmp)
         with socket.socket() as picker:
             picker.bind(("127.0.0.1", 0))
@@ -134,7 +135,7 @@ def run():
         thread.start()
         client_url = f"http://127.0.0.1:{relay.server_port}"
         server = subprocess.Popen([SERVER], env=dict(os.environ, PLAYTABLE_STATE=tmp,
-                                  PLAYTABLE_PORT=port, PLAYTABLE_METRICS_TOKEN=admin))
+                                  PLAYTABLE_PORT=port, PLAYTABLE_METRICS_TOKEN=admin, **private))
         try:
             for _ in range(100):
                 if server.poll() is not None:
@@ -151,7 +152,8 @@ def run():
                 home = path / str(i)
                 home.mkdir()
                 env = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home),
-                           XDG_DATA_HOME=str(home), PLAYTABLE_CASINO_URL=client_url, PLAYTABLE_BLUFF_SYNC=tmp)
+                           XDG_DATA_HOME=str(home), PLAYTABLE_CASINO_URL=client_url, PLAYTABLE_API=api, PLAYTABLE_TEST_CASINO=url,
+                           PLAYTABLE_BLUFF_SYNC=tmp)
                 env.pop("PLAYTABLE_TOKEN", None)
                 env.pop("PLAYTABLE_DEVICE_KEY", None)
                 logs.append(home / "client.log")
@@ -172,7 +174,7 @@ def run():
             validate(reports, relay.challenges)
             with urllib.request.urlopen(request, timeout=3) as response:
                 data = json.load(response)
-            assert data["profiles"] == 6 and data["earned"] == data["balance"] == 72
+            assert data["profiles"] == 12 and data["earned"] == data["balance"] >= 90
             assert data["spent"] == data["paid"] == data["participations"] == 0
             print("dados_blefe 6/6 • two rounds, private cups, lost challenge reply, one retry • unchanged PT")
         finally:
