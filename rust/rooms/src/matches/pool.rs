@@ -53,6 +53,25 @@ impl Game for Pool {
     fn over(&self) -> bool {
         self.winner().is_some()
     }
+    fn career(&self, seat: usize) -> Option<playtable_casino::verified::PoolRecord> {
+        let best = match &self.draw {
+            None => self.tables[0].best[seat ^ self.first],
+            Some(draw) => draw
+                .matches
+                .iter()
+                .zip(&self.tables)
+                .filter_map(|(duel, table)| {
+                    let side = duel.seats.iter().position(|&id| id == seat as i32 + 1)?;
+                    Some(table.best[side])
+                })
+                .max()
+                .unwrap_or(0),
+        };
+        Some(playtable_casino::verified::PoolRecord {
+            best,
+            cup: self.draw.is_some(),
+        })
+    }
     fn vacate(&mut self, seat: usize) {
         if let Some(draw) = &mut self.draw {
             draw.withdraw(seat as i32 + 1);
@@ -118,4 +137,19 @@ impl Game for Pool {
         self.add_tables();
         Some(Event::Public(a.clone()))
     }
+}
+
+#[cfg(test)]
+#[test]
+fn best_run_follows_the_player_across_sides_and_cup_tables() {
+    let mut table = Pool::new(2, 1);
+    table.tables[0].best = [2, 5];
+    assert_eq!(table.career(0).unwrap().best, 5);
+    assert!(!table.career(0).unwrap().cup);
+    let mut cup = Pool::new(4, 0);
+    let seat = cup.draw.as_ref().unwrap().matches[0].seats[1] as usize - 1;
+    cup.tables[0].best = [1, 3];
+    cup.tables[1].best = [6, 7];
+    assert_eq!(cup.career(seat).unwrap().best, 3);
+    assert!(cup.career(seat).unwrap().cup);
 }

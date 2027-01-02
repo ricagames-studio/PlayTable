@@ -2,7 +2,7 @@
 //! descarregado por inatividade continua classificado.
 use super::*;
 use playtable_casino::{
-    progress::{self, Profile},
+    progress::Profile,
     verified::{Channel, valid_user},
 };
 
@@ -13,15 +13,18 @@ struct Board {
 }
 impl Board {
     fn set(&mut self, id: &str, score: u64) {
-        if let Some(old) = self.previous.insert(id.into(), score) {
-            if old == score {
+        if let Some(old) = self.previous.get_mut(id) {
+            if *old == score {
                 return;
             }
-            let tied = self.by_score.get_mut(&old).unwrap();
+            let tied = self.by_score.get_mut(old).unwrap();
             tied.remove(id);
             if tied.is_empty() {
-                self.by_score.remove(&old);
+                self.by_score.remove(old);
             }
+            *old = score;
+        } else {
+            self.previous.insert(id.into(), score);
         }
         self.by_score.entry(score).or_default().insert(id.into());
     }
@@ -126,11 +129,8 @@ impl Casino {
         let Some(channel) = self.channel.clone() else {
             return Ok(());
         };
-        for path in channel.pending()?.into_iter().take(32) {
-            let Some(game) = channel
-                .read(&path)?
-                .filter(|g| progress::known(&g.game) && g.at <= now / 1000 + 60)
-            else {
+        for path in channel.pending()? {
+            let Some(game) = channel.read(&path)?.filter(|g| g.at <= now / 1000 + 60) else {
                 eprintln!("Resultado recusado pela verificação da fila privada");
                 fs::rename(&path, path.with_extension("invalid"))?;
                 continue;
@@ -156,4 +156,23 @@ impl Casino {
         }
         Ok(())
     }
+}
+
+#[cfg(test)]
+#[test]
+fn ties_top_ten_and_replacement_preserve_rank() {
+    let mut b = Board::default();
+    for i in 1..=12 {
+        b.set(&i.to_string(), i);
+    }
+    b.set("b", 1);
+    assert_eq!(b.show("b", true)["rank"], 1);
+    assert_eq!(b.show("2", true)["rank"], 3);
+    let last = b.show("12", true);
+    assert_eq!(last["top"].as_array().unwrap().len(), 10);
+    assert_eq!(last["rank"], 13);
+    b.set("b", 14);
+    assert_eq!(b.show("2", true)["rank"], 2);
+    assert_eq!(b.show("b", true)["players"], 13);
+    assert!(b.show("absent", true)["rank"].is_null());
 }

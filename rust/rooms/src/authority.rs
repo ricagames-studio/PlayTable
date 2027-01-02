@@ -265,6 +265,7 @@ impl Room {
                         0
                     },
                     royal: view["royal"] == true,
+                    pool: live.game.career(i),
                 });
             }
             if seats.len() < 2 {

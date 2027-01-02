@@ -31,22 +31,8 @@ static ACHIEVEMENTS: LazyLock<Vec<Value>> = LazyLock::new(|| {
 });
 static QUESTS: LazyLock<Value> =
     LazyLock::new(|| serde_json::from_str(include_str!("../../core/configs/quests.json")).unwrap());
-static GAMES: LazyLock<BTreeMap<&str, &str>> = LazyLock::new(|| {
-    let mut games = BTreeMap::new();
-    let mut previous = "";
-    for line in include_str!("../../core/configs/GameCatalog.gd").lines() {
-        if line.contains(".networked(") {
-            let (_, path) = previous.split_once("res://games/").unwrap();
-            let (game, _) = path.split_once('/').unwrap();
-            let category = path.split_once("&\"").unwrap().1.split('"').next().unwrap();
-            games.insert(game, category);
-        }
-        previous = line;
-    }
-    games
-});
 pub fn known(game: &str) -> bool {
-    GAMES.contains_key(game)
+    crate::catalog::rules(game).is_some()
 }
 
 #[derive(Serialize, Deserialize, Clone, Default)]
@@ -98,9 +84,8 @@ pub struct Profile {
 #[cfg(test)]
 #[test]
 fn catalog_and_utc_login_are_server_owned() {
-    assert_eq!(GAMES.len(), 28);
-    assert_eq!(GAMES["jogo_da_velha"], "board");
-    assert_eq!(GAMES["poker"], "cards");
+    assert!(known("jogo_da_velha"));
+    assert!(!known("desconhecido"));
     let mut p = Profile::default();
     for day in 0..5 {
         assert!(p.visit(DAY * day));
@@ -201,7 +186,17 @@ impl Profile {
             }
         }
     }
-    pub(crate) fn visit(&mut self, at: u64) -> bool {
+    pub(crate) fn new_visit(&self, at: u64) -> Option<Self> {
+        if self.day.is_some_and(|day| day >= at / DAY)
+            && LIVE["liveops"]["current_season"] == self.season
+        {
+            return None;
+        }
+        let mut next = self.clone();
+        next.visit(at);
+        Some(next)
+    }
+    fn visit(&mut self, at: u64) -> bool {
         let season = LIVE["liveops"]["current_season"].as_str().unwrap();
         let changed = self.season != season;
         if changed {
@@ -289,6 +284,18 @@ impl Profile {
         if won {
             record |= lower(&mut stats.best_time, g.seconds);
             record |= lower(&mut stats.best_moves, s.moves);
+        }
+        if g.game == "sinuca"
+            && let Some(pool) = &s.pool
+        {
+            self.bump("pool_matches");
+            self.set("pool_run", self.stat("pool_run").max(u64::from(pool.best)));
+            if won {
+                self.bump("pool_wins");
+                if pool.cup {
+                    self.bump("pool_titles");
+                }
+            }
         }
         self.bump("total_matches");
         self.bump("matches_today");
@@ -379,7 +386,8 @@ impl Profile {
                 "fast_win" => fast,
                 "mastery_xp" => up,
                 "win_category" => {
-                    won && GAMES.get(g.game.as_str()).copied() == Some(q.category.as_str())
+                    won && crate::catalog::rules(&g.game)
+                        .is_some_and(|(_, _, category)| category == q.category)
                 }
                 "distinct_games" => q.seen.insert(g.game.clone()),
                 _ => false,

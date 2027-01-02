@@ -36,6 +36,14 @@ pub struct Standing {
     pub score: u32,
     pub moves: u32,
     pub royal: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pool: Option<PoolRecord>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct PoolRecord {
+    pub best: u32,
+    pub cup: bool,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -146,18 +154,26 @@ impl Channel {
         }
         result
     }
+    /// Só os 32 recibos mais antigos ficam em memória, mesmo depois
+    /// de um período com o consumidor desligado.
     pub fn pending(&self) -> io::Result<Vec<PathBuf>> {
-        let mut paths = Vec::new();
+        const LIMIT: usize = 32;
+        let mut paths = std::collections::BinaryHeap::new();
         for entry in fs::read_dir(&self.directory)? {
             let entry = entry?;
-            if entry.path().extension().is_some_and(|v| v == "result")
-                && entry.file_type()?.is_file()
+            let path = entry.path();
+            if path.extension().is_none_or(|v| v != "result") || !entry.file_type()?.is_file() {
+                continue;
+            }
+            if paths.len() < LIMIT {
+                paths.push(path);
+            } else if let Some(mut newest) = paths.peek_mut()
+                && path < *newest
             {
-                paths.push(entry.path());
+                *newest = path;
             }
         }
-        paths.sort_unstable();
-        Ok(paths)
+        Ok(paths.into_sorted_vec())
     }
     pub fn read(&self, path: &Path) -> io::Result<Option<Finished>> {
         if fs::symlink_metadata(path)?.len() > 16_384 {
@@ -169,7 +185,8 @@ impl Channel {
             .and_then(|s| self.check(b"playtable.finish.v1.", s))
             .filter(|g: &Finished| {
                 valid_id(&g.id)
-                    && (2..=8).contains(&g.seats.len())
+                    && crate::catalog::rules(&g.game)
+                        .is_some_and(|(_, max, _)| (2..=max).contains(&g.seats.len()))
                     && g.seats.iter().enumerate().all(|(i, s)| {
                         valid_user(&s.user) && !g.seats[..i].iter().any(|p| p.user == s.user)
                     })

@@ -3,6 +3,8 @@ use godot::prelude::*;
 #[cfg(feature = "client")]
 use std::path::Path;
 
+#[cfg(any(feature = "server", feature = "rooms", test))]
+pub mod catalog;
 #[cfg(feature = "client")]
 mod chess;
 #[cfg(feature = "client")]

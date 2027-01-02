@@ -17,6 +17,8 @@ fn catalog() -> Vec<(&'static str, usize)> {
                 .split(',')
                 .nth(1)
                 .map_or(2, |n| n.trim().parse().unwrap());
+            let category = pair[0].split_once("&\"")?.1.split('"').next()?;
+            assert_eq!(rules(id).unwrap().2, category, "{id}");
             Some((id, limit))
         })
         .collect()

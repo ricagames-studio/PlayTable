@@ -379,10 +379,9 @@ impl Wallet {
     }
 
     pub fn visit(&mut self, at: u64) -> Result<bool> {
-        let mut profile = self.state.progress.clone();
-        if !profile.visit(at) {
+        let Some(mut profile) = self.state.progress.new_visit(at) else {
             return Ok(false);
-        }
+        };
         let mut event = self.new_event();
         event.timestamp = at;
         for id in profile.unlock() {

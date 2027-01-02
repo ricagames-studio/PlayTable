@@ -503,6 +503,23 @@ fn install(w: &Wallet, start: usize) -> Command {
 }
 
 #[test]
+fn backlog_retains_only_the_oldest_batch_in_order() {
+    use playtable_casino::verified::Channel;
+    let root = Arena::new();
+    fs::create_dir(&root.0).unwrap();
+    let channel = Channel::new(secret().unwrap(), root.0.clone()).unwrap();
+    for n in (0..80).rev() {
+        fs::write(root.0.join(format!("{n:020}.result")), []).unwrap();
+    }
+    fs::write(root.0.join(".tmp"), []).unwrap();
+    let paths = channel.pending().unwrap();
+    assert_eq!(paths.len(), 32);
+    for (n, path) in paths.iter().enumerate() {
+        assert_eq!(path, &root.0.join(format!("{n:020}.result")));
+    }
+}
+
+#[test]
 fn profile_rejects_claims_and_a_replayed_result_cannot_pay_twice_even_after_a_crash() {
     use playtable_casino::verified::{Channel, Finished, Outcome, Standing};
     for field in [
@@ -550,6 +567,7 @@ fn profile_rejects_claims_and_a_replayed_result_cannot_pay_twice_even_after_a_cr
             score: 0,
             moves,
             royal: false,
+            pool: None,
         }
     };
     let mut game = Finished {

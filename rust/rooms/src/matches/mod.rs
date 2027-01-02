@@ -9,48 +9,17 @@ mod racing;
 #[cfg(test)]
 mod tests;
 
+use playtable_casino::catalog::{Family, rules};
 use playtable_casino::social;
 use serde_json::{Value, json};
 
-enum Family {
-    Board,
-    Race,
-    Hidden,
-    Cards,
-    Pool,
-    Stop,
-    Social,
-}
-
-// Uma única lista alimenta criação, partida rápida, busca de salas e TV.
-fn rules(id: &str) -> Option<(Family, usize)> {
-    use Family::*;
-    Some(match id {
-        "quatro_em_linha" | "jogo_da_velha" | "damas" | "xadrez" | "reversi" | "mancala"
-        | "nim" => (Board, 2),
-        "ludo" => (Race, 4),
-        "senet" | "gamao" => (Race, 2),
-        "batalha_naval" => (Hidden, 2),
-        "memoria" => (Hidden, 4),
-        "domino" | "unolike" => (Cards, 4),
-        "blackjack" | "poker" => (Cards, 5),
-        "sinuca" => (Pool, 8),
-        "stop" => (Stop, social::seats(id)),
-        "truco_paulista" | "truco_mineiro" | "fodinha" | "buraco" | "cacheta" | "pife"
-        | "sete_e_meio" | "dados_blefe" | "batalha_dados" | "purrinha" => {
-            (Social, social::seats(id))
-        }
-        _ => return None,
-    })
-}
-
 pub fn capacity(id: &str) -> Option<usize> {
-    rules(id).map(|(_, max)| max)
+    rules(id).map(|(_, max, _)| max)
 }
 
 pub fn open(id: &str, people: Vec<String>, round: u32) -> Option<Box<dyn Game>> {
     let n = people.len();
-    let (family, max) = rules(id)?;
+    let (family, max, _) = rules(id)?;
     if !(2..=max).contains(&n) {
         return None;
     }
@@ -81,6 +50,10 @@ pub trait Game: Send {
     fn play(&mut self, seat: usize, action: &Value) -> Option<Event>;
     fn view(&self, seat: usize) -> Value;
     fn over(&self) -> bool;
+    /// Dados privados de carreira calculados pelo motor, fora dos quadros públicos.
+    fn career(&self, _seat: usize) -> Option<playtable_casino::verified::PoolRecord> {
+        None
+    }
     /// Identificador da etapa e segundos concedidos pela sala.
     fn timed_phase(&self) -> Option<(usize, u64)> {
         None
