@@ -1,4 +1,4 @@
-# RicaGames TV · verificação dos 45 jogos
+# RicaGames TV · verificação dos 46 jogos
 
 [Inventário por modalidade](RICAGAMES_TV_JOGOS.md) · [Implantação e clientes](RICAGAMES_TV_PUBLICACAO.md)
 
@@ -9,16 +9,26 @@ Abra uma partida no PlayTable atualizado e use a opção de TV da mesa. Quem rec
 | Caminho | Quantidade | Quem autoriza | Onde aparece |
 |---|---:|---|---|
 | Sala de internet | 28 | Cada participante a cada partida | Link e, se todos aceitarem a listagem, catálogo da TV |
-| Desafio individual | 10 | Quem joga, no botão de TV da partida | Só por convite |
+| Desafio individual | 11 | Quem joga, no botão de TV da partida | Só por convite |
 | Simulação do modo cassino | 7 | Quem joga, nos ajustes da mesa ou no botão do Video Poker | Só por convite |
 
 O endereço de convite pode ser repassado por quem o recebe. A retirada da autorização encerra o acesso. Nos jogos individuais e nas simulações, sair da cena ou suspender o aplicativo encerra a sessão. O limite é de 30 minutos por convite. Uma instalação antiga continua com o comportamento da versão instalada.
+
+## Ampliação para 46 jogos em 02/01/2027
+
+- [x] Adicionar a [Cruzadinha Express](gameplay/cruzadinha-express.md) aos convites privados. A TV mostra o estado de cada casa, o número de palavras resolvidas, o total de palavras e os pontos. As letras, as pistas, as respostas e o histórico pessoal ficam no aparelho.
+- [x] Comparar 263 posições dos 46 jogos com o serviço local e os leitores web. Verificar a montagem em Chrome, Firefox e WebKit nas dimensões de 390 × 844, 844 × 390, 1440 × 900 e 1920 × 1080.
+- [x] Verificar no Godot o envio e a revogação dos 18 convites nativos, incluindo os sete simuladores. Conferir a mudança de uma casa após o pedido de dica.
+- [x] Comparar 137 posições no domínio público via WSS com partidas sintéticas privadas. As 28 salas usaram dois clientes com autorização individual. Os outros 18 jogos usaram convites. Nas 46 sessões a revogação encerrou o leitor com código 4410 e invalidou a consulta do estado.
+- [x] Abrir a Cruzadinha no Chrome em produção, digitar, recarregar a última posição e solicitar uma dica. Após a revogação, a grade saiu da tela e o endereço do estado respondeu HTTP 410.
+
+Os registros de 45 jogos abaixo documentam a rodada anterior. O nome do arquivo continua o mesmo para preservar links existentes.
 
 ## Como chegam as jogadas
 
 - [x] E04–E08. No [publicador de sala](../core/net/TVPublisher.gd), manter o formato original de Quatro em Linha. Nos 27 outros jogos da internet, ler [a vista da mesa](../core/spectator/TVNetworkView.gd) a cada 100 ms quando houver uma fonte autorizada e enviar as mudanças. Na Sinuca, incluir as posições das bolas durante a tacada.
 - [x] E08. Reter peças, frotas, cartas e respostas ainda ocultas. No Poker, retirar as fichas do placar e esperar a última distribuição para revelar o que a mesa permite.
-- [x] E13. Usar a [projeção individual](../core/spectator/TVSolo.gd) para os dez desafios. Não enviar soluções, anotações ou estoque de cartas fechadas.
+- [x] E13. Usar a [projeção individual](../core/spectator/TVSolo.gd) para os onze desafios. Não enviar soluções, anotações ou estoque de cartas fechadas.
 - [x] E13. Nas [sete simulações](../core/spectator/TVSimTable.gd), transmitir a posição dos elementos da mesa, os números, símbolos ou faces já revelados e a fase. Não enviar identificação, carteira, valores, seleções ou resultado futuro.
 - [x] E13. Fazer o [emissor privado](../core/spectator/TVPrivateSession.gd) enviar as mudanças com pelo menos 150 ms entre envios. A confirmação de atividade ocorre a cada 3 s. Manter a leitura do protocolo antigo de fase.
 - [ ] E14–E15. Homologar em aparelhos de TV reais, validar os controles físicos e comprovar a disponibilidade do cliente atualizado em cada canal de distribuição.

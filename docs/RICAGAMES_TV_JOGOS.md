@@ -12,6 +12,8 @@ A marcação de rede do [GameDefinition](../core/configs/GameDefinition.gd) indi
 
 Em 02/01/2027, a [verificação dos 45 jogos](RICAGAMES_TV_45.md) comparou 134 posições em transmissões de teste no domínio público. Cada uma das 45 revogações encerrou a conexão do espectador. No Chrome local, a conferência também cobriu a mudança visual da mesa e a recarga do link. As caixas de partida completa abaixo exigem os cenários específicos de cada modalidade.
 
+A [verificação de 46 jogos](RICAGAMES_TV_45.md) inclui agora a [Cruzadinha Express](gameplay/cruzadinha-express.md). O total passou a 28 jogos de sala e 18 por convite, incluindo os sete simuladores.
+
 A tabela detalhada abaixo mantém o aceite integral por modalidade. A implementação e a validação parcial estão separadas aqui para deixar claro o que se pode testar agora.
 
 | Cobertura local | Modalidades | Evidência e limite |

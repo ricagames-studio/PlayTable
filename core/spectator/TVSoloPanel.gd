@@ -1,6 +1,6 @@
 extends Node
 
-## O convite por link nos dez jogos individuais.
+## O convite por link nos onze jogos individuais.
 ##
 ## Reconhece a cena pelo `scene_file_path` e põe um botão na barra de cima, que
 ## já é espaço reservado. O botão abre a folha com a explicação, o aceite, o link
