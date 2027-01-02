@@ -32,8 +32,12 @@ func _init() -> void:
 	for from_id: int in TRANSITIONS:
 		for to_id: int in TRANSITIONS[from_id]:
 			fsm.add_transition(from_id, to_id)
-	fsm.state_changed.connect(func(a: int, b: int) -> void: state_changed.emit(a, b))
+	fsm.state_changed.connect(_on_state_changed)
 	fsm.request(Id.BOOT)
+
+
+func _on_state_changed(from_id: int, to_id: int) -> void:
+	state_changed.emit(from_id, to_id)
 
 
 func set_state(id: int, state: JogosState) -> void:
