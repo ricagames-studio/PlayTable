@@ -116,6 +116,51 @@ novo e retome a partida com o piloto. No Blackjack a interrupção ocorre após
 a distribuição, antes da primeira escolha. Mãos encerradas na distribuição
 não contam como teste de reconexão.
 
+#### Resultado local de 02/01/2027
+
+Os 28 jogos terminaram com revisão e mesa iguais nos dois clientes e com
+vereditos compatíveis. O resultado reúne 20 partidas do lote principal e
+oito repetidas depois das correções. O teste adicional de 65 s terminou na
+revisão 9 do Jogo da Velha, com 18 tentativas bloqueadas durante a queda.
+Foram usados Godot 4.7.2 sem interface gráfica e o servidor Rust em macOS.
+O ensaio não mede a rede móvel, o proxy de produção ou a perda da máquina.
+
+A revisão conta mudanças públicas da rodada. A primeira coluna numérica
+mostra a revisão do segundo aparelho na pausa e a revisão final comum.
+As duas últimas contam os descartes simulados na ponte e as tentativas de
+reconexão que ela recusou nos 30 segundos de interrupção.
+
+| Jogo | Revisão | Descartes | Tentativas recusadas |
+|---|---:|---:|---:|
+| Stop | 1 → 32 | 1 | 10 |
+| Memória | 1 → 48 | 1 | 10 |
+| Sinuca | 1 → 16 | 2 | 10 |
+| Dominó | 1 → 43 | 1 | 10 |
+| Batalha Naval | 1 → 187 | 2 | 10 |
+| Quatro em Linha | 1 → 18 | 1 | 10 |
+| Jogo da Velha | 1 → 7 | 2 | 10 |
+| Xadrez | 1 → 179 | 3 | 10 |
+| Damas | 1 → 57 | 1 | 10 |
+| Reversi | 1 → 60 | 1 | 10 |
+| Mancala | 1 → 53 | 1 | 10 |
+| Nim | 1 → 5 | 1 | 10 |
+| Ludo | 1 → 271 | 1 | 10 |
+| Gamão | 1 → 128 | 1 | 10 |
+| Senet | 1 → 283 | 1 | 10 |
+| Dados de Blefe | 1 → 32 | 1 | 10 |
+| Batalha de Dados | 1 → 17 | 1 | 10 |
+| Purrinha | 1 → 49 | 1 | 10 |
+| Truco Paulista | 1 → 45 | 2 | 10 |
+| Truco Mineiro | 1 → 17 | 2 | 10 |
+| Fodinha | 1 → 92 | 2 | 10 |
+| Buraco | 1 → 76 | 2 | 10 |
+| Cacheta | 1 → 95 | 2 | 10 |
+| Pife | 1 → 40 | 1 | 10 |
+| UnoLike | 1 → 46 | 1 | 10 |
+| Texas Hold'em | 1 → 22 | 1 | 10 |
+| Blackjack | 0 → 2 | 1 | 9 |
+| Sete e Meio | 1 → 32 | 1 | 10 |
+
 ### Queda e reconexão nos outros 24 jogos
 
 Na verificação local de 02/01/2027, os cinco lotes abaixo completaram
