@@ -60,6 +60,9 @@ func before_each() -> void:
 func after_each() -> void:
 	for phone in _table.phones:
 		phone.link.leave()
+		# Os sinais do link capturam o telefone. Rompa o ciclo ao fechar a mesa.
+		phone.link = null
+	_table.phones.clear()
 	if _table.hub != null:
 		_table.hub.close()
 

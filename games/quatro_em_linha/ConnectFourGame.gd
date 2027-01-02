@@ -40,8 +40,8 @@ var piece_instances := {}  ## Vector2i(linha, coluna) -> no da ficha
 var _started_at: float = 0.0
 
 ## A ficha erguida de quem joga e a sombra dela na casa onde vai parar.
-var _held := Disc.new()
-var _ghost := Disc.new()
+@onready var _held := Disc.new()
+@onready var _ghost := Disc.new()
 var _aim := COLS / 2
 var _pointing := false
 var _drag := Vector2.ZERO
