@@ -8,16 +8,39 @@ const DEVICE_SHOTS := preload("res://core/debug/DeviceShots.gd")
 
 var _cover: CenterContainer
 var _window_mode := Window.MODE_WINDOWED
+var _scene_scripts: Array[Script] = []
 
 
 func _ready() -> void:
 	super._ready()
+	if loader.uses_threaded_loading():
+		scene_changing.connect(_prepare_scripts)
+		scene_changed.connect(_release_scripts)
+		scene_failed.connect(_release_scripts)
 	if OS.has_feature("mobile"):
 		scene_changing.connect(_show_cover)
 		scene_changed.connect(_hide_cover)
 		scene_failed.connect(_hide_cover)
 	if DEVICE_SHOTS.pedido():
 		add_child.call_deferred(DEVICE_SHOTS.new())
+
+
+# No Godot 4.7.2, a primeira compilação de scripts na thread de carga deixa
+# referências vivas ao sair. Compile na thread principal e mantenha os scripts
+# até a troca. A cena e seus demais recursos continuam com a carga em paralelo.
+func _prepare_scripts(path: String) -> void:
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+	for dependency in ResourceLoader.get_dependencies(path):
+		var source := dependency.rsplit("::", true, 1)[-1]
+		if source.ends_with(".gd"):
+			var script := load(source) as Script
+			if script != null:
+				_scene_scripts.append(script)
+
+
+func _release_scripts(_path: String, _error := OK) -> void:
+	_scene_scripts.clear()
 
 
 # O carregador móvel é síncrono. A capa já exibida no catálogo fica

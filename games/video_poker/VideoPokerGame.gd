@@ -18,7 +18,7 @@ var current_bet := STEP
 var game_phase := "bet"
 var _hand_key := ""
 var _repeat_locked := false
-var _picker := DragPicker3D.new()
+@onready var _picker := DragPicker3D.new()
 
 @onready var cards_root: Node3D = $CardsRoot
 @onready var btn_action: Button = $UI/Controls/BtnAction

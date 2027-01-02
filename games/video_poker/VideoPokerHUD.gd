@@ -17,11 +17,11 @@ const DARK := TableStyle.DARK
 @onready var hold: Button = $Controls/BtnHold
 
 var markers: Array[Label] = []
-var sheet := ColorRect.new()
-var _panel := PanelContainer.new()
+@onready var sheet := ColorRect.new()
+@onready var _panel := PanelContainer.new()
 var _heading: Label
 var _close: Button
-var _chips := UIKit.hbox(4)
+@onready var _chips := UIKit.hbox(4)
 var _stake := 0
 var _rows := {}
 

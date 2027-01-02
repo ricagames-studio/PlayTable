@@ -34,3 +34,26 @@ func test_mobile_navigation_uses_the_safe_resource_loading_path() -> void:
 		"o Android segue o mesmo caminho seguro")
 	assert_true(bool(loader.call("uses_threaded_loading", "macOS")),
 		"o desktop pode manter o carregamento em thread")
+
+
+func test_cancelar_antes_de_ready_nao_deixa_controles_soltos() -> void:
+	for id in ["xadrez", "poker", "video_poker"]:
+		var packed := load(GameCatalog.find_by_id(id).scene_path) as PackedScene
+		var scene := packed.instantiate()
+		scene.free()
+		assert_no_new_orphans(id)
+
+
+func test_scripts_ficam_retidos_apenas_durante_a_carga() -> void:
+	var path := "res://games/video_poker/VideoPokerGame.tscn"
+	SceneManager._prepare_scripts(path)
+	var paths: Array[String] = []
+	for script in SceneManager._scene_scripts:
+		paths.append(script.resource_path)
+	assert_has(paths, "res://games/video_poker/VideoPokerGame.gd")
+	assert_has(paths, "res://games/video_poker/VideoPokerHUD.gd")
+	SceneManager._release_scripts(path)
+	assert_true(SceneManager._scene_scripts.is_empty())
+	SceneManager._prepare_scripts(path)
+	SceneManager._release_scripts(path, ERR_CANT_OPEN)
+	assert_true(SceneManager._scene_scripts.is_empty())

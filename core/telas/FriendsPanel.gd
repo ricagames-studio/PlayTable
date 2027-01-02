@@ -12,7 +12,7 @@ var host: Control
 var _code: LineEdit
 var _note: Label
 var _note_text := ""
-var _list := UIKit.vbox(28)
+var _list: VBoxContainer
 
 
 func _init(screen: Control = null) -> void:
@@ -23,7 +23,6 @@ func _init(screen: Control = null) -> void:
 
 
 func _ready() -> void:
-	_list.size_flags_horizontal = SIZE_EXPAND_FILL
 	FriendsService.changed.connect(_draw_list)
 	FriendsService.failed.connect(_say)
 	_build()
@@ -34,8 +33,8 @@ func _ready() -> void:
 func _build() -> void:
 	UI.clear(self)
 	_code = null
+	_list = null
 	if not FriendsService.has_account():
-		_list = UIKit.vbox(28)
 		add_child(_welcome())
 		return
 	add_child(_add_box())

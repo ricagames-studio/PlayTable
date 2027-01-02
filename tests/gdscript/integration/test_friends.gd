@@ -40,6 +40,8 @@ func after_each() -> void:
 	SceneManager.scene_changing.disconnect(_note)
 	SceneManager.scene_swapper = Callable()
 	NetworkManager.leave()
+	# Ao sair da sala o lobby substitui os controles e agenda a liberação.
+	await wait_process_frames(2)
 	TranslationServer.set_locale(_locale)
 
 
@@ -96,8 +98,11 @@ func test_a_conta_so_nasce_quando_a_pessoa_ativa() -> void:
 	screen._trocar_aba("friends")
 	await wait_process_frames(3)
 	assert_eq(_calls, [], "abrir a aba não cria conta")
+	assert_no_new_orphans("sem conta, a aba só cria os controles de boas-vindas")
 	await _press(screen, "BtnAtivarAmigos")
 	assert_true(FriendsService.has_account())
+	await wait_process_frames(2)
+	assert_no_new_orphans("ao ativar, a lista de amigos fica na árvore")
 	assert_eq((screen.find_child("MeuCodigo", true, false) as Label).text, "ABCD-EFGH")
 	for sent: Dictionary in _calls:
 		assert_false(str(sent["body"]).contains("Segredo"), "o apelido não sai do aparelho")

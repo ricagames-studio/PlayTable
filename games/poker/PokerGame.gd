@@ -4,7 +4,7 @@ extends BaseGame
 ## cena liga a mesa à barra, ao placar e ao resultado.
 const Holdem := preload("res://games/poker/HoldemTable.gd")
 
-var holdem := Holdem.new()
+@onready var holdem := Holdem.new()
 var _from_casino := false
 ## Sem rede só se joga contra a máquina; o cartão de queda lê isto.
 var vs_ai: bool = true
