@@ -1,0 +1,794 @@
+dia 7 geral:CORDAh00 comida:CARNEv00 brasil:REIv20 brasil:ACREv40 brasil:TREMv60 futebol:CORh41 brasil:EMAh04 futebol:MAOv14
+dia 8 brasil:BANDEIRAv00 cinema:LUZv20 comida:ATUMh01 brasil:CERRADOv61 geral:AVEh42 geral:ECOh04 geral:SOLv35 geral:PAZh55 cinema:RISOh06 brasil:LAGOh37
+dia 9 geral:NARIZh00 comida:ACAIv10 brasil:CAFEh02 cinema:ERAv32 brasil:MILHOv52 comida:LASANHAv82 geral:RAINHAh33 cinema:MEDOv04 futebol:LIGAv25 comida:CHAh45 futebol:DOISh06 futebol:BARREIRAh18
+dia 7 futebol:TRIOv10 cinema:AMORv31 comida:SOPAv61 cinema:FILMEh02 brasil:PRAIAh24 comida:PAOv24 brasil:IPEv54 geral:RUAh05
+dia 8 brasil:OCAh00 brasil:CHOROv10 futebol:TREINOv70 brasil:NORTEv31 futebol:CAPITAOv51 futebol:JOGOh02 geral:PAIh53 brasil:SERTAOh25 futebol:BANCOh17
+dia 9 comida:UVAh60 cinema:VILAOv70 comida:FIGOh01 brasil:GALOv21 brasil:REALh42 cinema:MONSTROh14 futebol:SOLv44 geral:RAIZv64 brasil:NATALh06 geral:ASAv16 geral:JARDIMh08
+dia 7 comida:CAFEh00 cinema:CENAv00 comida:NATAh02 futebol:TRAVEv22 futebol:LINHAv52 cinema:FIMh43 futebol:MAOh14 comida:FEIJAOh16
+dia 8 cinema:SOMh00 geral:MAEv20 comida:ALHOh41 geral:LEAOv51 futebol:TRESh02 geral:RATOv12 geral:SOMBRAv32 geral:NOMEv73 geral:TEMPOh14 futebol:CRAQUEh26
+dia 9 comida:DOCEh00 comida:OVOv10 futebol:DRIBLEv80 futebol:CORh61 brasil:CANAv61 futebol:TORCIDAh02 geral:RUAv22 futebol:CAMISAh14 futebol:CHUTEv14 comida:SUCOv54 futebol:LUVAh06 geral:AVEv36 brasil:ONCAh57 futebol:REDEh08
+dia 7 futebol:LANCEh00 geral:ASAv10 cinema:CORTEv30 geral:CARROh02 comida:CANJAv02 futebol:TRAVEv62 geral:LETRAh24 futebol:TIMEh36
+dia 8 comida:AZEITEh10 brasil:TUCANOv50 cinema:GALAv12 comida:MELv32 comida:BANANAv72 geral:CANETAh03 geral:MAEh05 geral:MARv05 futebol:BOLAh45 comida:PIZZAh37
+dia 9 cinema:CAMERAh10 comida:ABACAXIv20 geral:ECOv40 geral:PATOh12 comida:MILHOv62 cinema:VILAOv82 brasil:OCAv03 comida:KIWIh53 geral:CHAVEh04 geral:VIOLAOh16 comida:OVOv36 geral:RELOGIOh08
+dia 7 geral:PORTAv00 brasil:SULv60 brasil:CAJUh31 cinema:CENAv31 brasil:REDEh02 geral:BULEv53 comida:ATUMh34 cinema:PAPELh26
+dia 8 cinema:DIRETORv20 cinema:FINALh11 cinema:LENTEv51 comida:MELh13 cinema:VOZv04 cinema:FALAv74 futebol:MEIAh45 futebol:ZEROh06 cinema:FILAh47
+dia 9 comida:QUEIJOh30 comida:UVAv40 brasil:OCAv80 cinema:CARTAZv11 brasil:SAMBAh02 comida:SALv73 comida:TAPIOCAh14 geral:PAIv34 comida:OLEOv54 futebol:DEZv86 comida:COUVEh47
+dia 7 geral:LIVROv40 futebol:JUIZh21 brasil:BOTOv13 geral:RUAh43 brasil:AZULv63 geral:BOLSOh04 geral:VOOh06 brasil:SOLh46
+dia 8 geral:AGULHAh20 cinema:ATORv20 cinema:SETh01 cinema:FILAv52 geral:JANELAv72 futebol:BARREIRAh03 comida:AGUAv13 geral:RAIZv33 cinema:MUSICAh05 brasil:DUNAh47
+dia 9 cinema:FOTOv80 cinema:MONSTROh21 futebol:MIRAv21 brasil:BOIh02 futebol:ZEROh53 brasil:RECIFEv73 futebol:GRAMAh04 futebol:GOLv04 futebol:AREAv44 brasil:OCAh65 futebol:LANCEh06 geral:AVEv16 futebol:MEIAh08 comida:MELh68
+dia 7 futebol:CASAh10 cinema:CINEMAv10 brasil:ACAIv40 geral:LUAv60 geral:CEUh41 cinema:NOTAh12 futebol:FIMv34 geral:LAPISh05
+dia 8 futebol:CARTAOh10 futebol:CAMPOv10 brasil:ONDAv60 brasil:EMAh02 futebol:REDEh42 brasil:NORTEh04 geral:NEVEv04 geral:ROSAv24 comida:SALh26 cinema:ERAh07
+dia 9 geral:DEDOh10 geral:DIAv10 futebol:BICOv51 futebol:PASSEv71 brasil:BANDEIRAh02 cinema:DRAMAv32 geral:RODAh04 cinema:REIh65 brasil:REALv65 cinema:TELAh06 geral:ECOv16 cinema:DUBLEh38
+dia 7 brasil:NATALh00 cinema:NOTAv00 futebol:LINHAv40 geral:ANELv60 cinema:LENTEh22 comida:LEITEv22 brasil:MINASh14 geral:VENTOh16
+dia 8 cinema:FALAh30 comida:FIGOv30 comida:PIZZAv71 cinema:CARTAZv12 cinema:TRAMAv52 geral:DADOh03 geral:RAIZh44 geral:CEUv35 futebol:LATERALh06
+dia 9 geral:PIAv50 brasil:MATAv70 futebol:TORCIDAh11 cinema:TERRORv11 futebol:LUVAv43 geral:CAOh63 futebol:CRAQUEh04 brasil:REIv75 cinema:ROMANCEh16 brasil:MARv36 cinema:ESTRELAh08
+dia 7 comida:AMORAh00 comida:OLEOv20 geral:VELAh12 geral:AVIAOv42 futebol:COPAv03 geral:SAPOv63 futebol:PONTAh05 comida:OVOh46
+dia 8 futebol:CHUTEh30 comida:CANJAv30 futebol:TRIOv60 cinema:CENAh12 geral:CHAVEv12 brasil:BOIh53 brasil:ILHAv73 comida:CACAUh04 futebol:DEZv55 brasil:RECIFEh06
+dia 9 geral:TEMPOh10 futebol:ESTADIOv20 comida:PERAv40 brasil:IPEv70 geral:CEUh62 geral:CANOAv62 futebol:GOLACOv03 brasil:ARARAh23 geral:LUAv84 cinema:ATORh06 cinema:REIv36 futebol:CASAh56 geral:SOLv76 futebol:BOLAh58
+dia 7 geral:BOLSOh00 brasil:OUROv10 comida:SUCOv30 cinema:TRAMAv62 brasil:COCOh03 brasil:CANAv23 comida:OVOv44 geral:NUVEMh25
+dia 8 geral:ARCOv10 brasil:VERDEh32 geral:ESCADAv42 geral:CORh03 brasil:CAFEv03 cinema:RISOv23 brasil:CAJUh44 geral:URSOv74 brasil:FESTAh05 brasil:MARh37
+dia 9 comida:BACONh30 geral:BOTAv30 geral:NARIZv11 comida:PIMENTAv81 comida:PASTELh02 geral:LUAv52 futebol:LANCEh44 cinema:LENTEv44 brasil:IPEv26 cinema:SETh66 cinema:SOMv66 futebol:REDEh18
+dia 7 geral:VOOv30 comida:MASSAv60 comida:FEIJAOv11 brasil:ONDAh31 geral:TETOh02 geral:RUAv43 comida:UVAh44 cinema:MAGIAh05
+dia 8 cinema:ACAOv30 cinema:FILAv50 geral:PAZv70 cinema:NOITEv11 cinema:LUZh52 cinema:PIPOCAh03 geral:LEAOh05 geral:AVEv25 geral:NEVEh17
+dia 9 brasil:CARNAVALv80 futebol:DOISv02 comida:PIMENTAv42 cinema:CORh62 brasil:COCOv62 brasil:MICOh33 comida:CHAh64 geral:SEGREDOh05 cinema:GALAv25 cinema:LATAh27 geral:PIAh08
+dia 7 brasil:VERDEv00 geral:TETOh20 comida:TAPIOCAv40 geral:SOMBRAv61 geral:SAPOv22 geral:DIAh03 comida:PAOh24 cinema:FALAh36
+dia 8 brasil:BOIh00 comida:BATATAv00 brasil:IPEv20 brasil:TREMh02 geral:DADOv73 comida:FIGOv34 futebol:ZEROv54 comida:AZEITEh05 brasil:RIOh56 futebol:MAOh17
+dia 9 futebol:TIMEv30 futebol:SOLv50 futebol:TABELAv80 cinema:REIh11 geral:RELOGIOv11 geral:MALAh32 futebol:AREAv62 comida:AGUAh05 comida:ACAIv35 cinema:LATAh55 brasil:LAGOv55 futebol:TRESv75 comida:CHAh36 futebol:COPAh07
+dia 7 brasil:CAJUh00 comida:CARNEv00 geral:ROBOh02 brasil:BOTOv22 cinema:TELAv43 futebol:CASAv63 cinema:ESTREIAh04 comida:MACAh36
+dia 8 geral:SOMBRAh20 cinema:BEIJOv50 comida:ABACAXIv70 geral:VELAv02 comida:JACAv22 futebol:MIRAh42 brasil:EMAh03 comida:CEBOLAh24 comida:BOLOv44 comida:PIPOCAh17
+dia 9 futebol:MEIOh50 geral:OLHOv80 cinema:RISOh01 cinema:SETv21 geral:ANELv52 futebol:TECNICOh23 cinema:ELENCOv33 geral:CANOAv73 comida:PAOv14 brasil:CAFEh05 geral:SOLh66 brasil:ACAIh27
+dia 7 comida:OVOh00 geral:VENTOv10 comida:AMORAv50 geral:NOMEh31 brasil:NATALv31 brasil:ONCAh02 geral:BOTAh04 brasil:BOIv04
+dia 8 geral:CARROh30 cinema:REIv60 futebol:PENALTIh02 geral:PAZv02 geral:LAGOv42 cinema:SALAv24 comida:ALHOv64 geral:PATOh15 geral:AVIAOh27
+dia 9 geral:MAEv50 futebol:PASSEh41 comida:SOPAv71 cinema:PLANOv12 futebol:LUVAh13 geral:AMORv43 brasil:MARh64 brasil:MINASv64 cinema:POLTRONAh06 cinema:LUZv26 geral:VASOh48
+dia 7 geral:BULEv40 futebol:GOLv61 futebol:ZAGAv02 comida:MILHOh22 comida:MOLHOv22 cinema:GALAh04 geral:MAOv54 geral:OLHOh26
+dia 8 brasil:PAOh00 geral:ARCOv10 cinema:TERRORv40 cinema:NOITEv71 brasil:CERRADOh12 brasil:LAGOv04 brasil:RIOh24 geral:RATOv24 futebol:REDEh45 geral:GATOh06
+dia 9 comida:SALADAh30 cinema:SOMv30 geral:AVEv60 cinema:ASTROv80 comida:FIGOh01 futebol:FALTAv01 geral:LUAh03 futebol:DEFESAv53 cinema:SETh44 comida:ATUMh05 futebol:TACAv15 comida:SALv75 comida:PERAh46 futebol:LATERALh08
+dia 7 geral:ESCADAh10 cinema:ACAOv60 futebol:CHUTEv01 futebol:TRIOh33 cinema:TELAv33 brasil:ILHAv53 futebol:TIMEh04 brasil:ARARAh16
+dia 8 geral:ONIBUSv00 geral:DADOh40 comida:DOCEv40 geral:NINHOh01 geral:NEVEv21 futebol:CORh42 geral:RAINHAv62 brasil:CANAh45 comida:CHAv45 comida:NATAh37
+dia 9 futebol:DEZv50 geral:PAIv80 brasil:CAPOEIRAh11 futebol:CASAv11 geral:PILHAv31 brasil:SULh13 geral:MUSEUv54 geral:ROSAv84 brasil:CAJUh25 futebol:COPAv25 comida:OVOh06 comida:PIMENTAh27
+dia 7 brasil:MAPAv00 geral:CAOh21 geral:CORDAv21 comida:PAOh02 futebol:JOGOv62 brasil:RIOh43 geral:RAIZv43 futebol:APITOh25
+dia 8 geral:JANELAv00 futebol:LIGAv30 futebol:MEIAv50 comida:AZEITEh01 brasil:MATAv24 brasil:CANAv44 brasil:OUROv64 brasil:ARARAh05 geral:AMORh47
+dia 9 cinema:MAGIAh10 futebol:GRAMAv30 geral:BOTAv61 comida:LIMAOv81 futebol:ESTADIOh02 futebol:SAIDAv12 cinema:TOMh63 cinema:VOZv45 cinema:ACAOh16 cinema:CORv26 comida:PERAh08
+dia 7 comida:GELOv00 comida:PUREh30 brasil:PRAIAv30 comida:LASANHAh02 brasil:AZULv62 geral:CHAOh14 brasil:OCAv44 brasil:NATALh16
+dia 8 brasil:DUNAv30 cinema:TELAv50 futebol:CHUTEh11 brasil:CERRADOv11 cinema:LUZh52 geral:ASAh33 geral:VASOv74 futebol:BARREIRAh05 futebol:GOLh07 comida:SUCOh47
+dia 9 comida:PAOv10 geral:PIAh51 geral:AVEv71 cinema:TOMh02 futebol:TIMEv02 geral:RATOv33 cinema:SETh63 brasil:TUCANOv83 brasil:MATAh04 brasil:LESTEv54 brasil:TREMh35 brasil:RIOh16 brasil:REIv16 cinema:INGRESSOh18
+dia 7 futebol:TACAv10 brasil:FREVOv40 brasil:ARARAh11 brasil:MARh03 brasil:MAPAv03 comida:DOCEv63 comida:COCOh34 futebol:CLUBEh26
+dia 8 brasil:SULv30 futebol:VIRADAv50 cinema:ROTEIROv70 comida:QUEIJOh21 brasil:PAISv12 geral:MAOh03 comida:CAFEh43 brasil:SERRAh15 brasil:EMAv25 brasil:ACREh27
+dia 9 brasil:SAMBAh30 brasil:MILHOv50 comida:ACAIv70 cinema:INGRESSOv21 cinema:CENAh02 geral:LUAh52 futebol:CARTAOh04 comida:PUREv65 brasil:TRIOv85 geral:MUSEUh06 cinema:REIh67 comida:TOMATEh18
+dia 7 futebol:CAMPOv00 futebol:PASSEh20 futebol:PENALTIv20 geral:ECOv60 cinema:MONSTROh02 brasil:LESTEh24 cinema:ERAv64 futebol:BICOh16
+dia 8 brasil:CAPOEIRAh00 comida:PIZZAv20 brasil:RIOv60 brasil:AZULh12 comida:DOCEv53 brasil:CACAUv73 comida:TAPIOCAh14 brasil:TREMv14 cinema:ESTREIAh16
+dia 9 geral:BULEv50 geral:BOTAv70 cinema:MUDOh41 geral:CEUv12 cinema:ESTRELAh13 geral:RAINHAv43 cinema:HEROIv84 comida:LEITEh25 futebol:LIGAv25 brasil:BOIh06 comida:ABACAXIh28
+dia 7 futebol:CAPITAOh00 geral:PILHAv20 geral:VELAh02 geral:PIAv52 futebol:CARTAOh14 geral:CAOv14 comida:OVOv64 comida:COUVEh06
+dia 8 comida:BACONh30 geral:CHAOv50 geral:JARDIMv12 futebol:BICOv32 geral:ASAh52 comida:AZEITEv72 futebol:APITOh13 brasil:OCAh35 futebol:FIMh06 geral:MAEh57
+dia 9 cinema:MEDOh00 futebol:DEZv20 cinema:ACAOh51 futebol:CHUTEv61 cinema:VOZh02 geral:OLHOv12 comida:UVAh63 geral:AVIAOv83 geral:VACAv34 cinema:ROMANCEh05 geral:ROBOv05 futebol:CORv55 geral:BOCAh07 geral:RATOh57
+dia 7 cinema:FOTOh10 cinema:TRAMAv30 cinema:PIPOCAv60 futebol:ZAGAh02 futebol:MEIOh33 cinema:CENAh04 cinema:ERAv14 geral:DIAh45
+dia 8 geral:ANELv00 geral:DADOh20 comida:DOCEv20 comida:PIZZAv71 geral:ESCADAh02 brasil:DUNAv42 futebol:SAIDAh35 brasil:SOLv35 geral:DIAv65 comida:BALAh17
+dia 9 geral:URSOh00 comida:UVAv00 futebol:DOISv41 geral:DEDOv71 futebol:APITOh02 futebol:DEZh62 cinema:MONSTROh14 futebol:MIRAv14 geral:RAIZv64 cinema:MUSICAh36 geral:MAOv36 comida:JACAh07
+dia 7 geral:MALAv10 cinema:FILAv30 geral:JANELAv60 comida:TAPIOCAh01 brasil:MAPAh03 geral:PAIv23 cinema:TOMv44 comida:PIPOCAh15
+dia 8 futebol:CLUBEv00 comida:BOLOh21 brasil:ONCAv31 cinema:DRAMAv72 comida:MASSAv53 geral:ESCADAh04 comida:SUCOv14 cinema:SOMh55 geral:RUAh37
+dia 9 geral:FOLHAh40 brasil:ACREv80 brasil:VIOLAv62 geral:ARCOv03 comida:SOPAv23 brasil:DUNAv43 brasil:IPEh63 brasil:RIOh04 cinema:RISOv85 comida:ABACAXIh26 geral:VIOLAOh38
+dia 7 futebol:PONTAv60 brasil:ONDAh11 futebol:AREAv41 brasil:EMAh03 futebol:MEIAv13 comida:JACAh34 geral:CEUv54 futebol:ATAQUEh16
+dia 8 brasil:BOIv60 geral:ESCADAv01 geral:DENTEv21 futebol:FIMh52 cinema:FALAv52 cinema:MEDOv72 cinema:CINEMAh03 geral:PATOh45 geral:PAIv45 comida:FEIJAOh27
+dia 9 cinema:MONSTROv00 comida:MELh30 geral:MAEv30 geral:FOGOv70 cinema:TOMh61 comida:GELOh22 comida:LEITEv42 futebol:CORh63 comida:COCOv63 brasil:RIOv83 futebol:TECNICOh04 geral:CAOh65 geral:DEDOh36 futebol:DEZv36
+dia 7 comida:BANANAh10 brasil:BRASILv10 brasil:ACAIv40 geral:ARCOv60 comida:AGUAh12 geral:ECOv34 cinema:ERAv54 futebol:PLACARh05
+dia 8 geral:ONIBUSh10 brasil:BOIv40 futebol:ZAGAv71 cinema:TRILHAh22 cinema:REIv32 cinema:SERIEh04 geral:SAPOv04 geral:ROBOv24 geral:MAOv55 comida:BATATAh26
+dia 9 geral:DIAh50 futebol:DEZv50 cinema:LUZh32 comida:LASANHAv32 geral:PIAh13 comida:BALAv63 comida:SOPAh34 geral:VELAh05 geral:VACAv05 geral:LAGOv85 geral:ASAh66 comida:CARNEh28
+dia 7 comida:SUCOh00 cinema:CINEMAv20 cinema:ELENCOv41 geral:BULEv61 geral:ANELh12 brasil:TREMv03 cinema:ROMANCEh04 geral:ROSAh36
+dia 8 comida:MANGAv30 futebol:TRESv60 cinema:CAMERAh21 futebol:MIRAv12 brasil:REALh14 futebol:LIGAv44 geral:MAOv74 brasil:GALOh46 comida:TORTAh07
+dia 9 brasil:ONCAv30 brasil:CARNAVALh01 brasil:ACREv11 futebol:LINHAv71 cinema:REIh04 cinema:RISOv04 geral:RODAv44 futebol:PONTAh35 brasil:SULh06 geral:PAIv86 futebol:TABELAh37
+dia 7 cinema:LENTEh00 cinema:ERAv10 comida:PASTELh02 futebol:POSSEv02 comida:SOPAv22 geral:LAPISv52 geral:SAPOh04 futebol:FIMh45
+dia 8 geral:BOCAh20 geral:CEUv40 futebol:CLUBEv70 geral:RUAh32 geral:ASAv52 comida:TOMATEh24 cinema:MUDOv44 cinema:TOMv64 geral:MAEv15 cinema:TERRORh07
+dia 9 geral:GATOv10 geral:TETOh40 futebol:TREINOv40 cinema:TELAv60 geral:PAZh01 cinema:LUZh62 futebol:TORCIDAh03 brasil:REALv23 comida:TORTAv74 geral:PIAh05 geral:PAIv05 geral:OLHOh45 futebol:LUVAv55 cinema:SALAh48
+dia 7 geral:CARROv10 geral:AMORh30 geral:AVIAOv30 geral:RATOv60 geral:RAIZh12 comida:BOLOh04 geral:LUAv24 futebol:SAIDAh16
+dia 8 futebol:VIRADAv10 futebol:COPAv30 comida:FIGOh01 futebol:DRIBLEv72 comida:JACAh03 comida:KIWIh44 brasil:PAISh05 brasil:PAOv05 cinema:SETv35 futebol:ATAQUEh27
+dia 9 comida:LIMAOv00 geral:PAIh20 cinema:POLTRONAv20 geral:ECOh61 comida:CHAv71 comida:MELh02 brasil:REALv52 futebol:TABELAh23 geral:OLHOh45 brasil:ONDAv75 geral:PAZh17 brasil:ILHAh48
+dia 7 geral:ANELh00 comida:ALHOv00 cinema:ESTREIAv20 geral:LAGOv41 cinema:TELAv61 futebol:TRAVEh22 comida:CEBOLAh14 geral:CHAPEUh06
+dia 8 comida:FEIJAOv10 futebol:ZAGAh40 futebol:ZEROv40 brasil:VERDEh01 futebol:JOGOh13 geral:VASOv63 geral:ONIBUSh15 brasil:IPEv35 comida:PUREh07
+dia 9 brasil:OCAh00 futebol:CRAQUEv10 comida:SALv31 cinema:FALAv61 comida:LASANHAh02 comida:MASSAv82 geral:LUAh63 comida:GELOh05 futebol:LIGAv25 geral:VACAh56 brasil:PANTANALh18
+dia 7 comida:TORTAh20 comida:AMORAv60 geral:DENTEv11 cinema:MUDOh32 brasil:MINASv32 cinema:NOTAh34 comida:PERAh05 brasil:SOLh36
+dia 8 comida:MANGAv20 geral:ROBOh40 futebol:BOLAv60 geral:PAZh11 futebol:TABELAv42 futebol:GRAMAh23 brasil:EMAh04 geral:MAEv65 cinema:FINALh06 geral:AVEh47
+dia 9 geral:CAOh20 cinema:ACAOv30 geral:RATOh51 brasil:REIv51 brasil:CANAh02 geral:ONIBUSh33 brasil:SULv83 geral:BOCAv35 comida:MELh65 brasil:MAPAv65 futebol:GOLv06 geral:VOOh26 geral:PAIh67 comida:LASANHAh08
+dia 7 geral:DIAh10 cinema:DIRETORv10 geral:JARDIMv41 cinema:DRAMAh02 geral:GATOv62 geral:RUAh43 futebol:BICOh35 cinema:ERAh06
+dia 8 comida:CANELAh00 cinema:ASTROv10 brasil:SERTAOv70 comida:SUCOv42 futebol:CRAQUEh03 geral:ASAv05 comida:MOLHOh35 geral:MAEv35 cinema:SALAh06 geral:ECOh37
+dia 9 comida:LASANHAv20 geral:MALAv50 futebol:CAMISAv70 brasil:CARNAVALh11 geral:CHAOh03 geral:DADOv45 futebol:MAOh65 cinema:MEDOv65 comida:OLEOv85 futebol:GRAMAh06 cinema:MUDOh18 comida:OVOh68
+dia 7 brasil:CAJUh20 cinema:ATORv30 cinema:CINEMAv11 futebol:GOLv61 futebol:BICOh02 brasil:REALh33 comida:ALHOv53 futebol:TACAh06
+dia 8 comida:CEBOLAh20 brasil:EMAv30 brasil:OUROv50 geral:LETRAv11 futebol:MEIAh02 brasil:SOLh43 brasil:MAPAv74 brasil:CAPOEIRAh05 comida:PIPOCAh27
+dia 9 futebol:LANCEv00 cinema:CORTEh21 brasil:CARNAVALv21 futebol:TIMEv51 futebol:CORh03 brasil:FREVOv84 cinema:LATAh15 brasil:ACAIv45 geral:BULEv65 futebol:CLUBEh46 cinema:TRAMAh07
+dia 7 comida:KIWIv30 geral:VOOv50 brasil:QUEIJOh01 brasil:PAISh13 comida:PAOv13 comida:SOPAv43 cinema:TOMh05 comida:BALAh36
+dia 8 brasil:OCAv10 brasil:PRAIAh30 comida:ABACAXIv50 geral:CANETAh02 geral:CORUJAv02 brasil:DUNAv72 geral:CEUh53 geral:VELAh24 futebol:JUIZh36 geral:ASAh07
+dia 9 futebol:LATERALv00 brasil:SOLv20 futebol:LUVAh50 geral:LUAv50 brasil:ACAIv80 cinema:AMORh01 brasil:FESTAv33 brasil:BOIh63 geral:BOLSOv63 cinema:ROTEIROh04 cinema:LUZh65 brasil:LESTEh06 geral:ECOv16 cinema:FOTOh57
+dia 7 comida:CANELAv00 brasil:MICOv20 futebol:PONTAv40 futebol:APITOh01 brasil:ONCAv61 futebol:CASAh34 geral:CAOv34 comida:OVOh36
+dia 8 brasil:MATAh10 cinema:TELAv30 geral:MAEv60 futebol:CLUBEh22 comida:BANANAv52 brasil:CHOROv73 geral:RODAh25 brasil:RIOv25 brasil:PAOh07 geral:PATOh47
+dia 9 futebol:ATAQUEv00 cinema:TOMv40 geral:TEMPOh01 comida:MELv21 futebol:TRIOv61 brasil:DUNAv81 geral:MARh42 comida:CEBOLAh34 geral:BOCAv54 cinema:SETv26 cinema:SOMv86 futebol:ESTADIOh27
+dia 7 futebol:LINHAv00 brasil:IPEh20 geral:PIAv30 futebol:DEFESAv60 cinema:NOTAh02 brasil:TREMv22 futebol:LIGAv43 cinema:MAGIAh25
+dia 8 geral:LIVROh20 comida:LEITEv20 cinema:DIRETORv01 geral:CORUJAv71 geral:VOOh52 geral:VIOLAOv52 cinema:ELENCOh04 brasil:PRAIAh36 brasil:RIOh07
+dia 9 cinema:ROLOv80 brasil:MARh41 comida:MACAv41 geral:RUAh02 comida:ATUMv22 futebol:TECNICOh23 comida:CANJAv73 cinema:TOMh05 cinema:SALAv55 geral:LUAh57 futebol:FALTAh18
+dia 7 geral:MAEh00 cinema:MONSTROv00 brasil:AZULv60 cinema:VOZh41 geral:VENTOv41 cinema:NOITEh02 brasil:BOTOh24 brasil:ONCAh06
+dia 8 futebol:TACAv20 comida:MELv50 brasil:CARNAVALv70 geral:VELAh41 comida:UVAh03 geral:VASOv13 comida:BOLOv43 geral:PORTAh34 comida:OLEOh16 futebol:GOLh57
+dia 9 brasil:SAMBAh00 futebol:AREAv40 cinema:ERAh60 brasil:EMAv60 geral:AVEv80 cinema:ESTRELAh02 cinema:ESTREIAv02 cinema:TELAh04 comida:LEITEv24 cinema:CORTEv54 geral:MUSEUv84 cinema:SOMh45 futebol:TIMEh57 comida:AZEITEh08
+dia 7 comida:QUEIJOh00 futebol:ESTADIOv20 brasil:OCAv50 cinema:SETh02 cinema:SALAv02 futebol:BOLAv43 comida:PUREv63 comida:TOMATEh16
+dia 8 geral:PAZh50 geral:PAIv50 futebol:VIRADAh01 geral:AMORv31 geral:CANOAh03 comida:ATUMv13 cinema:BEIJOv73 futebol:MAOv45 brasil:MAPAh16 brasil:OUROh47
+dia 9 comida:PERAv80 cinema:ESTRELAv21 geral:MAEh61 geral:URSOh02 cinema:FIMv52 brasil:ILHAh53 geral:JARDIMh04 geral:ROBOv75 comida:OLEOh16 comida:OVOv46 cinema:CORh66 comida:MOLHOh38
+dia 7 cinema:ROLOh00 brasil:RECIFEv00 brasil:MILHOv60 brasil:DUNAv41 brasil:CACAUh02 cinema:PLANOh24 geral:LUAv34 brasil:PAISh26
+dia 8 geral:PILHAv20 comida:PIMENTAh11 geral:ANELv71 brasil:TUCANOv02 comida:CAFEh43 geral:CANOAv43 brasil:CEARAh04 brasil:PAOv65 comida:BACONh37
+dia 9 comida:CHAv40 geral:NINHOh11 cinema:INGRESSOv21 geral:RODAv71 futebol:SOLh62 comida:PIPOCAv53 futebol:BARREIRAh04 geral:BOTAv04 cinema:SETv85 cinema:CORTEh46 brasil:MATAh48
+dia 7 brasil:LESTEh20 cinema:ERAv30 futebol:GRAMAh12 futebol:REDEv22 futebol:MEIOv42 futebol:ZEROv63 brasil:IPEh44 brasil:FREVOh05
+dia 8 cinema:CENAh00 cinema:CINEMAv00 geral:BOCAv70 geral:DENTEv41 brasil:NORTEh02 geral:RATOv22 cinema:NOTAh43 geral:ECOh45 brasil:OCAv65 cinema:TRILHAh17
+dia 9 geral:RELOGIOh00 cinema:ROMANCEv00 futebol:GOLv40 geral:CHAOv80 futebol:SOLh22 comida:SALADAv22 geral:ASAh03 comida:ALHOh53 geral:AGULHAv53 geral:CHAPEUh05 futebol:COPAv85 brasil:LAGOh56 geral:CAOh17 comida:MASSAh48
+dia 7 brasil:PRAIAv30 futebol:MEIAv50 comida:CARNEh11 geral:CHAVEv11 futebol:CAPITAOh03 brasil:OUROv63 comida:MELh05 comida:OLEOh36
+dia 8 brasil:CAFEh30 comida:FEIJAOv50 cinema:MEDOv01 geral:VACAv71 cinema:PAPELv22 futebol:LIGAh42 geral:DIAh03 cinema:TERRORh15 geral:RUAv45 cinema:ATORh47
+dia 9 cinema:SOMh00 brasil:SERRAv00 cinema:RISOh50 brasil:REALv50 futebol:FALTAh42 comida:TAPIOCAv72 geral:BOTAv23 geral:AMORh04 futebol:MEIOh55 brasil:MATAv55 comida:AGUAh26 futebol:PLACARh38
+dia 7 brasil:CACAUh10 geral:CHAVEv10 comida:CARNEh02 geral:ECOv42 futebol:CORh43 geral:RODAv63 cinema:BEIJOh04 futebol:TABELAh16
+dia 8 brasil:QUEIJOv10 cinema:FALAv30 brasil:DUNAh01 geral:PATOv61 comida:SALh52 futebol:GOLh54 geral:GATOv54 geral:CORUJAh05 geral:LIVROh17
+dia 9 cinema:ERAv10 brasil:ONDAh40 geral:NOMEv50 futebol:TRESh01 futebol:SAIDAv31 comida:SOPAv72 cinema:DIRETORh23 futebol:CAMISAh25 comida:COCOv25 brasil:MATAv45 geral:VIOLAOh08
+dia 7 geral:RUAh10 geral:URSOv20 geral:CHAPEUv60 brasil:SERRAh22 geral:CAOh03 geral:NEVEh34 brasil:EMAv44 geral:ROSAh16
+dia 8 cinema:FINALh10 cinema:FIMv10 geral:SEGREDOv70 cinema:MEDOh12 cinema:DRAMAv32 comida:LEITEv53 cinema:NOTAh04 brasil:OUROv14 cinema:ASTROh36 geral:VOOh07
+dia 9 geral:LUAv10 cinema:CAMERAh30 comida:CARNEv30 geral:AVEv80 brasil:DUNAh01 geral:BULEh52 cinema:DUBLEv03 geral:TEMPOh24 comida:TORTAv24 geral:MUSEUv44 brasil:ONDAv64 brasil:ARARAv84 geral:DIAh66 cinema:ESTRELAh07
+dia 7 brasil:TREMh00 brasil:EMAv20 futebol:POSSEv41 futebol:CAMISAv61 geral:DENTEv02 comida:AMORAh22 geral:PAZv24 futebol:TRAVEh05
+dia 8 comida:PAOh10 geral:PIAv10 comida:UVAv50 cinema:ASTROv70 geral:JANELAh02 geral:NINHOv22 geral:LAGOv42 geral:GATOh44 futebol:TRIOv64 geral:DADOh37
+dia 9 comida:PUREv50 futebol:LIGAh01 cinema:INGRESSOv11 comida:ACAIv31 geral:ANELh33 comida:LIMAOv63 futebol:DEZh05 geral:DEDOv45 brasil:MARh65 geral:RUAv85 comida:PERAh36 comida:MOLHOh08
+dia 7 cinema:MUSICAh10 futebol:MEIAv10 futebol:CORv50 brasil:GALOv32 brasil:CACAUh03 futebol:CASAv03 geral:CAOv63 geral:BOLSOh25
+dia 8 cinema:HEROIv20 geral:SEGREDOh11 brasil:ONCAv71 comida:MANGAv02 cinema:ATORh03 cinema:PAPELv53 geral:MALAh44 futebol:ATAQUEh06 geral:LUAh57
+dia 9 futebol:GOLh00 comida:LIMAOv20 geral:AMORv61 cinema:DUBLEv02 futebol:MAOh22 comida:UVAh03 futebol:DEFESAv83 comida:CARNEh44 futebol:APITOv54 futebol:ESTADIOh06 cinema:DIRETORh08
+dia 7 comida:SOPAh20 geral:PIAv40 futebol:CAMPOv61 futebol:COPAv12 comida:NATAh32 geral:NARIZv32 brasil:OCAh13 futebol:CAPITAOh05
+dia 8 brasil:PAOh10 brasil:PAISv10 comida:MILHOv70 futebol:TORCIDAv41 geral:LIVROh02 comida:CHAv04 brasil:COCOh44 brasil:CAFEv64 cinema:HEROIh05 geral:CHAPEUh27
+dia 9 cinema:FALAv10 geral:RATOh30 geral:RODAv30 geral:DADOh01 futebol:LATERALv81 geral:ASAh62 cinema:AMORv62 comida:ATUMh33 comida:TOMATEv43 brasil:IPEv04 futebol:MIRAv24 geral:PAIh05 geral:MARh45 brasil:PANTANALh17
+dia 7 futebol:SOLh40 brasil:SAMBAv40 geral:CARROv21 cinema:SERIEv62 futebol:DRIBLEh13 geral:AVEv04 geral:VOOh05 comida:DOCEh36
+dia 8 brasil:GALOh30 cinema:GALAv30 geral:LUAh11 futebol:LINHAv11 brasil:ONCAh03 cinema:PLANOv63 comida:BALAh44 comida:MACAh05 geral:MAEv05 futebol:ESTADIOh07
+dia 9 comida:LASANHAh10 comida:AZEITEv20 brasil:AZULv70 brasil:VERDEv52 cinema:FILMEh13 cinema:REIh15 cinema:RISOv15 comida:JACAv75 comida:PERAh46 geral:PIAv46 geral:CORh08 geral:AVIAOh48
+dia 7 geral:FOLHAv30 brasil:OUROh31 geral:ONIBUSv61 brasil:SULh12 cinema:SERIEv12 futebol:AREAh04 geral:CEUh45 cinema:SETh06
+dia 8 brasil:RECIFEh20 geral:ROSAv20 brasil:QUEIJOv01 brasil:SERTAOh22 brasil:REALv42 geral:ANELv62 brasil:EMAh03 geral:VOOv25 comida:OVOh06
+dia 9 cinema:TELAv10 cinema:FOTOh30 brasil:TRIOv50 brasil:REIh01 cinema:FILMEv32 geral:VELAv82 futebol:APITOh13 geral:NINHOv64 brasil:BOTOv15 cinema:MUSICAh35 cinema:ROTEIROh08
+dia 7 geral:DIAv10 cinema:FIMv30 comida:KIWIh01 comida:BATATAv61 comida:MACAh32 comida:ARROZv42 brasil:BOIv23 cinema:BEIJOh05
+dia 8 brasil:SOLv10 comida:SOPAh30 cinema:SALAv30 futebol:AREAv60 geral:BOCAh01 comida:SALh53 geral:LAPISv73 geral:GATOv24 brasil:CAJUh15 geral:ONIBUSh27
+dia 9 brasil:ACAIh30 brasil:ACREv30 brasil:IPEv60 brasil:PANTANALv80 comida:UVAv11 geral:PIAh61 futebol:REDEh32 brasil:CAFEh03 geral:MARv44 geral:RUAh64 geral:RAIZv64 brasil:CANAv25 futebol:BARREIRAh16 brasil:CACAUh18
+dia 7 brasil:OCAv00 geral:JANELAv20 geral:CORh40 geral:RELOGIOv60 comida:CHAh01 brasil:SERTAOh13 geral:TETOv43 comida:BOLOh36
+dia 8 geral:TEMPOh20 geral:MAEv40 brasil:OUROv60 cinema:FALAv11 brasil:BANDEIRAh02 futebol:DEFESAv32 cinema:FIMv54 comida:MELv74 brasil:RECIFEh25 futebol:TACAh07
+dia 9 cinema:ROTEIROh20 brasil:IPEv60 comida:COCOv01 cinema:CINEMAh32 futebol:CARTAOv32 comida:NATAv52 futebol:MIRAv72 brasil:CANAh03 geral:LETRAh15 futebol:LUVAv15 geral:VOOv66 geral:VIOLAOh17
+dia 7 comida:PUDIMv40 futebol:LATERALv60 geral:CORUJAh11 brasil:OCAv21 brasil:PRAIAv02 geral:RUAh03 geral:MARh44 brasil:AZULh36
+dia 8 comida:PIPOCAh10 futebol:PENALTIv30 cinema:CAMERAv12 futebol:BICOv52 brasil:NORTEv72 comida:MACAh03 cinema:CORh54 brasil:SERTAOh05 geral:MAOh07
+dia 9 brasil:BOIv70 brasil:MAPAv11 comida:BACONv31 futebol:BARREIRAv51 comida:ABACAXIh12 geral:GATOh04 brasil:GALOv04 brasil:RIOh54 futebol:TACAv85 futebol:LINHAh46 comida:MANGAh48
+dia 7 comida:PAOv10 comida:MASSAv60 futebol:MEIAh31 brasil:SOLh02 brasil:SAMBAv02 comida:GELOv33 brasil:SERRAh24 comida:ARROZh06
+dia 8 futebol:JOGOh30 futebol:JUIZv30 geral:CEUh11 futebol:PLACARv71 geral:JANELAv52 geral:PAZh13 futebol:APITOv23 geral:ASAh53 cinema:FILMEh15 geral:AMORh07
+dia 9 cinema:ROMANCEv00 geral:RUAh30 comida:UVAv40 geral:TETOv61 comida:BANANAv81 futebol:TABELAh32 cinema:TELAv32 brasil:ACREh03 geral:BOCAh54 comida:CACAUh05 brasil:CANAv25 cinema:GALAh56 cinema:LUZv76 comida:CANJAh18
+dia 7 comida:MASSAh00 brasil:MARv00 cinema:ASTROv40 brasil:SULh41 geral:VENTOv22 geral:LETRAh13 brasil:IPEv04 geral:PATOh05
+dia 8 brasil:NORTEv20 futebol:TIMEh41 futebol:TORCIDAv41 futebol:MAOv61 geral:URSOh12 cinema:HEROIv03 cinema:ELENCOh04 cinema:ERAv65 comida:OVOh06 comida:NATAh37
+dia 9 brasil:BANDEIRAh00 geral:AVEv10 geral:ARCOv70 cinema:DUBLEv32 brasil:TUCANOh23 geral:AVIAOv53 geral:DADOv84 brasil:MAPAv15 brasil:ILHAh55 geral:JANELAh06 geral:OLHOh57 geral:PAZh08
+dia 7 geral:NEVEv50 comida:SALADAv01 futebol:DEZh41 comida:ATUMh02 cinema:MAGIAv32 geral:ANELh33 futebol:LUVAv63 futebol:FALTAh26
+dia 8 futebol:CAPITAOv70 geral:VASOv21 geral:PIAh51 cinema:PLANOv51 brasil:BRASILh02 brasil:BOTOv02 geral:BOCAh45 brasil:BOIv45 cinema:MUDOh16
+dia 9 futebol:MAOv00 cinema:CARTAZh20 brasil:CARNAVALv20 brasil:OUROh02 comida:PIPOCAv53 geral:JARDIMh14 cinema:RISOv05 brasil:GALOv85 comida:ALHOh26 brasil:SULh07 futebol:CAMPOh48
+dia 7 geral:RODAh00 brasil:REIv00 cinema:DIRETORv20 cinema:VOZv51 geral:ROBOh22 comida:SALv44 futebol:COPAh15 cinema:LUZh46
+dia 8 cinema:CINEMAv00 geral:VACAh40 comida:AGUAv50 cinema:FOTOv31 geral:CORUJAh22 futebol:AREAv72 brasil:MICOh04 futebol:CORv24 cinema:FILAh45 futebol:FIMv45
+dia 9 geral:CHAPEUh10 comida:ALHOv30 comida:UVAv60 cinema:INGRESSOv01 geral:PAIh52 brasil:PAOv52 geral:GATOh03 cinema:TERRORv23 cinema:VILAOv83 futebol:TACAv45 futebol:GOLh65 brasil:GALOv65 brasil:SERRAh06 comida:CALDOh47
+dia 7 geral:CARROv10 brasil:ONDAv30 geral:CANOAv50 geral:RAINHAh01 geral:SOLh04 brasil:SULv04 geral:MARh44 cinema:LENTEh06
+dia 8 geral:DADOh00 futebol:DRIBLEv20 comida:ARROZv41 geral:LIVROh12 comida:GELOv72 comida:MOLHOh04 cinema:MEDOv04 futebol:ZEROh45 geral:ECOv55 brasil:ONCAh07
+dia 9 futebol:ESTADIOh00 brasil:EMAv00 brasil:AZULv30 geral:URSOh32 futebol:GOLh13 cinema:GALAv13 geral:GATOv35 comida:UVAh55 cinema:ATORv75 brasil:CANAh06 geral:CAOv06 cinema:ROTEIROh28
+dia 7 cinema:CORTEv10 comida:MELh40 geral:MAOv40 futebol:LATERALv60 geral:PORTAh01 comida:KIWIv33 cinema:SERIEh04 brasil:PAISh16
+dia 8 brasil:QUEIJOh20 futebol:JOGOv60 brasil:SOLh02 brasil:ONDAv12 geral:CANETAv42 geral:LAGOh33 cinema:LATAv74 futebol:BARREIRAh05 geral:CORDAh07
+dia 9 cinema:DRAMAh20 cinema:DIRETORv20 comida:FIGOv81 brasil:TREMh12 brasil:REIh62 geral:CARROh44 comida:CALDOv44 geral:BOCAh15 cinema:ERAv06 futebol:LANCEh46 futebol:APITOh08
+dia 7 comida:PUREv10 comida:PASTELv30 cinema:FILAv60 comida:ACAIh31 futebol:TRESh02 comida:PERAh24 geral:ASAv54 comida:SALh46
+dia 8 futebol:AREAv10 futebol:DOISv30 geral:URSOh01 comida:BATATAv61 brasil:ILHAh32 comida:SOPAv24 geral:CHAOh44 futebol:CORv44 geral:FOGOh15 geral:MAOh17
+dia 9 brasil:OUROv00 futebol:FIMv40 geral:RAINHAh21 cinema:ROMANCEv21 brasil:ARARAv71 brasil:RIOh02 comida:PAOh63 brasil:PAISh14 brasil:MARh65 geral:MALAv65 geral:RUAv85 geral:BOCAh06 brasil:BOIv06 brasil:MINASh38
+dia 7 futebol:TECNICOh00 comida:COUVEv20 cinema:CINEMAv50 geral:LUAh12 geral:CEUh43 geral:MAEh04 geral:AVEv14 cinema:ERAh35
+dia 8 geral:NINHOv10 comida:ATUMv70 futebol:GRAMAv31 cinema:SETh51 geral:SEGREDOv51 brasil:NORTEh12 futebol:MIRAh34 geral:PAIv75 geral:DIAh56 futebol:CARTAOh07
+dia 9 comida:SUCOh00 geral:URSOv10 futebol:FIMv60 comida:LEITEh41 futebol:ESTADIOv81 geral:NOMEh03 cinema:MUSICAv23 futebol:LANCEv53 futebol:SAIDAh44 futebol:LUVAv05 comida:CAFEh27 geral:ASAh08
+dia 7 cinema:SOMh40 geral:SAPOv40 geral:MUSEUv60 brasil:TUCANOv01 geral:OLHOv21 geral:LAPISh22 cinema:ATORh04 comida:OLEOh06
+dia 8 futebol:ATAQUEh10 comida:QUEIJOv40 cinema:ERAv60 futebol:PASSEv12 geral:JARDIMh03 geral:BOTAv64 geral:ROBOh35 comida:MELh06 geral:PAZh57
+dia 9 futebol:PENALTIh20 comida:PUDIMv20 futebol:TECNICOv70 cinema:CAMERAv01 geral:VACAh52 futebol:MEIAh03 futebol:JUIZh54 comida:ALHOv45 geral:CORh66 comida:CHAv66 geral:VIOLAOh28
+dia 7 brasil:EMAv20 cinema:ROMANCEv60 comida:MOLHOh21 comida:MACAv03 brasil:MAPAh33 geral:MALAv33 futebol:AREAh04 comida:CARNEh26
+dia 8 geral:SEGREDOv30 cinema:POLTRONAv70 geral:ESCADAv11 geral:ECOh31 cinema:SETh53 brasil:SAMBAv53 comida:CANELAh04 geral:MAOh55 geral:SAPOh06 comida:BALAh47
+dia 9 comida:FIGOh30 comida:OVOv60 geral:VOOh61 cinema:ACAOh32 brasil:CEARAv42 geral:PORTAv03 geral:RODAv73 geral:PIAh24 futebol:PASSEv24 cinema:VOZh64 geral:RUAh05 comida:AGUAh46 futebol:GOLv56 futebol:PENALTIh18
+dia 7 cinema:PAPELh20 geral:ASAv30 cinema:LENTEv60 geral:ROSAv23 futebol:ZAGAv43 brasil:PAOh04 geral:AVEh44 futebol:PLACARh06
+dia 8 geral:VASOv00 cinema:FALAv20 geral:NEVEv70 futebol:ATAQUEh21 comida:AMORAv41 comida:SALh02 geral:AMORh23 geral:RAIZv64 cinema:GALAh35 futebol:DEZh47
+dia 9 geral:ESCADAh00 futebol:CLUBEv20 cinema:TOMh61 brasil:TRIOv61 geral:CEUh02 comida:PASTELv42 brasil:BRASILh23 futebol:MEIAv04 comida:COCOv75 cinema:INGRESSOh06 futebol:GOLv26 comida:OVOh58
+dia 7 cinema:HEROIv00 futebol:BANCOh20 brasil:NATALv40 geral:LEAOv62 geral:CHAVEh23 cinema:CENAv23 brasil:IPEh04 cinema:SALAh16
+dia 8 brasil:SULv50 brasil:BANDEIRAv70 brasil:OCAh01 cinema:CINEMAv11 futebol:LUVAh41 geral:CANETAv32 brasil:ONCAh03 brasil:NORTEh34 comida:CANELAh27
+dia 9 comida:PIZZAh20 geral:PATOv20 brasil:QUEIJOv81 comida:TAPIOCAv62 geral:SOMBRAh13 brasil:ACAIv04 geral:PAIh64 comida:CANJAh05 futebol:JOGOv35 geral:ROBOh56 geral:FOLHAh28
+dia 7 geral:NOMEv10 geral:RODAh01 brasil:SERRAv61 brasil:CACAUv42 brasil:FESTAh03 cinema:FIMv03 comida:SUCOv23 brasil:CEARAh25
+dia 8 futebol:CAMISAv20 futebol:AREAv50 futebol:PLACARv70 cinema:AMORh21 brasil:EMAh52 futebol:LINHAh13 futebol:GRAMAh05 brasil:RIOv15 geral:AVEv45 brasil:REALh37
+dia 9 cinema:ATORv20 futebol:PENALTIv40 futebol:MAOh60 comida:MASSAv60 comida:OLEOv80 cinema:ESTRELAh01 geral:CORDAh03 cinema:CORv03 geral:LEAOh44 geral:OLHOv74 brasil:PAISh26 comida:PAOv26 futebol:SOLh67 geral:FOGOh18
+dia 7 brasil:DUNAv20 futebol:GOLh40 comida:LIMAOv60 brasil:AZULh01 geral:VELAv42 cinema:CAMERAh13 geral:CHAOv13 comida:CANJAh05
+dia 8 geral:RUAv10 cinema:MUSICAv60 brasil:SULh51 cinema:GALAh02 brasil:GALOv02 futebol:LANCEv22 brasil:BOIh43 futebol:BANCOv43 geral:CANOAh25 futebol:DOISh37
+dia 9 geral:TEMPOh10 cinema:TOMv10 cinema:PLANOv40 geral:LAGOv80 geral:ASAh61 cinema:MONSTROh23 brasil:TRIOv63 brasil:REDEv15 futebol:JOGOv35 brasil:IPEh65 geral:RELOGIOh06 geral:ECOh18
+dia 7 geral:ROBOh20 geral:BULEv40 cinema:NOITEv61 geral:PORTAv02 comida:MOLHOh22 geral:MUSEUv22 cinema:RISOh04 comida:AGUAh06
+dia 8 cinema:CINEMAh00 brasil:COCOv00 geral:NARIZv20 brasil:AZULv50 geral:RODAv72 geral:OLHOh43 brasil:PRAIAh35 geral:PAZv35 futebol:LIGAh06
+dia 9 comida:PUREv20 brasil:BOTOh40 comida:BOLOv40 brasil:BOIv01 geral:SOMBRAv81 geral:RELOGIOh22 brasil:IPEh03 brasil:PAOv64 comida:DOCEv25 cinema:POLTRONAh16 futebol:PENALTIh18
+dia 7 geral:NUVEMv00 comida:NATAh30 cinema:ATORv40 futebol:FALTAv62 brasil:SERRAh23 cinema:SOMv23 futebol:MAOh04 cinema:FALAh36
+dia 8 comida:SALh10 brasil:AZULv20 brasil:BOIv50 geral:ROSAv71 futebol:BICOh42 comida:BANANAv42 geral:FOLHAh03 cinema:FILAh15 futebol:FIMv15 brasil:CAJUh37
+dia 9 geral:CEUv30 geral:VOOv50 cinema:SETv70 comida:OLEOh51 comida:SUCOh22 comida:CHAv42 comida:PAOv63 cinema:RISOv83 comida:ABACAXIh24 cinema:ASTROv24 geral:TETOv05 geral:PIAv46 geral:RAINHAh27 comida:OVOh08
+dia 7 brasil:OUROv20 geral:SEGREDOv40 geral:BULEh11 comida:PUREv61 cinema:ERAv02 brasil:RIOh03 geral:NEVEh34 geral:TEMPOh06
+dia 8 futebol:ZEROv30 brasil:CAPOEIRAv50 futebol:DEFESAh01 cinema:PAPELv71 geral:URSOh03 futebol:SOLv23 brasil:REDEh44 futebol:BOLAh05 brasil:BOIv05 cinema:FINALh27
+dia 9 futebol:TRESh00 cinema:ROLOv10 cinema:SETv30 futebol:BARREIRAv50 futebol:MIRAv80 cinema:TERRORh32 geral:VOOh03 geral:VACAv03 brasil:FREVOh34 comida:OLEOv74 brasil:SOLv36 futebol:GOLACOh27
+dia 7 geral:LAPISh20 comida:PIMENTAv40 cinema:VILAOv02 cinema:LENTEv22 comida:MELh42 cinema:LUZv62 brasil:IPEh03 geral:TETOh25
+dia 8 futebol:POSSEv10 futebol:CASAv30 geral:BOTAh01 futebol:LATERALv71 brasil:SERRAh32 futebol:TIMEh44 cinema:TELAv44 cinema:LATAh46 futebol:SAIDAh07
+dia 9 cinema:DRAMAh10 brasil:MICOv40 brasil:PRAIAv61 futebol:MEIOv81 futebol:TORCIDAv22 cinema:CORTEh42 cinema:ROLOh13 futebol:BICOh54 brasil:MAPAv05 comida:CHAh25 comida:PUDIMh07
+dia 7 futebol:TACAv60 geral:LIVROv01 futebol:COPAh31 geral:CANETAv31 brasil:ILHAh02 brasil:REDEh04 geral:CEUv54 futebol:CRAQUEh16
+dia 8 geral:NARIZh00 futebol:ZEROv40 cinema:MUDOv60 geral:SEGREDOh12 geral:SAPOv12 geral:PIAh14 comida:ALHOv34 geral:ASAv74 geral:LAPISh35 comida:TORTAh27
+dia 9 geral:CORh30 futebol:CAPITAOv30 brasil:EMAv80 brasil:MAPAh01 geral:AVEv11 cinema:PIPOCAh32 comida:LIMAOv04 cinema:TERRORh34 geral:RAIZv54 comida:OLEOv74 cinema:MEDOh06 geral:DIAv26 brasil:IPEh56 brasil:OCAh08
+dia 7 futebol:VIRADAh00 cinema:VOZv00 brasil:RECIFEv20 geral:ARCOv50 geral:ECOh42 futebol:FIMh13 comida:MELv04 cinema:ELENCOh05
+dia 8 brasil:BRASILh10 cinema:LATAv60 comida:PERAv12 cinema:NOITEh32 comida:NATAv32 geral:VELAh03 brasil:MATAv54 geral:PIAv74 comida:ABACAXIh15 futebol:SAIDAh17
+dia 9 comida:PUREh40 cinema:PAPELv40 geral:RAIZv60 geral:ASAh21 comida:AZEITEv21 brasil:PAISh42 geral:NEVEh13 geral:PILHAv74 cinema:SETh05 brasil:TRIOv55 cinema:ESTRELAh26 geral:TETOh28
+dia 7 brasil:PRAIAh10 geral:AVEv30 brasil:LESTEv61 brasil:VERDEh22 brasil:RIOv42 futebol:TRESv13 cinema:ROLOh14 geral:ESCADAh06
+dia 8 futebol:CORTEh00 brasil:COCOv00 brasil:REDEv20 geral:VENTOv71 futebol:DRIBLEh22 futebol:DOISv44 geral:BOLSOh35 brasil:SULv65 comida:SALh47
+dia 9 futebol:PASSEh20 brasil:SERTAOv40 cinema:FILMEv11 cinema:TOMv81 cinema:INGRESSOh12 futebol:FALTAh34 cinema:TRAMAv64 futebol:DEZh05 geral:MARv85 futebol:ZAGAh56 brasil:ILHAh38
+dia 7 brasil:QUEIJOv10 geral:BOCAh30 comida:AZEITEv60 cinema:LUZh01 geral:NEVEh32 brasil:NORTEv32 cinema:RISOh03 futebol:PONTAh05
+dia 8 futebol:AREAh20 brasil:REDEv30 geral:AVEv50 geral:PATOv11 geral:VOOh51 futebol:TRESh13 cinema:SERIEv43 futebol:LIGAv64 geral:JARDIMh25 cinema:CORTEh07
+dia 9 geral:SEGREDOv00 comida:MACAh30 cinema:MUSICAv30 geral:VASOv81 geral:VACAh52 geral:VELAv52 brasil:RECIFEh03 geral:LAGOh54 cinema:GALAv74 brasil:MAPAh25 cinema:MUDOv25 geral:PAZv45 geral:MAEh67 geral:CAOh08
+dia 7 geral:NUVEMh00 brasil:NATALv00 futebol:MEIAv40 futebol:MAOv60 cinema:RISOh32 futebol:LUVAh04 cinema:VOZv24 comida:AZEITEh16
+dia 8 futebol:GRAMAv20 brasil:REDEv40 brasil:BOIv60 brasil:VERDEh01 futebol:VIRADAv01 futebol:DOISh42 brasil:SERTAOv72 brasil:MARh54 brasil:ACREh06 comida:UVAh56
+dia 9 brasil:BANDEIRAh00 cinema:BEIJOv00 cinema:ROLOv60 brasil:IPEh02 cinema:LUZh62 geral:LEAOh33 futebol:LANCEv33 brasil:ONDAh04 brasil:NORTEv74 geral:NINHOh35 geral:TETOh27 futebol:DEZh68
+dia 7 brasil:MAPAh00 comida:PIMENTAv20 comida:ATUMv60 geral:BOTAv41 geral:BULEv02 cinema:TOMh43 futebol:LINHAh04 brasil:AZULh26
+dia 8 geral:VACAh00 brasil:VIOLAv00 geral:ASAv30 comida:PERAv51 geral:CANETAh22 geral:AGULHAv72 cinema:FILAh24 futebol:MAOv15 cinema:POLTRONAh07
+dia 9 comida:BACONh40 brasil:BOTOv40 comida:CALDOv60 brasil:IPEv02 brasil:NATALh22 cinema:NOTAv22 brasil:PAOh03 geral:PATOh15 brasil:OUROv45 geral:CAOv75 cinema:DIRETORh27
+dia 7 cinema:FIMh00 cinema:FOTOv00 comida:MASSAv20 geral:GATOv50 geral:AVIAOh21 brasil:CAFEh14 comida:CHAv14 comida:CANJAh06
+dia 8 geral:PAZv10 cinema:ERAv30 brasil:VIOLAv50 futebol:BARREIRAh01 brasil:ARARAv71 cinema:VOZv23 geral:LUAh53 futebol:PONTAh14 brasil:TREMv44 futebol:ZEROh36
+dia 9 brasil:FREVOv40 brasil:BOTOv80 cinema:INGRESSOh11 comida:NATAv21 brasil:SOLv61 cinema:VILAOh43 geral:PATOh14 brasil:PRAIAv14 cinema:TOMv34 futebol:ZAGAv65 comida:MACAh36 geral:ASAv46 geral:DIAh07 cinema:FALAh38
+dia 7 brasil:NATALv00 comida:JACAh20 cinema:CORTEv40 geral:CORh22 geral:CANOAv22 brasil:MATAv63 cinema:LENTEh04 geral:RAINHAh16
+dia 8 futebol:JUIZv10 comida:UVAh11 brasil:ACREv31 comida:GELOv71 futebol:CHUTEh32 brasil:SERTAOh24 comida:SUCOv24 brasil:TREMv54 cinema:CAMERAh26 brasil:RIOh07
+dia 9 geral:CHAOv10 geral:DENTEv80 geral:PILHAv31 comida:TAPIOCAh02 cinema:CARTAZv52 brasil:REDEh54 brasil:MAPAh05 comida:AGUAv15 cinema:ATORh56 comida:OVOv76 geral:VASOh08 cinema:VOZh68
+dia 7 comida:PIZZAv40 futebol:COPAv60 futebol:TREINOh11 futebol:TACAv11 comida:MASSAh04 futebol:MAOv04 brasil:SOLv24 brasil:LESTEh26
+dia 8 cinema:MUSICAh20 brasil:MICOv20 futebol:CAMPOv60 comida:MACAh02 cinema:MUDOh34 geral:MALAv34 geral:VELAh05 geral:DIAv75 comida:CANELAh27
+dia 9 cinema:FOTOh30 futebol:TRAVEv50 comida:BATATAv81 geral:NUVEMv02 brasil:SAMBAh42 cinema:SERIEv24 comida:MELh44 brasil:MARh06 futebol:MIRAh56 brasil:RIOv76 geral:SEGREDOh18
+dia 7 brasil:LESTEh00 geral:LUAv00 cinema:ESTRELAv40 geral:DEDOv61 cinema:AMORh13 geral:ARCOv13 geral:ECOh44 geral:PORTAh06
+dia 8 geral:NOMEh30 cinema:NOTAv30 futebol:BICOh01 comida:BACONv01 cinema:ERAv71 comida:KIWIv52 futebol:CAMISAh23 futebol:SAIDAh35 geral:DIAv65 geral:VACAh37
+dia 9 geral:BOLSOv10 geral:CEUh60 geral:CAOv60 futebol:TORCIDAh01 geral:ESCADAh03 geral:AVEv33 comida:CANELAv83 geral:RUAh64 brasil:COCOv05 geral:VELAh25 geral:VASOv25 cinema:ATORv55 futebol:CASAh07 brasil:ARARAh48
+dia 7 cinema:ASTROv00 brasil:EMAv20 geral:SAPOv40 geral:CHAOv60 brasil:SAMBAh01 comida:BOLOh33 cinema:LATAv53 geral:RATOh35
+dia 8 futebol:TREINOh00 futebol:TRESv00 cinema:ESTREIAv20 futebol:ESTADIOh02 brasil:IPEv52 brasil:LESTEh14 brasil:TREMv44 brasil:OCAv05 geral:CHAVEh06 comida:MACAh47
+dia 9 brasil:GALOv40 cinema:RISOv70 futebol:PENALTIh11 futebol:PASSEv11 brasil:OUROh43 geral:RUAv63 geral:DADOv84 brasil:REIh05 brasil:ILHAv25 cinema:TRAMAh45 cinema:FOTOh57 comida:SALh18
+dia 7 geral:NINHOh00 geral:NARIZv00 cinema:SOMv61 cinema:ROTEIROh02 brasil:EMAv32 comida:NATAh24 cinema:TOMv44 comida:LIMAOh26
+dia 8 comida:JACAh00 futebol:CORTEv20 brasil:CHOROv50 geral:RAIZv71 geral:RODAh42 geral:VENTOv03 cinema:ELENCOh04 comida:CAJUv44 brasil:SULh37
+dia 9 geral:SAPOh20 comida:PAOv40 comida:CHAh61 brasil:CARNAVALv61 futebol:LANCEv12 futebol:COPAh32 comida:SALh03 cinema:LUZv44 geral:PATOv84 geral:CORUJAh15 brasil:GALOh57
+dia 7 brasil:REALv20 geral:PIAv40 geral:AGULHAv01 comida:SALADAv61 futebol:GRAMAh02 futebol:ZAGAh34 geral:ASAv44 brasil:ARARAh06
+dia 8 geral:NOMEh10 geral:MAOv30 comida:TORTAv01 brasil:MARh51 cinema:MUDOv51 comida:OLEOh02 geral:ESCADAv22 futebol:DEZh53 brasil:TUCANOh04 comida:PASTELh17
+dia 9 futebol:BARREIRAh00 brasil:BANDEIRAv00 brasil:EMAv40 cinema:ASTROv70 futebol:APITOh42 geral:PAIv52 futebol:DOISh03 comida:SALv33 geral:AVIAOh34 cinema:AMORv64 cinema:SOMv85 comida:CHAv26 geral:FOGOh56 comida:ALHOh07
+dia 7 geral:LIVROv30 geral:NARIZv50 futebol:CAMISAh01 brasil:CAJUv01 cinema:REIh33 geral:URSOh04 brasil:SULv24 futebol:LINHAh26
+dia 8 futebol:PLACARv40 geral:CAOv70 comida:DOCEv11 cinema:LATAh41 brasil:ONCAh12 cinema:LENTEv63 futebol:AREAh44 brasil:SOLv25 geral:ECOh06 comida:LEITEh27
+dia 9 brasil:MAPAh50 comida:MELv50 cinema:POLTRONAv70 geral:BOCAv01 comida:CAFEh21 futebol:CLUBEv21 futebol:CHUTEh03 comida:MANGAv54 brasil:CERRADOh15 brasil:CANAv15 futebol:REDEv35 geral:JANELAh08
+dia 7 futebol:JUIZv50 brasil:SULh41 futebol:BANCOv22 geral:NARIZh13 geral:MARv04 geral:CEUv64 comida:COUVEh25 brasil:RIOh06
+dia 8 comida:BOLOh20 brasil:ONCAv30 comida:LASANHAv01 cinema:CORh52 comida:CAJUv52 geral:RAINHAv72 comida:SALADAh03 geral:NOMEh05 geral:AGULHAh07
+dia 9 brasil:MICOh00 futebol:COPAv20 cinema:FALAv60 cinema:MONSTROv81 comida:CALDOh42 comida:CACAUv42 comida:MACAh13 geral:RODAh15 comida:OLEOv25 brasil:AZULv65 brasil:OUROh57
+dia 7 brasil:PAISh20 geral:PORTAv20 cinema:SERIEv02 futebol:ZEROv42 brasil:MAPAv62 cinema:ESTREIAh03 geral:ROSAh35 brasil:EMAh06
+dia 8 comida:QUEIJOv70 brasil:CAJUh41 comida:BOLOv02 brasil:OCAh03 comida:AMORAv23 comida:KIWIh43 geral:ARCOh45 geral:AVEv45 cinema:CORv65 futebol:TRAVEh07
+dia 9 futebol:PASSEh10 futebol:SAIDAv30 cinema:LUZh61 futebol:LATERALv61 comida:PIZZAh22 futebol:AREAh04 geral:ANELv04 brasil:IPEv45 geral:RUAh65 comida:ATUMv85 cinema:ERAh06 geral:ASAv26 geral:PIAh46 geral:PAZh18
+dia 7 futebol:TREINOv10 futebol:CASAh30 comida:CEBOLAv30 cinema:TRAMAv62 brasil:MICOh03 cinema:LATAh34 futebol:BOLAh05 geral:DIAh46
+dia 8 brasil:CACAUh00 futebol:CAPITAOv00 comida:UVAv40 futebol:CLUBEv60 comida:CAJUh32 geral:CAOv32 futebol:POSSEh24 cinema:SOMv44 geral:CEUv75 comida:TOMATEh26
+dia 9 brasil:ACREh10 cinema:ROMANCEv30 comida:LEITEv80 comida:CAFEh51 geral:CHAVEv51 futebol:PLACARh13 cinema:PIPOCAv13 cinema:ERAh55 geral:AVEv75 geral:NOMEh06 geral:ANELh57 futebol:BANCOh08
+dia 7 comida:TORTAv10 comida:ABACAXIv30 brasil:CANAv50 geral:SOMBRAh01 geral:CHAOh33 comida:MACAh04 brasil:MARv04 brasil:RECIFEh06
+dia 8 geral:URSOv30 cinema:INGRESSOh01 geral:OLHOv71 comida:JACAv13 comida:MOLHOv53 geral:MAEh04 geral:FOGOh44 cinema:LUZv35 geral:AGULHAh16
+dia 9 cinema:DUBLEv10 brasil:QUEIJOv80 futebol:CLUBEv31 comida:BALAh12 brasil:ACAIv62 futebol:TECNICOh25 cinema:TELAv25 brasil:CAJUv45 brasil:COCOv75 brasil:OCAh67 futebol:CRAQUEh08
+dia 7 geral:PILHAh20 geral:LETRAv40 comida:AMORAv60 geral:LAGOv11 futebol:CAPITAOh02 comida:NATAh34 cinema:TOMv54 cinema:CINEMAh16
+dia 8 geral:PIAh30 brasil:PAISv30 geral:AVEv50 futebol:TORCIDAv70 futebol:TREINOv01 geral:VOOh51 brasil:RECIFEh02 geral:DIAv35 futebol:GOLv55 cinema:PIPOCAh26
+dia 9 futebol:BOLAh10 cinema:AMORv40 geral:MARh60 comida:MILHOv60 cinema:ROLOh12 cinema:ROTEIROv12 geral:LUAh62 cinema:VOZh54 cinema:VILAOv54 futebol:TACAv35 brasil:COCOv85 futebol:LIGAh06 geral:LEAOh56 futebol:GOLACOh08
+dia 7 cinema:LENTEv20 brasil:FESTAh11 cinema:TELAv41 brasil:NATALh03 geral:NOMEv03 brasil:MAPAv63 geral:ASAh44 geral:ECOh06
+dia 8 comida:BANANAh00 geral:AGULHAv10 brasil:OUROv70 comida:PIPOCAv32 geral:CORh52 comida:COUVEv52 geral:CHAPEUh04 geral:PAIv75 brasil:EMAh56 comida:AGUAh07
+dia 9 futebol:TECNICOh00 cinema:ESTRELAv10 cinema:NOTAv30 comida:COCOv50 cinema:CENAh52 comida:AZEITEv82 futebol:AREAh03 geral:MARv64 comida:CHAh45 comida:CAFEv45 cinema:MAGIAh06 futebol:MEIOh38
+dia 7 geral:LEAOh30 comida:LASANHAv30 geral:ASAv50 cinema:FALAh01 futebol:FALTAv01 geral:MAOh23 geral:CHAOv63 geral:CARROh26
+dia 8 brasil:ONCAh30 brasil:CERRADOv50 comida:ARROZh32 comida:AMORAv32 comida:CAJUv13 geral:VASOh04 brasil:AZULv74 futebol:DEZh55 brasil:TUCANOh06
+dia 9 brasil:LAGOv50 comida:BALAv80 futebol:SAIDAh41 futebol:TACAh02 futebol:CAMPOv22 geral:CORDAh43 futebol:CAMISAv43 comida:PIMENTAh25 comida:AGUAv85 comida:PAOh06 cinema:CAMERAh38
+dia 7 cinema:LUZv30 cinema:DUBLEh21 geral:ESCADAv61 geral:FOLHAv12 cinema:VOZh03 geral:SAPOv43 comida:JACAh34 comida:TAPIOCAh06
+dia 8 comida:PASTELv00 geral:PILHAv30 cinema:SOMh50 cinema:SETv50 comida:MANGAv70 comida:AZEITEh01 geral:PATOh24 futebol:TRIOv44 brasil:IPEh46 geral:DADOh17
+dia 9 brasil:NORTEv20 comida:BOLOh50 geral:BOTAv50 geral:VIOLAOh01 geral:VACAv01 futebol:TRESh52 geral:SEGREDOv82 cinema:TELAh23 geral:AVEh04 cinema:VILAOv14 geral:VENTOv64 geral:DENTEh46 geral:GATOh07 cinema:FOTOh58
+dia 7 cinema:LUZh40 futebol:LATERALv40 cinema:CENAh11 comida:CANJAv11 geral:NUVEMh13 geral:RUAv64 cinema:MAGIAh05 geral:LUAh46
+dia 8 geral:AMORv50 geral:VELAv01 comida:MANGAv22 cinema:PIPOCAv72 geral:LEAOh03 cinema:REIh53 geral:OLHOv44 futebol:GOLACOh25 cinema:ERAh06 geral:PORTAh37
+dia 9 brasil:EMAv20 geral:ESCADAv50 cinema:MONSTROh21 comida:OVOv81 comida:UVAh02 brasil:REALh33 futebol:REDEv24 geral:LETRAh15 geral:ROBOv45 futebol:BOLAv85 brasil:PAOh66 geral:CORUJAh38
+dia 7 geral:VOOv10 brasil:GALOv40 cinema:HEROIv60 geral:CORDAh01 brasil:CHOROh23 comida:CAJUv23 geral:ASAh04 cinema:MUSICAh16
+dia 8 geral:PATOh10 geral:PAIv10 geral:VELAv51 cinema:ESTREIAv71 brasil:IPEh12 futebol:PLACARv22 brasil:SAMBAh14 geral:BULEv44 futebol:BARREIRAh07
+dia 9 cinema:VOZv10 comida:TAPIOCAv40 cinema:DIRETORv60 brasil:MINASv80 brasil:ONCAh11 cinema:CINEMAh33 brasil:OCAh04 futebol:CAMPOv14 geral:MALAh16 brasil:REIh66 cinema:POLTRONAh08
+dia 7 cinema:NOITEv40 brasil:PRAIAv60 comida:DOCEv11 cinema:FILAh32 cinema:LENTEh04 cinema:LUZv04 cinema:TOMv34 brasil:MICOh36
+dia 8 comida:ARROZh30 comida:ABACAXIv30 cinema:RISOv50 geral:LEAOv11 comida:PERAh02 cinema:SOMh52 geral:MAEv72 cinema:NOTAh04 futebol:GOLv65 geral:LIVROh26
+dia 9 comida:MACAv30 futebol:LUVAh50 cinema:LATAv50 geral:ANELv80 comida:JACAh21 futebol:TIMEh52 comida:CHAh13 cinema:HEROIv23 geral:ECOv04 geral:NEVEv44 brasil:MINASv74 cinema:CORTEh05 geral:PIAh65 comida:PIMENTAh17
+dia 7 geral:MARh40 geral:RELOGIOv60 geral:CORDAv01 geral:OLHOh02 geral:VOOh43 geral:VELAv43 geral:DENTEh04 cinema:CENAh16
+dia 8 futebol:DEZv20 brasil:BOTOv40 comida:PIPOCAv60 geral:LEAOh11 comida:DOCEv03 futebol:JOGOh33 brasil:TRIOv24 brasil:CARNAVALh05 cinema:LUZv75 futebol:DOISh17
+dia 9 brasil:TREMv00 comida:GELOv30 cinema:DRAMAv50 geral:LETRAv80 cinema:ROTEIROh01 comida:MANGAh44 geral:MUSEUv44 geral:NARIZv64 comida:PAOv26 comida:MELv86 brasil:CAFEh17 brasil:IPEh67
+dia 7 futebol:GOLv00 geral:VOOh40 brasil:VERDEv40 brasil:ONCAv60 comida:BATATAv21 geral:LUAh02 geral:CHAPEUh04 cinema:LATAh16
+dia 8 futebol:CARTAOh10 futebol:CRAQUEv10 cinema:ACAOv50 brasil:MATAh02 brasil:SAMBAv72 cinema:NOTAh43 cinema:SALAv34 cinema:TELAh05 geral:RODAh07
+dia 9 brasil:DUNAh00 brasil:NORTEv20 comida:QUEIJOv41 geral:CHAVEv61 futebol:DEZv02 cinema:ESTREIAh03 futebol:LANCEv84 brasil:COCOv15 brasil:EMAh65 comida:MOLHOh06 geral:FOLHAh08
+dia 7 cinema:BEIJOh00 futebol:ESTADIOv10 futebol:JUIZv30 geral:LAPISv61 brasil:ILHAh32 geral:RAIZh03 geral:AVEv44 comida:COUVEh06
+dia 8 comida:PASTELh10 comida:SALv30 cinema:ROLOh12 brasil:RECIFEv12 brasil:ARARAv53 cinema:CAMERAh14 brasil:MICOv34 comida:MELv75 cinema:CORTEh36 comida:GELOh07
+dia 9 cinema:TRILHAh00 futebol:LANCEv30 geral:VIOLAOv70 cinema:MONSTROh12 cinema:MUDOv12 cinema:TOMv52 geral:SOLh05 geral:SAPOv05 futebol:REDEv45 cinema:VOZh65 futebol:ZEROv85 brasil:REIh36 geral:PAZh07 comida:FEIJAOh38
+dia 7 comida:MASSAh00 geral:SOMBRAv20 futebol:APITOv40 cinema:FOTOv02 futebol:MEIOh22 cinema:TERRORh04 brasil:RIOv54 brasil:BOIh46
+dia 8 brasil:BANDEIRAv10 futebol:TIMEv50 geral:PATOv70 brasil:CAPOEIRAh01 cinema:GALAv33 futebol:MEIAh04 brasil:TREMv64 geral:LETRAh35 geral:RUAh16 futebol:FIMh47
+dia 9 brasil:REDEv50 geral:FOLHAv70 geral:LEAOh41 futebol:PENALTIv22 brasil:VERDEh13 geral:NUVEMv04 geral:PAZh64 futebol:ZAGAv84 brasil:ACAIh25 geral:ANELv45 brasil:PAOv66 cinema:ESTREIAh07
+dia 7 comida:ABACAXIv00 geral:FOGOv30 futebol:GOLACOv60 comida:BACONh01 geral:CANOAh03 geral:AVEv43 geral:DEDOh35 brasil:IPEh06
+dia 8 comida:MASSAv30 comida:CAJUh21 comida:TOMATEv02 comida:SALh33 geral:MALAh04 brasil:LAGOv24 brasil:PAISv74 brasil:ILHAh45 geral:ONIBUSh27
+dia 9 cinema:GALAv20 geral:ROSAv40 geral:DADOh11 geral:LEAOv82 futebol:TACAh13 cinema:CAMERAv33 brasil:FREVOv64 comida:PUREv05 geral:URSOh55 geral:CEUh26 futebol:ESTADIOh08
+dia 7 brasil:OCAv30 brasil:IPEv50 cinema:PAPELh22 cinema:PLANOv42 geral:LETRAv62 geral:TETOv13 brasil:FESTAh04 geral:BOTAh36
+dia 8 geral:ROBOh00 comida:BACONv20 brasil:BRASILv60 geral:VACAh02 futebol:VIRADAv02 comida:SALh52 futebol:TRIOh44 brasil:TREMv44 cinema:DUBLEh06 futebol:MIRAh47
+dia 9 cinema:SOMv10 comida:PERAv40 brasil:RIOh60 brasil:REDEv60 comida:COUVEh01 cinema:MAGIAv82 geral:CANETAh33 geral:CORUJAv33 geral:OLHOh04 comida:LIMAOv14 geral:RODAh35 brasil:ACREv65 comida:CHAh66 cinema:ROMANCEh08
+dia 7 cinema:FILAv10 comida:KIWIh01 futebol:GRAMAv62 brasil:CANAh03 comida:COCOv03 geral:DIAh44 futebol:DEZv44 geral:CHAVEh05
+dia 8 brasil:VERDEh20 cinema:DRAMAv50 geral:CORv71 futebol:DEFESAh02 futebol:DOISv02 geral:MARh53 geral:BOCAh24 brasil:ONDAv34 cinema:VOZv75 cinema:CARTAZh27
+dia 9 cinema:FINALv30 comida:PUDIMh01 comida:PASTELv01 cinema:DIRETORv61 geral:CEUv81 futebol:TIMEh52 futebol:CLUBEh24 cinema:TOMh65 cinema:MUDOv85 cinema:VILAOh26 geral:VOOv26 cinema:VOZh18
+dia 7 brasil:ACAIh30 futebol:CHUTEv40 comida:BANANAv01 geral:CARROv21 futebol:ATAQUEh02 comida:DOCEv63 geral:ECOh44 geral:NEVEh36
+dia 8 brasil:CERRADOv40 cinema:FILMEh01 comida:FIGOv01 geral:LUAv21 cinema:ROMANCEv71 cinema:ROLOh42 futebol:AREAh44 brasil:SULv15 geral:URSOh16
+dia 9 futebol:ESTADIOh00 brasil:ILHAv50 comida:CAJUv12 brasil:VERDEv32 futebol:LATERALh03 geral:ARCOv83 futebol:MEIOv65 geral:SEGREDOh26 comida:SALv26 geral:RUAh07 geral:CAOh48
+dia 7 comida:ACAIh00 brasil:ACREv00 cinema:RISOv41 geral:RODAv61 cinema:ROTEIROh02 cinema:TRAMAv22 geral:VASOh14 comida:BATATAh16
+dia 8 brasil:RIOh40 cinema:REIv40 futebol:TRAVEh01 futebol:TORCIDAv01 geral:ROSAv71 brasil:REALh03 cinema:AMORv23 futebol:BICOv53 futebol:LIGAh44 cinema:DIRETORh06
+dia 9 futebol:CAPITAOv80 comida:SOPAv01 cinema:MAGIAh41 cinema:MEDOv41 geral:MAEh22 brasil:MARv22 geral:PIAh03 geral:PAIh63 comida:PIPOCAv63 geral:VACAv15 futebol:TACAv35 brasil:MAPAh06 geral:FOGOh56 comida:AGUAh38
+dia 7 futebol:APITOh00 comida:ARROZv00 geral:RAIZh02 brasil:SERRAv62 geral:AVEh43 futebol:ZAGAh04 futebol:GOLv24 futebol:LINHAh26
+dia 8 geral:PAZv10 cinema:CORv60 geral:ASAh11 cinema:ACAOv31 geral:CARROh32 geral:RAINHAv52 brasil:TRIOh04 comida:NATAv74 brasil:ONCAh45 brasil:CEARAh37
+dia 9 cinema:SALAv40 cinema:CARTAZh01 cinema:ROMANCEv21 cinema:REIv71 geral:PORTAv03 comida:ACAIh43 brasil:OCAh04 brasil:MICOv84 brasil:BOIh65 comida:BOLOv65 futebol:TECNICOh06 geral:CHAOh38
+dia 7 comida:MASSAh00 comida:ATUMv10 futebol:AREAv40 futebol:MEIAv60 futebol:TACAh33 brasil:TREMv33 comida:COCOv53 geral:TEMPOh16
+dia 8 futebol:TORCIDAh10 futebol:TREINOv10 comida:CHAv40 cinema:AMORv70 cinema:SETh02 geral:ARCOh42 geral:NEVEh14 geral:VASOv34 cinema:FOTOh27
+dia 9 futebol:GRAMAv20 cinema:CORTEh40 futebol:CHUTEv40 cinema:TRILHAv70 cinema:ROTEIROv01 comida:TOMATEh03 comida:BOLOv35 geral:PAZh65 geral:RATOh06 cinema:LENTEh37 geral:CAOh18
+dia 7 geral:PILHAh20 geral:PAIv20 futebol:TIMEh12 futebol:TRAVEv12 futebol:MAOv32 brasil:MICOv63 comida:BACONh04 futebol:TECNICOh06
+dia 8 comida:PUDIMh30 futebol:PLACARv30 brasil:MILHOv70 brasil:REALh01 cinema:ESTRELAv11 geral:SOLh52 futebol:TACAh13 futebol:LUVAv54 geral:VOOh56 geral:JANELAh07
+dia 9 comida:DOCEv10 geral:NUVEMh30 comida:NATAv30 brasil:VERDEv50 cinema:MONSTROv70 geral:ROSAh01 brasil:REDEv04 geral:ROBOv24 brasil:LESTEh44 geral:LAPISv44 brasil:OCAh25 cinema:VOZh66 geral:ECOh07 geral:SAPOh48
+dia 7 comida:BATATAv00 geral:ARCOh20 futebol:CAMISAv40 cinema:ELENCOv61 comida:GELOv22 comida:MELh42 geral:AVEh03 comida:AMORAh05
+dia 8 cinema:CENAh00 geral:CHAPEUv00 geral:NARIZv20 geral:SOMBRAv41 cinema:BEIJOv71 brasil:RIOh22 geral:PAIh03 cinema:ROLOh45 cinema:LUZv65 geral:MALAh16
+dia 9 cinema:POLTRONAh10 futebol:PENALTIv10 futebol:LATERALv30 geral:ASAv80 cinema:LATAh52 futebol:APITOv62 comida:CAFEh03 futebol:BICOh54 comida:OVOv84 geral:LEAOh36 geral:ECOv46 geral:BOCAh38
+dia 7 brasil:NORTEv10 cinema:CORh40 geral:RAINHAv60 brasil:BOIh42 brasil:BOTOv33 futebol:MEIOh04 cinema:TELAh35 geral:FOGOh06
+dia 8 comida:DOCEh00 cinema:DRAMAv00 geral:AGULHAv70 cinema:MAGIAv51 geral:BOTAv32 cinema:MEDOh03 comida:SALADAh25 geral:DIAv65 cinema:ESTREIAh07
+dia 9 futebol:TRESv30 brasil:DUNAh50 geral:DEDOv50 futebol:AREAv80 futebol:CORTEh11 futebol:CHUTEv11 geral:DADOv44 cinema:FINALv64 futebol:ESTADIOh15 brasil:FREVOh07 cinema:LUZh68
+dia 7 geral:PAZv20 geral:CORUJAv60 cinema:ASTROh21 brasil:TUCANOv41 cinema:VOZh02 geral:VELAv02 geral:LETRAh04 geral:LEAOh16
+dia 8 futebol:MAOh00 cinema:MONSTROv00 brasil:ONCAh40 comida:OLEOv40 cinema:NOITEh02 cinema:FILAv24 geral:RATOv54 geral:BOTAv74 geral:RAINHAh05 comida:TAPIOCAh17
+dia 9 comida:PAOh10 geral:PORTAv10 comida:LASANHAv80 brasil:GALOv41 comida:CHAh61 geral:CEUv61 brasil:CAFEh32 comida:UVAh63 comida:CALDOh04 brasil:CANAv04 geral:LAPISv24 futebol:CASAv65 cinema:DRAMAh46 brasil:SAMBAh28
+dia 7 brasil:TUCANOv20 comida:PIMENTAv40 comida:PUDIMh11 geral:DEDOv02 cinema:ERAh03 comida:SOPAv63 comida:OVOh05 comida:MACAh36
+dia 8 futebol:DEZv40 futebol:TREINOv70 cinema:DIRETORh11 geral:BULEh03 comida:BOLOv03 brasil:LESTEv23 geral:PAIh53 brasil:SERTAOh25 geral:RUAv45 geral:VELAh17
+dia 9 cinema:POLTRONAh00 futebol:PASSEv00 futebol:TRIOv30 geral:AGULHAv70 cinema:SERIEh02 geral:MALAh53 comida:MILHOv53 geral:ECOh04 futebol:CHUTEv14 geral:SOLh35 cinema:LUZh06 brasil:CHOROh37
+dia 7 cinema:CAMERAh00 geral:ANELv10 geral:GATOv61 geral:ESCADAh12 comida:ARROZv42 comida:SALv24 brasil:RIOh44 geral:LAGOh15
+dia 8 brasil:DUNAv10 brasil:ILHAv30 comida:LIMAOh31 futebol:ATAQUEv61 cinema:SALAh03 brasil:ACREv44 comida:OVOv25 brasil:VERDEh26 geral:CAOh07
+dia 9 comida:SALADAv70 brasil:CACAUh41 geral:ARCOh02 brasil:CERRADOv22 comida:BALAh43 comida:AZEITEv53 cinema:GALAv05 brasil:ACAIh26 futebol:GOLv86 brasil:TRIOh57 cinema:ATORh08
+dia 7 cinema:DUBLEh00 geral:DIAv00 geral:BULEv20 brasil:VIOLAv62 futebol:ZEROh13 futebol:ZAGAv13 geral:OLHOv43 futebol:COPAh36
+dia 8 comida:LIMAOv00 cinema:TOMh20 geral:TEMPOv20 brasil:IPEh01 comida:CANJAv51 cinema:CARTAZv71 futebol:MIRAh22 cinema:DRAMAh35 futebol:DEZv35 comida:CAFEh06
+dia 9 geral:RAINHAv20 cinema:LATAv40 geral:CAOv60 brasil:MILHOv80 cinema:SOMv01 comida:ABACAXIh21 comida:MANGAh03 geral:FOGOh54 comida:OVOv64 futebol:TRAVEh05 futebol:TRESv05 brasil:EMAv45 geral:MAOh46 cinema:SALAh08
+dia 7 cinema:FOTOv10 futebol:CORh40 futebol:CAMPOv40 geral:CORDAh01 brasil:ARARAv62 comida:AMORAh24 geral:ASAv24 comida:BANANAh16
+dia 8 comida:SUCOh10 brasil:OCAv40 futebol:GRAMAh02 geral:RATOv12 cinema:MUSICAv32 futebol:APITOv72 comida:OLEOv53 brasil:SULh34 brasil:CHOROh36 geral:DIAh17
+dia 9 futebol:CAPITAOv10 cinema:TOMh30 comida:TAPIOCAv30 futebol:ZAGAh01 comida:LIMAOv61 comida:PUDIMh32 cinema:CORTEv84 cinema:ROLOh55 geral:ROBOv55 futebol:GOLACOh06 futebol:GOLv06 geral:VASOh28
+dia 7 geral:PIAh40 comida:PIMENTAv40 geral:ANELv60 geral:CHAPEUv11 comida:CHAh02 geral:MAEh42 cinema:PLANOh14 cinema:FALAh36
+dia 8 futebol:BOLAv30 futebol:MEIAv60 futebol:POSSEh21 comida:BATATAv12 comida:LASANHAh03 geral:NINHOv43 futebol:BICOv74 comida:BACONh05 brasil:OUROh47
+dia 9 comida:TAPIOCAh10 geral:PILHAv30 comida:COCOv60 brasil:PRAIAv81 brasil:REALh02 geral:BOTAh53 comida:UVAh14 brasil:VIOLAv24 comida:PIZZAh45 futebol:ZEROv65 cinema:GALAh07
+dia 7 geral:RELOGIOh00 geral:RUAv00 futebol:LUVAv20 futebol:BANCOv52 futebol:FALTAh13 futebol:FIMv13 futebol:LIGAv33 geral:SAPOh26
+dia 8 comida:TOMATEh20 geral:TETOv20 brasil:MARv40 cinema:TOMv01 geral:RATOh42 brasil:TUCANOv62 geral:MAOh03 geral:NEVEv34 brasil:FESTAh25 cinema:BEIJOh27
+dia 9 brasil:COCOh40 brasil:OCAv70 cinema:TRAMAh32 comida:TAPIOCAv32 cinema:ACAOv52 geral:DIAh13 cinema:SOMv04 brasil:PRAIAh34 brasil:ONCAv85 futebol:MEIOh06 geral:CEUv66 brasil:CAFEh37 comida:JACAh08 comida:UVAh68
+dia 7 geral:VACAv30 comida:LASANHAv50 brasil:CEARAh11 brasil:CANAv11 geral:MAEh04 comida:MELv04 comida:ALHOh35 geral:LUAh06
+dia 8 futebol:BOLAv50 cinema:VOZv70 brasil:SERTAOh01 futebol:TORCIDAv31 cinema:LUZh52 geral:AMORh03 comida:AGUAv03 futebol:CASAv64 brasil:RIOh25 comida:MASSAh27
+dia 9 futebol:REDEv10 geral:PORTAh40 futebol:PENALTIv40 cinema:LENTEh01 cinema:NOITEh42 geral:TEMPOv72 brasil:SERRAh03 comida:SALv03 cinema:SALAv25 futebol:CAPITAOh16 geral:ASAv66 comida:CANELAh18
+dia 7 geral:RAINHAv00 cinema:DUBLEh20 cinema:DRAMAv20 comida:LEITEv50 geral:NOMEh03 cinema:SETh44 cinema:SOMv44 comida:ATUMh16
+dia 8 futebol:TECNICOv30 geral:MUSEUh01 cinema:MUDOv01 futebol:VIRADAv61 geral:PIAh52 geral:PILHAh24 futebol:FIMv15 comida:FIGOh06 geral:PAZh56
+dia 9 brasil:CERRADOh00 brasil:CHOROv00 brasil:REIv20 cinema:ATORv40 geral:AVEv71 futebol:TRAVEh33 geral:ANELv53 futebol:LATERALh25 brasil:LAGOv25 cinema:LUZv85 geral:VIOLAOh08
+dia 7 geral:NEVEh30 geral:ECOv60 comida:MANGAv02 brasil:MICOh32 futebol:MEIOv32 cinema:CORTEv52 comida:GELOh05 futebol:DEZh46
+dia 8 comida:PUREh10 brasil:PANTANALv10 futebol:GOLh51 futebol:GOLACOv51 brasil:TREMv32 geral:LUAh53 geral:ARCOv73 geral:CANETAh04 geral:PAZh06 brasil:COCOh46
+dia 9 futebol:CORv60 futebol:ESTADIOh01 geral:ESCADAv01 brasil:AZULv31 cinema:FILAv81 brasil:REIh62 cinema:MUDOh23 comida:OVOv53 geral:VACAh54 futebol:CHUTEv74 futebol:TRESv25 comida:ARROZh06 geral:RUAh66 cinema:SALAh28
+dia 7 cinema:NOTAh30 comida:NATAv30 geral:BOTAh01 geral:BOLSOv01 cinema:HEROIv62 futebol:LANCEh23 futebol:LUVAv23 cinema:VILAOh25
+dia 8 brasil:CAJUh00 cinema:CENAv00 comida:UVAv30 cinema:SOMv60 comida:ATUMh32 cinema:TERRORv42 futebol:PONTAv73 brasil:MICOv14 cinema:RISOh44 geral:CANOAh16
+dia 9 comida:GELOh00 geral:ECOv10 geral:SAPOh50 futebol:PLACARv70 cinema:POLTRONAh02 futebol:TREINOv32 brasil:ONDAv52 cinema:MUSICAh05 brasil:MATAv05 brasil:REIv66 brasil:NORTEh27 brasil:IPEh68
+dia 7 comida:JACAv40 futebol:MEIAv60 futebol:POSSEv11 brasil:CAFEh31 futebol:CORh02 geral:MALAh33 geral:LEAOv53 futebol:DEFESAh05
+dia 8 futebol:TRESh00 cinema:TRILHAv00 geral:CAOv70 geral:VENTOv41 cinema:INGRESSOh02 geral:SOLv62 brasil:NATALh24 geral:NOMEv24 geral:SEGREDOh17
+dia 9 geral:CEUv30 geral:DIAv50 cinema:PAPELv80 brasil:ILHAh51 futebol:APITOv02 brasil:DUNAh22 geral:NEVEv42 comida:PIPOCAv63 comida:CACAUv24 futebol:TRAVEh05 comida:TAPIOCAh17
+dia 7 comida:UVAv30 geral:CHAVEh01 brasil:CEARAv01 comida:MANGAv62 comida:ALHOv23 geral:PIAh43 cinema:ROLOh04 geral:CORUJAh16
+dia 8 geral:BOLSOh00 comida:BANANAv00 cinema:REIh22 geral:ESCADAv32 futebol:PONTAv53 cinema:TRAMAv73 geral:CAOh34 comida:AGUAh05 futebol:GOLv15 brasil:ARARAh37
+dia 9 geral:NUVEMh20 cinema:NOTAv20 cinema:ERAv80 brasil:RIOh01 geral:RELOGIOv01 brasil:MATAh52 cinema:MUSICAv52 geral:TETOv72 geral:LEAOh03 geral:AVIAOh35 brasil:ACAIv35 cinema:SOMv86 brasil:ONDAh07 geral:ARCOh57
+dia 7 cinema:MAGIAh00 cinema:MONSTROv00 geral:AMORv40 brasil:TREMv60 brasil:MARh41 cinema:PLANOv22 brasil:SULh03 geral:NOMEh25
+dia 8 geral:LIVROv20 brasil:BOIh41 futebol:BICOv41 comida:PASTELv72 brasil:CANAh43 brasil:BOTOh14 geral:BOCAv14 cinema:SETv55 brasil:REDEh46 geral:RATOh07
+dia 9 futebol:PENALTIv10 comida:ALHOh40 geral:LAPISv50 geral:JARDIMv31 geral:PATOv72 futebol:BARREIRAh03 cinema:SOMh65 cinema:FILMEh06 futebol:FIMv06 cinema:LUZv26 geral:ECOv46 brasil:OUROh48
+dia 7 brasil:QUEIJOv00 comida:BACONv60 comida:MACAh31 brasil:MICOv31 brasil:COCOh33 futebol:JOGOh04 futebol:GOLv24 cinema:ELENCOh16
+dia 8 futebol:COPAh40 geral:PORTAv60 geral:VASOh01 geral:ONIBUSv31 brasil:ACAIv13 comida:CEBOLAh14 geral:LEAOv54 brasil:RIOv75 geral:ROBOh47
+dia 9 geral:BOCAv30 cinema:SOMh50 brasil:SERTAOv50 comida:ALHOh01 brasil:CAPOEIRAv81 geral:CORUJAh32 futebol:MIRAh03 geral:MAEv03 geral:RAINHAv23 futebol:CORTEh45 comida:MASSAh48
+dia 7 cinema:NOTAh00 cinema:AMORv30 cinema:FILAv50 geral:ROSAv13 brasil:REALh33 futebol:LUVAv63 brasil:SOLh04 comida:LASANHAh06
+dia 8 geral:DEDOh40 comida:DOCEv40 comida:FEIJAOv01 geral:RELOGIOv21 cinema:ELENCOh02 geral:BOTAv74 cinema:GALAh25 geral:ASAv55 cinema:SETh56 comida:TORTAh17
+dia 9 futebol:TIMEv00 futebol:DEZv40 futebol:PONTAv70 cinema:INGRESSOh01 futebol:GOLv21 comida:MANGAh34 comida:ACAIv44 comida:SOPAv25 geral:VACAv85 futebol:MAOh06 brasil:ARARAh46 geral:AVEv66 geral:PAIh27 brasil:EMAh68
+dia 7 cinema:BEIJOh00 geral:ECOv10 futebol:BOLAh02 futebol:APITOv32 brasil:CACAUv62 comida:PERAh33 brasil:REIh14 cinema:MEDOh06
+dia 8 brasil:CANAh20 brasil:CAFEv20 comida:AGUAv50 geral:PIAh01 geral:PATOv01 geral:VIOLAOv71 brasil:GALOh43 futebol:GRAMAv43 comida:MASSAh35 cinema:ACAOh27
+dia 9 brasil:CAJUh10 geral:CANOAv10 brasil:BOIv70 comida:ACAIh42 geral:CORDAv52 brasil:PAISv33 geral:SAPOv83 cinema:SALAh04 cinema:SERIEv04 geral:RODAh54 futebol:ESTADIOh26 cinema:ESTREIAh08
+dia 7 comida:BOLOh00 futebol:LUVAv20 cinema:FOTOv61 geral:VENTOh22 brasil:NATALv42 geral:VASOv03 brasil:SERRAh05 cinema:LUZh46
+dia 8 brasil:MARh00 cinema:MUSICAv00 geral:ROBOv20 geral:BOTAh22 cinema:PIPOCAv72 geral:MALAv34 comida:KIWIv54 comida:AGUAh05 futebol:CAMISAh27
+dia 9 geral:AMORh10 brasil:MATAv20 geral:PAIh61 cinema:INGRESSOv81 geral:CAOh13 brasil:ONDAv33 brasil:PAISv53 geral:PAZv15 futebol:DRIBLEh35 comida:BALAh06 geral:RELOGIOh28
+dia 7 brasil:GALOv40 cinema:MEDOv60 futebol:PONTAh01 futebol:PASSEv01 geral:NOMEv21 cinema:SOMh03 comida:OVOh43 geral:VELAv53
+dia 8 comida:BANANAh20 brasil:BANDEIRAv20 geral:ASAv50 brasil:TUCANOv01 comida:NATAh22 futebol:TIMEv42 brasil:SAMBAv73 brasil:MAPAh44 cinema:NOITEh05 comida:TAPIOCAh17
+dia 9 futebol:CRAQUEh10 brasil:CERRADOv10 geral:SEGREDOv80 brasil:PRAIAh02 cinema:CORh63 geral:CAOh04 comida:SALv54 geral:DIAh35 comida:DOCEv35 cinema:FOTOh06 futebol:FIMv06 geral:LEAOh56 geral:ECOv66 geral:MUSEUh08
+dia 7 comida:MILHOh00 geral:MAOv00 futebol:LIGAv20 brasil:ONDAv40 geral:PAZv60 futebol:DEZh42 comida:BALAh13 brasil:BOTOv13
+dia 8 brasil:CAFEh10 cinema:FINALv30 comida:SALADAv70 brasil:CARNAVALh02 comida:CALDOv02 geral:BOCAv54 brasil:OCAv25 futebol:BOLAh45 brasil:ONCAh06 geral:MAEh47
+dia 9 futebol:MEIOv80 cinema:ROTEIROv31 futebol:REDEh51 geral:RODAv51 comida:ALHOh02 geral:LUAv12 geral:DADOh53 comida:CANELAh04 futebol:CAMPOv04 futebol:DOISv65 comida:CHAv85 futebol:TORCIDAh27
+dia 7 geral:NARIZv00 futebol:DRIBLEv40 comida:PUDIMv60 brasil:FESTAv22 brasil:IPEh03 brasil:BOIh43 comida:SALh24 brasil:REALh06
+dia 8 geral:CANETAh10 brasil:CEARAv10 futebol:SOLh52 geral:SAPOv52 cinema:TRILHAh03 geral:PAIh54 brasil:OUROh25 comida:UVAv35 comida:TOMATEh07
+dia 9 comida:TORTAh40 futebol:TABELAv40 comida:PERAh11 cinema:ESTRELAv21 brasil:TREMh23 geral:TETOv04 geral:FOLHAv64 geral:AMORh45 cinema:TELAh06 cinema:CORv86 geral:CHAOh57
+dia 7 geral:URSOv20 comida:CALDOv40 futebol:CARTAOh01 geral:CORDAv01 brasil:RIOh03 futebol:TACAv63 brasil:OCAh44 comida:AMORAh26
+dia 8 futebol:CAPITAOh10 comida:COCOv10 comida:PIPOCAv30 cinema:TOMv50 futebol:JOGOh03 futebol:JUIZv03 futebol:SAIDAv73 comida:SOPAv54 geral:LAGOh25 brasil:CEARAh37
+dia 9 comida:CAFEh10 brasil:CERRADOv10 brasil:EMAv40 futebol:MAOh60 futebol:MIRAv60 cinema:ERAh02 cinema:SOMv82 geral:LAPISv33 geral:GATOh53 cinema:GALAv53 futebol:ZAGAh04 geral:PILHAh35 comida:ALHOv75 comida:CHAh67
+dia 7 brasil:SERRAh00 brasil:SULv00 geral:ROBOv30 futebol:ATAQUEv51 brasil:BOTOh32 geral:VOOh13 cinema:VOZv13 geral:NUVEMh26
+dia 8 comida:SUCOh20 geral:CORv40 futebol:FIMv70 geral:JARDIMh22 cinema:ASTROv32 futebol:TRAVEh34 brasil:ACREv54 comida:MELv15 cinema:MEDOh06 futebol:MEIOh47
+dia 9 geral:BULEv40 comida:PIMENTAv60 cinema:TOMv80 comida:QUEIJOh31 cinema:MAGIAv22 comida:CAFEh13 geral:ANELh54 geral:LIVROv84 comida:GELOv45 geral:JANELAh16 futebol:APITOh08 brasil:RIOh68
+dia 7 geral:CORUJAh00 geral:CEUv00 futebol:ATAQUEv50 brasil:ILHAh22 geral:LUAv32 brasil:MAPAv13 cinema:SALAh04 futebol:DEZh45
+dia 8 geral:SOMBRAh00 comida:BANANAv30 comida:ALHOv50 futebol:CRAQUEv71 futebol:SAIDAv13 comida:AMORAh33 futebol:LIGAh05 comida:DOCEh46 geral:VASOh07
+dia 9 brasil:MARv20 brasil:EMAh01 cinema:ESTREIAv01 comida:COUVEh41 cinema:ELENCOv81 cinema:PAPELv33 brasil:MICOv53 geral:ROSAh04 geral:RELOGIOh26 futebol:GOLv66 comida:CALDOh48
+dia 7 brasil:VIOLAh20 brasil:IPEv30 geral:LETRAv50 brasil:SERTAOv01 geral:DENTEh22 cinema:DUBLEv22 futebol:TABELAh04 cinema:LUZv44
+dia 8 futebol:ZEROv00 geral:MAEh20 comida:MACAv20 comida:JACAv70 comida:CHAh51 comida:CEBOLAv51 brasil:RECIFEh02 cinema:SOMh44 brasil:BOIv15 geral:SOMBRAh06
+dia 9 futebol:MAOv70 brasil:BRASILv01 brasil:RIOv31 brasil:REALh51 cinema:ROTEIROv51 futebol:BICOh22 brasil:ACREv83 cinema:TRAMAv24 comida:MELh44 geral:LUAh06 brasil:REDEh56 geral:DIAv76 cinema:MUDOh27 cinema:ERAh08
+dia 7 comida:COUVEh20 brasil:VERDEv50 brasil:ILHAv11 futebol:PLACARh02 brasil:CHOROv32 geral:SAPOh04 futebol:SOLv04 cinema:NOITEh26
+dia 8 comida:BANANAh10 comida:BATATAv10 brasil:SULh32 geral:SOMBRAv32 geral:LAGOh03 futebol:CORTEv63 cinema:SOMh54 brasil:SAMBAh05 cinema:SETv05 futebol:LANCEh27
+dia 9 comida:TAPIOCAh20 geral:TETOv20 comida:PERAv40 cinema:CAMERAv70 cinema:ATORh12 cinema:REIh63 brasil:ARARAv14 comida:MACAv54 cinema:DRAMAh35 geral:DADOv35 futebol:CASAh06 cinema:AMORh57
+dia 7 geral:URSOh00 cinema:ROLOv10 brasil:IPEv50 cinema:LENTEh12 cinema:NOITEv32 comida:JACAv63 comida:PIZZAh24 brasil:FESTAh26
+dia 8 cinema:ROTEIROh00 geral:RATOv50 geral:CEUh12 cinema:ELENCOv22 geral:CORUJAv72 geral:ROBOv03 comida:COCOh43 futebol:BANCOh05 futebol:TORCIDAh17
+dia 9 brasil:MILHOv00 cinema:TRILHAv30 geral:ASAv50 cinema:NOTAv70 cinema:INGRESSOh01 comida:PAOh63 brasil:PAISv63 geral:JARDIMh25 futebol:JUIZv25 geral:ROSAv45 futebol:AREAh48
+dia 7 cinema:CARTAZv10 geral:MAEv40 futebol:FALTAh01 geral:CANETAv61 cinema:ERAh42 geral:DADOv33 brasil:MAPAh04 geral:PORTAh26
+dia 8 cinema:ROMANCEh10 brasil:REIv10 geral:CHAPEUv60 brasil:MINASh32 futebol:MAOv32 brasil:COCOv04 comida:COUVEh24 geral:CHAOv24 comida:UVAv44 brasil:CEARAh06
+dia 9 geral:CAOh00 brasil:CERRADOv00 futebol:JUIZv50 cinema:FOTOv31 geral:RELOGIOh02 comida:MOLHOv82 comida:ARROZh04 geral:PIAv64 brasil:OUROh06 brasil:RIOv26 geral:VASOh56 geral:VOOv56 cinema:SOMv76 geral:BOLSOh18
+dia 7 futebol:AREAh20 geral:AVEv20 brasil:RECIFEh12 geral:CARROv32 cinema:ERAv62 geral:NEVEv03 cinema:ESTREIAh04 geral:PORTAh26
+dia 8 futebol:TECNICOv00 cinema:CORh50 cinema:CARTAZv50 geral:RATOv70 geral:ESCADAh01 comida:ATUMv31 comida:SALv25 brasil:AZULh45 brasil:OCAh06 geral:LUAh27
+dia 9 comida:ACAIh40 cinema:ASTROv60 comida:BALAv31 futebol:BOLAv81 futebol:CAPITAOh22 futebol:LUVAv03 comida:TAPIOCAh24 cinema:TOMv24 futebol:CAMPOv74 geral:VOOh05 geral:NOMEh56 brasil:SERTAOh28
+dia 7 geral:DEDOv00 brasil:GALOh30 futebol:GOLv30 geral:ONIBUSv60 cinema:DUBLEh02 geral:BOLSOv22 brasil:EMAv42 futebol:CASAh05
+dia 8 futebol:TECNICOh00 brasil:CEARAv50 comida:PIZZAh12 geral:NARIZv73 geral:DADOv04 geral:ESCADAh24 cinema:SOMv34 cinema:DRAMAh06 cinema:VOZh57
+dia 9 geral:RELOGIOv10 brasil:BOIv50 brasil:SERTAOh01 futebol:DOISh03 comida:ACAIv63 comida:BALAh35 futebol:BOLAv35 geral:FOGOh06 cinema:FIMv06 brasil:IPEh66 comida:ATUMh38
+dia 7 geral:BULEv30 futebol:MEIAv50 futebol:CLUBEh11 geral:JANELAh03 comida:ALHOv13 cinema:LUZv43 brasil:AZULh35 geral:VOOh06
+dia 8 geral:TETOv10 cinema:ACAOv30 geral:LAPISv60 geral:ESCADAh11 cinema:ROLOh03 geral:LIVROv23 brasil:RIOh53 geral:MAEv44 comida:SALv75 futebol:BARREIRAh06
+dia 9 futebol:LIGAv10 comida:BANANAh30 futebol:BICOv30 comida:NATAv50 cinema:NOTAv70 comida:KIWIh01 geral:VASOh03 comida:ACAIh53 futebol:CAMISAv63 geral:RODAv25 comida:JACAv45 brasil:MARh65 geral:ROSAh16 comida:ABACAXIh28
+dia 7 cinema:MEDOh20 geral:MUSEUv20 geral:CEUh01 brasil:FREVOv42 futebol:TIMEv62 cinema:REIh43 futebol:CHUTEh04 geral:TEMPOh06
+dia 8 geral:OLHOv50 cinema:LATAv70 cinema:TRILHAh21 cinema:MUDOv02 futebol:ZEROh23 futebol:ZAGAv23 geral:DIAh04 cinema:ACAOv64 geral:CEUv45 cinema:CAMERAh16
+dia 9 comida:CANELAh30 comida:CARNEv30 comida:AGUAv80 cinema:ATORh02 comida:ABACAXIv02 comida:MELv62 geral:NEVEh33 comida:NATAv75 comida:ATUMh06 geral:MAOv36 comida:PAOh66 geral:CORUJAh28
+dia 7 comida:CANJAh10 geral:ARCOv20 futebol:FALTAv61 comida:TORTAv02 brasil:CEARAh22 comida:OVOh03 geral:PIAv44 futebol:TORCIDAh05
+dia 8 brasil:SERRAv40 comida:BACONv60 comida:COUVEh01 geral:ONIBUSv11 brasil:TRIOh33 cinema:ERAv35 cinema:SETv55 cinema:SERIEh16 cinema:TOMh57
+dia 9 geral:BOTAv40 brasil:MINASv60 geral:CARROv80 brasil:CAPOEIRAh11 comida:CANELAv11 cinema:FALAh33 geral:CEUh04 geral:NEVEv45 comida:CAFEv75 brasil:BANDEIRAh06 comida:AZEITEh28
+dia 7 comida:PAOv20 futebol:CASAv60 geral:CORDAv01 brasil:ARARAh21 geral:AGULHAv41 comida:OVOh02 futebol:DRIBLEh04 futebol:TRAVEh26
+dia 8 futebol:PONTAh10 futebol:PLACARv10 geral:DENTEv71 futebol:MAOh02 brasil:ACREh42 cinema:ATORv42 futebol:BANCOh04 brasil:REDEh45 cinema:ERAv55 geral:LAGOh47
+dia 9 cinema:PLANOh10 geral:LETRAv20 brasil:FREVOv80 cinema:INGRESSOv01 cinema:NOTAh02 brasil:BOIv62 geral:RUAh04 comida:FIGOh54 cinema:FILAv54 comida:JACAv35 comida:SOPAh06 geral:LUAv76 futebol:CRAQUEh37 brasil:ONDAh08
+dia 7 brasil:EMAh00 futebol:MIRAv10 geral:RAIZv40 comida:TOMATEv60 geral:DADOh31 geral:NARIZh03 geral:ROBOv23 geral:AVEh45
+dia 8 comida:BALAv00 futebol:CAMISAh20 geral:CARROv20 geral:ASAh01 futebol:ATAQUEv72 cinema:SETh53 geral:SOLv53 geral:BOLSOh14 geral:BULEv14 comida:DOCEh47
+dia 9 comida:FEIJAOv10 geral:RAINHAv30 futebol:PENALTIh01 futebol:DOISv63 cinema:HEROIh34 cinema:NOTAh05 geral:NOMEv05 comida:MACAv85 brasil:FESTAh46 cinema:ERAv56 futebol:MEIOh07 brasil:SAMBAh48
+dia 7 geral:GATOh00 comida:GELOv00 geral:DIAv60 geral:VACAh32 geral:VASOv32 brasil:ONDAh03 geral:VOOv54 brasil:CHOROh15
+dia 8 cinema:PLANOh10 futebol:LANCEv20 brasil:TUCANOv01 comida:PUDIMv42 futebol:PLACARv72 comida:CACAUh03 brasil:DUNAh44 comida:OVOh06 brasil:MATAh46
+dia 9 brasil:PANTANALv00 cinema:TOMv20 geral:ARCOh50 cinema:ROLOv60 cinema:ATORh01 comida:BOLOh42 geral:BOCAv42 comida:COCOh24 geral:CARROv24 brasil:ACREh06 cinema:NOITEh18
+dia 7 geral:AVIAOv20 comida:SALv50 cinema:VILAOh21 geral:PAIh02 futebol:PASSEv02 geral:BULEv43 geral:MALAv63 cinema:ESTRELAh06
+dia 8 brasil:CANAh30 cinema:NOTAv50 comida:OVOh12 futebol:VIRADAv22 geral:CORDAv72 brasil:LAGOh43 comida:LEITEv43 cinema:CORTEh04 comida:CAJUv04 brasil:EMAh47
+dia 9 brasil:NATALh00 geral:NEVEv00 brasil:TREMv20 geral:MAEv60 cinema:GALAv81 cinema:ESTREIAh22 futebol:TRESv42 geral:PIAh64 cinema:PLANOv64 brasil:BRASILh15 brasil:ACAIv35 geral:AVEh66 geral:ECOv86 comida:LIMAOh28
+dia 7 cinema:ERAv20 cinema:CARTAZh01 comida:AZEITEv41 geral:PORTAv62 geral:PATOv13 futebol:MEIOh33 comida:PAOh04 futebol:POSSEh06
+dia 8 cinema:FIMh00 comida:FIGOv00 futebol:MAOv20 brasil:OUROv40 cinema:CAMERAv70 geral:AGULHAh21 cinema:CORTEh33 geral:CHAVEv33 comida:CANELAh25 brasil:RECIFEh27
+dia 9 cinema:ATORh30 futebol:TIMEv40 geral:PAZh01 futebol:ZEROv21 geral:VASOv72 futebol:BARREIRAh03 brasil:BOTOv03 futebol:JUIZv45 brasil:BOIh65 brasil:IPEv85 geral:ONIBUSh06 futebol:ZAGAh48
+dia 7 geral:OLHOv10 geral:SOLv50 cinema:ELENCOh01 geral:ROBOh03 geral:RATOv03 geral:BOCAv23 geral:ECOv54 futebol:TECNICOh05
+dia 8 geral:BOTAh00 brasil:BANDEIRAv00 geral:CHAPEUv70 brasil:SULh22 comida:SALADAv22 comida:MACAv53 cinema:LATAh24 geral:CEUh55 geral:RODAh06
+dia 9 cinema:ESTRELAh00 brasil:LAGOv50 comida:LEITEv22 geral:GATOh52 cinema:BEIJOh13 futebol:CAMPOv84 geral:MALAv05 comida:TAPIOCAh25 brasil:ILHAv55 geral:AVEh06 geral:ARCOh58
+dia 7 cinema:DRAMAh10 cinema:DUBLEv10 brasil:MINASv40 cinema:PLANOv61 cinema:SALAh33 futebol:DEZh04 geral:DIAv04 geral:AGULHAh06
+dia 8 geral:AVIAOh10 geral:VELAv20 geral:LUAv70 cinema:CARTAZv01 geral:BOCAh42 comida:CEBOLAv62 brasil:REALh03 geral:AMORh05 brasil:OCAv25 futebol:CAMISAh17
+dia 9 geral:PIAh00 comida:PUREv00 futebol:APITOv20 comida:KIWIv60 futebol:JOGOv80 geral:AVIAOh41 futebol:TECNICOh23 futebol:CARTAOv43 futebol:CRAQUEv73 futebol:LUVAv05 brasil:PRAIAh35 futebol:SOLv26 brasil:VIOLAh07 cinema:REIh68
+dia 7 geral:MAEv00 geral:TETOh20 brasil:EMAv30 geral:CORDAv61 futebol:ESTADIOh02 futebol:SAIDAv12 comida:MILHOh04 comida:ATUMh16
+dia 8 comida:SALv10 brasil:BOTOh30 comida:BATATAv30 futebol:CASAh01 geral:NOMEv71 geral:TEMPOh32 cinema:MUSICAv52 geral:BOTAv04 comida:CHAh56 geral:AGULHAh07
+dia 9 futebol:CAPITAOh00 brasil:CERRADOv00 futebol:PLACARv20 brasil:TRIOv40 brasil:ONDAv60 futebol:CAMISAv81 geral:RUAh02 geral:DIAh62 geral:CAOh23 futebol:PONTAv54 geral:ROBOh25 geral:LAGOh48
+dia 7 brasil:VIOLAv30 futebol:MEIAv60 cinema:FILMEh21 futebol:APITOv12 cinema:VILAOh04 comida:OVOv44 geral:VOOh45 geral:BOLSOh06
+dia 8 geral:AGULHAv00 cinema:GALAh01 futebol:TABELAv71 brasil:MAPAh42 comida:MELv42 cinema:LENTEh03 cinema:AMORh05 brasil:MARv15 geral:ROSAh17
+dia 9 geral:PAIv20 geral:CARROh11 cinema:ROTEIROv41 futebol:BOLAv71 cinema:TOMh62 brasil:CACAUv13 brasil:BANDEIRAh04 futebol:REDEh46 futebol:DEZv66 geral:URSOh17 brasil:AZULh58
+dia 7 cinema:CORTEv00 futebol:FIMh20 futebol:FALTAv20 geral:MUSEUv40 brasil:SERTAOv61 brasil:LESTEh22 cinema:ERAh04 brasil:COCOh36
+dia 8 geral:RUAv10 brasil:CANAh30 geral:CEUv30 geral:ARCOv71 comida:ATUMh12 futebol:TREINOv22 comida:BACONv53 brasil:CERRADOh14 geral:FOGOh46 geral:CAOh07
+dia 9 brasil:OCAv20 geral:SOLh40 comida:SUCOv40 brasil:LAGOv60 brasil:CACAUh01 geral:ASAh61 geral:BOCAv03 futebol:JOGOh33 comida:GELOv53 cinema:TRILHAv83 cinema:TRAMAv24 cinema:CORh05 comida:ALHOh26 brasil:BANDEIRAh18
+dia 7 comida:KIWIv40 cinema:VOZv60 brasil:QUEIJOh11 brasil:MAPAv02 futebol:TRIOh23 futebol:TIMEv23 geral:PAIh04 cinema:MEDOh25
+dia 8 geral:RUAv10 futebol:MEIAh40 geral:AMORv70 futebol:CAMISAv31 cinema:GALAh02 geral:GATOv02 geral:CAOh52 futebol:CARTAOv52 geral:LIVROh24 brasil:ACAIh36
+dia 9 comida:SOPAv00 cinema:FILAv80 comida:TAPIOCAv21 futebol:FIMv41 futebol:BANCOv61 geral:PIAh02 comida:PIMENTAh23 cinema:ROLOh15 comida:OLEOv45 brasil:OCAh65 comida:CHAv75 cinema:PAPELh17
+dia 7 cinema:REIv40 futebol:CLUBEv60 geral:SOMBRAv11 brasil:REALh31 cinema:TOMh02 geral:BULEh34 cinema:LUZv54 cinema:CARTAZh06
+dia 8 futebol:PENALTIh00 geral:PATOv00 geral:TETOv50 cinema:MONSTROv71 cinema:ASTROh32 cinema:ATORv32 geral:PAZv14 brasil:ACREh15 comida:GELOh47
+dia 9 cinema:ROLOv80 cinema:CENAv21 geral:LIVROh41 futebol:CAMPOh43 geral:CAOv43 futebol:CASAh14 geral:CHAVEv14 brasil:LAGOv75 comida:JACAh06 comida:UVAh56 futebol:ESTADIOh18
+dia 7 brasil:MINASh20 cinema:SERIEv60 brasil:PRAIAv01 comida:NATAv22 comida:CANJAv42 comida:ABACAXIh03 geral:ASAh05 geral:MAEh36
+dia 8 geral:SOMBRAh00 geral:OLHOv10 comida:DOCEv61 futebol:JOGOv32 brasil:BOTOh03 cinema:SETh54 cinema:SALAv54 brasil:TRIOv74 comida:AMORAh15 brasil:FESTAh17
+dia 9 futebol:CAMPOv10 brasil:VERDEh30 geral:VACAv30 brasil:MAPAh01 cinema:CORTEh32 brasil:RIOv52 cinema:ESTRELAv72 geral:SOLh04 geral:SAPOv04 geral:LUAv24 futebol:PONTAh44 geral:PIAh06 geral:NUVEMh46 geral:JANELAh28
+dia 7 brasil:IPEh20 geral:ECOv40 geral:VOOv60 comida:COCOh32 geral:CHAVEv52 cinema:CENAv23 brasil:SERTAOh14 futebol:CRAQUEh06
+dia 8 cinema:FIMv20 futebol:JUIZh40 cinema:INGRESSOv60 futebol:DOISh01 cinema:DIRETORv01 futebol:LIGAh42 cinema:LENTEh24 futebol:LUVAv24 geral:URSOh46 geral:RUAh07
+dia 9 brasil:CANAh00 geral:CHAPEUv00 cinema:ACAOv30 futebol:CAMPOh31 geral:PAIv61 cinema:MONSTROv82 cinema:RISOh53 futebol:FALTAv24 comida:UVAh05 futebol:TIMEv65 comida:NATAh07 futebol:ZEROh58
+dia 7 brasil:BRASILh10 brasil:REALv20 futebol:LATERALv60 geral:NOMEv42 futebol:GOLh03 geral:OLHOv13 cinema:AMORh34 futebol:JOGOh06
+dia 8 brasil:MICOh00 cinema:INGRESSOv10 comida:SOPAv41 geral:BULEv71 brasil:GALOh12 futebol:LANCEh34 cinema:CENAv64 geral:ASAh05 futebol:TORCIDAh07
+dia 9 comida:CALDOh00 brasil:CERRADOv00 geral:LEAOv80 cinema:BEIJOv61 cinema:TELAh52 comida:SALv33 futebol:AREAh04 brasil:LAGOh35 geral:GATOv55 geral:URSOv85 brasil:OUROh58
+dia 7 comida:PIMENTAv00 comida:BACONv20 brasil:EMAh40 futebol:MAOv50 geral:CHAOh22 cinema:ATORv42 geral:NINHOh04 cinema:ACAOh06
+dia 8 comida:MACAh20 cinema:AMORv50 cinema:TRILHAv70 geral:BULEv11 geral:MARh51 futebol:LATERALh13 geral:PILHAh35 geral:PAZv35 futebol:TACAh06 futebol:ZAGAh37
+dia 9 futebol:LATERALh00 geral:TEMPOv20 brasil:RIOv40 geral:LETRAv60 geral:CANOAv80 futebol:CAMPOh02 geral:URSOh53 futebol:DOISh14 geral:DADOv14 brasil:SERRAv44 comida:ARROZh36 brasil:OCAv66 brasil:BOIh07 geral:VACAh38
+dia 7 brasil:ILHAv60 cinema:PAPELh21 geral:PAIv21 futebol:PLACARv41 futebol:VIRADAh13 geral:VELAv13 comida:JACAh35 comida:PAOh06
+dia 8 geral:PIAv10 comida:DOCEv40 geral:NINHOh01 comida:CAJUh42 geral:JANELAv62 geral:RATOv04 cinema:SALAv34 comida:AGUAh05 comida:MELh55 futebol:SAIDAh27
+dia 9 geral:CAOh00 brasil:ONCAv20 cinema:MEDOv41 cinema:PIPOCAv62 futebol:LATERALv82 brasil:BANDEIRAh13 comida:PUREv04 futebol:CASAv25 geral:NOMEh55 geral:RUAh06 cinema:ERAv46 brasil:SERRAh27
+dia 7 futebol:ZEROv30 geral:NUVEMh01 geral:NARIZv01 cinema:ROLOv62 cinema:TOMh23 futebol:TACAv23 futebol:MAOv43 brasil:CHOROh25
+dia 8 brasil:MICOh40 geral:CORUJAv60 geral:FOGOv01 futebol:SAIDAv21 brasil:OCAh02 futebol:TABELAv42 comida:AGUAh43 cinema:CAMERAh15 geral:RATOh37
+dia 9 futebol:CAPITAOh00 brasil:CERRADOv00 brasil:PAISv20 cinema:REIh02 cinema:FINALh42 cinema:ASTROv72 cinema:NOITEv34 geral:BOCAv54 geral:DEDOh05 geral:CAOh56 geral:LETRAh17
+dia 7 geral:BOTAh10 futebol:BOLAv10 brasil:TREMv60 brasil:ACREh32 geral:CANOAv42 comida:PAOh03 comida:OLEOv23 cinema:HEROIh15
+dia 8 comida:GELOh00 geral:OLHOv30 geral:VENTOv70 brasil:LESTEh31 comida:AMORAv02 brasil:MICOh03 geral:BOLSOv53 brasil:BOTOh44 cinema:ERAv35 brasil:BRASILh26
+dia 9 comida:CAJUh20 cinema:ASTROv30 geral:URSOv50 cinema:FOTOv80 cinema:RISOh51 cinema:DIRETORv02 brasil:OUROh53 cinema:ROLOh04 geral:LAGOv65 comida:SUCOv85 futebol:COPAh36 comida:CHAv36 geral:ROSAh08 comida:OVOh68
+dia 7 futebol:PONTAv30 comida:OLEOh01 geral:LUAv11 comida:BACONv61 comida:NATAh32 comida:ALHOh34 cinema:LUZv44 comida:PIZZAh16
+dia 8 cinema:PAPELh00 comida:PUDIMv00 cinema:ELENCOv30 geral:BULEv70 brasil:BOIv51 futebol:ZEROh22 brasil:IPEh53 geral:CAOh15 geral:CEUv15 brasil:SULh07
+dia 9 futebol:BARREIRAh10 comida:BALAv10 geral:ROSAv40 futebol:CAPITAOv72 geral:PAZh03 geral:AVIAOh43 cinema:VILAOv53 futebol:ZAGAv15 futebol:LUVAv35 brasil:CAJUh06 geral:VIOLAOh37 comida:MACAh08
+dia 7 futebol:LATERALh00 brasil:REALv40 futebol:LIGAv60 geral:FOLHAh02 geral:FOGOv02 futebol:LINHAv22 geral:LUAh43 comida:NATAh16
+dia 8 futebol:POSSEv10 geral:NOMEh40 geral:NARIZv40 geral:FOLHAh01 comida:CANELAv62 futebol:MIRAh33 brasil:REIh04 cinema:RISOv04 comida:BOLOh46
+dia 9 brasil:OUROh30 geral:RODAv50 comida:LASANHAv12 comida:DOCEh52 geral:CANETAh03 brasil:NATALv84 geral:CARROh05 brasil:ONCAv45 comida:PERAv65 geral:CORDAh47 comida:AGUAh18
+dia 7 brasil:ILHAv00 futebol:BICOv40 brasil:BOIv21 cinema:MUSICAv61 geral:CEUh42 futebol:APITOh03 geral:TETOv33 comida:ARROZh06
+dia 8 comida:CANJAh30 comida:JACAv60 cinema:SOMv21 comida:OVOh02 futebol:TACAh42 futebol:TREINOv42 brasil:MARh23 geral:LAPISh15 geral:AVEv25 geral:DEDOh17
+dia 9 brasil:BOIv10 cinema:FILMEh30 cinema:FALAv30 brasil:PANTANALv81 geral:VIOLAOh02 geral:VOOv02 comida:OLEOv52 futebol:LUVAv25 geral:CORDAh45 futebol:COPAv45 brasil:RIOv65 comida:SUCOh16 brasil:OCAh67 brasil:NATALh18
+dia 7 geral:SEGREDOh00 brasil:SAMBAv00 cinema:GALAv20 brasil:ONDAv60 comida:MELh02 geral:PIAh43 comida:PUREv43 cinema:TERRORh15
+dia 8 geral:CANETAh00 comida:CANELAv00 futebol:APITOv50 geral:NARIZh22 geral:NOMEv22 geral:CAOv73 comida:SOPAh44 geral:SAPOv44 comida:PAOh46 cinema:ROLOh17
+dia 9 geral:PAIv30 futebol:SOLv80 brasil:ONCAh01 geral:DEDOh51 futebol:DEFESAv51 brasil:IPEh32 brasil:ARARAv03 futebol:TABELAv23 cinema:PIPOCAv73 brasil:REALh04 cinema:AMORh56 brasil:PANTANALh18
+dia 7 geral:RATOv20 cinema:LUZh40 cinema:LATAv40 cinema:DRAMAh01 futebol:DRIBLEv01 geral:LETRAv62 geral:AVEh43 geral:LIVROh05
+dia 8 futebol:ATAQUEh00 geral:ASAv20 geral:FOLHAv71 comida:CARNEh12 cinema:CENAv12 cinema:RISOv32 brasil:CAPOEIRAh05 geral:ECOv45 futebol:CORTEh37
+dia 9 comida:GELOh40 geral:LUAv60 geral:LAPISv81 futebol:MEIOv32 comida:BALAh52 brasil:BRASILv52 comida:SALADAv13 futebol:CAPITAOh04 comida:PAOh06 futebol:LUVAh57 geral:ANELh18
+dia 7 comida:BANANAv00 brasil:CHOROh20 comida:CEBOLAv20 brasil:OCAv40 cinema:FILAv62 cinema:AMORh03 geral:PAZv44 brasil:ARARAh25
+dia 8 brasil:OUROv10 cinema:FALAv40 brasil:PANTANALv60 brasil:MATAh31 comida:TORTAh03 futebol:TRAVEv03 cinema:TELAv33 geral:MAOh54 brasil:EMAh07 comida:BOLOh47
+dia 9 geral:PIAv20 comida:ARROZh40 brasil:RIOv60 brasil:BOIh01 geral:BULEv01 cinema:FOTOh52 comida:FEIJAOv52 geral:OLHOv82 comida:CANELAv33 futebol:ESTADIOh04 futebol:MEIAh26 geral:CEUv76 comida:OLEOh57 comida:JACAh08
+dia 7 brasil:TUCANOh10 futebol:CAMPOv30 cinema:TRAMAh02 brasil:TRIOv02 futebol:DOISv63 geral:BOLSOh24 geral:LUAv44 brasil:PAISh36
+dia 8 futebol:BANCOh00 cinema:ATORv10 cinema:VOZv51 comida:PAOv71 cinema:POLTRONAh02 futebol:TIMEv32 futebol:DEFESAh25 futebol:DEZv25 brasil:SULv65 futebol:SOLh47
+dia 9 comida:SUCOh50 comida:CHAv70 geral:MAOh11 brasil:MICOv11 geral:PAZh62 comida:PIMENTAv62 comida:TOMATEv33 comida:COCOh04 comida:MOLHOv84 futebol:LIGAh06 geral:ANELh56 brasil:CERRADOh28
+dia 7 geral:MAEh00 futebol:MIRAv00 brasil:RECIFEv60 geral:ROSAh02 futebol:SAIDAv22 brasil:REIh43 cinema:DUBLEh25 geral:DIAh06
+dia 8 brasil:PANTANALv00 geral:DEDOv30 futebol:MEIAh21 geral:CORh23 brasil:CEARAv23 geral:RODAv43 futebol:TIMEv64 futebol:DOISh45 geral:LEAOh07
+dia 9 cinema:TELAv70 cinema:MUDOh21 comida:UVAv31 futebol:ZEROv02 futebol:CAPITAOh23 comida:CACAUv23 geral:RUAh04 comida:BALAh55 geral:BOCAv55 futebol:BANCOh16 futebol:PLACARh38
+dia 7 cinema:RISOv00 cinema:PAPELh20 futebol:PONTAv40 geral:LETRAv60 cinema:SETh02 cinema:TRAMAv22 futebol:CASAh14 futebol:TRAVEh06
+dia 8 geral:ROSAh00 comida:SUCOv20 brasil:COCOh02 brasil:CANAv02 geral:LAGOv72 geral:LUAh53 futebol:LINHAv53 cinema:FOTOv34 cinema:ACAOh05 comida:PIPOCAh07
+dia 9 cinema:VILAOv10 geral:NEVEv30 geral:PAIh60 brasil:PANTANALv60 brasil:IPEv80 comida:PIMENTAh01 geral:AVEh13 brasil:CEARAh44 cinema:CORTEv44 brasil:ACAIv84 comida:OVOh25 brasil:OCAv25 geral:ASAh66 comida:PASTELh17
+dia 7 futebol:PASSEh00 geral:ESCADAv40 brasil:SULh41 comida:CARNEv12 geral:AVIAOh13 cinema:TOMv64 geral:VASOh35 geral:CEUh06
+dia 8 geral:ANELv30 futebol:CORh50 brasil:CAFEv50 geral:RATOv70 geral:CANOAh11 futebol:CRAQUEv11 geral:LUAv44 brasil:LAGOv64 comida:UVAh45 brasil:FESTAh06
+dia 9 comida:PIPOCAv30 cinema:FINALh21 cinema:ROMANCEv12 comida:OVOh13 geral:MALAv53 comida:CACAUv83 comida:CHAh34 cinema:FALAh05 futebol:SAIDAh46 brasil:IPEv66 brasil:ACREh07 comida:MELh58
+dia 7 futebol:PASSEh00 geral:SOLv30 geral:JARDIMv51 geral:FOLHAh12 cinema:FILAv12 cinema:MEDOh34 geral:MARv34 futebol:ZAGAh05
+dia 8 brasil:GALOv60 brasil:CANAh31 brasil:TREMv12 cinema:NOTAv33 cinema:TOMh53 brasil:MINASv73 cinema:HEROIh04 geral:PAZv55 comida:BATATAh26
+dia 9 futebol:LUVAh30 geral:VACAv50 futebol:TRESv01 cinema:ROMANCEh02 cinema:MONSTROv22 cinema:PLANOv44 geral:PORTAv74 cinema:SALAh25 cinema:SETh06 cinema:NOITEh47 geral:ROBOh18
+dia 7 futebol:LANCEv00 geral:SOLv60 cinema:ASTROh21 comida:TORTAv41 cinema:CAMERAh03 brasil:MAPAv23 geral:MAEv64 brasil:PRAIAh25
+dia 8 brasil:CEARAh00 cinema:ESTRELAv10 futebol:PENALTIv51 cinema:REIh42 futebol:AREAh03 comida:AMORAv33 cinema:CENAv73 geral:AVEh54 comida:OLEOh05 geral:NARIZh27
+dia 9 comida:SOPAv20 geral:PIAv60 futebol:COPAh11 brasil:MATAh52 brasil:MICOv52 geral:AGULHAv82 futebol:TRESv03 brasil:ACAIh23 brasil:CAJUh54 cinema:ACAOh25 comida:ATUMv25 cinema:SETh06 brasil:IPEv66 cinema:ROMANCEh08
+dia 7 brasil:TRIOh00 geral:ROBOv10 comida:PASTELv41 futebol:BOLAh12 brasil:SAMBAv62 futebol:FIMv24 cinema:NOITEh05 geral:LUAh46
+dia 8 futebol:CAPITAOh10 geral:ANELv20 comida:LEITEh12 cinema:ERAv52 geral:LIVROv72 cinema:REIh53 cinema:CENAv14 futebol:BICOv34 futebol:CAMPOh36 geral:GATOh07
+dia 9 futebol:TACAh10 geral:ASAv20 futebol:CARTAOv51 comida:BALAv71 brasil:CARNAVALh12 comida:CAJUv12 brasil:RECIFEv32 cinema:MUSICAh05 brasil:OCAh56 geral:CAOv66 comida:MELh27 geral:FOGOh58
+dia 7 comida:MOLHOh20 geral:LUAv40 geral:BOTAv11 brasil:ONDAh12 cinema:DUBLEv32 comida:SUCOv63 brasil:SAMBAh04 cinema:BEIJOh26
+dia 8 futebol:TRAVEh00 cinema:ACAOv20 brasil:PRAIAh02 cinema:PLANOv02 futebol:CAMPOv73 cinema:MEDOv34 comida:JACAv54 geral:NEVEh05 futebol:GOLACOh27
+dia 9 futebol:FIMv20 comida:FIGOv40 brasil:PAOh61 brasil:PANTANALv61 cinema:MAGIAh22 cinema:MUDOh04 cinema:DRAMAv24 comida:CARNEv84 cinema:GALAh55 cinema:PLANOh06 comida:PASTELh18
+dia 7 geral:BOLSOh20 cinema:BEIJOv20 cinema:CORv01 geral:ONIBUSh02 futebol:POSSEh14 geral:PIAv14 comida:SALv44 geral:ANELh16
+dia 8 comida:CAJUh40 geral:AVEv50 cinema:DUBLEv31 comida:PUREh22 geral:DADOv14 brasil:MARh54 geral:MAOv54 geral:ROBOv74 geral:CANETAh05 comida:COUVEh07
+dia 9 comida:NATAh20 brasil:NATALv20 comida:ALHOv50 geral:RODAv70 comida:ABACAXIv01 geral:BOTAh02 futebol:BOLAh43 futebol:LIGAv63 geral:CHAOv84 comida:CHAv26 brasil:CANAh56 geral:CEUv56 brasil:ILHAh07 brasil:DUNAh48
+dia 7 brasil:CEARAh00 geral:ECOv10 cinema:SOMh02 geral:SAPOv02 geral:DENTEv62 futebol:BICOv33 comida:PUDIMh04 futebol:CORTEh26
+dia 8 cinema:ROMANCEh00 futebol:APITOv30 futebol:CAMISAv50 brasil:TRIOv12 brasil:COCOv72 cinema:ROTEIROh13 brasil:BOIh05 geral:LAGOh45 futebol:GOLv65 comida:CANELAh27
+dia 9 geral:TETOh00 cinema:TOMv20 cinema:MEDOh50 brasil:EMAv60 geral:ESCADAv41 futebol:GOLACOv02 comida:MASSAh22 cinema:SERIEv24 brasil:AZULh44 brasil:CARNAVALh06 cinema:LUZv76 brasil:FESTAh18
+dia 7 brasil:PAOh40 futebol:PASSEv40 brasil:DUNAh11 geral:ARCOv02 cinema:SETh42 futebol:TRAVEv62 comida:CARNEh04 futebol:TIMEh36
+dia 8 cinema:FALAh00 comida:LEITEv20 cinema:LATAv60 cinema:TELAv41 comida:PIMENTAh12 comida:PERAh14 comida:PUREv14 cinema:RISOv34 futebol:TRESh06
+dia 9 brasil:FESTAv20 comida:MANGAh40 cinema:MONSTROv40 geral:NARIZv60 comida:AZEITEv80 cinema:MEDOh11 brasil:NORTEh42 cinema:CARTAZh14 geral:TEMPOh06 brasil:EMAv16 cinema:CAMERAh08
+dia 7 brasil:TUCANOh00 cinema:TOMv00 geral:NUVEMv40 geral:BOLSOv22 cinema:VOZh42 comida:DOCEh13 geral:ECOv64 futebol:GOLACOh16
+dia 8 geral:CORh30 geral:CHAVEv30 cinema:PIPOCAv70 comida:SALADAv11 futebol:COPAv52 geral:LIVROh13 comida:BALAh45 brasil:BOIv45 geral:CAOh06 comida:FIGOh37
+dia 9 geral:ARCOv00 geral:PIAv60 futebol:TRAVEv80 geral:JARDIMv21 cinema:GALAh52 brasil:OUROh03 cinema:FILMEh44 cinema:FINALv44 brasil:MARv74 cinema:REIh05 brasil:REDEv05 cinema:MONSTROh26 comida:OVOv86 geral:RELOGIOh28
+dia 7 cinema:TOMv10 comida:DOCEh30 cinema:ERAv60 cinema:MUSICAh12 cinema:SETv32 comida:PASTELh04 geral:ASAv14 comida:AZEITEh16
+dia 8 geral:MAOh00 brasil:MILHOv00 futebol:TRESh31 geral:SEGREDOv61 geral:LUAh02 brasil:AZULv22 futebol:LIGAh43 futebol:LANCEv43 cinema:LENTEh25 cinema:DIRETORh17
+dia 9 brasil:PAOh60 futebol:PENALTIv60 geral:OLHOv80 comida:PUREh31 geral:RUAh43 geral:TETOv34 geral:CORv85 geral:MARv16 futebol:TREINOh36 geral:ECOv56 geral:GATOh07 geral:ROSAh48
+dia 7 geral:BOCAh20 geral:BOTAv20 brasil:ACREv02 comida:CARNEv42 cinema:BEIJOv62 brasil:CEARAh03 brasil:REIh44 brasil:FREVOh26
+dia 8 brasil:RECIFEv00 geral:MALAh21 cinema:MAGIAv21 comida:CHAh02 geral:BOLSOv53 geral:PAZv73 comida:FEIJAOh04 cinema:LUZh55 cinema:ELENCOh07
+dia 9 futebol:TECNICOh10 geral:TETOv10 brasil:NATALv40 futebol:CAMPOv60 cinema:TOMh42 brasil:ONDAh13 cinema:NOTAv23 cinema:TRILHAv83 futebol:JUIZv55 geral:CHAPEUh06 futebol:ZAGAh58
+dia 7 geral:VELAv20 brasil:REALh11 geral:JARDIMh13 comida:JACAv13 comida:DOCEv43 comida:MACAv63 geral:ECOh05 cinema:TELAh36
+dia 8 geral:NOMEv10 brasil:OCAh50 geral:CHAOv60 futebol:BOLAh01 cinema:ELENCOh13 futebol:LINHAv23 brasil:CHOROv53 brasil:ONCAv74 brasil:CANAh05 comida:TAPIOCAh17
+dia 9 cinema:CORTEv10 futebol:ATAQUEv30 brasil:BOIv50 geral:GATOv70 cinema:POLTRONAh01 cinema:MAGIAv64 geral:VASOv05 brasil:SERTAOh25 comida:SALv25 cinema:ROLOv45 comida:MELv86 brasil:SULh07 brasil:IPEh67 geral:BOTAh38
+dia 7 comida:MACAv00 cinema:PAPELh20 cinema:PLANOv20 geral:CHAPEUh02 comida:UVAv52 geral:CORDAh14 brasil:RIOv34 geral:RELOGIOh06
+dia 8 cinema:VILAOv00 cinema:LATAh40 comida:ABACAXIv70 comida:SOPAv21 futebol:GRAMAv52 brasil:OCAh04 geral:CHAOv14 geral:VACAh44 cinema:FIMv35 futebol:CAMISAh06
+dia 9 cinema:DIRETORh10 geral:ROSAv30 futebol:TREINOv50 comida:LASANHAv01 brasil:EMAh52 cinema:SALAh03 geral:GATOv83 comida:NATAh54 cinema:MEDOh25 brasil:MICOv25 cinema:SETv66 comida:COUVEh27
+dia 7 geral:CHAPEUh10 futebol:PLACARv40 geral:PILHAh02 cinema:PLANOv02 geral:LEAOv22 futebol:ZEROv62 geral:ASAh04 brasil:RIOh45
+dia 8 futebol:BOLAh00 comida:BOLOv00 futebol:LANCEv20 cinema:SOMv41 cinema:TRILHAv62 cinema:CAMERAh23 brasil:VIOLAh35 geral:VOOv35 comida:TORTAh27
+dia 9 cinema:BEIJOv60 brasil:CARNAVALv80 geral:MAEv11 cinema:CINEMAh31 comida:CEBOLAv31 comida:CAFEh02 cinema:VOZh24 brasil:OCAh64 futebol:MIRAv55 comida:TAPIOCAh26 comida:CACAUh28
+dia 7 comida:GELOh30 geral:ECOv40 brasil:ONCAv60 comida:BANANAv11 geral:CARROh02 comida:CANJAh04 geral:ASAv44 geral:RAIZh36
+dia 8 comida:PERAh40 brasil:PAOv40 geral:AVEv70 cinema:HEROIv02 cinema:ATORh22 comida:ACAIv22 brasil:OUROv44 comida:SUCOv74 geral:ONIBUSh05 geral:RELOGIOh17
+dia 9 brasil:ONDAv10 futebol:TRESv30 geral:ROSAv70 cinema:INGRESSOh01 brasil:PAISh03 comida:ACAIh53 comida:ATUMv53 geral:MUSEUh15 geral:MARv15 cinema:SOMv35 geral:BOCAv85 cinema:MEDOh56 brasil:TREMh07 comida:MANGAh48
+dia 7 brasil:AZULv00 futebol:DEFESAv30 brasil:REALv60 cinema:SERIEh21 futebol:LATERALh03 geral:ARCOv13 futebol:AREAv53 geral:CHAVEh15
+dia 8 comida:FEIJAOv40 comida:GELOv70 geral:CEUv11 cinema:LENTEh31 brasil:QUEIJOh03 brasil:EMAv23 geral:DADOh15 futebol:DEZv35 geral:MAEv75 comida:AZEITEh27
+dia 9 futebol:PLACARh30 brasil:PAISv30 brasil:RIOv80 brasil:NATALv11 futebol:CAPITAOh02 comida:ABACAXIv52 geral:PAIh04 futebol:CHUTEv84 comida:DOCEh35 geral:DIAv35 brasil:CANAh07 cinema:FILMEh48
+dia 7 cinema:ATORh10 comida:TAPIOCAv20 comida:JACAv61 geral:PIAh42 brasil:PRAIAv42 brasil:VIOLAh04 geral:VOOv04 geral:AVEh46
+dia 8 geral:MAEv10 geral:SOLh31 cinema:SERIEv31 futebol:REDEh02 geral:RAINHAv02 comida:CALDOv63 comida:PIZZAh24 brasil:ACREh07 cinema:VOZh57
+dia 9 futebol:GOLACOh20 brasil:CARNAVALv60 brasil:PAOv81 brasil:SERRAh42 cinema:NOTAv03 cinema:CAMERAv33 geral:AVIAOh34 brasil:TREMh05 geral:MALAv85 geral:ESCADAh36 comida:BATATAh08
+dia 7 comida:MACAv00 brasil:MAPAv60 futebol:PONTAh21 comida:PUDIMv21 geral:CEUh02 comida:JACAv43 cinema:FINALh14 brasil:GALOh36
+dia 8 futebol:ZEROv00 cinema:CENAv40 geral:CARROv60 cinema:ESTRELAh01 comida:CHAh23 geral:CHAVEv23 futebol:GOLh54 geral:LEAOv74 brasil:CAJUh15 comida:FIGOh47
+dia 9 cinema:SOMh10 futebol:SOLv10 geral:VACAv80 brasil:ONCAh51 brasil:NORTEv61 cinema:LATAh12 cinema:TELAv32 cinema:TERRORv03 geral:RUAh63 cinema:ROMANCEh05 futebol:MEIOv25 comida:COCOv55 futebol:COPAv85 geral:FOLHAh48
+dia 7 brasil:MICOh00 comida:MASSAv00 brasil:OCAv30 comida:SOPAh02 comida:PUDIMv22 cinema:ACAOv43 geral:PIAv63 futebol:VIRADAh15
+dia 8 brasil:ONDAv00 cinema:FILAv20 comida:SALh40 geral:SEGREDOv40 cinema:NOITEh01 comida:CANJAv73 brasil:OUROv14 brasil:FESTAh34 geral:RATOh16 geral:LUAh57
+dia 9 brasil:PANTANALv10 geral:VACAh01 futebol:FALTAv61 futebol:GRAMAh42 futebol:GOLv42 comida:AGUAv82 geral:TETOh13 brasil:LAGOv35 cinema:GALAh55 cinema:LATAv75 comida:CACAUh06 cinema:VOZh28
+dia 7 futebol:LANCEh00 geral:LIVROv00 brasil:NATALv20 cinema:VILAOv51 futebol:FIMh42 comida:LIMAOh24 brasil:IPEv34 cinema:PAPELh06
+dia 8 futebol:CRAQUEh20 comida:QUEIJOv50 brasil:CAFEh22 brasil:CANAv22 geral:VELAv03 brasil:VIOLAv73 geral:LUAh05 comida:OVOh55 comida:BATATAh27
+dia 9 comida:ATUMv10 futebol:TECNICOh11 comida:CANELAv61 brasil:MICOh13 futebol:CAMISAv33 futebol:DEFESAv83 brasil:BOTOv04 geral:NEVEh54 comida:TAPIOCAh06 comida:CHAv56 cinema:ACAOh38
+dia 7 geral:CHAVEh00 futebol:COPAv00 geral:VIOLAOv30 comida:CALDOv60 geral:ANELh03 cinema:ACAOh34 geral:ASAv54 comida:FIGOh05
+dia 8 futebol:AREAv20 futebol:FIMh50 cinema:MUDOv70 comida:ARROZh01 geral:LUAh03 cinema:LENTEv03 geral:MAOh53 brasil:ARARAv63 geral:RODAh35 cinema:ESTREIAh07
+dia 9 futebol:LINHAh20 comida:AMORAv60 futebol:TORCIDAv01 geral:MARh61 brasil:REDEv81 futebol:MAOh42 geral:MAEv42 comida:PUDIMv23 futebol:CHUTEh04 geral:AVEh64 geral:VENTOv74 cinema:SALAv55 futebol:DOISh06 cinema:ATORh58
+dia 7 brasil:FESTAv20 geral:CORh40 futebol:CAPITAOv40 cinema:CENAh11 brasil:TREMv02 comida:SOPAv62 cinema:ROTEIROh03 brasil:CANAh35
+dia 8 cinema:DUBLEv20 geral:ECOh50 brasil:CHOROv60 comida:PIPOCAv41 cinema:BEIJOh22 cinema:MEDOh14 brasil:MICOv14 futebol:DEZv75 futebol:LANCEh36 cinema:VOZh07
+dia 9 geral:NOMEh10 futebol:MAOv30 cinema:RISOh02 geral:RELOGIOv02 geral:CANOAv62 geral:SEGREDOv82 geral:CHAVEh43 geral:CEUv43 brasil:LESTEh04 brasil:BOIv26 comida:CAFEh56 geral:ONIBUSh08
+dia 7 brasil:SAMBAv00 geral:SOLh30 brasil:SERRAv30 brasil:ACREh01 brasil:REALv61 brasil:AZULh34 comida:UVAv54 geral:AVIAOh26
+dia 8 geral:NINHOv50 brasil:CAJUv70 geral:VOOv11 futebol:SAIDAh31 comida:SALADAv31 comida:SOPAh02 comida:BACONh24 cinema:NOTAv64 geral:LEAOh16
+dia 9 geral:NUVEMv50 futebol:ZAGAv80 geral:AGULHAh31 futebol:BARREIRAh13 cinema:BEIJOv13 brasil:REDEv73 futebol:BICOh05 comida:OLEOv35 futebol:TRESh56 cinema:REIv66 futebol:TORCIDAh28
+dia 7 brasil:NATALv00 geral:MALAh20 cinema:LENTEv40 geral:JARDIMv61 comida:MANGAh22 brasil:LESTEh04 brasil:EMAv14 comida:ATUMh36
+dia 8 brasil:CAPOEIRAh00 comida:CALDOv00 brasil:PAOv20 brasil:RECIFEv60 comida:JACAh42 geral:OLHOh04 futebol:LIGAv14 comida:OVOv34 comida:MELh55 comida:SALh07
+dia 9 comida:CANJAh10 brasil:CAJUv10 geral:NARIZv30 futebol:GOLACOv70 futebol:CORh61 futebol:LATERALv52 cinema:MUSICAh03 brasil:MATAv03 geral:URSOv25 comida:GELOh45 geral:VOOv86 comida:SOPAh27 geral:CAOh08 geral:LEAOh58
+dia 7 futebol:BANCOh20 brasil:BOIv20 comida:CAFEv50 brasil:FREVOv01 brasil:REIh02 brasil:PAISv33 cinema:VILAOh04 comida:MASSAh16
+dia 8 futebol:MIRAv10 brasil:FESTAv40 cinema:FILMEh01 cinema:ESTREIAv71 brasil:MARh03 comida:MANGAv03 futebol:REDEv23 cinema:ATORh44 brasil:TRIOv54 geral:BOCAh47
+dia 9 geral:CHAPEUv20 geral:CAOh41 comida:AZEITEv51 geral:PAIh12 futebol:PENALTIv82 cinema:SERIEh43 geral:LAPISv04 brasil:AZULh05 geral:LAGOv35 futebol:AREAh36 comida:SUCOh08 comida:ACAIh58
+dia 7 cinema:SETh00 brasil:SOLv00 futebol:TECNICOv20 comida:TORTAv40 comida:MELv61 cinema:CORTEh22 cinema:VILAOh14 geral:RODAh16
+dia 8 futebol:CRAQUEh10 brasil:RIOv20 comida:UVAv50 geral:PORTAh12 comida:PIZZAv12 cinema:TERRORv42 cinema:FINALv63 geral:RAIZh44 comida:TAPIOCAh06
+dia 9 futebol:TORCIDAh00 futebol:TACAv00 futebol:DOISv50 cinema:REIv71 comida:LEITEh32 cinema:LENTEv32 futebol:TREINOh35 geral:NEVEv75 futebol:TIMEh06 cinema:TOMv06 futebol:POSSEh38
+dia 7 futebol:DEFESAh00 futebol:SOLv40 comida:MACAv61 brasil:ILHAh32 geral:NOMEv23 geral:SOMBRAh14 brasil:BOIv44 cinema:SERIEh16
+dia 8 comida:BANANAh00 comida:BATATAv00 brasil:AZULv50 cinema:MUDOv22 comida:SUCOh42 comida:OLEOv72 comida:AGUAh03 cinema:FOTOh45 brasil:OCAv55 brasil:ACAIh37
+dia 9 brasil:ONCAh00 comida:CHAv20 brasil:CAPOEIRAv50 brasil:PAISv70 brasil:CACAUh41 geral:DIAh02 cinema:DIRETORv02 geral:PIAv33 brasil:RECIFEh04 geral:ROSAv75 cinema:TOMh06 comida:MELv26 futebol:PASSEh47 cinema:ROLOh08
+dia 7 brasil:BRASILv10 comida:ATUMh30 geral:TEMPOv40 cinema:ERAh01 comida:PAOh43 brasil:ONDAv63 brasil:MILHOh04 brasil:SAMBAh26
+dia 8 futebol:CLUBEh00 futebol:CASAv00 brasil:BANDEIRAv30 cinema:ROTEIROv60 futebol:GOLh51 comida:DOCEh33 geral:VASOv14 cinema:MAGIAh05 cinema:CORh56 futebol:COPAh07
+dia 9 cinema:FILMEh30 cinema:LATAv50 geral:MAEv21 geral:PIAh02 futebol:PONTAv02 cinema:ROMANCEv82 futebol:ESTADIOh23 futebol:CORTEh25 comida:CHAv25 brasil:REALv45 futebol:TACAh17 comida:LEITEh48
+dia 7 comida:PERAv10 cinema:VOZh30 geral:VELAv30 geral:NEVEh01 cinema:CAMERAv61 brasil:NATALh03 futebol:TRIOv23 geral:SOMBRAh16
+dia 8 comida:ATUMh20 comida:UVAv40 brasil:IPEv11 cinema:CINEMAv71 futebol:PENALTIh12 brasil:NORTEv32 brasil:LESTEv52 comida:SUCOv04 comida:CAFEh06
+dia 9 geral:BULEh30 geral:BOCAv30 brasil:BANDEIRAv11 futebol:LANCEh02 comida:TORTAv82 geral:CHAOh53 futebol:CARTAOv53 cinema:TERRORh05 cinema:TELAh56 cinema:TRILHAh07 brasil:ONCAh58
+dia 7 brasil:TUCANOh10 comida:TOMATEv10 geral:AMORv40 comida:OVOv60 cinema:FOTOh32 comida:SALh03 geral:SOLv54 comida:FEIJAOh05
+dia 8 comida:COUVEh00 brasil:OCAv10 geral:CHAPEUv70 comida:LIMAOv51 futebol:BARREIRAh02 comida:BANANAv02 brasil:RIOv22 brasil:ONDAh24 comida:NATAv34 comida:AGUAh07
+dia 9 cinema:PAPELh00 comida:PIMENTAv20 brasil:BOIh60 cinema:INGRESSOv80 geral:BOTAv51 geral:MUSEUv02 cinema:MEDOh22 brasil:ACREh54 comida:CARNEv64 cinema:TOMh25 geral:MALAv45 comida:UVAh06 cinema:VOZv16 cinema:ELENCOh37
+dia 7 geral:BULEh10 futebol:BICOv10 futebol:VIRADAv60 geral:NINHOv42 futebol:TORCIDAh03 brasil:TREMv03 cinema:RISOv23 geral:MAOh06
+dia 8 brasil:BANDEIRAh00 geral:DEDOv30 brasil:IPEv50 comida:ACAIv70 geral:CANETAv12 brasil:LAGOh03 futebol:DEZv44 brasil:LESTEh05 futebol:ZEROh46 comida:NATAh07
+dia 9 brasil:REDEv10 futebol:DRIBLEv40 geral:RATOv70 cinema:ESTREIAh11 cinema:VOZh63 comida:BALAh24 cinema:BEIJOv24 futebol:COPAv85 futebol:JUIZh06 brasil:LAGOh56 geral:LUAv56 comida:TORTAh18
+dia 7 comida:BACONh20 geral:NOMEv60 geral:DENTEv02 geral:LAPISv42 geral:CHAVEh23 geral:CHAOv23 futebol:APITOh25 geral:ECOh06
+dia 8 brasil:EMAh40 comida:MANGAv50 brasil:GALOh01 comida:OLEOv31 cinema:TERRORv71 cinema:LENTEh32 brasil:VIOLAv13 comida:FIGOh04 brasil:CAFEh07
+dia 9 geral:URSOh00 brasil:SULv20 geral:PILHAh02 comida:PIMENTAv02 comida:MOLHOv63 geral:BOTAh54 geral:ASAv84 futebol:ZEROv35 geral:NEVEh06 geral:RATOh37 geral:ARCOh08
+dia 7 comida:COUVEh00 brasil:VERDEv30 geral:RUAv60 geral:NARIZv02 cinema:DRAMAh22 brasil:MILHOv52 brasil:REDEh04 cinema:HEROIh26
+dia 8 cinema:NOTAv20 brasil:CERRADOv70 brasil:COCOh11 geral:OLHOv41 brasil:SERTAOv02 brasil:EMAh03 comida:TORTAh34 geral:RAIZv54 geral:AVEh06 comida:FIGOh46
+dia 9 geral:DIAh00 brasil:ILHAv10 brasil:CANAh40 geral:CHAOv40 comida:CHAv81 cinema:ACAOh13 geral:CORDAv23 geral:RUAh63 comida:UVAv73 comida:KIWIv54 futebol:BARREIRAh05 geral:BULEv05 comida:SALv86 geral:PILHAh47
+dia 7 geral:AGULHAh10 comida:AGUAv10 geral:VOOv42 cinema:PLANOv62 comida:CALDOh03 futebol:CASAv03 brasil:OCAh44 comida:MILHOh26
+dia 8 geral:JANELAv70 futebol:MEIAh41 brasil:MINASv41 brasil:BOIh22 brasil:LESTEv13 geral:NEVEh43 brasil:CEARAh04 comida:SOPAh45 geral:PAZv65 brasil:VERDEh07
+dia 9 comida:NATAv20 cinema:RISOh40 geral:ROSAv40 geral:PIAh01 cinema:PIPOCAv81 brasil:PRAIAh03 comida:PASTELv03 cinema:TELAv63 cinema:MEDOh54 comida:COCOv45 comida:TAPIOCAh06 futebol:JOGOh38
+dia 7 cinema:ROMANCEh00 geral:ROBOv00 comida:ABACAXIv30 geral:CAOv50 comida:BACONh22 comida:CALDOh24 geral:DIAv54 cinema:FINALh26
+dia 8 futebol:APITOh20 futebol:TRIOv50 futebol:CHUTEv11 geral:VIOLAOv32 comida:QUEIJOh03 futebol:LANCEh35 cinema:ERAv75 futebol:ZEROh07 brasil:OCAh57
+dia 9 geral:LUAv30 comida:OVOv50 cinema:PIPOCAv02 geral:VASOh22 brasil:SULv42 geral:VENTOv63 geral:AMORv83 cinema:PAPELh04 comida:PUDIMv24 cinema:DIRETORh26 futebol:MEIAh28
+dia 7 comida:UVAh00 brasil:VERDEv10 futebol:LIGAv40 brasil:COCOv60 comida:FIGOh31 brasil:DUNAh13 comida:NATAv33 futebol:TRAVEh16
+dia 8 futebol:LANCEh10 cinema:LATAv10 brasil:CAPOEIRAv40 geral:TETOv70 comida:SALh03 comida:OLEOh43 cinema:SETv15 cinema:FINALh35 cinema:LUZv75 cinema:TELAh17
+dia 9 brasil:FREVOh00 cinema:FILMEv00 geral:VACAv30 brasil:EMAv51 brasil:PANTANALv81 cinema:CAMERAh32 futebol:MEIAh03 futebol:JOGOv64 brasil:CAFEv15 comida:PIPOCAh35 comida:PAOv35 comida:MACAh06 futebol:BOLAh57 brasil:REIh08
+dia 7 geral:CANOAh00 brasil:CEARAv00 comida:ACAIv40 comida:MASSAv61 cinema:FALAh32 geral:ROBOv23 cinema:ATORh04 brasil:CHOROh06
+dia 8 comida:LEITEh20 futebol:LATERALv20 brasil:BOIv01 geral:CANETAv71 geral:ROSAh42 geral:RODAv42 brasil:IPEh03 futebol:PLACARh05 geral:PAZv05 geral:RUAv55
+dia 9 futebol:PONTAv10 cinema:ESTRELAv30 brasil:SULh31 cinema:LATAv51 geral:CHAPEUv83 geral:JANELAh04 futebol:JOGOv04 geral:DIAh65 futebol:DOISv65 futebol:CAMPOh26 futebol:CORv26 geral:MUSEUh48
+dia 7 brasil:EMAh00 futebol:MEIOv10 cinema:TELAh31 brasil:TUCANOv31 futebol:TORCIDAh03 futebol:TACAv03 brasil:ACREv63 comida:ARROZh06
+dia 8 comida:SOPAh00 comida:ABACAXIv30 geral:PAZh50 geral:PIAv50 futebol:ZAGAv70 cinema:TRAMAh12 brasil:BRASILh14 geral:BULEv14 comida:LEITEh16
+dia 9 comida:ATUMh00 futebol:MEIAv30 futebol:LUVAv50 cinema:ROTEIROv80 geral:URSOh51 futebol:GRAMAh13 geral:RATOv23 geral:PAIh64 geral:ARCOv55 geral:ROBOh56 geral:CORDAh48
+dia 7 futebol:DOISh10 cinema:SOMv40 comida:TORTAv61 cinema:PLANOv02 futebol:CAMPOh22 brasil:ACREv32 cinema:ASTROh04 comida:OVOh06
+dia 8 cinema:VOZh30 geral:VACAv30 comida:CHAh11 geral:CHAVEv11 comida:SALADAv61 futebol:COPAh32 futebol:CASAh03 geral:CHAOh44 cinema:CENAv44 geral:CANOAh26
+dia 9 comida:PASTELv40 futebol:GOLv60 futebol:DEZv80 brasil:CERRADOh01 cinema:LUZh62 comida:AZEITEh03 cinema:ACAOv03 geral:ESCADAv23 futebol:BANCOv84 geral:LETRAh45 cinema:TELAv65 brasil:OCAh06 geral:PAIh18 geral:PATOh58
+dia 7 futebol:CLUBEh00 geral:LAPISv10 brasil:EMAv40 brasil:MATAh32 comida:MILHOv32 geral:ARCOv62 cinema:SALAh14 brasil:COCOh26
+dia 8 geral:CORDAh00 futebol:COPAv00 brasil:BOTOv60 geral:VOOh51 futebol:PONTAh02 brasil:NATALv22 futebol:CORh53 geral:CHAVEv53 futebol:CARTAOh15 futebol:TRESh37
+dia 9 futebol:ZAGAh10 brasil:ACREv20 geral:AGULHAv40 comida:PIMENTAv60 geral:CHAOv81 brasil:REALh13 brasil:RECIFEv13 cinema:ERAh63 futebol:FALTAh35 cinema:FOTOv35 brasil:MICOh06 brasil:ONCAh38
+dia 7 geral:DEDOv10 comida:CANELAv30 cinema:ATORv50 futebol:PENALTIh01 cinema:ROTEIROh03 geral:RAIZv03 geral:OLHOv63 brasil:PAOh25
+dia 8 cinema:FIMv20 futebol:MEIAh40 cinema:MONSTROv40 comida:ABACAXIv70 cinema:BEIJOh01 cinema:NOTAh42 brasil:NORTEh14 geral:ECOv05 geral:CARROh06
+dia 9 brasil:LESTEh40 futebol:LATERALv40 geral:FOLHAh01 cinema:TELAh42 futebol:LINHAv62 geral:BOLSOv13 cinema:POLTRONAh04 geral:LEAOh46 cinema:ERAv56 cinema:ROLOh07 brasil:MARh48
+dia 7 futebol:ZEROv40 comida:CANELAv60 geral:DIAv11 comida:PERAh31 comida:CALDOh03 geral:DADOv33 brasil:DUNAh35 geral:RATOh06
+dia 8 futebol:FIMh20 brasil:FESTAv20 cinema:TERRORv51 geral:VASOv71 cinema:ESTRELAh12 futebol:APITOv03 futebol:PLACARh04 comida:COCOv34 cinema:CORh36 brasil:OUROh07
+dia 9 geral:AMORh00 geral:MALAv10 brasil:SULv50 cinema:DUBLEh41 cinema:ESTREIAv81 comida:ACAIh13 futebol:CAMPOv23 geral:LEAOv04 cinema:ATORh54 brasil:ONCAv45 futebol:PENALTIh26 geral:LUAv66 comida:OVOh07 brasil:CANAh38
+dia 7 comida:CAFEv20 cinema:ACAOh01 futebol:ATAQUEv01 cinema:CINEMAv51 geral:PIAh42 geral:AVEh03 futebol:TRESh34 geral:ESCADAh06
+dia 8 comida:SALADAh20 comida:DOCEv60 futebol:MIRAv32 futebol:DRIBLEh13 brasil:LESTEv53 comida:GELOv74 brasil:ILHAh05 brasil:IPEv05 cinema:ERAh07 geral:DEDOh47
+dia 9 brasil:BOTOh00 futebol:TECNICOv20 cinema:LUZv41 comida:MELv61 futebol:CLUBEh22 cinema:VILAOv03 cinema:DRAMAv83 futebol:LINHAh45 brasil:LAGOv45 comida:AMORAh06 comida:UVAh67 geral:DADOh18
+dia 7 geral:VOOv50 futebol:VIRADAv21 geral:PAIh02 cinema:VOZh42 brasil:VIOLAv42 futebol:ZAGAv62 cinema:PLANOh04 comida:CACAUh16
+dia 8 futebol:FIMv10 comida:TOMATEv50 geral:VIOLAOh01 comida:SUCOv03 comida:BANANAh23 futebol:BICOv23 cinema:ASTROv73 comida:COCOh05 comida:LIMAOh37
+dia 9 geral:NOMEv80 cinema:ROMANCEv11 brasil:FREVOh41 cinema:RISOv51 geral:SOLh02 futebol:CARTAOh04 comida:AMORAv44 futebol:CASAv75 brasil:PAOh66 futebol:DEZh07 comida:AGUAh48
+dia 7 geral:JANELAh10 futebol:JOGOv10 comida:ARROZv60 brasil:CAJUv32 geral:ROSAh03 geral:RAIZv03 futebol:JUIZh34 brasil:IPEv54
+dia 8 comida:SOPAh20 cinema:SOMv20 geral:ARCOv50 geral:CAOh01 comida:PIMENTAv71 comida:ACAIh42 futebol:MIRAv24 comida:MACAv44 brasil:MINASh15 comida:LASANHAh17
+dia 9 brasil:PAISv10 geral:NUVEMh30 cinema:MUDOv70 geral:MAOh01 comida:PERAv52 geral:ASAh03 comida:AMORAv03 geral:ECOh53 geral:CARROv34 comida:CACAUv84 comida:LASANHAh25 cinema:NOTAv65 cinema:AMORh07 brasil:ONCAh38
+dia 7 geral:RAINHAh00 brasil:RIOv00 cinema:NOITEv30 brasil:BOTOv61 geral:LIVROh22 geral:VENTOh24 geral:VOOv24 brasil:VIOLAh06
+dia 8 comida:CAJUv50 cinema:CINEMAv70 comida:CEBOLAh01 comida:CARNEv01 comida:BOLOv21 comida:PUREh43 geral:PAIv43 brasil:ILHAh45 cinema:LUZv55 comida:PIZZAh37
+dia 9 futebol:CHUTEh00 futebol:COPAv00 comida:BOLOv32 cinema:ESTRELAv52 brasil:LESTEv82 geral:ARCOh03 geral:RUAv13 cinema:LATAh34 geral:LAGOh05 geral:LEAOv05 cinema:SERIEh46 brasil:ONDAh28
+dia 7 geral:ROBOv40 brasil:CHOROh01 cinema:HEROIv11 futebol:BANCOv62 futebol:BOLAh33 brasil:BOIv33 brasil:BOTOh04 geral:VOOh46
+dia 8 comida:TORTAh00 geral:TEMPOv00 comida:MACAh02 comida:CANELAv22 comida:AZEITEv72 futebol:DEZh53 geral:DENTEv53 geral:NEVEh24 geral:CHAOh07
+dia 9 futebol:DRIBLEv00 cinema:PAPELh30 brasil:AZULv40 geral:LEAOv70 cinema:REIh01 cinema:INGRESSOv21 comida:GELOh23 comida:PUDIMv64 comida:SALADAh26 cinema:NOTAh18 geral:MAOh68
+dia 7 geral:URSOh00 futebol:SAIDAv20 comida:COUVEv41 futebol:FALTAv61 cinema:BEIJOh02 geral:BOLSOv02 futebol:MEIAh35 brasil:OCAh06
+dia 8 comida:FEIJAOv10 futebol:TRAVEv70 futebol:DEFESAh01 comida:SUCOv41 futebol:POSSEh34 comida:PERAv34 geral:SAPOv64 comida:DOCEh05 futebol:DEZv05 futebol:BANCOh27
+dia 9 cinema:FILMEv20 futebol:BOLAv40 geral:GATOv80 cinema:RISOh11 cinema:ERAh61 cinema:ASTROh43 geral:CEUh14 futebol:CLUBEv14 brasil:ACAIv45 brasil:OUROv65 comida:MELv85 cinema:LUZh06 futebol:CHUTEh46 futebol:TECNICOh08
+dia 7 brasil:EMAh40 brasil:MICOv50 geral:BOCAv11 geral:VASOv31 cinema:ROMANCEh02 geral:PATOh04 cinema:TOMv24 comida:MANGAh26
+dia 8 geral:AGULHAh20 comida:AMORAv20 comida:AZEITEv70 geral:NOMEh42 geral:DIAh04 futebol:DEZv04 cinema:GALAv44 futebol:PASSEh35 cinema:SOMv65 brasil:ONCAh17
+dia 9 comida:MASSAh20 brasil:SERTAOv40 futebol:TORCIDAv02 brasil:FREVOh32 brasil:VIOLAv62 futebol:CLUBEv24 geral:AMORh44 comida:CALDOh05 futebol:CASAv85 cinema:GALAh56 geral:AVEh08 geral:CANOAh48
+dia 7 cinema:FILAv40 geral:SAPOv60 cinema:MUSICAh11 brasil:OCAv02 brasil:CERRADOh03 futebol:REDEv33 brasil:DUNAv53 futebol:LATERALh06
+dia 8 brasil:CACAUh00 comida:UVAv40 geral:VOOh41 brasil:ONDAh12 geral:ONIBUSv12 cinema:CORTEv53 geral:VASOv74 brasil:SERRAh35 geral:SEGREDOh17
+dia 9 brasil:ARARAv60 comida:GELOv80 cinema:TERRORh11 cinema:ESTRELAv21 brasil:MATAh03 geral:URSOh53 brasil:NATALv44 brasil:EMAh25 comida:DOCEv85 comida:MACAh17 brasil:LESTEh48
+dia 7 cinema:DUBLEh00 brasil:BOIv20 comida:TOMATEv51 brasil:MILHOh12 geral:LIVROv32 comida:ACAIv03 cinema:AMORh05 comida:OLEOh36
+dia 8 comida:FIGOv10 cinema:FALAh40 futebol:LATERALv60 brasil:MICOh01 geral:BOLSOh03 comida:BALAv03 comida:SALv33 futebol:LUVAh35 comida:UVAv45 futebol:ZAGAh17
+dia 9 cinema:FOTOv20 comida:TORTAh40 futebol:TORCIDAv40 futebol:TECNICOv70 brasil:CHOROh01 brasil:CANAv01 brasil:OCAh62 brasil:ONCAh23 geral:PIAh64 geral:ROSAv25 geral:MAOh06 cinema:ACAOh46 geral:CAOv56 comida:TAPIOCAh18
+dia 7 geral:PILHAh10 geral:LUAv30 cinema:TERRORv01 comida:MOLHOv61 futebol:ESTADIOh02 futebol:TRESv22 cinema:DUBLEv42 futebol:SOLh25
+dia 8 futebol:FALTAh00 geral:LETRAv20 comida:CACAUv70 geral:RUAh51 cinema:ROMANCEv51 geral:RATOh02 geral:ROBOv02 comida:AGUAh24 cinema:GALAv34 futebol:PLACARh26
+dia 9 cinema:ERAv20 comida:TORTAh01 futebol:TABELAv01 brasil:ACREv41 cinema:FALAv63 cinema:ESTREIAh04 cinema:RISOv34 brasil:DUNAv85 comida:SOPAh36 geral:PAIv56 geral:VOOh17 comida:PIZZAh48
+dia 7 comida:CHAh40 brasil:CHOROv40 futebol:ATAQUEv60 futebol:VIRADAv11 brasil:MILHOh02 geral:CARROh04 brasil:REIv34 geral:AVIAOh16
+dia 8 geral:NOMEv00 cinema:TERRORh20 geral:ECOv30 cinema:ROTEIROv50 cinema:MUDOh02 geral:DEDOv22 geral:NEVEh43 futebol:TRESh45 brasil:SULv75
+dia 9 brasil:TUCANOv20 futebol:CHUTEh40 brasil:CARNAVALv40 futebol:ZEROv01 geral:CORUJAh22 geral:RUAh03 comida:NATAv64 brasil:BOTOv85 geral:MAEv16 cinema:ASTROh46 geral:ANELh17
+dia 7 geral:VASOh30 cinema:VOZv30 geral:LAGOh01 brasil:LESTEv01 futebol:ZAGAv53 futebol:TIMEh04 brasil:EMAv34 brasil:CACAUh26
+dia 8 brasil:MICOh30 brasil:COCOv50 cinema:CORTEv71 futebol:BANCOv02 comida:PUREv32 geral:CAOh52 cinema:MUDOh23 geral:CANETAh05 geral:AVEv55 futebol:AREAh37
+dia 9 comida:SOPAv00 cinema:ATORh50 cinema:TELAv60 futebol:CAPITAOv21 comida:BACONv41 brasil:PRAIAh02 geral:MAEv82 brasil:CEARAh43 comida:FIGOh14 brasil:ONCAv05 geral:NEVEh45 geral:VELAv65 brasil:CHOROh07 cinema:FALAh58
+dia 7 futebol:FALTAv20 geral:DENTEv40 brasil:TREMv60 comida:CHAh01 cinema:LENTEh22 brasil:ACREv03 geral:CHAPEUh04 futebol:ESTADIOh06
+dia 8 geral:RODAv00 futebol:FIMv60 geral:LAPISh31 comida:LASANHAv31 brasil:DUNAh02 futebol:DEZv53 geral:NARIZv73 geral:CANETAh24 geral:ECOv15 comida:TOMATEh07
+dia 9 cinema:FILAh00 geral:FOGOv00 comida:ATUMv30 cinema:TRILHAh31 cinema:MUDOh33 geral:ONIBUSv63 geral:LAGOv24 geral:MALAv84 brasil:CAPOEIRAh15 brasil:ONDAv45 geral:ECOh07 futebol:PASSEh38
+dia 7 brasil:BOIv20 futebol:JOGOv40 geral:RELOGIOv60 brasil:CHOROh01 comida:CARNEv01 futebol:GOLh42 geral:DIAv34 comida:CALDOh26
+dia 8 cinema:FINALv10 futebol:SAIDAv30 comida:LIMAOh01 geral:LIVROv52 geral:SAPOv72 brasil:BANDEIRAh03 futebol:DEZv25 brasil:RIOh55 comida:QUEIJOh06
+dia 9 cinema:VOZv30 futebol:CORv60 brasil:OUROh31 cinema:VILAOv81 cinema:LUZh12 brasil:REIh62 cinema:TRILHAv53 futebol:ZAGAv14 brasil:MINASv34 geral:RODAh54 comida:LASANHAh07
+dia 7 geral:AVEh00 geral:VOOv10 cinema:SOMh02 brasil:SERRAv02 brasil:MATAv22 brasil:NORTEv52 cinema:ROTEIROh04 brasil:TREMh36
+dia 8 comida:SUCOh40 geral:CEUv60 geral:CHAPEUh12 brasil:ARARAv32 brasil:ACREv14 futebol:TACAv54 comida:SOPAv74 brasil:CERRADOh15 futebol:DEZh07 comida:MACAh47
+dia 9 comida:CANELAv30 comida:PAOh60 futebol:POSSEv60 futebol:ESTADIOh01 cinema:SOMv11 geral:MAEh13 comida:TOMATEv83 geral:DEDOh54 geral:DIAv54 geral:BOCAh05 comida:BALAv05 futebol:SAIDAh46 comida:ALHOh08 comida:DOCEh58
+dia 7 cinema:TRAMAh00 geral:RELOGIOv10 futebol:PLACARh02 cinema:ATORv42 brasil:ACAIv63 comida:GELOh14 geral:RUAh45 geral:FOGOh06
+dia 8 comida:FEIJAOv20 geral:LETRAh11 comida:ATUMv51 brasil:BRASILv71 futebol:FALTAv02 futebol:LUVAh43 geral:LEAOh04 geral:MAOv45 brasil:AZULh46 comida:OLEOh17
+dia 9 brasil:ONCAh00 brasil:CAPOEIRAv20 brasil:PAISh50 cinema:PIPOCAv50 brasil:PAOh52 futebol:LANCEv03 geral:OLHOh23 brasil:TUCANOv83 comida:CAJUh54 brasil:ILHAh25 geral:CORh06 geral:SAPOh58
+dia 7 geral:CARROh20 cinema:RISOv40 geral:VELAv11 cinema:SETh42 cinema:TOMv62 cinema:PLANOh03 geral:NEVEv33 brasil:SERRAh26
+dia 8 futebol:BANCOv10 brasil:PANTANALh01 futebol:TRIOv31 brasil:NATALv51 comida:COCOh04 comida:CHAv04 geral:NOMEv74 comida:ALHOh45 futebol:CLUBEh37
+dia 9 comida:PIZZAh00 geral:PAIv00 geral:ARCOv40 brasil:IPEh02 comida:PUREv12 brasil:BOIh33 geral:BOTAv33 cinema:FILAv64 futebol:ESTADIOh15 comida:SALv86 geral:MALAh57
+dia 7 brasil:SOLh40 cinema:SERIEv40 futebol:CLUBEh01 comida:CEBOLAv01 brasil:REALv62 cinema:NOITEh23 cinema:NOTAv23 futebol:ATAQUEh06
+dia 8 futebol:BARREIRAh00 futebol:BANCOv00 geral:ESCADAv40 geral:AVEv70 comida:SUCOh22 cinema:SERIEv22 futebol:DOISh44 cinema:SALAv74 futebol:MIRAh15 brasil:ARARAh37
+dia 9 futebol:FIMh00 geral:FOLHAv00 geral:TETOv31 geral:BOCAh51 brasil:BOIv51 geral:LEAOh22 comida:ARROZh04 geral:RODAv24 geral:NARIZv64 brasil:AZULv84 geral:RAIZh55 brasil:PAOv06 geral:PAZv46 comida:ABACAXIh07
+dia 7 comida:BOLOh10 comida:LEITEv30 futebol:CAPITAOh02 futebol:CHUTEv02 comida:OLEOv62 brasil:VERDEh24 geral:VOOv24 brasil:ONCAh26
+dia 8 brasil:OUROv10 brasil:CAFEh30 comida:CEBOLAv30 geral:BULEh01 futebol:LINHAv71 geral:FOGOh03 brasil:PAISv53 futebol:CAMISAh25 geral:CEUv25 comida:COUVEh07
+dia 9 comida:SALADAh20 brasil:DUNAv60 futebol:TORCIDAv12 brasil:MINASh42 comida:MELv42 brasil:REALh14 geral:AVEv34 geral:PATOv84 futebol:LIGAh55 brasil:LAGOv55 cinema:ERAh36 futebol:TACAh08
+dia 7 geral:VASOv00 brasil:ARARAh20 cinema:ASTROv40 futebol:ATAQUEv60 cinema:SETh02 futebol:TRAVEv22 geral:GATOh14 futebol:REDEh16
+dia 8 geral:CEUv10 brasil:NORTEh31 geral:NARIZv31 geral:RELOGIOv51 geral:ESCADAv71 futebol:LUVAh02 cinema:LATAv02 futebol:TREINOh04 comida:QUEIJOh07
+dia 9 brasil:CANAh40 comida:CALDOv40 geral:PILHAh01 cinema:LENTEh42 futebol:TORCIDAv72 geral:AVIAOv23 brasil:ONCAv04 geral:VOOh24 brasil:DUNAv55 geral:CHAPEUh06 brasil:MAPAh48
+dia 7 cinema:ACAOh00 geral:CANOAv10 cinema:FILAv41 futebol:VIRADAv61 comida:KIWIh32 brasil:SAMBAh04 comida:SALv04 comida:MASSAh26
+dia 8 geral:RAINHAv30 geral:PAIh50 geral:PATOv50 futebol:TACAh21 cinema:TOMh52 comida:MACAv72 geral:NINHOh13 cinema:NOITEv13 cinema:FINALh05 cinema:ERAh17
+dia 9 futebol:DOISv10 comida:CARNEh40 brasil:CAPOEIRAv40 geral:ESCADAv80 comida:TORTAh01 futebol:TABELAv62 cinema:ASTROh03 geral:ARCOv03 geral:ASAh63 comida:CHAh05 futebol:AREAv25 cinema:ROLOh46 brasil:EMAh27 geral:LUAh08
+dia 7 futebol:MAOh00 brasil:ACAIv10 geral:RUAh31 geral:RODAv31 geral:SAPOh02 comida:MOLHOv62 geral:ANELh34 comida:QUEIJOh16
+dia 8 geral:PATOh00 futebol:TORCIDAv20 geral:CAOh50 geral:AMORv60 brasil:SAMBAv41 brasil:CERRADOh02 geral:CHAPEUv02 brasil:BOTOv74 cinema:ACAOh45 geral:TETOh47
+dia 9 futebol:GOLACOh00 brasil:ONDAv10 comida:TAPIOCAv61 cinema:ESTREIAv81 comida:PUREv32 brasil:PAISh52 comida:ATUMh13 cinema:FILAv04 geral:TEMPOh25 brasil:TREMv25 geral:AVEh07 geral:PIAh47
+dia 7 brasil:SOLh40 cinema:SERIEv40 cinema:DUBLEh01 geral:DEDOv01 geral:DIAh03 cinema:MEDOv63 geral:NEVEh34 geral:VENTOh26
+dia 8 futebol:DEFESAh00 brasil:DUNAv00 cinema:FILAv20 geral:SOMBRAv40 geral:CARROv71 futebol:MIRAh42 futebol:MEIOv14 futebol:ESTADIOh15 comida:TOMATEh07
+dia 9 comida:MELv20 brasil:NATALv40 comida:PIMENTAv80 comida:PERAh11 brasil:BOIh61 futebol:ATAQUEv13 geral:JANELAv63 cinema:TRILHAh14 cinema:CENAh56 geral:LUAh07 futebol:LIGAh38
+dia 7 comida:LASANHAh00 geral:LAPISv00 geral:SAPOv20 geral:NINHOv40 futebol:AREAv60 cinema:VOZh34 geral:VOOv34 comida:SUCOh06
+dia 8 futebol:PASSEh20 geral:PAIv20 cinema:ERAv60 geral:RUAh01 comida:CHAh42 cinema:HEROIv52 geral:DEDOv33 cinema:GALAv73 brasil:MICOv04 brasil:CAPOEIRAh06
+dia 9 cinema:ESTREIAv00 cinema:TOMh30 geral:MARv50 comida:ATUMh51 futebol:MEIOv81 cinema:TELAh02 comida:LIMAOv22 comida:BATATAv43 brasil:RECIFEv63 geral:ECOh64 comida:AMORAh06 brasil:EMAv86 cinema:FIMh67 geral:CHAVEh28
+dia 7 futebol:BOLAv60 futebol:TABELAv11 comida:COCOh31 geral:CORUJAv31 geral:LAGOh02 geral:ROSAh33 futebol:JOGOh35 futebol:CASAh06
+dia 8 cinema:TERRORh00 cinema:TRILHAv00 brasil:ONDAv22 futebol:ZAGAh42 futebol:ZEROv42 cinema:AMORv72 cinema:LENTEh03 geral:ROBOh44 geral:ASAh05 brasil:SULv15
+dia 9 geral:DEDOh10 brasil:EMAv20 geral:DENTEv60 comida:OLEOv81 brasil:PANTANALh12 cinema:CINEMAv03 geral:SEGREDOh24 brasil:SERRAv24 comida:DOCEv74 geral:RAIZh26 brasil:MARh07 comida:AMORAh28
+dia 7 geral:GATOv00 geral:FOLHAv20 cinema:TELAh02 geral:DADOv43 geral:VELAv63 geral:VACAh14 geral:VOOv14 futebol:BOLAh36
+dia 8 geral:ARCOv30 geral:CORv70 futebol:TREINOh21 cinema:FOTOv03 brasil:BOTOh23 brasil:TRIOv43 futebol:JOGOv64 futebol:TECNICOh05 cinema:VOZh57
+dia 9 cinema:CINEMAv50 geral:RELOGIOh01 cinema:RISOv01 futebol:LINHAv21 brasil:FESTAh43 futebol:APITOv83 futebol:MAOh15 futebol:MIRAv15 comida:ACAIh55 brasil:RIOh67 geral:JARDIMh08
+dia 7 brasil:NATALv00 geral:TETOh31 futebol:TRAVEv51 comida:PIZZAv22 brasil:ILHAh23 cinema:LUZh04 geral:CEUh45 geral:DIAh06
+dia 8 geral:RODAh00 brasil:REIv00 geral:DADOv20 comida:CANJAv42 brasil:RECIFEv62 comida:TOMATEh13 futebol:TIMEv13 futebol:JUIZh45 geral:LETRAh06 comida:MELh57
+dia 9 comida:TAPIOCAv10 geral:VELAh40 geral:VACAv40 geral:CANOAh01 cinema:VOZv81 brasil:TREMv62 comida:ARROZh43 comida:COCOh04 geral:TEMPOh45 geral:PATOv75 brasil:CAFEh06 comida:CHAv06 cinema:FIMv26 brasil:TRIOh48
+dia 7 brasil:OCAh00 geral:ONIBUSv00 brasil:GALOv40 geral:VASOv60 geral:MALAh31 futebol:BANCOh03 geral:NOMEv23 brasil:SAMBAh05
+dia 8 brasil:TUCANOh20 cinema:TOMv20 geral:OLHOv70 geral:ECOh01 cinema:CINEMAv42 geral:NINHOh33 brasil:MATAv14 futebol:PASSEh05 geral:CAOv65 geral:DADOh37
+dia 9 comida:PERAv60 cinema:ESTREIAv02 futebol:MIRAv22 futebol:SAIDAh03 comida:ARROZv43 geral:ASAh63 comida:SUCOv73 geral:RUAh05 comida:OLEOh46 cinema:ERAv66 brasil:ACREh08 cinema:FALAh58
+dia 7 geral:PAZv10 comida:BANANAh01 brasil:NORTEv41 geral:PORTAv62 cinema:SETv03 brasil:REALv23 brasil:RIOh43 futebol:TRAVEh05
+dia 8 comida:MILHOh30 cinema:MAGIAv30 brasil:OUROv70 geral:URSOv12 comida:TOMATEv52 futebol:TREINOh03 cinema:VOZh05 brasil:PAOh45 futebol:ATAQUEh07
+dia 9 futebol:TORCIDAv10 brasil:SERRAh40 cinema:ROMANCEv60 geral:BOCAh01 geral:TEMPOv82 futebol:CAMISAh13 cinema:GALAv35 cinema:FALAh06 cinema:FIMv06 geral:DEDOh56 geral:RATOh28
+dia 7 geral:ROBOh00 brasil:BRASILv20 comida:PIZZAv60 brasil:ARARAv41 futebol:PASSEv02 comida:ARROZh22 geral:RUAh44 comida:SALh05
+dia 8 geral:RAIZv50 geral:VASOv70 brasil:ONCAv01 comida:BATATAh21 cinema:ASTROv31 cinema:CARTAZh03 cinema:REIv64 comida:COUVEh25 comida:UVAv45 brasil:CEARAh07
+dia 9 cinema:LATAh00 futebol:LATERALv00 geral:AVEv30 futebol:CASAh51 comida:CAJUv51 comida:ALHOv81 futebol:TABELAh02 comida:BACONv22 geral:URSOh54 brasil:SOLv74 cinema:AMORh05 cinema:TELAh56 cinema:TOMv56 futebol:CAMISAh38
+dia 7 cinema:FIMv20 geral:CAOh40 futebol:CAMPOv40 brasil:OUROv60 futebol:MIRAh11 geral:VACAv13 comida:ARROZh14 cinema:MAGIAh06
+dia 8 brasil:CARNAVALh00 comida:CHAv00 geral:LETRAv70 futebol:TRIOh22 brasil:IPEv42 brasil:NATALv13 brasil:BANDEIRAh04 comida:DOCEv34 geral:ROSAv64 geral:PAIh57
+dia 9 brasil:MINASh30 geral:MAOv30 comida:ABACAXIv60 futebol:ZAGAh01 brasil:VERDEv81 brasil:CAFEh52 brasil:SAMBAv13 geral:PATOv43 cinema:SALAh34 futebol:BICOh16 geral:CEUv36 cinema:MUSICAh28
+dia 7 futebol:POSSEh00 geral:SAPOv30 brasil:MAPAh12 geral:MALAv12 cinema:FILMEv62 comida:MELh44 brasil:MARv44 comida:MASSAh05
+dia 8 comida:FEIJAOv20 futebol:COPAv50 comida:QUEIJOh01 comida:JACAh23 cinema:CENAv43 geral:ROSAv73 futebol:MEIOv04 geral:ECOh05 comida:MANGAh36
+dia 9 cinema:LATAv10 comida:SOPAv30 geral:PILHAv50 comida:BATATAv70 brasil:CAPOEIRAh01 comida:BALAh03 brasil:BOTOv03 geral:PAIh65 comida:PUREv65 brasil:ILHAv85 cinema:ERAh68
+dia 7 cinema:TRAMAh20 comida:ALHOv60 comida:MANGAv11 futebol:MAOh02 geral:BOLSOv42 cinema:ROLOh33 geral:LAPISh05 comida:OVOh46
+dia 8 cinema:PAPELv10 cinema:INGRESSOv30 cinema:GALAv60 brasil:CARNAVALh01 brasil:CEARAh03 geral:SOLh35 geral:LUAv55 comida:SALv75 comida:UVAh56 futebol:COPAh27
+dia 9 brasil:IPEv20 comida:PERAh21 brasil:REALv41 cinema:MUDOv81 geral:MAEh02 geral:CEUh62 brasil:CERRADOv62 comida:CAFEh33 comida:BACONv24 brasil:PAOh15 geral:CHAVEh46 brasil:EMAv86 brasil:RIOh07 geral:NINHOh28
+dia 7 cinema:PLANOh20 geral:ASAv40 brasil:OCAv60 futebol:VIRADAv11 brasil:ILHAh12 cinema:FALAv53 geral:LEAOh34 geral:CANETAh06
+futebol 7 futebol:CAMISAh00 futebol:MAOv20 futebol:JOGOh12 futebol:JUIZv12 futebol:GRAMAv32 futebol:TRIOv63 futebol:LIGAh04 futebol:BANCOh26
+futebol 8 futebol:MEIOv20 futebol:DEFESAh11 futebol:SAIDAv51 futebol:TORCIDAh13 futebol:DOISv04 futebol:GOLACOh25 futebol:GOLv25 futebol:CORv65 futebol:SOLh07 futebol:MIRAh47
+futebol 9 futebol:CAMPOv00 futebol:ZAGAv60 futebol:BOLAv80 futebol:PONTAh21 futebol:POSSEv21 futebol:GOLh62 futebol:PASSEh03 futebol:MIRAv54 futebol:SOLv74 futebol:TECNICOh15 futebol:TIMEv15 futebol:COPAv35
+futebol 7 futebol:BOLAh00 futebol:BICOv00 futebol:FALTAv50 futebol:MAOh41 futebol:CASAh02 futebol:SAIDAv22 futebol:LINHAh14 futebol:TRAVEh06
+futebol 8 futebol:CORv30 futebol:DEZh50 futebol:DRIBLEv50 futebol:TACAv11 futebol:BARREIRAh02 futebol:MAOv74 futebol:DEFESAh25 futebol:FIMv45 futebol:GRAMAh17
+futebol 9 futebol:ZEROh00 futebol:ESTADIOv10 futebol:VIRADAv41 futebol:GOLv61 futebol:TREINOh12 futebol:BANCOv82 futebol:MAOh34 futebol:TIMEv65 futebol:SOLh06 futebol:APITOh46 futebol:CLUBEh28
+futebol 7 futebol:CAMPOh10 futebol:MEIAv30 futebol:AREAv01 futebol:PONTAv62 futebol:ESTADIOh03 futebol:TRIOv23 futebol:DEZv43 futebol:GOLh16
+futebol 8 futebol:PENALTIh10 futebol:PONTAv10 futebol:LIGAv50 futebol:GOLh52 futebol:LANCEv33 futebol:TACAh04 futebol:TIMEv04 futebol:DOISv64 futebol:CORh55 futebol:DEFESAh27
+futebol 9 futebol:TRESv20 futebol:FIMv50 futebol:TABELAv70 futebol:BARREIRAh01 futebol:BANCOv01 futebol:SOLh23 futebol:DEZh63 futebol:JUIZv25 futebol:MIRAh45 futebol:MAOv45 futebol:REDEv65 futebol:LUVAh16 futebol:ZEROh58
+futebol 7 futebol:TORCIDAv10 futebol:GOLh30 futebol:GRAMAv30 futebol:AREAh02 futebol:COPAv62 futebol:MEIOh33 futebol:LIGAh04 futebol:APITOh16
+futebol 8 futebol:ATAQUEh20 futebol:TACAv30 futebol:ESTADIOv70 futebol:CORTEv02 futebol:FIMv52 futebol:CAMISAh23 futebol:CAMPOv23 futebol:TIMEh05 futebol:ZEROh46 futebol:CORh17
+futebol 9 futebol:APITOh00 futebol:POSSEv10 futebol:CAPITAOv81 futebol:SAIDAh12 futebol:DOISv42 futebol:BOLAv63 futebol:TECNICOh04 futebol:TACAv04 futebol:COPAv24 futebol:CASAh56 futebol:CORv56 futebol:TRIOh48
+futebol 7 futebol:LATERALv20 futebol:MEIOv50 futebol:CRAQUEh01 futebol:TREINOh03 futebol:TRESv03 futebol:CORv64 futebol:APITOh25 futebol:SOLh06
+futebol 8 futebol:MAOv20 futebol:LUVAv40 futebol:CRAQUEh01 futebol:CHUTEv01 futebol:TABELAv62 futebol:ZAGAh33 futebol:FIMv35 futebol:DEZh55 futebol:MEIAh37
+futebol 9 futebol:CAPITAOh00 futebol:CORv00 futebol:TRAVEv40 futebol:FALTAh32 futebol:TECNICOv62 futebol:AREAv13 futebol:REDEh14 futebol:COPAv85 futebol:DEZv36 futebol:BICOh56 futebol:ZEROh38
+futebol 7 futebol:JOGOh00 futebol:JUIZv00 futebol:GRAMAv20 futebol:LIGAv41 futebol:POSSEv61 futebol:APITOh22 futebol:ZAGAh14 futebol:GOLv34
+comida 7 comida:SUCOv00 comida:JACAv20 comida:UVAh01 comida:PAOh41 comida:PASTELv41 comida:CHAh22 comida:FIGOv63 comida:MOLHOh26
+comida 8 comida:CEBOLAh20 comida:LEITEv60 comida:GELOv12 comida:PUDIMh32 comida:MELh03 comida:PUREh34 comida:PERAv34 comida:DOCEh05 comida:UVAv75 comida:BATATAh27
+comida 9 comida:FIGOv10 comida:PERAv30 comida:TAPIOCAv80 comida:PIMENTAh01 comida:ALHOv61 comida:SOPAh03 comida:COCOh54 comida:NATAv15 comida:KIWIv45 comida:PIPOCAh36 comida:OVOv66 comida:ACAIh18
+comida 7 comida:CEBOLAh00 comida:CANJAv00 comida:MACAv62 comida:BOLOv23 comida:CHAh43 comida:CAFEv43 comida:AMORAh04 comida:OLEOh26
+comida 8 comida:CAJUv50 comida:MASSAv02 comida:PAOv32 comida:ATUMh33 comida:MOLHOv63 comida:SUCOh04 comida:CAFEv24 comida:GELOh45 comida:FEIJAOh17
+comida 9 comida:SALADAv00 comida:SALv20 comida:JACAv40 comida:ABACAXIh01 comida:ARROZh43 comida:DOCEh04 comida:COCOv24 comida:ALHOv45 comida:BOLOv65 comida:CALDOh26 comida:OVOh68
+comida 7 comida:MOLHOh20 comida:MELv20 comida:LASANHAv40 comida:SALh02 comida:SOPAv02 comida:NATAv62 comida:BALAh33 comida:CACAUh16
+comida 8 comida:TORTAv20 comida:PAOv40 comida:GELOv60 comida:TOMATEh11 comida:MANGAh14 comida:MACAv14 comida:ATUMv54 comida:SALv75 comida:ACAIh06 comida:MELh57
+comida 9 comida:CACAUh30 comida:CAFEv30 comida:ACAIv60 comida:NATAh01 comida:SUCOv81 comida:CAJUh52 comida:PUREh03 comida:UVAv13 comida:TAPIOCAh05 comida:OLEOv45 comida:ALHOv65 comida:PAOv86 comida:LEITEh07 comida:OVOh68
+comida 7 comida:BALAh20 comida:ABACAXIv50 comida:BACONv11 comida:SALh02 comida:COCOh33 comida:CAJUv33 comida:SOPAh04 comida:PUDIMh26
+comida 8 comida:MELh30 comida:LIMAOv50 comida:MACAv21 comida:PIMENTAv71 comida:JACAv02 comida:ATUMh22 comida:CHAh04 comida:DOCEh44 comida:UVAv35 comida:CANELAh27
+comida 9 comida:BALAv10 comida:CACAUh01 comida:CHAh62 comida:CARNEv62 comida:AMORAv82 comida:LASANHAh03 comida:LEITEv03 comida:AZEITEv33 comida:MELh25 comida:PERAh56 comida:PAOv56 comida:CEBOLAh28
+comida 7 comida:TAPIOCAv20 comida:CAFEv01 comida:ARROZh21 comida:OVOv51 comida:FEIJAOh03 comida:AGUAv43 comida:CHAv64 comida:SALADAh16
+comida 8 comida:BACONv30 comida:AGUAh01 comida:NATAv52 comida:PIPOCAh03 comida:PERAv03 comida:JACAv74 comida:MACAh45 comida:ALHOh06 comida:UVAh57
+comida 9 comida:SUCOv30 comida:MANGAv50 comida:UVAh31 comida:LASANHAv71 comida:GELOh03 comida:CACAUh44 comida:COCOv44 comida:ALHOh15 comida:ATUMv15 comida:SALh67 comida:MELh18
+comida 7 comida:CEBOLAv00 comida:CAFEh20 comida:CANJAv20 comida:BANANAh02 comida:BALAv63 comida:AMORAh24 comida:OVOv44 comida:PIPOCAh16
+cinema 7 cinema:CORh40 cinema:CENAv40 cinema:ROTEIROv60 cinema:FILMEh01 cinema:LENTEv21 cinema:SETh04 cinema:SOMv04 cinema:MUDOh36
+cinema 8 cinema:CARTAZh20 cinema:ROLOv40 cinema:ASTROv60 cinema:PIPOCAv11 cinema:FINALh02 cinema:CORh04 cinema:VOZh54 cinema:ERAv45 cinema:AMORh16 cinema:ATORh47
+cinema 9 cinema:CORTEh30 cinema:ERAv70 cinema:TOMv11 cinema:POLTRONAh02 cinema:TERRORv32 cinema:RISOh34 cinema:LUZv15 cinema:MUDOh06 cinema:FILAh56 cinema:FIMv56 cinema:REIh37 cinema:MEDOh58
+cinema 7 cinema:PLANOh10 cinema:PAPELv10 cinema:NOTAv40 cinema:TRILHAv61 cinema:ATORh32 cinema:REIh03 cinema:CORv34 cinema:DRAMAh26
+cinema 8 cinema:INGRESSOv00 cinema:ATORv20 cinema:ESTREIAv70 cinema:NOTAh01 cinema:AMORh43 cinema:MAGIAv53 cinema:FALAv34 cinema:SALAh05 cinema:GALAh27
+cinema 9 cinema:FILMEv00 cinema:RISOv30 cinema:SERIEv50 cinema:MONSTROv70 cinema:DIRETORh21 cinema:MUDOh03 cinema:DUBLEv23 cinema:ERAv45 cinema:ROLOh46 cinema:LUZv66 cinema:CENAh17
+cinema 7 cinema:CORTEh00 cinema:CAMERAv00 cinema:ROTEIROv20 cinema:TRAMAh22 cinema:MEDOv52 cinema:REIh04 cinema:VOZh45 cinema:SOMh16
+cinema 8 cinema:CORh10 cinema:CINEMAv10 cinema:FIMh50 cinema:FALAv50 cinema:FILAh32 cinema:FINALv32 cinema:ACAOv64 cinema:SALAh05 cinema:SETv05 cinema:LATAh36
+cinema 9 cinema:REIh00 cinema:ROMANCEv00 cinema:ATORh40 cinema:ACAOv40 cinema:ROLOv70 cinema:ASTROh03 cinema:CORh63 cinema:LATAv54 cinema:CENAh05 cinema:NOTAv25 cinema:AMORh55 cinema:RISOv85 cinema:TELAh27 cinema:ERAh08
+cinema 7 cinema:MUDOh20 cinema:DUBLEv40 cinema:CINEMAv11 cinema:VOZv61 cinema:FIMh02 cinema:LUZh43 cinema:SERIEh04 cinema:CARTAZh06
+cinema 8 cinema:NOITEv20 cinema:VILAOv50 cinema:VOZv70 cinema:ROTEIROh11 cinema:ELENCOv02 cinema:LATAh03 cinema:SOMh44 cinema:SETv44 cinema:MEDOv64 cinema:CORh06
+cinema 9 cinema:ATORh10 cinema:REIv40 cinema:FALAv71 cinema:HEROIh02 cinema:ROMANCEv22 cinema:FIMh04 cinema:FINALv04 cinema:GALAh44 cinema:LENTEv64 cinema:FILAv85 cinema:SETv46 cinema:ESTRELAh28
+cinema 7 cinema:CENAh30 cinema:ESTREIAv40 cinema:TOMh01 cinema:TRILHAv01 cinema:LENTEv62 cinema:CORTEh23 cinema:CORv23 cinema:HEROIh05
+cinema 8 cinema:BEIJOv00 cinema:CORh20 cinema:CAMERAv20 cinema:ERAh01 cinema:PIPOCAv51 cinema:MUSICAh22 cinema:RISOh24 cinema:ACAOv74 cinema:LATAh46
+cinema 9 cinema:SETv30 cinema:PAPELh01 cinema:POLTRONAv01 cinema:MEDOv71 cinema:LUZh03 cinema:VILAOh34 cinema:VOZv34 cinema:LATAv54 cinema:RISOh05 cinema:TELAh56 cinema:ATORh08
+cinema 7 cinema:FILMEh00 cinema:FIMv00 cinema:ESTRELAv40 cinema:SOMv60 cinema:TOMh42 cinema:DUBLEh04 cinema:ERAv64 cinema:TRAMAh26
+brasil 7 brasil:EMAv50 brasil:DUNAh01 brasil:NORTEv21 brasil:MARh42 brasil:REDEv62 brasil:OUROh03 brasil:RIOv44 brasil:RECIFEh15
+brasil 8 brasil:ACAIv00 brasil:REIv40 brasil:BANDEIRAv70 brasil:CAPOEIRAh01 brasil:MILHOv53 brasil:PAOv24 brasil:IPEh54 brasil:BRASILh05 brasil:BOIv05 brasil:OCAh57
+brasil 9 brasil:MATAv10 brasil:PAOv41 brasil:BOTOv61 brasil:MICOv81 brasil:TUCANOh12 brasil:RIOv04 brasil:SERRAv24 brasil:COCOh54 brasil:CEARAv74 brasil:IPEh05 brasil:NATALh46 brasil:PANTANALh18
+brasil 7 brasil:EMAv40 brasil:REIh01 brasil:RECIFEv01 brasil:CAJUh32 brasil:CACAUv32 brasil:CANAh03 brasil:SULv54 brasil:AZULh35
+brasil 8 brasil:MATAv30 brasil:CEARAv51 brasil:EMAh52 brasil:CANAh03 brasil:ARARAv13 brasil:TREMh44 brasil:MAPAv74 brasil:CAFEh05 brasil:BANDEIRAh07
+brasil 9 brasil:ONCAh10 brasil:CARNAVALv30 brasil:SOLh51 brasil:SAMBAv51 brasil:SERRAh12 brasil:VERDEv73 brasil:OCAh14 brasil:COCOv05 brasil:ACREh55 brasil:ONDAh06 brasil:LESTEh37
+brasil 7 brasil:BOIh20 brasil:BOTOv20 brasil:RIOh01 brasil:RECIFEv01 brasil:CHOROh03 brasil:OUROv43 brasil:ILHAv63 brasil:VIOLAh26
+brasil 8 brasil:CERRADOh10 brasil:ACAIv50 brasil:BRASILv02 brasil:PAISh42 brasil:SERTAOv72 brasil:FREVOv33 brasil:ARARAh04 brasil:BOIv55 brasil:VIOLAh36 brasil:LAGOh07
+brasil 9 brasil:IPEh10 brasil:PANTANALv20 brasil:REDEv80 brasil:OCAv01 brasil:VERDEv61 brasil:CANAh02 brasil:NORTEh43 brasil:MARh14 brasil:LAGOv45 brasil:EMAh65 brasil:MATAv75 brasil:PRAIAh06 brasil:PAOv06 brasil:ONDAh48
+brasil 7 brasil:REDEh10 brasil:EMAv40 brasil:CHOROv60 brasil:TUCANOh12 brasil:TREMv12 brasil:SERRAh04 brasil:REIv34 brasil:MILHOh26
+brasil 8 brasil:QUEIJOv70 brasil:CAJUh41 brasil:PAOh03 brasil:ARARAv13 brasil:ACAIh43 brasil:BOTOv34 brasil:GALOh05 brasil:RIOh55 brasil:REIv55 brasil:CAPOEIRAh07
+brasil 9 brasil:NORTEv20 brasil:MAPAv40 brasil:EMAv80 brasil:OCAh21 brasil:CARNAVALv61 brasil:PRAIAh42 brasil:IPEh04 brasil:COCOv84 brasil:LAGOh55 brasil:SOLv36 brasil:ONDAh37 brasil:SULh18
+brasil 7 brasil:MATAh00 brasil:MARv00 brasil:TUCANOv20 brasil:LESTEv42 brasil:EMAh43 brasil:AZULv63 brasil:MINASh04 brasil:REALh36
+brasil 8 brasil:BOIh10 brasil:IPEv30 brasil:CACAUv50 brasil:PRAIAh31 brasil:ACREh02 brasil:ARARAv02 brasil:RECIFEv22 brasil:CAJUh24 brasil:SERTAOh17
+brasil 9 brasil:EMAh60 brasil:MILHOv70 brasil:TREMv21 brasil:GALOv41 brasil:CARNAVALh02 brasil:COCOv02 brasil:OUROh44 brasil:RIOv64 brasil:SERTAOh16 brasil:REIv36 brasil:ILHAh38
+brasil 7 brasil:LESTEh20 brasil:EMAv60 brasil:OCAv01 brasil:MAPAh32 brasil:MINASv32 brasil:ACAIh03 brasil:ONDAh05 brasil:SULh36

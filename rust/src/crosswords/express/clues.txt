@@ -1,0 +1,317 @@
+[geral]
+SOL Brilha durante o dia
+LUA Aparece no céu à noite
+AMOR Sentimento que move o mundo
+MAR Água salgada sem fim
+ASA O avião tem duas e nem bate
+VOO Viagem que começa na pista e ganha altura
+AVE Bicho de penas, com ou sem voo
+CEU Teto das nuvens
+DIA Tem 24 horas e às vezes parece curto
+ECO Você grita e ele repete
+PAZ O que se assina para encerrar a guerra
+COR O que falta num filme em preto e branco
+PIA Prato sujo faz fila aqui
+PAI Avô do meu filho e marido da minha mãe
+MAE A minha é avó dos meus filhos
+CAO Melhor amigo de quatro patas que late
+MAO Tem palma, mas não dá coco
+DADO Cubo que decide a sorte
+GATO Ronrona e ignora ordens
+RATO Roedor com fama de gostar de queijo
+PATO Nada, anda e faz quá
+SAPO Maestro do brejo
+VACA Dá leite e faz mu
+URSO Pode ser polar ou de pelúcia
+LEAO Rei de juba
+BOCA Porta de entrada da comida
+DEDO Um dos cinco da luva
+OLHO Tem íris e fecha numa piscada
+DENTE Mora na boca e pode ser de leite
+NARIZ Endereço do espirro
+CHAO Onde o chinelo pisa
+RUA Caminho entre duas calçadas
+FOGO Come lenha e cospe faíscas
+NEVE Cai em flocos no inverno
+ROSA Flor com espinhos e nome de cor
+ANEL Enfeite que mora no dedo
+VELA Em cima do bolo, perde para um sopro
+BULE Tem bico e serve chá
+TETO Olhe para cima dentro de casa
+VASO Casa de planta na varanda
+RODA Na bicicleta são duas, no carro são quatro
+RAIZ Parte da planta que trabalha no subsolo
+ARCO Curva que ajuda a lançar a flecha
+NOME A primeira palavra na chamada
+LAGO Espelho de água cercado por terra
+PORTA Gira na dobradiça
+CHAVE Dá uma volta e abre a fechadura
+FOLHA Pode cair da árvore ou sair da impressora
+LIVRO Tem lombada, mas não fica na rua
+LETRA Menor peça do alfabeto
+LAPIS Escreve e deixa a borracha corrigir
+NUVEM Algodão do céu que pode trazer chuva
+VENTO Balança a roupa no varal sem usar as mãos
+NINHO Berço de gravetos
+BOLSO Garagem de moedas na calça
+PILHA Energia em forma de palito ou botão
+CARRO Tem volante e costuma ter quatro rodas
+CANOA Barco estreito movido a remo
+MALA Vai no bagageiro cheia de roupa
+BOTA Calçado que sobe pelo tornozelo
+ROBO Máquina que segue instruções
+TEMPO Voa quando a gente se diverte
+CORDA Serve para pular ou fazer um nó
+JANELA Abre a parede para a paisagem
+CANETA Escreve com tinta
+CORUJA Ave noturna com fama de sábia
+ESCADA Tem degraus e dispensa elevador
+RAINHA No xadrez, também é a dama
+AGULHA Tem fundo e costura
+VIOLAO Seis cordas na roda de amigos
+JARDIM Quintal onde as flores mandam
+ONIBUS Tem motorista e ponto de parada
+AVIAO Tem asas e comandante na cabine
+RELOGIO Dá voltas para dizer as horas
+CHAPEU Tem aba e mora na cabeça
+SEGREDO Quanto mais se conta, menos ele é
+MUSEU Casa das peças que contam história
+SOMBRA Segue você até a luz apagar
+[futebol]
+GOL Grito que o narrador estica
+BOLA Redonda que rola no gramado
+REDE Balança atrás do goleiro
+CAMPO Onde jogam dois times de onze
+TRAVE Poste que salva o goleiro sem usar as mãos
+APITO Instrumento de sopro do juiz
+JUIZ Pode expulsar sem ser dono da casa
+CHUTE Pontapé em direção ao gol
+PENALTI Cobrança da marca dos onze metros
+TORCIDA O time que joga da arquibancada
+BANCO Assento de quem espera entrar em campo
+DEFESA Setor que protege o gol
+FALTA Infração que pode render cartão
+ATAQUE Setor que vive de marcar gols
+GRAMA Tapete verde do estádio
+TIME Onze em campo com a mesma camisa
+PLACAR Mostra quanto está o jogo
+COPA Mundial que põe seleções em campo
+LUVA A mão do goleiro veste uma
+AREA Grande retângulo onde o goleiro usa as mãos
+TACA Vai para o alto nas mãos do campeão
+MEIA Joga entre a defesa e o ataque
+CAMISA Uniforme com número nas costas
+LANCE Jogada que o torcedor quer rever
+PASSE Bola enviada a um companheiro
+CAPITAO Usa a braçadeira do time
+ZAGA Dupla de centrais na defesa
+LATERAL Reposição com as mãos acima da cabeça
+CARTAO Amarelo avisa, vermelho expulsa
+JOGO A partida entre dois times
+DRIBLE Engana o marcador com a bola nos pés
+CLUBE Tem escudo, sócios e torcida
+ESTADIO Casa do time em dia de jogo
+POSSE Quem domina a bola está com ela
+BARREIRA Muro de jogadores na cobrança de falta
+TECNICO Comanda o time à beira do campo
+TABELA Passe de ida e volta entre dois jogadores
+ZERO Número dos dois lados no apito inicial
+CRAQUE Faz a bola parecer parte do pé
+VIRADA Quando o time que perdia passa à frente
+TREINO Ensaio do time antes do jogo
+GOLACO Faz até a outra torcida aplaudir
+MAO Parte do corpo que pode anular o gol
+DEZ Número clássico do armador
+TRES Pontos que uma vitória rende no Brasileirão
+DOIS Gols que formam um bis do artilheiro
+CASA Jogar como mandante é jogar em...
+LIGA Campeonato em pontos corridos
+BICO Ponta da chuteira no chute mais improvisado
+MIRA O artilheiro afina a sua nos treinos
+FIM O apito final anuncia o quê?
+TRIO Árbitro e dois assistentes formam um...
+SOL Rival do goleiro que joga contra a luz do dia
+COR A do cartão decide se o jogador sai
+MEIO Setor entre a zaga e o ataque
+SAIDA Pontapé que abre o jogo
+LINHA A bola tem que cruzá-la inteira para valer o gol
+PONTA Atacante que joga aberto pela lateral
+CORTE Interceptação do zagueiro
+[comida]
+SAL Pitada que faz a batata sorrir
+CHA Bebida que pode vir em saquinho
+PAO Francês que mora na padaria
+OVO Tem clara, gema e uma casca frágil
+MEL Doce que a abelha fabrica
+UVA Fruta que vira vinho
+OLEO Banho quente da batata frita
+SOPA Prato de colher para noites frias
+SUCO Fruta no copo depois de espremida
+DOCE Sabor do açúcar
+PERA Fruta em forma de lâmpada
+CAFE O despertador que cabe na xícara
+BOLO Aniversariante sopra velinhas nele
+ALHO Tem cabeça e dentes, mas não morde
+PURE Batata depois de um belo amasso
+GELO Cubo que encolhe no copo
+BALA Doce embrulhado que cabe no bolso
+COCO Fruta de praia com água dentro
+JACA Fruta enorme com casca de pontinhas
+FIGO Fruta roxa que também vira compota
+KIWI Fruta peluda, verde por dentro
+ACAI Fruto roxo que vai na tigela com granola
+ATUM Peixe que vira recheio de sanduíche na lata
+NATA Camada que se forma sobre o leite
+CAJU A castanha dele fica do lado de fora
+MACA Fruta que dá nome ao pomo de Adão
+AGUA Mata a sede e ferve na chaleira
+LEITE Bebida branca que pode ganhar bigode
+ARROZ Grão que faz dupla com feijão
+MASSA Espaguete, penne ou parafuso
+PIZZA Redonda na caixa quadrada, sai em fatias
+CARNE Protagonista do churrasco de picanha
+MOLHO Banho de tomate do macarrão
+LIMAO Azedinho que dá nome à limonada
+CACAU Dele nasce o chocolate
+TORTA Sobremesa que pode levar merengue de limão
+MANGA Fruta com caroço que também está na camisa
+MILHO Grão amarelo que estoura na panela
+CALDO Líquido que dá sabor à sopa
+COUVE Folha verde fatiada na feijoada
+BACON Toucinho defumado e crocante
+AMORA Frutinha escura que mancha os dedos
+CANJA Sopa de galinha com arroz
+FEIJAO Grão que abraça o arroz no prato
+QUEIJO O leite vira minas ou muçarela
+TOMATE Fruto vermelho do molho da pizza
+CANELA Especiaria em pau ou em pó
+BATATA Frita, assada ou em purê
+BANANA Fruta cuja casca tem fama de derrubar
+PASTEL Na feira, faz par com caldo de cana
+PUDIM Sobremesa que treme sob a calda de caramelo
+CEBOLA Faz o cozinheiro chorar
+SALADA Mistura de folhas servida fria
+PIPOCA Milho que dá um salto na panela
+PIMENTA Temperinho que incendeia a língua
+AZEITE Ouro líquido da azeitona
+LASANHA Massa em andares
+TAPIOCA Disco branco de goma de mandioca na frigideira
+ABACAXI Fruta que já nasce de coroa
+[cinema]
+CENA Trecho do filme que o diretor pode repetir
+ATOR Empresta o rosto ao personagem
+FILME História que passa na telona
+ACAO Grito que manda começar a filmar
+TELA Parede de luz do cinema
+DIRETOR Dá as ordens por trás da câmera
+CORTE Grito que interrompe a gravação
+LUZ Sem ela, a câmera só grava escuridão
+ROTEIRO História com falas antes de virar filme
+SOM O que o microfone capta na filmagem
+PIPOCA Estrela do balde no cinema
+POLTRONA Lugar numerado onde você vê o filme
+SALA No cinema, seu número está no ingresso
+LENTE Olho de vidro da câmera
+CAMERA Registra cada cena
+TRILHA Quando é sonora, dá música ao filme
+VOZ O dublador empresta a sua
+DUBLE Assume o salto perigoso no lugar do astro
+DRAMA Gênero que pode exigir lencinhos
+ELENCO Lista de quem atua no filme
+HEROI Costuma salvar o dia no último minuto
+VILAO Faz de tudo para o herói perder
+CINEMA Sétima arte
+ASTRO Ator que brilha no cartaz
+ESTRELA Atriz que brilha até de dia
+PAPEL O ator decora o seu
+ROLO Antigo carretel de película
+FINAL Pode ser feliz ou surpreendente
+TRAMA Os fios da história do filme
+MEDO O terror quer provocar isto
+RISO A comédia quer arrancar um
+ROMANCE Gênero em que o casal rouba a cena
+PLANO Quando é fechado, aproxima o rosto
+MUDO Cinema em que as falas vinham em letreiros
+CARTAZ Anuncia o filme na porta do cinema
+ESTREIA Primeira exibição para o público
+TERROR Gênero que adora um susto
+MONSTRO Criatura assustadora de filme de terror
+COR O cinema ganhou mais que preto e branco com ela
+FIM Três letras antes dos créditos
+AMOR Sentimento que embala as comédias românticas
+FILA Serpente humana na bilheteria
+INGRESSO Passaporte para a sessão
+SERIE História dividida em episódios
+BEIJO Encontro de lábios no fim do romance
+FALA Frase que o ator precisa decorar
+SET Local de filmagem, em inglês
+MUSICA Dá ritmo à trilha sonora
+MAGIA Truque de varinha ou de efeitos especiais
+FOTO Imagem parada que divulga o filme
+NOTA O crítico dá de zero a dez
+GALA Sessão de luxo, com roupa de festa
+NOITE Horário da sessão depois do pôr do sol
+LATA Guardava o rolo de filme
+REI Personagem de coroa e trono
+ERA É assim que começa “___ uma vez”
+TOM Pode ser cômico ou sombrio no filme
+[brasil]
+RIO Cidade do Cristo Redentor, para os íntimos
+SOL Estrela que bronzeia em Copacabana
+MAR Banha o litoral brasileiro
+SUL Região de Paraná, Santa Catarina e Rio Grande do Sul
+BOI Bicho que vira bumbá em Parintins
+OCA Moradia tradicional de povos do Xingu
+IPE Árvore que pinta Brasília de amarelo
+EMA Grande ave corredora do Cerrado
+REI Apelido de Pelé no futebol
+PAO Antes de “de Açúcar”, no cartão-postal carioca
+PAIS O Brasil é o maior da América do Sul
+OURO Metal que atraiu bandeirantes a Minas
+MATA Floresta brasileira que tem Atlântica no nome
+ILHA Marajó é uma, no Pará
+ONCA A pintada é o maior felino brasileiro
+CAFE Grão que fez a fama do sul de Minas
+ACAI Fruto roxo muito servido com peixe no Pará
+CANA Planta que vira açúcar e etanol
+REAL Moeda que circula no Brasil
+REDE Cama de balanço típica do Nordeste
+COCO Fruta do coqueiro na orla de Maceió
+CAJU Dá no famoso cajueiro de Pirangi
+TREM Em Minas, pode ser qualquer coisa
+TRIO Caminhão elétrico que arrasta foliões na Bahia
+BOTO Na lenda amazônica, vira um rapaz de chapéu
+AZUL Cor do disco estrelado da bandeira brasileira
+DUNA Monte de areia dos Lençóis Maranhenses
+ONDA O surfista pega uma em Saquarema
+ACRE Estado de Rio Branco
+LAGO Paranoá, em Brasília, é um
+MICO Antes de leão-dourado, no nome do primata
+MAPA Desenho do Brasil com divisas e capitais
+NORTE Região que abriga o estado do Amazonas
+LESTE Lado em que o sol nasce no Brasil
+SAMBA Ritmo que desfila na Sapucaí
+MINAS Primeira metade do estado de Belo Horizonte
+CEARA Estado de Fortaleza
+NATAL Capital do Rio Grande do Norte
+SERRA A do Mar acompanha o litoral do Sudeste
+VERDE Cor do fundo da bandeira brasileira
+PRAIA Ipanema e Boa Viagem são exemplos
+ARARA Ave de bico curvo com nome que vai e volta
+FREVO Ritmo pernambucano de sombrinha
+CACAU Fruto do sul da Bahia que vira chocolate
+MILHO Base da pamonha nas festas juninas
+FESTA A junina tem bandeirinhas e quadrilha
+VIOLA Instrumento de dez cordas da moda caipira
+GALO O da Madrugada acorda o carnaval do Recife
+CHORO Gênero brasileiro de Pixinguinha
+BRASIL País cuja capital fica no Distrito Federal
+RECIFE Capital de Pernambuco
+TUCANO Ave brasileira de bico enorme e colorido
+QUEIJO Com goiabada, vira Romeu e Julieta
+SERTAO Interior nordestino de muitas histórias
+CERRADO Savana brasileira de árvores retorcidas
+PANTANAL Planície alagável de Mato Grosso e Mato Grosso do Sul
+CARNAVAL Folia de blocos e escolas de samba
+CAPOEIRA Luta em roda ao som do berimbau
+BANDEIRA A nossa traz “Ordem e Progresso”

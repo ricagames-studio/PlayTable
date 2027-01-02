@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::LazyLock};
 
 mod bridge;
+mod express;
 mod pace;
 use pace::{Mode, Pace, Route};
 #[cfg(test)]
