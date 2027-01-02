@@ -28,6 +28,20 @@ class StoreMetadataTests(unittest.TestCase):
                 self.field(directory, "short_description", 80)
                 self.field(directory, "full_description", 4000)
 
+    def test_every_play_locale_has_notes_for_the_current_build(self):
+        preset = (FASTLANE.parent / "export_presets.cfg").read_text(encoding="utf-8")
+        codes = re.findall(r"^version/code=(\d+)$", preset, re.MULTILINE)
+        self.assertEqual(len(codes), 1)
+        for directory in sorted(ANDROID.iterdir()):
+            if directory.is_dir() and not directory.name.startswith("."):
+                with self.subTest(locale=directory.name):
+                    self.field(directory / "changelogs", codes[0], 500)
+
+    def test_testflight_has_instructions_in_each_supported_language(self):
+        for locale in ("pt-BR", "en-US", "es-ES"):
+            with self.subTest(locale=locale):
+                self.field(FASTLANE / "testflight" / locale, "what_to_test", 4000)
+
     def test_regional_apple_listings_match_play_and_include_screenshots(self):
         for locale in APPLE_LOCALES:
             with self.subTest(locale=locale):

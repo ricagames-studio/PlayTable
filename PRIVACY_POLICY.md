@@ -5,7 +5,7 @@
 
 ## Resumo
 
-Os jogos solo funcionam sem internet e sem conta, e os dados deles ficam no aparelho. O aplicativo só envia dados ao nosso servidor quando você usa as salas pela internet, o cassino simulado ou Amigos. Não pedimos nome, e-mail nem telefone, não exibimos anúncios e não vendemos dados.
+Os jogos solo funcionam sem internet e sem conta. Os dados de uma partida individual ficam no aparelho, a menos que você decida compartilhar a mesa pela RicaGames TV. As salas pela internet, o cassino simulado, Amigos e a TV usam nossos servidores. Não pedimos nome, e-mail nem telefone, não exibimos anúncios e não vendemos dados.
 
 ## O que fica no aparelho
 
@@ -20,6 +20,14 @@ O apelido do perfil não é enviado ao nosso servidor nem aos outros jogadores. 
 **Pela internet.** O servidor recebe o jogo escolhido, o código da sala, as jogadas e o nome mostrado na mesa. Esse nome é "Jogador" e o número do lugar. No Android, se você estiver conectado ao Google Play Games, é o seu nome no Play Games, e as outras pessoas da sala o veem. Em sala pública, ele também aparece na lista de salas abertas. As salas ficam só na memória do servidor e somem quando terminam.
 
 **Pelo Wi-Fi.** Os aparelhos trocam os mesmos dados diretamente entre si, sem passar pelo nosso servidor. Por isso o iPhone pede acesso à rede local.
+
+## RicaGames TV a partir da versão 0.17.0
+
+Transmitir é opcional. Em uma sala pela internet, todos precisam autorizar a transmissão a cada partida. Qualquer participante pode interrompê-la. A mesa só aparece na lista pública quando todos também autorizam a divulgação.
+
+Nos desafios individuais e nas simulações, somente quem tem o link pode assistir. Qualquer pessoa com o link pode repassá-lo enquanto estiver ativo. O convite dura até 30 minutos. Você pode encerrar a transmissão a qualquer momento. Sair da mesa ou suspender o aplicativo também encerra o convite.
+
+O aplicativo envia ao serviço da TV o jogo e uma representação da mesa, que pode incluir peças, jogadas, placar, turno e cartas já abertas. A TV não transmite sua tela, câmera, microfone, identificação, saldo, cartas fechadas ou soluções ocultas. Para exibir a mesa, o navegador consulta o servidor pela internet. Ao terminar a transmissão, o serviço deixa de fornecer a mesa pelo link. Quem assiste pode fazer uma captura por conta própria.
 
 ## Amigos
 
@@ -82,7 +90,15 @@ Os jogos funcionam sem conta e sem dados pessoais. O cassino simulado não é de
 
 Effective December 24, 2026. Applies to PlayTable (org.playtable.app) on Android and iOS.
 
-Solo games work offline and without an account, and their data stays on your device. The app sends data to our server only when you use internet rooms, the simulated casino or Friends. We do not ask for your name, email or phone number, show ads or sell data.
+Solo games work offline and without an account. Solo game data stays on your device unless you choose to share the table on RicaGames TV. Internet rooms, the simulated casino, Friends and TV use our servers. We do not ask for your name, email or phone number, show ads or sell data.
+
+**RicaGames TV starting with version 0.17.0**
+
+Broadcasting is optional. Everyone in an internet room must agree for each match. Anyone in the room can stop the broadcast. Listing the match publicly requires everyone’s separate permission.
+
+Solo challenges and simulations are available only through an invitation link. Anyone with the link can pass it on while it is active. These invitations last up to 30 minutes. You can stop sharing at any time. Leaving the table or suspending the app also ends the invitation.
+
+The app sends the TV service the game and a representation of the table, which may include pieces, moves, scores, turns and face-up cards. TV does not share your screen, camera, microphone, identity, balance, face-down cards or hidden solutions. Viewers connect to our server over the internet. The link stops providing the table when the broadcast ends. Viewers can make their own screen captures.
 
 * **On your device:** settings, profile nickname and avatar, favorites, match history, statistics, records, achievements, and the keys that identify this device's casino wallet and Friends account. Your profile nickname is not sent to our server or to other players.
 * **Internet rooms:** the server receives the chosen game, room code, moves and the name shown at the table. That name is "Player" plus the seat number or, on Android when you are signed in to Google Play Games, your Play Games name. Other people in the room can see it, and public rooms also show it in the room list. Rooms exist only in server memory and disappear when they end. Over Wi-Fi, devices exchange the same data directly.

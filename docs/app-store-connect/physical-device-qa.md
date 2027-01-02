@@ -47,6 +47,18 @@ same signed IPA/TestFlight build on physical iPhone and iPad hardware.
 - The two-device LAN match and, if advertised in the recording, the temporary
   internet room both complete without a crash.
 
+## RicaGames TV
+
+- [ ] On iPhone and iPad, open Sudoku and share a private link with a browser.
+  Check the next move and reload the page. Confirm the latest board appears.
+  Background the game and confirm the viewer loses access.
+- [ ] Start a simulated casino game. Check that only revealed information
+  appears and that the balance and hidden cards stay private. End the invitation.
+- [ ] Join an internet room with both devices. Consent on only one device and
+  verify sharing stays off. Consent on the other, watch a move and revoke access.
+  Verify that a link-only match never enters the public listing.
+- [ ] Keep invitation URLs, room codes and device credentials out of the recording.
+
 Record the result, device identifiers, OS versions, and recording reference in
 the release ticket before attaching the video and replying in App Store
 Connect. Do not submit for review while the recording reference is empty.

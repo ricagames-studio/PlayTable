@@ -1,6 +1,28 @@
-Open Word Wheel in Games. All 21,000 crosswords and the dictionary are in Portuguese. Try airplane mode on iPhone and iPad.
+This version lets people watch matches in a web browser. You need two devices with this version to play and a computer or third device to watch. The viewer does not need to install PlayTable.
 
-1. Swipe from M to A to R. Release to fill in MAR. Trace ARO for bonus coins.
-2. Tap a crossing, read a definition and use a hint. Close and reopen the game to check your progress and balance.
-3. Finish with AMOR and RAMO and check your training points. In the next stages, catch the UFO, defuse the dynamite and tap the monster twice.
-4. Tap the coin balance and close a preview early. Watch it again to the end and check that you get 24 coins just once.
+Room with two players
+1. Tap Play online and create a private Connect Four room. Join with the code on the second device and start.
+2. On the first device, tap the TV button at the top of the table and then “Allow by link only”. Check that the TV is still waiting for the other player.
+3. Agree on the second device too. Tap “Copy link to watch” and open the link in the browser on the third device. If you leave the app to send the link, return within 90 seconds.
+4. Make a few moves and compare the tables. The viewer cannot play or take a seat.
+5. Tap “End for everyone” on one device. The table should disappear from the browser and the match should go on. In a rematch, the TV should ask everyone for permission again.
+
+Face-down cards
+6. Repeat with Colors & Cards. The browser may show the discard pile and card counts, never the cards in a hand or in the draw pile.
+
+Reconnection
+7. With the TV live, turn on airplane mode on one device for about 20 seconds and turn it off. The player should return to their seat and the browser should show the current position. Reload the viewer's page as well.
+
+Single-player invitation
+8. Open Sudoku, tap the TV button and then “Allow by link”. Copy the link and paste it on a Mac or iPad with the same Apple Account, without leaving PlayTable. Leaving the app ends the invitation.
+9. Fill in a cell and check it in the browser. Notes should not appear. Tap “Stop” and confirm that the link no longer works.
+10. Create another invitation and leave the game. That link should stop working too.
+
+Simulations
+11. In Casino, open Keno, go to the table settings and tap “Allow by link”. Open the link as in step 8. There is no need to play any rounds. Check that the balance, chips and choices do not appear and that leaving the table ends the link.
+
+Word Wheel
+12. In airplane mode, open Word Wheel on iPhone and iPad. The crosswords and dictionary are in Portuguese. Swipe from M to A to R to fill in MAR. Read a definition, close and reopen the game and check that your puzzle was kept.
+13. Finish with AMOR and RAMO and check your training points. In the next stages, catch the UFO, defuse the dynamite and tap the monster twice.
+
+When you report a problem, include the game, device model, browser and step. Leave out the invitation link.

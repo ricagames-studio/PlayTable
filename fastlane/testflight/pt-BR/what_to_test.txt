@@ -1,6 +1,28 @@
-Abra Giro de Palavras em Jogos. As 21.000 cruzadas e o dicionário são em português. Experimente em modo avião no iPhone e no iPad.
+Esta versão permite assistir a partidas pelo navegador. Separe dois aparelhos com esta versão para jogar e um computador ou terceiro aparelho para assistir. Quem assiste não precisa instalar o PlayTable.
 
-1. Deslize de M para A e termine em R. Solte e confira MAR na grade. Ligue ARO para ganhar moedas extras.
-2. Toque em um cruzamento, consulte uma definição e use uma dica. Feche e reabra o jogo para conferir a fase e o saldo.
-3. Complete AMOR e RAMO e confira os pontos de treino. Nas fases seguintes, capture o OVNI, desarme a dinamite e toque duas vezes no monstro.
-4. Toque no saldo e feche uma prévia antes do fim. Assista novamente até o final e confira se recebeu 24 moedas uma única vez.
+Sala com dois jogadores
+1. Toque em Jogar online e crie uma sala privada de Quatro em Linha. Entre com o código no segundo aparelho e comece.
+2. No primeiro aparelho, toque no botão de TV no alto da mesa e em “Permitir só por link”. Confira que a TV ainda espera o outro jogador.
+3. Autorize também no segundo aparelho. Toque em “Copiar link para assistir” e abra o link no navegador do terceiro. Se sair do aplicativo para enviar o link, volte em até 90 segundos.
+4. Faça algumas jogadas e compare as mesas. Quem assiste não pode jogar nem ocupar lugar.
+5. Toque em “Encerrar para todos” em um dos aparelhos. A mesa deve sumir do navegador e a partida deve continuar. Na revanche, a TV deve pedir nova autorização a todos.
+
+Cartas fechadas
+6. Repita com Jogo de Cores & Cartas. O navegador pode mostrar o descarte e a quantidade de cartas, nunca as cartas na mão ou no monte.
+
+Reconexão
+7. Com a TV ao vivo, ligue o modo avião em um dos aparelhos por uns 20 segundos e desligue. O jogador deve voltar ao lugar e o navegador deve mostrar a posição atual. Recarregue também a página de quem assiste.
+
+Convite individual
+8. Abra Sudoku, toque no botão de TV e em “Permitir por link”. Copie o link e cole em um Mac ou iPad com a mesma Conta Apple, sem sair do PlayTable. Sair do aplicativo encerra o convite.
+9. Preencha uma casa e confira no navegador. As anotações não devem aparecer. Toque em “Parar” e confirme que o link deixou de funcionar.
+10. Crie outro convite e saia do jogo. Esse link também deve parar.
+
+Simulações
+11. No Cassino, abra Keno, entre nos ajustes da mesa e toque em “Permitir por link”. Abra o link como no passo 8. Não é preciso fazer rodadas. Confira que saldo, fichas e escolhas não aparecem e que sair da mesa encerra o link.
+
+Giro de Palavras
+12. Em modo avião, abra Giro de Palavras no iPhone e no iPad. As cruzadas e o dicionário são em português. Deslize de M para A e termine em R para preencher MAR. Consulte uma definição, feche e reabra o jogo e confira se a fase foi mantida.
+13. Complete AMOR e RAMO e confira os pontos de treino. Nas fases seguintes, capture o OVNI, desarme a dinamite e toque duas vezes no monstro.
+
+Ao relatar um problema, informe o jogo, o modelo do aparelho, o navegador e o passo. Não inclua o link do convite.

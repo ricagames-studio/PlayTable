@@ -1,6 +1,28 @@
-Abre Giro de Palabras en Juegos. Los 21.000 crucigramas y el diccionario están en portugués. Prueba el modo avión en el iPhone y el iPad.
+Esta versión permite ver partidas en el navegador. Prepara dos dispositivos con esta versión para jugar y un ordenador o un tercer dispositivo para mirar. Quien mira no necesita instalar PlayTable.
 
-1. Desliza de M a A y termina en R. Suelta el dedo y comprueba que aparece MAR. Forma ARO para ganar monedas extra.
-2. Toca un cruce, lee una definición y usa una pista. Cierra y vuelve a abrir el juego para comprobar tu progreso y saldo.
-3. Completa AMOR y RAMO y comprueba los puntos de entrenamiento. En los siguientes niveles, atrapa el ovni, desactiva la dinamita y toca dos veces al monstruo.
-4. Toca el saldo y cierra un avance antes de que termine. Vuelve a verlo hasta el final y comprueba que recibes 24 monedas una sola vez.
+Sala con dos jugadores
+1. Toca Jugar online y crea una sala privada de Cuatro en Línea. Entra con el código en el segundo dispositivo y empieza.
+2. En el primero, toca el botón de TV en la parte superior de la mesa y luego “Permitir solo por enlace”. Comprueba que la TV sigue esperando al otro jugador.
+3. Da permiso también en el segundo. Toca “Copiar enlace para mirar” y abre el enlace en el navegador del tercero. Si sales de la aplicación para enviarlo, vuelve antes de 90 segundos.
+4. Haz algunas jugadas y compara las mesas. Quien mira no puede jugar ni ocupar un lugar.
+5. Toca “Terminar para todos” en uno de los dispositivos. La mesa debe desaparecer del navegador y la partida debe continuar. En la revancha, la TV debe volver a pedir permiso a todos.
+
+Cartas cerradas
+6. Repite con Colores y Cartas. El navegador puede mostrar el descarte y la cantidad de cartas, nunca las cartas de la mano o del mazo.
+
+Reconexión
+7. Con la TV en vivo, activa el modo avión en uno de los dispositivos unos 20 segundos y desactívalo. El jugador debe volver a su lugar y el navegador debe mostrar la posición actual. Recarga también la página de quien mira.
+
+Invitación individual
+8. Abre Sudoku, toca el botón de TV y luego “Permitir por enlace”. Copia el enlace y pégalo en un Mac o iPad con la misma cuenta de Apple, sin salir de PlayTable. Salir de la aplicación termina la invitación.
+9. Rellena una casilla y compruébala en el navegador. Las notas no deben aparecer. Toca “Detener” y confirma que el enlace dejó de funcionar.
+10. Crea otra invitación y sal del juego. Ese enlace también debe dejar de funcionar.
+
+Simulaciones
+11. En Casino, abre Keno, entra en los ajustes de la mesa y toca “Permitir por enlace”. Abre el enlace como en el paso 8. No hace falta jugar rondas. Comprueba que el saldo, las fichas y las elecciones no aparecen y que salir de la mesa termina el enlace.
+
+Giro de Palabras
+12. En modo avión, abre Giro de Palabras en el iPhone y el iPad. Los crucigramas y el diccionario están en portugués. Desliza de M a A y termina en R para completar MAR. Lee una definición, cierra y vuelve a abrir el juego y comprueba que se conserva el nivel.
+13. Completa AMOR y RAMO y comprueba los puntos de entrenamiento. En los siguientes niveles, atrapa el ovni, desactiva la dinamita y toca dos veces al monstruo.
+
+Al informar de un problema, indica el juego, el modelo del dispositivo, el navegador y el paso. No incluyas el enlace de la invitación.

@@ -1,3 +1,7 @@
-Chegou a Sinuca! Ajuste a mira e a força no mesmo movimento e solte para tacar. Veja as trajetórias no treino, desbloqueie tacos e dispute a Copa com até 8 pessoas.
+As partidas do PlayTable já podem ser vistas pelo navegador.
 
-Encontre palavras em 12 temas no Caça-Palavras e acompanhe a meta diária em Treine seu cérebro. Alterne entre 2D e 3D nas Damas e desfaça saltos no Resta Um.
+Numa sala pela internet, toque no botão de TV no alto da mesa. A transmissão começa quando todos os jogadores autorizam, cada um no próprio aparelho. A partida só entra na lista pública se todos escolherem essa opção.
+
+Toque em “Copiar link para assistir” e envie a quem quiser. Quem abre o link acompanha a mesa sem jogar e sem ver as cartas fechadas. Para interromper, abra o botão de TV e toque em “Encerrar para todos”.
+
+Em jogos individuais como Sudoku e Paciência, o botão de TV cria um convite por link de até 30 minutos. Ele termina quando você toca em “Parar” ou sai do jogo ou do aplicativo.

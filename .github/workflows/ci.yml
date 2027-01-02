@@ -32,6 +32,11 @@ jobs:
         run: bash scripts/audit_traceability.sh
       - name: Testar a detecção de divergências
         run: python3 -m unittest discover -s tests/python -p 'test_docs.py'
+      - name: Validar versão, recursos da TV e metadados das lojas
+        run: |
+          python3 -m unittest discover -s tests/python -p 'test_ios_release_config.py'
+          python3 -m unittest discover -s tests/python -p 'test_android_bundle.py'
+          python3 -m unittest discover -s tests/python -p 'test_store_metadata.py'
 
   gut:
     name: Testes GUT (headless)

@@ -1,7 +1,7 @@
 PlayTable — App Review Information
 
 1. Screen recording
-The attached video was recorded on a physical iPhone 11 (iOS 18.x) in September 2026, before version 0.15.0. It does not show the new 8-Ball Pool game. It shows the catalog, Connect Four, Checkers and Battleship. The menus and tables were redesigned since then, and the video does not show internet rooms or Friends. Sections 3 and "Additional review answers" explain how to reach both.
+The September 2026 video shows the previous menus, catalog, Connect Four, Checkers and Battleship on a physical iPhone 11. It predates 8-Ball Pool, internet rooms, Friends and RicaGames TV. See the instructions below to try those features.
 
 2. Purpose and target audience
 PlayTable includes board, card, logic and party games and a simulated casino. Solo games work offline without registration. Rules, AI opponents, local statistics, and settings run on the device.
@@ -11,6 +11,8 @@ Launch the app and choose Games. Select a game and one of its available modes. N
 
 4. External services
 Single-player uses the bundled Godot runtime and local device storage. Local multiplayer uses the iOS local-network capability and no third-party service. Optional internet multiplayer uses RicaGames, operated by Sierra Tecnologia LTDA, at https://games.ricasolucoes.com.br to create or join a temporary room. Its WebSocket relays the match. Friends is optional and creates an anonymous per-device account. The iOS build uses no Google Play Games, ads, analytics, tracking, AI service, or payment processor.
+
+To test RicaGames TV, open Sudoku, tap TV and start a private invitation. Open the copied link in a browser and play a move. Tap Stop to revoke access. Optional sharing sends visible game state to RicaGames. Viewers cannot play. Solo and simulated casino games are link-only. In internet rooms all players must agree to share and separately allow public listing.
 
 5. Regional differences
 The app functions the same worldwide. The only variation is the selected interface language: Brazilian Portuguese, English, or Spanish. Catalog, rules, price (free), privacy behavior, and features are the same worldwide. Local matches require the same Wi-Fi; internet matches require access to RicaGames.

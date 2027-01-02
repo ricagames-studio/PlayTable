@@ -1,3 +1,7 @@
-Llega el billar de bola 8. Ajusta la dirección y la potencia en un solo gesto y suelta para tirar. Practica con la vista previa de las trayectorias, desbloquea tacos y compite en una copa de hasta 8 jugadores.
+Las partidas de PlayTable ya se pueden ver en el navegador.
 
-Explora 12 temas en Sopa de letras y sigue tu meta diaria de entrenamiento en el perfil. Cambia entre 2D y 3D en Damas y deshaz saltos en el Solitario de clavijas.
+En una sala por internet, toca el botón de TV en la parte superior de la mesa. La transmisión empieza cuando todos los jugadores dan permiso, cada uno en su dispositivo. La partida solo aparece en la lista pública si todos eligen esa opción.
+
+Toca “Copiar enlace para mirar” y envíalo a quien quieras. Quien abre el enlace sigue la mesa sin jugar y sin ver las cartas cerradas. Para interrumpir, abre el botón de TV y toca “Terminar para todos”.
+
+En juegos individuales como Sudoku y Solitario, el botón de TV crea una invitación por enlace de hasta 30 minutos. Termina cuando tocas “Detener” o sales del juego o de la aplicación.

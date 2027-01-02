@@ -3,6 +3,7 @@ import hashlib
 import struct
 import subprocess
 import unittest
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 
@@ -48,8 +49,8 @@ class IOSReleaseConfigTests(unittest.TestCase):
             for line in result.stdout.splitlines()
             if "=" in line
         )
-        self.assertEqual(values["VERSION_NAME"], "0.16.0")
-        self.assertEqual(values["BUILD_NUMBER"], "38")
+        self.assertEqual(values["VERSION_NAME"], "0.17.0")
+        self.assertEqual(values["BUILD_NUMBER"], "39")
 
     def test_android_and_ios_build_scripts_use_the_same_release(self):
         android = subprocess.check_output(
@@ -61,7 +62,7 @@ class IOSReleaseConfigTests(unittest.TestCase):
         )
         version, code = android.split()
         self.assertEqual(version, dict(row.split("=", 1) for row in ios.splitlines())["VERSION_NAME"])
-        self.assertEqual(code, "26")
+        self.assertEqual(code, "27")
         self.assertIn(f"## [v{version} (", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
 
     def test_touch_input_is_explicitly_emulated_for_ios_controls(self):
@@ -75,6 +76,37 @@ class IOSReleaseConfigTests(unittest.TestCase):
             filters = [f.strip() for f in match.group(1).split(",")]
             self.assertNotIn("addons/*", filters, "addons/* excludes addons/jogos_core and breaks release")
             self.assertIn("addons/gut/*", filters, "addons/gut/* should be excluded")
+
+    def test_both_mobile_exports_include_tv_and_invitation_scenes(self):
+        project = (ROOT / "project.godot").read_text(encoding="utf-8")
+        self.assertIn('TVPanel="*res://core/spectator/TVControls.gd"', project)
+        required = {
+            "core/net/TVPublisher.gd",
+            "core/spectator/TVControls.gd",
+            "core/spectator/TVPrivatePanel.gd",
+            "core/spectator/TVSoloPanel.gd",
+            "core/spectator/TVSimTable.gd",
+            "core/spectator/TVNetworkView.gd",
+            "core/spectator/TVExtra.gd",
+            "core/spectator/TVLocalScreen.tscn",
+            "addons/jogos_core/spectator/jogos_spectator_protocol.gd",
+        }
+        for resource in required:
+            self.assertTrue((ROOT / resource).is_file(), resource)
+        preset = (ROOT / "export_presets.cfg").read_text(encoding="utf-8")
+        platforms = set()
+        for section in re.findall(r"^\[preset\.\d+\]\n(.*?)(?=^\[)", preset, re.M | re.S):
+            platform = re.search(r'^platform="(Android|iOS)"$', section, re.M)
+            if not platform:
+                continue
+            platforms.add(platform[1])
+            self.assertIn('export_filter="all_resources"', section)
+            excluded = re.search(r'^exclude_filter="(.*)"$', section, re.M)[1].split(",")
+            for pattern in excluded:
+                pattern = pattern.strip().removeprefix("res://")
+                for path in required:
+                    self.assertFalse(fnmatchcase(path, pattern), (platform[1], path, pattern))
+        self.assertEqual(platforms, {"Android", "iOS"})
 
     def test_app_store_workflow_is_mac_only_and_uses_runtime_secrets(self):
         workflow = (ROOT / ".github/workflows/release-appstore.yml").read_text(

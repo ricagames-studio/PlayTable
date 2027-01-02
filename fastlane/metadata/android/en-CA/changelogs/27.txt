@@ -1,0 +1,1 @@
+PlayTable matches can now be viewed in the web browser on a phone, computer or compatible TV. Broadcasting needs permission, and in online rooms all players must agree first. You can share a private link with people you choose and end the broadcast at any time. Viewers follow the moves without being able to change the game.
