@@ -2,11 +2,12 @@
 //! que já foi revelado, inclusive durante uma retomada de conexão.
 use super::*;
 use rand::seq::SliceRandom;
+use rand::Rng;
 
 pub fn new(id: &str, n: usize, first: usize) -> Box<dyn Game> {
     if id == "memoria" {
         let mut symbols: [u8; 30] = std::array::from_fn(|i| (i / 2) as u8);
-        symbols.shuffle(&mut rand::rng());
+        symbols.shuffle(&mut RoomRandom);
         Box::new(Memory {
             symbols,
             first: None,
@@ -147,7 +148,7 @@ impl Fleet {
                     }
                 }
             }
-            let (ship, mask) = choices[rand::random_range(0..choices.len())];
+            let (ship, mask) = choices[RoomRandom.random_range(0..choices.len())];
             ships[i] = ship;
             taken |= mask;
         }

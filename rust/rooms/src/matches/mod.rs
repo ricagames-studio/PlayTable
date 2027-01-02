@@ -13,6 +13,23 @@ use playtable_casino::catalog::{Family, rules};
 use playtable_casino::social;
 use serde_json::{Value, json};
 
+// O histórico de reinício é exclusivo do servidor. A distribuição e o
+// embaralhamento continuam usando rand, inclusive a amostragem sem viés.
+struct RoomRandom;
+impl rand::RngCore for RoomRandom {
+    fn next_u64(&mut self) -> u64 {
+        social::draws::next()
+    }
+    fn next_u32(&mut self) -> u32 {
+        self.next_u64() as u32
+    }
+    fn fill_bytes(&mut self, dest: &mut [u8]) {
+        for chunk in dest.chunks_mut(8) {
+            chunk.copy_from_slice(&self.next_u64().to_le_bytes()[..chunk.len()]);
+        }
+    }
+}
+
 pub fn capacity(id: &str) -> Option<usize> {
     rules(id).map(|(_, max, _)| max)
 }

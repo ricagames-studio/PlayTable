@@ -9,6 +9,7 @@ pub struct Board {
     first: usize,
     turn: usize,
     winner: Option<usize>,
+    close_call: bool,
 }
 
 enum Rule {
@@ -98,6 +99,7 @@ impl Board {
             first,
             turn: first,
             winner: None,
+            close_call: false,
         }
     }
 }
@@ -109,7 +111,20 @@ impl Game for Board {
         self.winner.is_some()
     }
     fn view(&self, seat: usize) -> Value {
-        result(json!({"turn":self.turn}), seat, self.winner)
+        let mut view = result(json!({"turn":self.turn}), seat, self.winner);
+        if self.winner == Some(seat) {
+            match &self.rule {
+                Rule::Line { width: 7, cells } => {
+                    view["close_call"] = json!(cells.iter().filter(|&&v| v == 0).count() <= 3);
+                }
+                Rule::Chess(b, _) => {
+                    view["perfect"] = json!(b.colors(!b.side_to_move()).len() == 16);
+                    view["close_call"] = json!(self.close_call);
+                }
+                _ => {}
+            }
+        }
+        view
     }
     fn play(&mut self, seat: usize, a: &Value) -> Option<Event> {
         if self.turn != seat || self.over() {
@@ -125,7 +140,14 @@ impl Game for Board {
                 quiet,
             } => checkers(cells, forced, quiet, p, a)?,
             Rule::Reversi(b) => reversi(b, p, a)?,
-            Rule::Chess(b, history) => chess(b, history, a)?,
+            Rule::Chess(b, history) => {
+                let before = b.clone();
+                let next = chess(b, history, a)?;
+                if matches!(next, Won) {
+                    self.close_call = opponent_had_mate(&before);
+                }
+                next
+            }
             Rule::Mancala(b) => mancala(b, side, a)?,
             Rule::Nim(heaps) => {
                 if !exact(a, &["heap", "take"]) {
@@ -322,6 +344,20 @@ fn checkers(
         Tie
     } else {
         Pass
+    })
+}
+
+// Verifica a ameaça só no lance decisivo, com o mesmo gerador de lances.
+fn opponent_had_mate(before: &Chess) -> bool {
+    let Some(opponent) = before.null_move() else {
+        return false;
+    };
+    opponent.generate_moves(|moves| {
+        moves.into_iter().any(|mv| {
+            let mut next = opponent.clone();
+            next.play_unchecked(mv);
+            next.status() == GameStatus::Won
+        })
     })
 }
 

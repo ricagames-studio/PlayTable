@@ -81,6 +81,22 @@ fn a_win_requires_a_legal_sequence_and_is_final() {
 }
 
 #[test]
+fn a_checkmate_without_losing_pieces_is_perfect_for_the_winner_only() {
+    let mut game = open("xadrez", people(2), 1).unwrap();
+    for (i, (from, to)) in [(53, 45), (12, 28), (54, 38), (3, 39)]
+        .into_iter()
+        .enumerate()
+    {
+        let action = json!({"from":from,"to":to,"promo":""});
+        assert!(game.play(i % 2, &action).is_some());
+    }
+    assert!(game.over());
+    assert_eq!(game.view(1)["perfect"], true);
+    assert_eq!(game.view(1)["close_call"], false);
+    assert!(game.view(0).get("perfect").is_none());
+}
+
+#[test]
 fn only_turned_cards_are_public_and_all_pairs_can_be_found() {
     let mut game = open("memoria", people(2), 1).unwrap();
     let mut seen = std::collections::HashMap::new();

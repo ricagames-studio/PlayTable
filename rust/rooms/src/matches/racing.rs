@@ -1,7 +1,8 @@
 //! Um pedido de lançamento não contém faces. Só a sala consome aleatoriedade.
 use super::*;
+use rand::Rng;
 fn die() -> usize {
-    rand::random_range(1..=6)
+    RoomRandom.random_range(1..=6)
 }
 fn roll(a: &Value) -> bool {
     exact(a, &["t"]) && a["t"] == "roll"
@@ -188,7 +189,7 @@ impl Game for Senet {
             if !roll(a) {
                 return None;
             }
-            let faces: u8 = rand::random_range(0..16);
+            let faces: u8 = RoomRandom.random_range(0..16);
             self.steps = if faces == 0 {
                 5
             } else {

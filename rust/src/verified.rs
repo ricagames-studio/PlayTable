@@ -36,8 +36,16 @@ pub struct Standing {
     pub score: u32,
     pub moves: u32,
     pub royal: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub perfect: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub close_call: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pool: Option<PoolRecord>,
+}
+
+fn is_false(flag: &bool) -> bool {
+    !flag
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

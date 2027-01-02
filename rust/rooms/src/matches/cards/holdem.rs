@@ -239,6 +239,7 @@ impl Game for Poker {
             let tie = top && self.seats.iter().filter(|s| s.stack == stack).count() > 1;
             v["won"] = json!(top && !tie);
             v["draw"] = json!(tie);
+            v["perfect"] = json!(top && self.seats.iter().filter(|s| s.stack > 0).count() == 1);
         }
         v
     }

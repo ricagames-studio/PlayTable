@@ -15,6 +15,48 @@ pub use party::Stop;
 use serde_json::{Value, json};
 use std::cell::Cell;
 
+// A sala registra somente os números já consumidos. O próximo sorteio
+// continua vindo do sistema também depois de um reinício.
+#[cfg(feature = "rooms")]
+pub mod draws {
+    use std::cell::RefCell;
+
+    thread_local! {
+        static ACTIVE: RefCell<Option<(Vec<u64>, usize, bool)>> = const { RefCell::new(None) };
+    }
+
+    pub fn next() -> u64 {
+        ACTIVE.with_borrow_mut(|active| {
+            let Some((numbers, cursor, reading)) = active else {
+                return getrandom::u64().expect("OS random");
+            };
+            if !*reading {
+                numbers.push(getrandom::u64().expect("OS random"));
+            }
+            let result = numbers[*cursor];
+            *cursor += 1;
+            result
+        })
+    }
+
+    // O escopo nunca atravessa um await. Um pânico também limpa a thread.
+    pub fn scoped<T>(prior: Option<Vec<u64>>, run: impl FnOnce() -> T) -> (T, Vec<u64>) {
+        struct Reset;
+        impl Drop for Reset {
+            fn drop(&mut self) {
+                ACTIVE.take();
+            }
+        }
+        let reading = prior.is_some();
+        assert!(ACTIVE.replace(Some((prior.unwrap_or_default(), 0, reading))).is_none());
+        let _reset = Reset;
+        let value = run();
+        let (numbers, used, _) = ACTIVE.take().unwrap();
+        assert_eq!(numbers.len(), used);
+        (value, numbers)
+    }
+}
+
 thread_local! {
     /// O sorteio da partida em rede enquanto uma ação dela é aplicada. Fora
     /// disso, e sempre no servidor, o sorteio é do sistema.
@@ -43,6 +85,9 @@ fn random(max: usize) -> usize {
                 shared.set(Some(state));
                 n
             }
+            #[cfg(feature = "rooms")]
+            None => draws::next(),
+            #[cfg(not(feature = "rooms"))]
             None => getrandom::u64().expect("OS random"),
         });
         if n < limit {

@@ -567,6 +567,8 @@ fn profile_rejects_claims_and_a_replayed_result_cannot_pay_twice_even_after_a_cr
             score: 0,
             moves,
             royal: false,
+            perfect: false,
+            close_call: false,
             pool: None,
         }
     };

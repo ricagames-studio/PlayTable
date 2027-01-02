@@ -13,15 +13,15 @@ O [motor de progresso](../../rust/src/progress.rs) recebe apenas o veredito da s
 ## Regras
 
 - Abertura diária, sequência, proteção e retorno após 14 dias usam o dia UTC do servidor. Missões diárias e semanais vêm de [quests.json](../../core/configs/quests.json). A semana começa na segunda-feira.
-- A partida concede 50 XP por vitória, 25 por empate e 15 por derrota, com bônus por primeira vitória do dia, sequência e partida perfeita de Memória. Maestria, liga, promoção, temporada, missões e [conquistas](../../core/configs/achievements.json) usam o mesmo perfil. O multiplicador e a temporada vêm da [configuração](../../core/configs/liveops_config.json) incluída na compilação.
-- As moedas PT seguem a tabela única `REWARDS`. As fichas do Pôquer contam para recorde. Não viram pontos conversíveis. Os seis simuladores com PT mantêm a própria liquidação no servidor, sem gerar uma segunda recompensa de clássico.
+- A partida concede 50 XP por vitória, 25 por empate e 15 por derrota, com bônus por primeira vitória do dia, sequência e partida perfeita de Memória, Pôquer ou Xadrez. A sala confere também vitórias apertadas no Quatro em Linha e no Xadrez. A conquista do Nim no difícil requer uma IA com dificuldade comprovada e fica fora das salas entre pessoas. Maestria, liga, promoção, temporada, missões e [conquistas](../../core/configs/achievements.json) usam o mesmo perfil. O multiplicador e a temporada vêm da [configuração](../../core/configs/liveops_config.json) incluída na compilação.
+- As moedas PT seguem a tabela única `REWARDS`. A Sinuca contabiliza partidas, vitórias, títulos e a melhor sequência do jogador em todas as mesas da Copa. As fichas do Pôquer contam para recorde. Não viram pontos conversíveis. Os seis simuladores com PT mantêm a própria liquidação no servidor, sem gerar uma segunda recompensa de clássico.
 - Os placares exibem as dez primeiras entradas e a posição do jogador. Empatados compartilham posição. O servidor classifica por XP, Elo, vitórias totais e por jogo, sequência, fichas do Pôquer e menor número de jogadas em vitória de Memória. O índice é reconstruído dos diários ao iniciar. Só entra quem concluiu uma partida verificada. Os apelidos públicos são pseudônimos.
 - Treino, IA, LAN, partidas no editor sem serviço, saves de nuvem, transmissões e eventos avulsos ficam fora do progresso oficial. Conquistas que dependem exclusivamente desses fatos ficam indisponíveis. A apuração de campeonatos reservados continua independente. O placar oficial do PlayTable não importa nem publica placares do Play Games ou Game Center.
 - Uma instalação identifica uma credencial. A mesma pessoa ainda pode ter mais de uma instalação. A validação dos lances não detecta combinação de resultados entre participantes.
 
 ## Ativação
 
-Publique os dois binários Rust e o aplicativo em conjunto. Mantenha o catálogo e os JSON de `core/configs` na árvore durante a compilação. Use uma instância escritora do serviço de carteiras. Configure os **dois** processos com as mesmas variáveis em arquivos de ambiente privados do servidor.
+Publique os dois binários Rust e o aplicativo em conjunto. Mantenha o [registro compartilhado](../../rust/src/catalog.rs) e os JSON de `core/configs` na árvore durante a compilação. Use uma instância escritora do serviço de carteiras. Configure os **dois** processos com as mesmas variáveis em arquivos de ambiente privados do servidor.
 
 | Variável | Valor |
 |---|---|

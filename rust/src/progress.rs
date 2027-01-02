@@ -272,7 +272,12 @@ impl Profile {
         self.visit(g.at);
         let won = s.outcome == Outcome::Win;
         let draw = s.outcome == Outcome::Draw;
-        let perfect = won && g.game == "memoria" && (15..=17).contains(&s.moves);
+        let perfect = won
+            && match g.game.as_str() {
+                "memoria" => (15..=17).contains(&s.moves),
+                "poker" | "xadrez" => s.perfect,
+                _ => false,
+            };
         let fast = won && (1..120).contains(&g.seconds);
         let stats = self.per_game.entry(g.game.clone()).or_default();
         stats.matches += 1;
@@ -331,7 +336,10 @@ impl Profile {
             ("perfect", perfect),
             ("night_owl", won && hour < 5),
             ("early_bird", won && hour == 5),
-            ("nim_misere", won && g.game == "nim"),
+            (
+                "close_call",
+                won && s.close_call && matches!(g.game.as_str(), "quatro_em_linha" | "xadrez"),
+            ),
             ("royal_flush", s.royal && g.game == "poker"),
         ] {
             if yes {

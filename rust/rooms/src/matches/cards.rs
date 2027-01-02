@@ -19,7 +19,7 @@ pub fn new(id: &str, n: usize) -> Box<dyn Game> {
 }
 fn shoe() -> Hand {
     let mut cards: Hand = playtable_casino::standard_deck().collect();
-    cards.shuffle(&mut rand::rng());
+    cards.shuffle(&mut RoomRandom);
     cards
 }
 struct Deal {
@@ -29,7 +29,7 @@ struct Deal {
 }
 impl Deal {
     fn seven(mut stock: Hand, n: usize) -> Self {
-        stock.shuffle(&mut rand::rng());
+        stock.shuffle(&mut RoomRandom);
         let hands = (0..n).map(|_| stock.split_off(stock.len() - 7)).collect();
         Self {
             hands,
@@ -206,7 +206,7 @@ impl Uno {
         let mut deal = Deal::seven(stock, n);
         let i = deal.stock.iter().rposition(|c| c[1] != 6).unwrap();
         let top = deal.stock.remove(i);
-        deal.stock.shuffle(&mut rand::rng());
+        deal.stock.shuffle(&mut RoomRandom);
         Self {
             deal,
             discard: vec![top],
@@ -225,7 +225,7 @@ impl Uno {
                 let top = self.discard.pop().unwrap();
                 std::mem::swap(&mut self.deal.stock, &mut self.discard);
                 self.discard.push(top);
-                self.deal.stock.shuffle(&mut rand::rng());
+                self.deal.stock.shuffle(&mut RoomRandom);
             }
             if !self.deal.give(seat) {
                 return i;

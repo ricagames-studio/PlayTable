@@ -1,4 +1,5 @@
 use super::*;
+use rand::Rng;
 use playtable_casino::pool::{cup::Draw, game::Game as Table, physics::seeded_rack};
 
 // A chave e a física são as mesmas da extensão, sem carregar o Godot.
@@ -12,14 +13,14 @@ pub struct Pool {
 }
 fn rack() -> Table {
     Table {
-        balls: seeded_rack(rand::random()),
+        balls: seeded_rack(RoomRandom.random()),
         ..Table::default()
     }
 }
 impl Pool {
     pub fn new(n: usize, first: usize) -> Self {
         let draw =
-            (n > 2).then(|| Draw::start(&(1..=n as i32).collect::<Vec<_>>(), rand::random()));
+            (n > 2).then(|| Draw::start(&(1..=n as i32).collect::<Vec<_>>(), RoomRandom.random()));
         let count = draw.as_ref().map_or(1, |d| d.matches.len());
         Self {
             draw,
