@@ -27,7 +27,7 @@ Os intervalos medem o envio no aplicativo. A latência vista por quem assiste ta
 
 ## Repetição local
 
-Compile os binários de desenvolvimento das salas e da TV. No diretório do PlayTable, com Godot, Python com `websockets`, Node e Playwright disponíveis, execute os comandos abaixo. Escolha um arquivo novo para as posições. A gravação recusa um caminho já existente.
+Compile os binários de desenvolvimento das salas e da TV. No diretório do PlayTable, use Godot, Python com `websockets`, Node 22 ou posterior, Playwright e `ws` 8. Deixe os dois módulos disponíveis no `NODE_PATH` se estiverem instalados em outro diretório. Escolha um arquivo novo para as posições. A gravação recusa um caminho já existente.
 
 ```sh
 cargo build --locked --manifest-path rust/rooms/Cargo.toml
@@ -35,9 +35,18 @@ cargo build --locked --manifest-path ../RicaGames/rust/tv/Cargo.toml
 python3 -B tests/spectator/all_games.py --export .gut_report/mesas.json
 python3 -B tests/spectator/visual_loop.py .gut_report/mesas.json
 node tests/spectator/preview45.mjs .gut_report/mesas.json
+node tests/spectator/tv_watch_catalog.mjs .gut_report/mesas.json chromium
 ```
 
 [O teste de contrato](../tests/spectator/all_games.py) compara as chaves das amostras com o catálogo do PlayTable, usa o servidor local, confere os estados, valida os leitores e testa a retirada dos convites. [A verificação no navegador](../tests/spectator/preview45.mjs) monta as mesas com os componentes da TV, percorre as posições e confere os rótulos, o tamanho e a ausência de comandos nas mesas privadas. São amostras de posições, incluindo estados controlados e vetores do jogos-core. Para executar partidas com dois processos do PlayTable, consulte [o piloto de integração](../tests/spectator/pilot.py).
+
+## Aceite da versão 0.17.0 em 02/01/2027
+
+- [x] Abrir as 45 [páginas de quem assiste](../tests/spectator/tv_watch_catalog.mjs) no Chrome e no WebKit com o servidor local. Comparar a posição recebida por WebSocket, o conteúdo do tabuleiro e duas capturas após estabilizar a imagem. Recarregar na posição mais recente e revogar o acesso. Alternar as salas entre listadas e privadas. Manter os 17 convites fora da lista.
+- [x] Repetir a montagem das 257 posições em quatro tamanhos de tela nos três motores e o envio de 109 posições nos 17 jogos por convite pelo emissor do PlayTable.
+- [x] Conferir em produção 134 posições recebidas por WSS em 45 transmissões sintéticas privadas. Verificar o encerramento 4410 nas 45. As 28 salas usaram dois participantes de teste. As dez modalidades individuais e as sete de cassino usaram a versão 2 do convite.
+
+O teste de página inicia um serviço local e aceita também `webkit` ou `firefox`. O emissor usa `ws` para se comportar como o aplicativo. O navegador mantém a conexão de espectador. A sessão Opus `90043937-1e6d-4375-980d-f54df1907e0a` iniciou o teste. A revisão corrigiu a abertura nativa do convite e isolou a consulta de presença.
 
 ## Evidência local em 01/01/2027
 

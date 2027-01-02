@@ -11,13 +11,14 @@
 
 ---
 
-## [v0.17.0 (2027-01-02)](https://github.com/ricagames-studio/PlayTable/compare/a31022cc...2bf96201)
+## [v0.17.0 (2027-01-02)](https://github.com/ricagames-studio/PlayTable/compare/a31022cc...105b2c32)
 
 ### Novidades
 
 - [x] **RicaGames TV** — toque em **Assistir** para acompanhar partidas pelo navegador do celular, computador ou televisão compatível. Você vê a mesa e as jogadas sem ocupar um lugar na partida.
 - [x] **Transmissão nas salas** — nos 28 jogos com sala pela internet, todos precisam concordar para começar. A partida só aparece na programação se todos também permitirem a divulgação. Qualquer participante pode interromper a transmissão.
 - [x] **Convites privados** — nos dez desafios individuais e nas sete simulações, compartilhe um link temporário com quem você quiser. A mesa mostra o que já foi revelado, sem transmitir a tela, a carteira ou as cartas fechadas.
+- [x] **Giro de Palavras** — escolha o ritmo Leve, Clássico ou Desafio, ou use o Adaptativo para ajustar a dificuldade conforme seus acertos. Você também pode configurar a ajuda nas fases.
 
 ---
 

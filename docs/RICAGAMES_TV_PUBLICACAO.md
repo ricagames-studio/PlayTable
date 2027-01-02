@@ -2,6 +2,13 @@
 
 [TV em produção](https://games.ricasolucoes.com.br/tv/) · [Checklist](RICAGAMES_TV_PILOTO.md) · [Sessões e testes anteriores](RICAGAMES_TV_EXECUCAO.md) · [Modalidades](RICAGAMES_TV_JOGOS.md)
 
+## Preparação da versão 0.17.0 em 02/01/2027
+
+- [x] Conferir Android 27, iOS 39, notas em 27 localidades do Google Play e oito da App Store, três roteiros do TestFlight e política de privacidade. A [CI da preparação](https://github.com/ricagames-studio/PlayTable/actions/runs/53251754914) passou no commit `8984271`.
+- [x] Publicar a atualização de atividade da TV e do portal com as salas em execução. A API de atividade devolve a lista pública e um indicador de presença. Não divulga a quantidade ou a identidade dos participantes.
+- [x] Conferir as três páginas do portal nos três idiomas no Chrome. Verificar 12 caminhos HTTP, 45 leitores com 257 posições e a [prova por WSS dos 45 jogos](RICAGAMES_TV_45.md).
+- [ ] Concluir a [validação física](app-store-connect/physical-device-qa.md) da versão assinada e os testes com controle remoto de TV. A preparação não distribui o aplicativo.
+
 ## Atualização dos 45 jogos em 01/01/2027
 
 - [x] Publicar os leitores web e os serviços de TV e de salas. As duas verificações anteriores à troca encontraram zero conexões, jogadores e espectadores. Cópias para retorno e registro técnico ficam no guia de operação do RicaGames.
@@ -9,7 +16,7 @@
 - [x] Em produção, abrir uma sala temporária de Sinuca com dois clientes sintéticos. Esperar os dois aceites, comparar três posições por WSS e conferir o fechamento 4410 quando um dos participantes retirou a autorização.
 - [x] Abrir um convite privado temporário de Sudoku no Chrome. Conferir a atualização da mesa, a ausência do convite no catálogo, a remoção do tabuleiro e HTTP 410 após encerrar. O servidor confirmou cinco estados entregues, duas revogações e zero sessões e espectadores restantes.
 - [x] Validar localmente as 257 posições em quatro resoluções no Chrome, Firefox e WebKit. Exercitar o leitor, a recarga, os idiomas, o canal, a arena e o pareamento em seis resoluções nos três motores. Conferir os testes de integração de [45 jogos](RICAGAMES_TV_45.md) e a [CI do PlayTable](https://github.com/ricagames-studio/PlayTable/actions/runs/53088748091) no commit `de27d61`.
-- [ ] Completar os cenários de partida de cada título da [matriz de aceite](RICAGAMES_TV_JOGOS.md). A confirmação no domínio usou dois fluxos de transmissão. As demais mesas foram validadas com posições de teste.
+- [ ] Completar os cenários de partida de cada título da [matriz de aceite](RICAGAMES_TV_JOGOS.md). Os dois fluxos iniciais foram complementados por transmissões dos 45 jogos com posições de teste. Os cenários de partida completa continuam separados.
 
 | Serviço atualizado | SHA-256 |
 |---|---|
