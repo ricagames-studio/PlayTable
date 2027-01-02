@@ -22,7 +22,7 @@ const CASINO_UI := preload("res://core/telas/CasinoUI.gd")
 const CARD := preload("res://core/telas/GameCard.gd")
 const UI := preload("res://core/telas/HubUI.gd")
 ## A mesma política que a ficha do jogo nas lojas aponta.
-const PRIVACY_URL := "https://ricasolucoes.com.br/privacidade/"
+const PRIVACY_URL := "https://games.ricasolucoes.com.br/games/playtable/privacy/"
 const PAGE := preload("res://core/telas/HubPage.gd")
 const SHEET := preload("res://core/telas/HubSheet.gd")
 const GAME_SHEET := preload("res://core/telas/GameSheet.gd")
@@ -450,7 +450,9 @@ func _ajustes() -> Control:
 	var foot := UI.paragraph(tr("FOOTER_OFFLINE_PROMISE"))
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(foot)
-	var privacy := UI.button(tr("BTN_PRIVACY"), func() -> void: OS.shell_open(PRIVACY_URL), UI.Look.QUIET)
+	var language := TranslationServer.get_locale().get_slice("_", 0)
+	var policy := PRIVACY_URL + (language + "/" if language in ["en", "es"] else "")
+	var privacy := UI.button(tr("BTN_PRIVACY"), func() -> void: OS.shell_open(policy), UI.Look.QUIET)
 	privacy.name = "BtnPrivacidade"
 	privacy.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(privacy)
