@@ -23,7 +23,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	Engine.max_fps = 60
-	Engine.time_scale = 6.0
+	Engine.time_scale = 1.0 if _env("STRESS") == "1" else 6.0
 	TranslationServer.set_locale("pt_BR")
 	_net = root.get_node("NetworkManager")
 	_out = _env("OUT")
@@ -45,7 +45,10 @@ func _run() -> void:
 
 
 func _match(game_id: String, seat: int, people: int) -> void:
-	if seat == 1:
+	if _env("REOPEN") == "1":
+		if not _net.resume_saved_room():
+			return _fail("sem credencial para retomar a partida")
+	elif seat == 1:
 		if _env("DOOR") == "lan":
 			_net.host(game_id, int(_env("CAP")))
 		else:
@@ -91,6 +94,8 @@ func _match(game_id: String, seat: int, people: int) -> void:
 	var server := _env("DOOR") == "server"
 	var expects_exit := _env("STAY").split(",").size() < people
 	var code_at_start: String = _net.room_code
+	if _env("STRESS") == "1" and code_at_start != FileAccess.get_file_as_string(_out + "/room"):
+		return _fail("a sala mudou ao retomar a partida")
 	if server and not _net.authoritative():
 		return _fail("sala sem autoridade do servidor")
 	var pilot: RefCounted = load("res://tests/net/%s.gd" % game_id).new()
@@ -107,6 +112,14 @@ func _match(game_id: String, seat: int, people: int) -> void:
 		while not table.game_over:
 			if _late():
 				return _fail("parou: %s" % JSON.stringify(pilot.describe()))
+			if _env("STRESS") == "1" and (_net.server_revision > 0 or game_id == "blackjack" or _env("REOPEN") == "1") and not FileAccess.file_exists(_out + "/released"):
+				await _until(func() -> bool: return not _net.awaiting_reply() and _net._inbox.is_empty() and not table.net_busy(), "reprodução da mesa")
+				_note({"event": "paused", "revision": _net.server_revision, "seat": seat})
+				Engine.max_fps = 15
+				await _until(func() -> bool: return FileAccess.file_exists(_out + "/released"), "falhas de rede")
+				Engine.max_fps = 60
+				Engine.time_scale = 6.0
+				continue
 			if not _net.awaiting_reply() and pilot.my_turn() and not table.net_busy():
 				pilot.play()
 				plays += 1
