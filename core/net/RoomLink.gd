@@ -236,7 +236,7 @@ func _dropped() -> void:
 	if _ws != null:
 		_ws.close()
 		_ws = null
-	if not _joined:
+	if not _joined and _hello.get("op") != "reopen":
 		# Nunca chegou a entrar: para o jogador, não há sala deste lado.
 		_end("unavailable")
 		return
@@ -288,14 +288,15 @@ func _on_room(info: Dictionary) -> void:
 	if info.has("state"):
 		Wire.numbers(info["state"])
 		_mark_deadline(info)
-	for key in ["cap", "min", "seat", "host", "got", "seed"]:
+	for key in ["cap", "min", "seat", "host", "got", "seed", "seen", "through", "s"]:
 		info[key] = int(info.get(key, 0))
+	if not _joined and _hello.get("op") == "reopen":
+		_seen = info["seen"]
 	room = info
 	_joined = true
-	if _reserved:
-		# Quem reabre o aplicativo no meio da partida entra sem memória, e a sala
-		# recusa o quadro cujo número não continua o último que ela aceitou.
-		_sent = maxi(_sent, int(info["got"]))
+	# Depois de reabrir o aplicativo o próximo comando continua a sequência
+	# que a sala aceitou, inclusive quando o último aceite se perdeu.
+	_sent = maxi(_sent, int(info["got"]))
 	if phase == Phase.CONNECTING:
 		phase = Phase.OPEN
 		_unacked = _unacked.filter(func(entry: Array) -> bool: return entry[0] > int(info["got"]))

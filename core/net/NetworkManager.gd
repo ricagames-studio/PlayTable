@@ -155,11 +155,60 @@ var _tv_state: Dictionary = {}
 var _tv_over := false
 var _tv_deadline := 0
 var _tv_sample_at := 0
+var _last_poll_ms := 0
+var _catch_up := 0
+const RETURN_FILE := "user://room-return.json"
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(NetNotice.new())
+	_resume_on_launch.call_deferred()
+
+
+func _resume_on_launch() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path == "res://core/telas/MainMenu.tscn":
+		resume_saved_room()
+
+
+func resume_saved_room() -> bool:
+	if state != State.OFFLINE or not FileAccess.file_exists(RETURN_FILE):
+		return false
+	var saved := Wire.parse(FileAccess.get_file_as_string(RETURN_FILE))
+	if saved.get("api") != api_base() or GameCatalog.net_game(str(saved.get("game", ""))) == null:
+		return false
+	var token := str(saved.get("token", ""))
+	if token.length() != 32 or not token.is_valid_hex_number():
+		return false
+	transport = Transport.RELAY
+	game_id = str(saved.game)
+	room_code = str(saved.code)
+	_set_state(State.JOINING)
+	_open_link(api_base().replace("http", "ws") + "/rooms/play",
+		{"op": "reopen", "code": room_code, "token": token})
+	return true
+
+
+func _remember_room() -> void:
+	if transport != Transport.RELAY or is_official() or not room.has("token"):
+		return
+	var file := FileAccess.open(RETURN_FILE + ".tmp", FileAccess.WRITE)
+	if file == null:
+		return
+	if OS.get_name() in ["Linux", "macOS", "iOS", "Android"]:
+		if FileAccess.set_unix_permissions(RETURN_FILE + ".tmp", 384) != OK: # 0600
+			file.close()
+			return
+	file.store_string(JSON.stringify({"api": api_base(), "game": game_id,
+		"code": room_code, "token": room.token}))
+	file.close()
+	DirAccess.rename_absolute(RETURN_FILE + ".tmp", RETURN_FILE)
+
+
+func _forget_room() -> void:
+	if FileAccess.file_exists(RETURN_FILE):
+		DirAccess.remove_absolute(RETURN_FILE)
 
 
 func _process(delta: float) -> void:
@@ -168,10 +217,13 @@ func _process(delta: float) -> void:
 	var hub := _hub
 	var link := _link
 	var beacon := _beacon
+	# Os prazos da sala usam o relógio real, mesmo em cenas aceleradas ou pausadas.
+	var now := Time.get_ticks_msec()
 	if hub != null:
 		hub.poll(delta)
 	if link != null:
-		link.poll(delta)
+		link.poll((now - _last_poll_ms) / 1000.0 if _last_poll_ms else 0.0)
+	_last_poll_ms = now
 	if beacon != null:
 		beacon.poll(delta)
 	_deliver()
@@ -580,8 +632,10 @@ func _on_room(info: Dictionary) -> void:
 	if str(info.get("code", "")) != "":
 		room_code = str(info["code"])
 	if bool(info.get("started", false)):
+		_remember_room()
 		_adopt_server_view(info.get("state", {}))
-		server_revision = 0
+		server_revision = int(info.get("s", 0))
+		_catch_up = int(info.get("through", 0))
 		_pending = false
 		_begin(info["seed"])
 		return
@@ -592,7 +646,7 @@ func _on_room(info: Dictionary) -> void:
 
 
 func _begin(seed_value: int) -> void:
-	round_number = 1
+	round_number = maxi(1, int(room.get("r", 1)))
 	round_seed = seed_value
 	_inbox.clear()
 	_table = null
@@ -638,6 +692,8 @@ func _on_ended(reason: String) -> void:
 
 ## Sai da sala, seja qual for o estado. Os outros são avisados.
 func leave() -> void:
+	if state != State.OFFLINE and transport == Transport.RELAY and not is_official():
+		_forget_room()
 	_join_generation += 1
 	var before := state
 	_close_all()
@@ -660,6 +716,7 @@ func leave() -> void:
 
 
 func _close_all() -> void:
+	_catch_up = 0
 	server_view = {}
 	server_revision = 0
 	_pending = false
@@ -698,6 +755,10 @@ func detach(table: BaseGame) -> void:
 
 ## Uma intenção por vez até a confirmação ou recusa da sala.
 func awaiting_reply() -> bool:
+	if _catch_up > 0 and _link != null:
+		if _link._seen < _catch_up or not _inbox.is_empty():
+			return true
+		_catch_up = 0
 	return authoritative() and _pending
 
 
@@ -709,7 +770,7 @@ func send_move(payload: Dictionary, to: int = Wire.OTHERS) -> void:
 		sent_moves.append(payload.duplicate(true))
 		return
 	if authoritative():
-		if not _pending:
+		if not awaiting_reply():
 			_pending = true
 			_link.send({"r": round_number, "s": server_revision, "p": payload}, Wire.EVERYONE)
 		return
@@ -828,6 +889,8 @@ func _deliver() -> void:
 
 func _adopt_server_view(view: Dictionary) -> void:
 	server_view = view
+	if view.get("won") is bool and transport == Transport.RELAY and not is_official():
+		_forget_room()
 	if view.get("won") is bool and WalletService.network != null:
 		WalletService.network.refresh_profile(true)
 
@@ -840,6 +903,7 @@ func _server_event(event: Dictionary) -> void:
 	_adopt_server_view(event.state)
 	server_revision = event.s
 	if event.op == "round":
+		_remember_room()
 		_pending = false
 		_open_round(event.r, 0)
 		return

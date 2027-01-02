@@ -21,6 +21,7 @@ var _shown_after := 0.0
 var _news := ""
 var _news_for := 0.0
 var _idle := 0.0
+var _last_ms := 0
 
 
 func _ready() -> void:
@@ -43,8 +44,12 @@ func _input(event: InputEvent) -> void:
 		_idle = 0.0
 
 
-func _process(delta: float) -> void:
-	_idle = _idle + delta if NetworkManager.table_waits_for_me() else 0.0
+func _process(_delta: float) -> void:
+	var now := Time.get_ticks_msec()
+	var delta := (now - _last_ms) / 1000.0 if _last_ms else 0.0
+	_last_ms = now
+	# Quem aguarda o retorno da conexão não tem como responder à mesa.
+	_idle = _idle + delta if not _self_down and NetworkManager.table_waits_for_me() else 0.0
 	if _idle >= IDLE_LIMIT:
 		_idle = 0.0
 		NetworkManager.leave_idle()
