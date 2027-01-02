@@ -77,7 +77,7 @@ func _build() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color("07242073")
 	shade.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(shade)
+	room.add_child(shade)
 	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	for node in [board, _toolbar, _ribbon, _actions, _keys, _scroll, _feedback, _summary]:
 		add_child(node)
