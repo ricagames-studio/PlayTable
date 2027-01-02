@@ -398,6 +398,8 @@ func _training_summary() -> Control:
 	var today := GamificationManager.training_today()
 	var goal := GamificationManager.DAILY_TRAINING_GOAL
 	column.add_child(UI.section(tr("TRAINING_TITLE")))
+	column.add_child(UI.paragraph(UI.counted("TRAINING_STREAK_ONE", "TRAINING_STREAK",
+		GamificationManager.training_streak())))
 	column.add_child(UI.paragraph(tr("TRAINING_GOAL") % [today, goal], UIKit.FONTE_CORPO, UI.TEXT))
 	column.add_child(UI.bar(mini(today, goal), goal, UI.ACCENT, 12))
 	column.add_child(UI.paragraph(tr("TRAINING_STATS") % [

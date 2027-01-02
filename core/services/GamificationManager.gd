@@ -44,7 +44,8 @@ const XP_STREAK_TETO := 200
 const SEGUNDOS_VITORIA_RAPIDA := 120.0
 
 ## Pontuação de treino é independente de XP, moedas e recordes de cada jogo.
-const TRAINING_GAMES := ["caca_palavras", "palavras_cruzadas", "cruzadinha_express", "sudoku", "memoria", "campo_minado", "caminho_numerico"]
+const TRAINING_GAMES := ["caca_palavras", "palavras_cruzadas", "cruzadinha_express", "sudoku", "memoria", "campo_minado", "caminho_numerico",
+	"solitario", "hanoi", "onde_esta_as"]
 const DAILY_TRAINING_GOAL := 100
 
 
@@ -75,15 +76,57 @@ func training_today() -> int:
 	return int(PlayerProfile.get_stat("training_today", 0))
 
 
+## A rotação usa o calendário local. Todos os jogos da lista oferecem modo solo.
+func training_challenge(date := Time.get_date_string_from_system()) -> String:
+	var day := int(Time.get_unix_time_from_datetime_string(date + "T00:00:00") / 86400.0)
+	return TRAINING_GAMES[posmod(day, TRAINING_GAMES.size())]
+
+
+func training_streak(date := Time.get_date_string_from_system()) -> int:
+	var logbook: Dictionary = PlayerProfile.get_stat("training_log", {})
+	var last := str(logbook.get("date", ""))
+	if last != date and PlayerProfile.days_between(last, date) != 1:
+		return 0
+	return int(logbook.get("streak", 0))
+
+
+func training_completed(date := Time.get_date_string_from_system()) -> bool:
+	var logbook: Dictionary = PlayerProfile.get_stat("training_log", {})
+	return logbook.get("date", "") == date and logbook.get("challenge", "") == training_challenge(date)
+
+
+func training_skill(section: String, date := Time.get_date_string_from_system()) -> Dictionary:
+	var logbook: Dictionary = PlayerProfile.get_stat("training_log", {})
+	return {
+		"points": int(logbook.get("totals", {}).get(section, 0)),
+		"today": int(logbook.get("today", {}).get(section, 0)) if logbook.get("date", "") == date else 0,
+	}
+
+
+## Um dia com pontos mantém a sequência. Cumprir a meta e vencer o desafio
+## são objetivos independentes, sem duplicar XP ou moedas da partida.
+func _training_log(game_id: String, points: int, win: bool, date: String) -> void:
+	var logbook: Dictionary = PlayerProfile.get_stat("training_log", {})
+	if logbook.get("date", "") != date:
+		logbook = {"date": date, "streak": training_streak(date) + 1,
+			"totals": logbook.get("totals", {}), "today": {}}
+	var section := GameCatalog.find_by_id(game_id).section
+	for counters: Dictionary in [logbook.totals, logbook.today]:
+		counters[section] = int(counters.get(section, 0)) + points
+	if win and game_id == training_challenge(date):
+		logbook["challenge"] = game_id
+	PlayerProfile.set_stat("training_log", logbook)
+
+
 func _record_training(game_id: String, result: Dictionary) -> void:
 	var points := training_points(game_id, result)
 	if points <= 0:
 		return
-	if PlayerProfile.server_owned:
-		var date := Time.get_date_string_from_system()
-		if date != PlayerProfile.get_stat("daily_date", ""):
-			PlayerProfile.set_stat("daily_date", date)
-			PlayerProfile.set_stat("training_today", 0)
+	var date := Time.get_date_string_from_system()
+	if PlayerProfile.server_owned and date != PlayerProfile.get_stat("daily_date", ""):
+		PlayerProfile.set_stat("daily_date", date)
+		PlayerProfile.set_stat("training_today", 0)
+	_training_log(game_id, points, bool(result.get("win", false)), date)
 	var today := training_today()
 	PlayerProfile.increment_stat("training_points", points)
 	PlayerProfile.increment_stat("training_today", points)

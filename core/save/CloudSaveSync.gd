@@ -119,7 +119,11 @@ func apply_remote(remoto: Dictionary) -> void:
 ## equipado) fica com a local -- somar nao faz sentido e a local e a que o
 ## jogador acabou de ver na tela.
 func _merge_contadores(remotos: Dictionary) -> void:
+	if remotos.get("training_log") is Dictionary:
+		_merge_training(remotos.training_log)
 	for chave in remotos.keys():
+		if chave == "training_log":
+			continue
 		if chave == "training_today" and remotos.get("daily_date", "") != PlayerProfile.get_stat("daily_date", ""):
 			continue
 		var valor = remotos[chave]
@@ -129,6 +133,31 @@ func _merge_contadores(remotos: Dictionary) -> void:
 			PlayerProfile.stats[chave] = valor
 		elif not PlayerProfile.stats.has(chave):
 			PlayerProfile.stats[chave] = valor
+
+
+## A sequência acompanha a data mais nova. Os pontos de cada habilidade
+## seguem a mesma regra do treino total, sem somar duas cópias da mesma vitória.
+func _merge_training(remote: Dictionary) -> void:
+	var local: Dictionary = PlayerProfile.get_stat("training_log", {})
+	var date := str(remote.get("date", ""))
+	if not PlayerProfile._data_valida(date) or date > Time.get_date_string_from_system():
+		return
+	var other := remote
+	if date > str(local.get("date", "")):
+		other = local
+		local = remote.duplicate(true)
+	if local.get("date") == other.get("date"):
+		local["streak"] = maxi(int(local.get("streak", 0)), int(other.get("streak", 0)))
+		if other.has("challenge"):
+			local["challenge"] = other.challenge
+	for key in ["totals", "today"]:
+		if key == "today" and local.get("date") != other.get("date"):
+			continue
+		var values: Dictionary = local.get(key, {})
+		for section in other.get(key, {}):
+			values[section] = maxi(int(values.get(section, 0)), int(other[key][section]))
+		local[key] = values
+	PlayerProfile.set_stat("training_log", local)
 
 
 func _merge_per_game(remotos: Dictionary) -> void:

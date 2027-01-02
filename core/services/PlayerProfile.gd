@@ -31,7 +31,7 @@ var server_owned := not OS.has_feature("editor") or not OS.get_environment("PLAY
 var verified: Dictionary = {}
 ## Preferências e treino pessoal nunca entram em uma requisição de progresso.
 const PREFERENCES := ["nickname", "avatar", "favorite_games", "equipped_card", "equipped_table", "equipped_avatar",
-	"training_today", "training_points", "training_best", "training_days", "daily_date"]
+	"training_today", "training_points", "training_best", "training_days", "daily_date", "training_log", "last_training_game"]
 
 const PROFILE_VERSION := 2
 
