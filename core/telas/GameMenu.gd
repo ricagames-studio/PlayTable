@@ -94,7 +94,7 @@ func _ready() -> void:
 	_montar_topo()
 	_montar_lista()
 	if _friends_entry:
-		_abrir_filtro.call_deferred()
+		_abrir_filtro.call_deferred(true)
 	_page.layout_changed.connect(func() -> void:
 		_montar_topo()
 		_montar_lista())
@@ -149,8 +149,13 @@ func _montar_topo() -> void:
 	if WalletService.is_available():
 		options.append([CASINO, tr("CASINO_TITLE")])
 	_tabs = UI.choices(options, category, _on_category, "Categoria_")
-	if not _page.wide:
-		# Por extenso, a última aba sairia da tela do telefone.
+	var available := minf(1040.0, _page.content_width() * 0.62) if _page.wide else _page.content_width()
+	if available < 1000.0:
+		# Preserva o nome falado e deixa todas as abas ao alcance no telefone.
+		for key in ["training", "board"]:
+			var tab := _tabs.get_node("Categoria_" + key) as Button
+			tab.accessibility_name = tab.text
+			tab.text = tr("MENU_TAB_" + key.to_upper())
 		var favorites := _tabs.get_node("Categoria_favorites") as Button
 		TableGlyph.apply(favorites, TableGlyph.Kind.STAR, tr("HUB_FAVORITES"))
 		favorites.custom_minimum_size.x = UIKit.TOQUE_MIN
@@ -162,7 +167,7 @@ func _montar_topo() -> void:
 		UI.select(_tabs, ALL if _search.text != "" else category), CONNECT_DEFERRED)
 	if _page.wide:
 		var line := UIKit.hbox(40)
-		strip.custom_minimum_size.x = minf(780.0, _page.content_width() * 0.58)
+		strip.custom_minimum_size.x = available
 		strip.size_flags_horizontal = Control.SIZE_FILL
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(strip)
@@ -433,10 +438,10 @@ func _chave_do_modo(modo: int) -> String:
 
 ## Cada opção diz quantos jogos traz com o outro filtro como está, e a que não
 ## traz nenhum não se escolhe. A lista atrás já muda a cada toque.
-func _abrir_filtro() -> void:
+func _abrir_filtro(friends := false) -> void:
 	var sheet := SHEET.new()
 	sheet.name = "FiltroOverlay"
-	sheet.title = tr("HUB_PLAY_FRIENDS" if _friends_entry else "BTN_FILTERS")
+	sheet.title = tr("HUB_PLAY_FRIENDS" if friends else "BTN_FILTERS")
 	var clear := UI.button(tr("FILTER_CLEAR"), Callable())
 	clear.name = "BtnLimpar"
 	var done := UI.button("", sheet.close_sheet, UI.Look.PRIMARY)
@@ -447,15 +452,16 @@ func _abrir_filtro() -> void:
 			_atualizar_opcao(option)
 		var count := _jogos_filtrados(_plain(_search.text)).size()
 		done.text = UI.counted("FILTER_SHOW_ONE", "FILTER_SHOW", count) if count > 0 else tr("FILTER_CLOSE")
-		clear.disabled = _filtros_ativos() == 0
-	var modes := [0, GameDefinition.Mode.SOLO, GameDefinition.Mode.AI,
-		GameDefinition.Mode.VERSUS, GameDefinition.Mode.ONLINE, FRIENDS]
+		clear.disabled = _filtros_ativos() == (1 if friends and filtro_modo == FRIENDS else 0)
+	var modes := [FRIENDS, GameDefinition.Mode.VERSUS, GameDefinition.Mode.ONLINE] if friends else [
+		0, GameDefinition.Mode.SOLO, GameDefinition.Mode.AI, GameDefinition.Mode.VERSUS, GameDefinition.Mode.ONLINE, FRIENDS]
 	var people := ["FILTER_PEOPLE", "Pessoas_", [0, 2, 3, 4, 5, 6, 7, 8]]
 	var mode_group := ["FILTER_MODE", "Modo_", modes]
-	var groups := [people, mode_group] if _friends_entry else [mode_group, people]
-	groups.append(["FILTER_PROGRESS", "Progresso_", [Progresso.TODOS, Progresso.JOGADOS, Progresso.NUNCA]])
-	if _friends_entry:
+	var groups := [people, mode_group] if friends else [mode_group, people]
+	if friends:
 		sheet.content.add_child(UI.paragraph(tr("HUB_FRIENDS_HINT")))
+	else:
+		groups.append(["FILTER_PROGRESS", "Progresso_", [Progresso.TODOS, Progresso.JOGADOS, Progresso.NUNCA]])
 	for group: Array in groups:
 		var column := UIKit.vbox(12)
 		column.add_child(UI.label(tr(group[0]), UIKit.FONTE_CORPO, UI.MUTED))
@@ -475,7 +481,7 @@ func _abrir_filtro() -> void:
 			grid.add_child(option)
 			options.append(option)
 	UI.connect_action(clear, func() -> void:
-		_filtrar(0, Progresso.TODOS)
+		_filtrar(FRIENDS if friends else 0, Progresso.TODOS)
 		refresh.call())
 	for button: Button in [clear, done]:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

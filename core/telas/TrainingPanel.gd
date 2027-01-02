@@ -18,6 +18,7 @@ func setup(menu: Control, play: Callable, wide: bool) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	add_theme_constant_override("separation", UI.GAP)
 	_day = Time.get_date_string_from_system()
+	add_child(UI.section(tr("TRAINING_TITLE")))
 	var today := GamificationManager.training_today()
 	var goal := GamificationManager.DAILY_TRAINING_GOAL
 	var row := UIKit.hbox(18)

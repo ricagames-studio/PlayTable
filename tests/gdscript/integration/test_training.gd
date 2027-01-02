@@ -78,6 +78,12 @@ func test_friends_choose_six_and_view_pool_or_stop() -> void:
 	var menu := await _mount(MENU, {"friends": true}) as GameMenu
 	assert_eq(menu.filtro_modo, GameMenu.FRIENDS)
 	assert_not_null(menu.get_node_or_null("FiltroOverlay"))
+	assert_null(menu.find_child("Modo_" + str(GameDefinition.Mode.SOLO), true, false))
+	assert_null(menu.find_child("Modo_" + str(GameDefinition.Mode.AI), true, false))
+	await _click(menu, "Pessoas_6")
+	await _click(menu, "BtnLimpar")
+	assert_eq(menu.filtro_modo, GameMenu.FRIENDS)
+	assert_eq(menu.filtro_pessoas, 0)
 	await _click(menu, "Pessoas_6")
 	var ids := menu._jogos_filtrados("").map(GameCatalog.game_id_of)
 	assert_eq(ids, ["stop", "sinuca", "dados_blefe"])
@@ -101,6 +107,13 @@ func test_friends_choose_six_and_view_pool_or_stop() -> void:
 	var home_train := await _mount(TRAINING, {"clear_filters": true}) as GameMenu
 	assert_eq(home_train._filtros_ativos(), 0)
 	assert_not_null(home_train.find_child("BtnDesafio", true, false))
+
+
+func test_friends_keep_their_group_size_when_opening_a_room() -> void:
+	var lobby := await _mount(preload("res://core/telas/LobbyScreen.tscn"), {"game_id": "sinuca", "players": 6})
+	await _click(lobby, "BtnNovoJogo")
+	assert_eq(lobby._lugares, 6)
+	assert_true((lobby.find_child("Lugares6", true, false) as Button).button_pressed)
 
 
 func test_daily_streak_skill_and_gap() -> void:
@@ -171,6 +184,12 @@ func test_titles_and_skill_panel_across_locales() -> void:
 		var game := GamificationManager.training_challenge()
 		PlayerProfile.set_stat("last_training_game", "hanoi" if game != "hanoi" else "sudoku")
 		var train := await _mount(TRAINING)
+		var tab := train.find_child("Categoria_training", true, false) as Button
+		assert_eq(tab.accessibility_name, tr("TRAINING_TITLE"))
+		assert_ne(tab.text, "MENU_TAB_TRAINING")
+		for button: Button in tab.get_parent().get_children():
+			assert_gte(button.get_global_rect().position.x, 0.0, locale + " " + button.name)
+			assert_lte(button.get_global_rect().end.x, 720.0, locale + " " + button.name)
 		assert_not_null(train.find_child("BtnUltimoTreino", true, false))
 		await _click(train, "BtnHabilidades")
 		var sheet := train.get_node_or_null("TrainingSkills")

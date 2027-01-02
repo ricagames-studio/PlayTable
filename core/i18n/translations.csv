@@ -510,6 +510,8 @@ HUB_FRIENDS_HINT,No mesmo aparelho ou em rede,On one device or online,En un disp
 "MENU_NEW_FOR_YOU","Novos para você","New for you","Nuevos para ti"
 "MENU_UNPLAYED_SUMMARY","%d de %d ainda não jogados","%d of %d not played yet","%d de %d aún no jugados"
 "MENU_CAT_BOARD","Jogos de mesa","Table games","Juegos de mesa"
+MENU_TAB_TRAINING,Treino,Brain,Mente
+MENU_TAB_BOARD,Mesa,Table,Mesa
 "MENU_CAT_CARDS","Cartas","Cards","Cartas"
 "GAME_DESC_CONNECT_FOUR","Alinhe quatro fichas antes do adversário.","Line up four discs before your opponent does.","Alinea cuatro fichas antes que tu rival."
 "GAME_DESC_TIC_TAC_TOE","Três em linha no tabuleiro de nove casas.","Three in a row on a nine-square grid.","Tres en raya en el tablero de nueve casillas."

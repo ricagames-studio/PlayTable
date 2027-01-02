@@ -19,11 +19,12 @@ const TITLE_SIZES := [30, 28, 26]
 
 ## `art_height` é o mínimo da capa; em tela larga ela cresce junto com o cartão.
 static func build(title: String, line: String, art: Texture2D, action: Callable,
-		art_height := 184.0) -> Button:
+		art_height := 184.0, two_lines := false) -> Button:
 	var card: Button = TAP_BUTTON.new()
 	# Capa, faixa e texto ocupam o mesmo retângulo; só o botão recebe o toque.
 	card.set_meta("allow_overlay", true)
-	card.custom_minimum_size = Vector2(0, art_height + BAND)
+	var band_height := BAND + (36.0 if two_lines else 0.0)
+	card.custom_minimum_size = Vector2(0, art_height + band_height)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.accessibility_name = "%s — %s" % [title, line] if line else title
 	card.add_theme_font_size_override("font_size", UIKit.FONTE_MIUDA)
@@ -53,7 +54,7 @@ static func build(title: String, line: String, art: Texture2D, action: Callable,
 	column.add_child(picture)
 
 	var band := MarginContainer.new()
-	band.custom_minimum_size.y = BAND
+	band.custom_minimum_size.y = band_height
 	for side in ["margin_left", "margin_right"]:
 		band.add_theme_constant_override(side, 14)
 	column.add_child(band)
@@ -62,9 +63,17 @@ static func build(title: String, line: String, art: Texture2D, action: Callable,
 	band.add_child(texts)
 	var name_label := UIKit.rotulo(title, TITLE_SIZES[0], TableStyle.CREAM)
 	name_label.name = "Nome"
-	name_label.clip_text = true
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_label.resized.connect(_fit_title.bind(name_label))
+	name_label.clip_text = not two_lines
+	if two_lines:
+		name_label.add_theme_font_size_override("font_size", TITLE_SIZES[-1])
+		name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.max_lines_visible = 2
+		name_label.custom_minimum_size.y = 80
+		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	else:
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		name_label.resized.connect(_fit_title.bind(name_label))
 	texts.add_child(name_label)
 	if line:
 		var context := UIKit.rotulo(line, UIKit.FONTE_MIUDA, MUTED)

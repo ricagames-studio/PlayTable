@@ -349,16 +349,9 @@ func _categorias() -> Control:
 		[CAPA_CARTAS, "MENU_CAT_CARDS", GameCatalog.get_card_games(), MENU_CARTAS],
 	]:
 		var card := CARD.build(tr(entry[1]), UI.counted("FILTER_COUNT_ONE", "FILTER_COUNT", entry[2].size()),
-			CARD.art_of(GameCatalog.find_by_id(entry[0])), _open_category.bind(entry[3]), ALTURA_CATEGORIA - CARD.BAND)
+			CARD.art_of(GameCatalog.find_by_id(entry[0])), _open_category.bind(entry[3]),
+			ALTURA_CATEGORIA - CARD.BAND, _largura_principal() < 1040)
 		card.name = "Categoria_" + str(entry[2][0].category)
-		# Em retrato o título de treino ocupa duas linhas, sem reticências.
-		var title := card.find_child("Nome", true, false) as Label
-		title.clip_text = false
-		title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		title.max_lines_visible = 2
-		if _largura_principal() < 1040:
-			card.custom_minimum_size.y += 36
 		grid.add_child(card)
 	block.add_child(grid)
 	return block
