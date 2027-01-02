@@ -11,6 +11,8 @@ func my_turn() -> bool:
 func play() -> void:
 	if table.fase != table.Fase.POSICIONANDO:
 		_shoot()
+	elif net.authoritative() and table.player_ships.is_empty():
+		table._on_btn_random_pressed()
 	elif not table.btn_start.disabled:
 		table._on_btn_start_pressed()
 	else:
@@ -24,7 +26,7 @@ func play() -> void:
 
 func _shoot() -> void:
 	var cells: Array = table.ai_grid.find_all_matching(1)
-	if rng.randi_range(0, 2) == 0:
+	if net.authoritative() or rng.randi_range(0, 2) == 0:
 		cells += table.ai_grid.find_all_matching(0)
 	var at: Vector2i = pick(cells)
 	table._begin_aim(at.x, at.y)
@@ -34,6 +36,8 @@ func _shoot() -> void:
 ## Os dois mapas na ordem dos lugares, com os tiros recebidos em cada um. A vez
 ## sai da conta dos tiros: no lugar 1, tantos quantos no 2 é a vez do 1.
 func describe() -> Variant:
+	if net.authoritative():
+		return {"shots": net.server_revision, "winner": net.local_seat if net.server_view.won else 3 - net.local_seat}
 	var maps: Array = [table.player_grid.cells, table.ai_grid.cells]
 	var fleets: Array = [table.player_ships, table.ai_ships]
 	if net.local_seat == 2:

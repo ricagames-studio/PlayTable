@@ -23,8 +23,11 @@ func play() -> void:
 		_:
 			if touch == "hint":
 				# A tela não oferece a dica em rede; o piloto pede direto ao motor.
-				table._native.prepare(touch)
-				table._adopt(table._native.view())
+				if net.authoritative():
+					table.play(touch)
+				else:
+					table._native.prepare(touch)
+					table._adopt(table._native.view())
 			else:
 				table.act(touch)
 
@@ -81,6 +84,18 @@ func options() -> Array:
 
 
 func describe() -> Variant:
+	if net.authoritative():
+		var summary := {"revision": net.server_revision, "over": table.state.get("won") is bool}
+		# Cada tela coloca a própria cadeira primeiro. O teste compara o
+		# placar público na ordem da sala, sem precisar das visões privadas.
+		var field: String = {"stop": "scores", "purrinha": "left", "batalha_dados": "score"}.get(table.game_id, "")
+		if not field.is_empty():
+			var scores: Array = table.state[field]
+			var ordered := []
+			for seat in scores.size():
+				ordered.append(scores[posmod(seat - net.local_seat + 1, scores.size())])
+			summary[field] = ordered
+		return summary
 	var seats: Array = []
 	for seat in range(1, net.players.size() + 1):
 		var view: Dictionary = JSON.parse_string(table._native.view_from(seat))

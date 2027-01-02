@@ -13,6 +13,7 @@ var _limit_ms := 240_000
 
 var _net: Node
 var _out: String
+var _game := ""
 var _born := Time.get_ticks_msec()
 
 
@@ -28,15 +29,22 @@ func _run() -> void:
 	_out = _env("OUT")
 	if _env("LIMIT_MS").is_valid_int():
 		_limit_ms = int(_env("LIMIT_MS"))
-	var game_id := _env("GAME")
 	var seat := int(_env("SEAT"))
-	var people := int(_env("PEOPLE"))
 	seed(int(_env("SEED")) + seat)
 	_net.failed.connect(func(reason: String) -> void: _fail("failed %s" % reason))
 	_net.peer_left.connect(func() -> void: _note({"event": "peer_left", "why": _net.end_reason_key}))
 	_net.player_left.connect(func(who: int) -> void: _note({"event": "player_left", "seat": who}))
 	_net.link_changed.connect(func(on: bool) -> void: _note({"event": "link", "on": on, "ms": Time.get_ticks_msec()}))
 
+	for game_id in _env("GAME").split(","):
+		_game = game_id
+		_born = Time.get_ticks_msec()
+		_out = _env("OUT") + "/" + game_id
+		await _match(game_id, seat, int(_env("PEOPLE")))
+	quit(0)
+
+
+func _match(game_id: String, seat: int, people: int) -> void:
 	if seat == 1:
 		if _env("DOOR") == "lan":
 			_net.host(game_id, int(_env("CAP")))
@@ -49,6 +57,11 @@ func _run() -> void:
 			_net.start_match()
 	else:
 		await _until(func() -> bool: return FileAccess.file_exists(_out + "/room"), "código")
+		# Depois da primeira partida do lote os clientes já estão abertos.
+		# Espere a cadeira anterior entrar também em cada sala seguinte.
+		if seat > 2 and _env("GAME").contains(","):
+			var prior := _out + "/seated-%d" % (seat - 1)
+			await _until(func() -> bool: return FileAccess.file_exists(prior), "cadeira anterior")
 		var code := FileAccess.get_file_as_string(_out + "/room")
 		if _env("DOOR") == "lan":
 			_net.join(code)
@@ -75,6 +88,11 @@ func _run() -> void:
 	_net._link.ended.connect(func(reason: String) -> void: _note({"event": "ended", "why": reason, "ms": Time.get_ticks_msec()}))
 	if table.game_id != game_id or _net.local_seat != seat:
 		return _fail("cena %s, lugar %d" % [table.game_id, _net.local_seat])
+	var server := _env("DOOR") == "server"
+	var expects_exit := _env("STAY").split(",").size() < people
+	var code_at_start: String = _net.room_code
+	if server and not _net.authoritative():
+		return _fail("sala sem autoridade do servidor")
 	var pilot: RefCounted = load("res://tests/net/%s.gd" % game_id).new()
 	pilot.table = table
 	pilot.net = _net
@@ -84,11 +102,12 @@ func _run() -> void:
 	var cuts_at := int(_env("CUT_AFTER"))     # perde a conexão depois de N jogadas
 	var plays := 0
 	for number in range(1, int(_env("ROUNDS")) + 1):
-		await _until(func() -> bool: return _net.round_number == number and not table.game_over, "rodada %d" % number)
+		await _until(func() -> bool: return _net.round_number == number and (not table.game_over or
+			(_net.authoritative() and _net.server_view.get("won") is bool)), "rodada %d" % number)
 		while not table.game_over:
 			if _late():
 				return _fail("parou: %s" % JSON.stringify(pilot.describe()))
-			if pilot.my_turn() and not table.net_busy():
+			if not _net.awaiting_reply() and pilot.my_turn() and not table.net_busy():
 				pilot.play()
 				plays += 1
 				if plays == quits_at:
@@ -100,14 +119,24 @@ func _run() -> void:
 						await process_frame
 					return quit(0)
 				if plays == cuts_at:
+					_note({"event": "cut", "plays": plays})
 					_net._link._ws.close(-1)
 			for i in 4:
 				await process_frame
 		# As últimas jogadas dos outros ainda podem estar na fila.
 		await _until(func() -> bool: return _net._inbox.is_empty() or not _net.is_active(), "fila")
-		_note({"event": "round", "round": number, "seed": _net.round_seed, "table": pilot.describe()})
+		var summary := {"event": "round", "round": number, "seed": _net.round_seed, "table": pilot.describe()}
+		if server and (not expects_exit or _net.is_active()):
+			if not _net.is_active() or not _net.authoritative() or not _net.server_view.get("won") is bool:
+				return _fail("a tela terminou sem o veredito do servidor")
+			if _net.room.get("code") != code_at_start or _net.room.get("seat") != seat or _net.room.get("game") != game_id:
+				return _fail("a partida mudou de sala, cadeira ou jogo")
+			summary["revision"] = _net.server_revision
+			summary["won"] = _net.server_view.won
+			summary["draw"] = _net.server_view.get("draw", false)
+		_note(summary)
 		_write("done-%d-%d" % [number, seat], "")
-		# Quem abre a próxima é qualquer um: o pedido vai ao anfitrião.
+		# Qualquer pessoa pode pedir a próxima rodada depois do veredito.
 		if number < int(_env("ROUNDS")):
 			await _until(func() -> bool: return _all_done(number), "todos no fim da rodada")
 			# Outro aparelho pode ter pedido antes, e a rodada já abriu.
@@ -116,9 +145,16 @@ func _run() -> void:
 	await _until(func() -> bool: return _all_done(int(_env("ROUNDS"))), "todos no fim")
 	_note({"event": "end", "plays": plays})
 	_net.leave()
+	# O teste acelera a partida, mas a saída de áudio usa tempo real.
+	# Pare os efeitos de resultado antes dos quadros finais de limpeza.
+	if game_id == _env("GAME").split(",")[-1]:
+		var audio := root.get_node("AudioManager")
+		audio.stop_music()
+		for player: AudioStreamPlayer in audio.sfx_players:
+			player.stop()
+			player.stream = null
 	for i in 30:
 		await process_frame
-	quit(0)
 
 
 ## Na partida rápida ninguém usa código: o servidor junta quem procura.
@@ -153,6 +189,7 @@ func _env(key: String) -> String:
 
 
 func _note(data: Dictionary) -> void:
+	data["game"] = _game
 	print("NET ", JSON.stringify(data, "", true, true))
 
 

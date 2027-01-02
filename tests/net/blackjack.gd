@@ -21,8 +21,8 @@ func describe() -> Variant:
 		"dealer": _cards(match_table.dealer),
 		"shoe": _cards(match_table.deck),
 		"turn": match_table.turn,
-		"results": range(match_table.hands.size()).map(func(seat: int) -> String:
-			return match_table.result(seat)["reason"]),
+		"results": range(match_table.hands.size()).map(func(seat: int) -> Dictionary:
+			return match_table.result(seat)),
 	}
 
 

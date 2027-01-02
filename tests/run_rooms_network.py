@@ -45,12 +45,15 @@ def free_port():
 
 
 class Server:
+    def __init__(self, private_env=None):
+        self.private_env = private_env or {}
+
     def __enter__(self):
         subprocess.run(["cargo", "build", "--locked", "--manifest-path", "rust/rooms/Cargo.toml"],
                        cwd=ROOT, check=True)
         port = free_port()
         self.api = f"http://127.0.0.1:{port}/api/v2"
-        self.process = subprocess.Popen([SERVER], env=dict(os.environ, ROOMS_PORT=str(port)),
+        self.process = subprocess.Popen([SERVER], env=dict(os.environ, ROOMS_HOST="127.0.0.1", ROOMS_PORT=str(port), **self.private_env),
                                         stdout=subprocess.DEVNULL)
         for _ in range(200):
             try:
@@ -69,9 +72,10 @@ class Server:
         self.process.wait(10)
 
 
-def match(godot, game, door, people, options, api):
+def match(godot, game, door, people, options, api, progress=None):
     """Uma partida. Devolve a lista de problemas."""
-    low, high, bots, knockout = catalog()[game]
+    batch = game.split(",")
+    low, high, bots, knockout = catalog()[batch[0]]
     continues = bots or (knockout and people > 2)
     leaver = (1 if options.host_quits else people) if options.quit else 0
     # Na Copa, uma desistência encerra só o confronto em curso.
@@ -80,6 +84,8 @@ def match(godot, game, door, people, options, api):
     problems, events = [], []
     with tempfile.TemporaryDirectory() as tmp:
         phones = []
+        for game_id in batch:
+            (Path(tmp) / game_id).mkdir()
         for seat in range(1, people + 1):
             home = Path(tmp) / f"home{seat}"
             home.mkdir()
@@ -94,14 +100,21 @@ def match(godot, game, door, people, options, api):
                 env.pop(name, None)
             if api:
                 env["PLAYTABLE_API"] = api
+            if progress:
+                url, credentials = progress
+                token, key = credentials[seat - 1]
+                env.update(PLAYTABLE_TOKEN=token, PLAYTABLE_DEVICE_KEY=key, PLAYTABLE_CASINO_URL=url)
             log = open(Path(tmp) / f"{seat}.log", "w")
-            phones.append(subprocess.Popen([godot, "--headless", "--path", str(ROOT), "-s", "tests/net/client.gd"],
+            args = [godot, "--headless", "--path", str(ROOT)]
+            if options.verbose:
+                args.append("--verbose")
+            phones.append(subprocess.Popen([*args, "-s", "tests/net/client.gd"],
                                            env=env, stdout=log, stderr=subprocess.STDOUT))
             # A ordem de chegada é a dos lugares.
-            wait_seat(tmp, phones, seat)
+            wait_seat(Path(tmp) / batch[0], phones, seat)
         for seat, phone in enumerate(phones, 1):
             try:
-                code = phone.wait(options.limit)
+                code = phone.wait(options.limit * len(batch))
             except subprocess.TimeoutExpired:
                 phone.kill()
                 code = "sem resposta"
@@ -113,25 +126,86 @@ def match(godot, game, door, people, options, api):
                                 + "; ".join(n["why"] for n in notes if n["event"] == "fail"))
             errors = re.findall(r"SCRIPT ERROR:.*(?:\n\s+at:.*)?", text)
             problems += [f"lugar {seat}: {e}" for e in errors[:3]]
-            if options.verbose or code != 0:
+            if options.verbose:
+                print(f"--- lugar {seat}")
+                for line in text.splitlines():
+                    if line.startswith(("NET ", "SCRIPT ERROR:", "ERROR:", "WARNING:", "Leaked instance:", "Resource still in use:")):
+                        print(line)
+            elif code != 0:
                 print(f"--- lugar {seat}\n" + text[-2500:])
     rounds = {}
     for seat, notes in enumerate(events, 1):
         for note in notes:
             if note["event"] == "round":
-                rounds.setdefault(note["round"], {})[seat] = json.dumps([note["seed"], note["table"]], sort_keys=True)
-    for number in range(1, total_rounds + 1):
-        tables = {s: t for s, t in rounds.get(number, {}).items() if str(s) in stay}
+                key = (note["game"], note["round"])
+                rounds.setdefault(key, {})[seat] = note
+    for number in [(g, n) for g in batch for n in range(1, total_rounds + 1)]:
+        finished = {s: t for s, t in rounds.get(number, {}).items() if str(s) in stay}
+        tables = {s: json.dumps([t["seed"], t.get("revision"), t["table"]], sort_keys=True)
+                  for s, t in finished.items()}
         if len(tables) != len(stay):
             problems.append(f"rodada {number}: só {sorted(tables)} terminaram")
         elif len(set(tables.values())) != 1:
             problems.append(f"rodada {number}: mesas diferentes\n" + "\n".join(f"  {s}: {t}" for s, t in tables.items()))
+        elif door == "server" and not options.quit:
+            outcomes = [(t["won"], t["draw"]) for t in finished.values()]
+            if not consistent_verdicts(number[0], outcomes, finished[1]["table"]):
+                problems.append(f"rodada {number}: vitórias e empates incompatíveis por cadeira {outcomes}")
     seen = [n["event"] for notes in events for n in notes]
-    if options.cut and not any(n["event"] == "link" and not n["on"] for notes in events for n in notes):
-        problems.append("a queda não aconteceu")
+    if options.cut:
+        for game_id in batch:
+            attempts = [n for n in events[min(2, people) - 1] if n["game"] == game_id]
+            problem = check_reconnect(attempts, options.cut)
+            if problem:
+                problems.append(f"{game_id}: {problem}")
+            elif options.verbose:
+                print(f"{game_id}: queda e reconexão confirmadas no lugar 2")
     if options.quit and ("player_left" if continues else "peer_left") not in seen:
         problems.append("ninguém soube da saída")
     return problems
+
+
+def consistent_verdicts(game, results, table=None):
+    """Compara o veredito individual de cada cadeira sem exigir mãos privadas iguais."""
+    if any(won and draw for won, draw in results):
+        return False
+    if game == "blackjack":
+        # Cada cadeira disputa com a banca, inclusive quando todas perdem.
+        expected = ["player" if won else "draw" if draw else "dealer" for won, draw in results]
+        return expected == [hand["winner"] for hand in table["results"]]
+    if game == "ludo":
+        # O tabuleiro sempre tem quatro cores, mesmo com apenas dois aparelhos.
+        leaders = [i for i, pawns in enumerate(table["pawns"]) if pawns == [32] * 4]
+        return len(leaders) == 1 and results == [(i == leaders[0], False) for i in range(len(results))]
+    if game in ("truco_paulista", "truco_mineiro", "buraco"):
+        if any(result != results[i % 2] for i, result in enumerate(results)):
+            return False
+        results = results[:2]
+    wins = sum(won for won, _ in results)
+    ties = sum(draw for _, draw in results)
+    if wins:
+        return wins == 1 and not ties
+    # Uma cadeira preenchida pela máquina também pode ganhar ou empatar.
+    bots = game in ("fodinha", "cacheta", "pife", "poker", "purrinha") and len(results) < catalog()[game][1]
+    return bots or ties >= 2
+
+
+def check_reconnect(notes, after):
+    """Exige o corte, a queda e a volta do próprio aparelho antes de concluir a rodada."""
+    cut = down = False
+    for note in notes:
+        if note["event"] == "cut" and note["plays"] == after:
+            cut = True
+        elif cut and note["event"] == "link":
+            if not note["on"]:
+                down = True
+            elif down:
+                return None
+        elif cut and note["event"] == "round":
+            break
+    if not cut:
+        return f"o lugar 2 não chegou à jogada {after} para interromper a conexão"
+    return "faltou reconectar antes do fim da rodada" if down else "a queda não aconteceu"
 
 
 def wait_seat(tmp, phones, seat):
@@ -146,6 +220,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("games", nargs="*")
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--batch", action="store_true", help="reutiliza os aparelhos em partidas seguidas, com --people")
     parser.add_argument("--door", choices=["lan", "server", "both"], default="both")
     parser.add_argument("--people", type=int, default=0, help="padrão: a mesa cheia")
     parser.add_argument("--rounds", type=int, default=2)
@@ -164,6 +239,10 @@ def main():
     known = catalog()
     games = sorted(known) if options.all else options.games
     unknown = [g for g in games if g not in known]
+    if options.batch and (not options.people or options.quit or options.quick or options.public or
+                          len(set(games)) != len(games) or any(
+                              not known[g][0] <= options.people <= known[g][1] for g in games if g in known)):
+        parser.error("--batch exige --people compatível, jogos distintos, por código e sem --quit")
     if not games or unknown:
         parser.error(f"Jogos em rede: {', '.join(sorted(known))}. Desconhecidos: {unknown}")
     godot = subprocess.check_output([ROOT / "scripts/godot_bin.sh"], text=True).strip()
@@ -172,7 +251,7 @@ def main():
 
     def run(door, api):
         nonlocal failed
-        for game in games:
+        for game in ([",".join(games)] if options.batch else games):
             people = options.people or known[game][1]
             began = time.time()
             problems = match(godot, game, door, people, options, api)

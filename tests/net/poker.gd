@@ -36,7 +36,7 @@ func describe() -> Variant:
 		"deck": _cards(game.deck.cards),
 		"winners": game.winners,
 		"seats": game.seats.map(func(seat: RefCounted) -> Dictionary:
-			return {"hand": _cards(seat.hand), "stack": seat.stack, "paid": seat.paid,
+			return {"hand": seat.hand.size() if net.authoritative() else _cards(seat.hand), "stack": seat.stack, "paid": seat.paid,
 				"folded": seat.folded, "prize": seat.prize, "score": seat.score}),
 	}
 

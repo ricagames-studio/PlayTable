@@ -21,6 +21,11 @@ func play() -> void:
 
 
 func describe() -> Variant:
+	if net.authoritative():
+		var view: Dictionary = net.server_view.duplicate()
+		for key in ["hand", "won", "draw"]:
+			view.erase(key)
+		return view
 	return {"hands": table.mesa.hands.map(tiles), "boneyard": tiles(table.mesa.boneyard),
 		"chain": tiles(table.mesa.chain), "ends": [table.mesa.left_end, table.mesa.right_end],
 		"turn": table.mesa.turn, "passes": table.mesa.passes, "winners": table.mesa.winners,
