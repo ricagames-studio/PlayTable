@@ -486,6 +486,7 @@ ACH_COMEBACK_NAME,"De volta ao jogo","Welcome Back","De vuelta al juego"
 "FILTER_AI","Contra a IA","Vs AI","Contra la IA"
 FILTER_VERSUS,Neste aparelho,One device,Un dispositivo
 FILTER_FRIENDS,Com amigos,With friends,Con amigos
+FILTER_BOTH,Local ou em rede,Local or online,Local o en red
 FILTER_PEOPLE,Participantes,Players,Jugadores
 FILTER_GROUP,%d pessoas,%d players,%d personas
 FILTER_LOCAL_RANGE,%d a %d neste aparelho,%d–%d on one device,%d–%d en este dispositivo
@@ -1625,7 +1626,7 @@ NET_PICK_GAME,"Jogo da partida","Game to play","Juego de la partida"
 TRAINING_STREAK_ONE,1 dia seguido,1 day in a row,1 día seguido
 TRAINING_STREAK,%d dias seguidos,%d days in a row,%d días seguidos
 TRAINING_CHALLENGE,Desafio do dia,Daily challenge,Reto del día
-TRAINING_WIN,Vença uma partida solo de %s,Win a solo game of %s,Gana una partida individual de %s
+TRAINING_WIN,Vença em %s,Win at %s,Gana en %s
 TRAINING_DONE,Desafio concluído,Challenge complete,Reto completado
 TRAINING_SKILLS,Por habilidade,By skill,Por habilidad
 TRAINING_SKILL_TOTAL,%d pontos · %d hoje,%d points · %d today,%d puntos · %d hoy

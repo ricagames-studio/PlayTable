@@ -353,6 +353,8 @@ func _categorias() -> Control:
 		card.name = "Categoria_" + str(entry[2][0].category)
 		# Em retrato o título de treino ocupa duas linhas, sem reticências.
 		var title := card.find_child("Nome", true, false) as Label
+		title.clip_text = false
+		title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		title.max_lines_visible = 2
 		if _largura_principal() < 1040:

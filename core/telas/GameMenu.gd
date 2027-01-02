@@ -173,7 +173,9 @@ func _montar_topo() -> void:
 		_page.top.add_child(strip)
 	_chips = UIKit.hbox(10)
 	_chips.name = "FiltrosAtivos"
-	_page.top.add_child(_chips)
+	var chips_strip := UI.strip(_chips)
+	chips_strip.visible = _filtros_ativos() > 0
+	_page.top.add_child(chips_strip)
 
 
 func _on_search(_text: String) -> void:
@@ -252,8 +254,9 @@ func _jogos_filtrados(query: String, modo := filtro_modo, progresso := filtro_pr
 ## Cada palavra vale em qualquer ordem: "poker texas" acha "Texas Hold’em".
 func _matches(game: GameDefinition, query: String) -> bool:
 	var text := _plain(game.display_name() + " " + tr(game.genre))
-	if game.section != "":
-		text += " " + _plain(tr(game.section))
+	# Um termo isolado como "poker" não deve trazer a seção inteira de banca.
+	if game.section != "" and query == _plain(tr(game.section)):
+		return true
 	if game.category == &"training":
 		text += " " + _plain(tr("TRAINING_TITLE"))
 	if game.title == "GAME_SOLITAIRE":
@@ -304,7 +307,7 @@ func _create_game_card(game: GameDefinition) -> Button:
 		elif filtro_modo == GameDefinition.Mode.VERSUS or not online:
 			line = tr("FILTER_VERSUS")
 		else:
-			line = tr("FILTER_VERSUS") + " · " + tr("FILTER_NET")
+			line = tr("FILTER_BOTH")
 	elif id == "stop" and not locked:
 		line = tr("HUB_SEAT_RANGE") % [2, game.local_capacity()]
 	var card := CARD.build_for(game, line, _on_game_pressed.bind(game))
@@ -372,6 +375,7 @@ func _atualizar_filtro(count: int) -> void:
 	_filter.queue_redraw()
 	UI.clear(_chips)
 	_chips.visible = on
+	_chips.get_parent().visible = on
 	if filtro_modo != 0:
 		_chips.add_child(_chip("FiltroModo", tr(_chave_do_modo(filtro_modo)),
 			func() -> void: _filtrar(0, filtro_progresso, filtro_pessoas)))

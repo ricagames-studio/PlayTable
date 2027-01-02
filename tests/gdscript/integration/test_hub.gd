@@ -39,9 +39,10 @@ func before_each() -> void:
 	for key in ["favorite_games", "match_history", "nickname", "avatar", "equipped_card"]:
 		PlayerProfile.stats.erase(key)
 	PlayerProfile.per_game.clear()
-	_filters = [GameMenu._saved_mode, GameMenu._saved_progress]
+	_filters = [GameMenu._saved_mode, GameMenu._saved_progress, GameMenu._saved_players]
 	GameMenu._saved_mode = 0
 	GameMenu._saved_progress = 0
+	GameMenu._saved_players = 0
 	_destinations = []
 	SceneManager.scene_changing.connect(_note)
 	SceneManager.scene_swapper = func(scene: Node) -> void: scene.free()
@@ -55,6 +56,7 @@ func after_each() -> void:
 	CardArt2D.use_back(CollectionSystem.equipped("card"))
 	GameMenu._saved_mode = _filters[0]
 	GameMenu._saved_progress = _filters[1]
+	GameMenu._saved_players = _filters[2]
 	NetworkManager.leave()
 	TranslationServer.set_locale(_locale)
 
@@ -300,7 +302,7 @@ func test_pagina_do_jogo_favorita_e_abre() -> void:
 func test_capas_chegam_so_perto_da_tela() -> void:
 	var screen := await _mount(GAMES, Vector2i(720, 1280))
 	await wait_until(func() -> bool:
-		return (screen.find_child("Jogo_quatro_em_linha", true, false).find_child("Capa", true, false) as TextureRect).texture != null, 5.0)
+		return (screen.find_child("Jogo_palavras_cruzadas", true, false).find_child("Capa", true, false) as TextureRect).texture != null, 5.0)
 	var covers: Array = screen._page.body.find_children("Capa", "TextureRect", true, false)
 	var loaded := covers.filter(func(cover: TextureRect) -> bool: return cover.texture != null).size()
 	assert_between(loaded, 1, covers.size(), "a primeira tela tem capa")
