@@ -274,6 +274,19 @@ func test_quem_para_na_propria_vez_e_avisado_e_sai() -> void:
 	assert_eq(jogo.result_panel._mensagem.text, tr("NET_IDLE_LEFT"))
 
 
+func test_queda_durante_a_propria_vez_nao_conta_como_abandono() -> void:
+	NetworkManager._test_activate("jogo_da_velha", 1)
+	add_child_autofree(VelhaScene.instantiate())
+	await wait_process_frames(2)
+	var aviso: Node = NetworkManager.get_children().filter(func(n: Node) -> bool: return n is CanvasLayer)[0]
+	aviso._idle = aviso.IDLE_LIMIT
+	NetworkManager.link_changed.emit(false)
+	await wait_process_frames(2)
+	assert_true(NetworkManager.is_active())
+	assert_eq(aviso._idle, 0.0)
+	NetworkManager.link_changed.emit(true)
+
+
 func test_na_vez_do_outro_o_tempo_nao_conta() -> void:
 	NetworkManager._test_activate("jogo_da_velha", 2)
 	add_child_autofree(VelhaScene.instantiate())

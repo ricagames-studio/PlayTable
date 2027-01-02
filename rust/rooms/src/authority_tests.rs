@@ -50,6 +50,76 @@ impl Table {
 }
 
 #[test]
+fn restart_keeps_the_private_view_of_each_game_and_its_credentials() {
+    for game in [
+        "stop", "memoria", "sinuca", "domino", "batalha_naval", "quatro_em_linha",
+        "jogo_da_velha", "xadrez", "damas", "reversi", "mancala", "nim", "ludo",
+        "gamao", "senet", "dados_blefe", "batalha_dados", "purrinha", "truco_paulista",
+        "truco_mineiro", "fodinha", "buraco", "cacheta", "pife", "unolike", "poker",
+        "blackjack", "sete_e_meio",
+    ] {
+        let mut t = Table::new(game, matches::capacity(game).unwrap());
+        let image = t.room.handoff(t.now).unwrap();
+        let mut restored = Room::restore(&image, t.now, Duration::ZERO, false)
+            .unwrap_or_else(|| panic!("não restaurou {game}"));
+        assert_eq!(restored.online(), 0);
+        assert!(Room::restore(&image, t.now, MATCH_GRACE, false).is_none());
+        assert!(Room::restore(&image, t.now, Duration::ZERO, true).is_none());
+        for (i, member) in t.room.members.iter().enumerate() {
+            let (tx, mut rx) = mpsc::channel(8);
+            let pass = restored.reopen(&member.token, 100 + i as u64, tx, t.now).unwrap();
+            assert_eq!(pass.member, member.id);
+            let Out::Many(frames) = rx.try_recv().unwrap() else { panic!() };
+            let Message::Text(welcome) = &frames[0] else { panic!() };
+            let info: Value = serde_json::from_str(welcome).unwrap();
+            assert_eq!(info["seat"], i + 1);
+            assert_eq!(info["token"], member.token);
+            assert_eq!(restored.live.as_ref().unwrap().game.view(i), t.view(i), "{game}");
+            assert!(!welcome.contains(&t.room.members[(i + 1) % t.seats.len()].token));
+        }
+    }
+}
+
+#[test]
+fn restart_preserves_a_roll_and_the_last_accepted_command() {
+    let mut t = Table::new("ludo", 2);
+    let roll = t.send(0, json!({"t":"roll"}), 0);
+    let token = t.room.members[0].token.clone();
+    let image = t.room.handoff(t.now).unwrap();
+    let mut room = Room::restore(&image, t.now, Duration::ZERO, false).unwrap();
+    let (tx, mut rx) = mpsc::channel(8);
+    let pass = room.reopen(&token, 90, tx, t.now).unwrap();
+    let Out::Many(frames) = rx.try_recv().unwrap() else { panic!() };
+    let Message::Text(welcome) = &frames[0] else { panic!() };
+    let info: Value = serde_json::from_str(welcome).unwrap();
+    assert_eq!(info["got"], 1);
+    let Message::Binary(replay) = &frames[1] else { panic!() };
+    assert_eq!(serde_json::from_slice::<Value>(&replay[HEADER..]).unwrap(), roll);
+    let mut bytes = vec![EVERYONE];
+    bytes.extend(1u32.to_le_bytes());
+    bytes.extend(br#"{"r":1,"s":0,"p":{"t":"roll"}}"#);
+    room.forward(pass, bytes.into(), t.now).unwrap();
+    assert_eq!(room.live.as_ref().unwrap().revision, 1);
+    assert_eq!(room.live.as_ref().unwrap().game.view(0), t.view(0));
+}
+
+#[test]
+fn restart_does_not_extend_the_clock_or_a_disconnected_seat() {
+    let mut t = Table::new("stop", 2);
+    let token = t.room.members[1].token.clone();
+    t.room.lost(t.seats[1].0, t.now);
+    t.now += Duration::from_secs(35);
+    let image = t.room.handoff(t.now).unwrap();
+    let offline = Duration::from_secs(15);
+    t.now += offline;
+    let mut room = Room::restore(&image, t.now, offline, false).unwrap();
+    assert!(room.tick(t.now));
+    assert_eq!(room.live.as_ref().unwrap().game.view(0)["stage"], "review");
+    let (tx, _rx) = mpsc::channel(8);
+    assert!(room.reopen(&token, 99, tx, t.now + Duration::from_secs(40)).is_err());
+}
+
+#[test]
 fn ranked_room_rejects_missing_duplicate_and_expired_profiles_and_emits_one_private_receipt() {
     let path = std::env::temp_dir().join(format!("playtable-{:032x}", rand::random::<u128>()));
     std::fs::create_dir(&path).unwrap();

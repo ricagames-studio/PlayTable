@@ -229,22 +229,35 @@ impl Room {
         tx: Tx,
         now: Instant,
     ) -> Result<Pass, Refusal> {
-        if self.closed {
-            return Err(Refusal::NotFound);
-        }
-        let Some(seat) = self
-            .members
-            .iter()
-            .position(|m| !m.gone && m.token == token)
-        else {
-            return Err(Refusal::NotFound);
-        };
+        let seat = self.returning_seat(token, now)?;
         if !self.covers(seen) {
             return Err(Refusal::Desync);
         }
         let pass = self.rebind(seat, seen, link, tx, now);
         self.begin_reserved(now);
         Ok(pass)
+    }
+
+    fn grace(&self) -> Duration {
+        match (self.started, self.public) {
+            (true, _) => MATCH_GRACE,
+            (false, true) => PUBLIC_GRACE,
+            (false, false) => PRIVATE_GRACE,
+        }
+    }
+
+    // O prazo vale também entre dois pulsos do servidor.
+    fn returning_seat(&self, token: &str, now: Instant) -> Result<usize, Refusal> {
+        if self.closed {
+            return Err(Refusal::NotFound);
+        }
+        self.members
+            .iter()
+            .position(|m| {
+                !m.gone && m.token == token
+                    && m.lost_at.is_none_or(|at| now.saturating_duration_since(at) < self.grace())
+            })
+            .ok_or(Refusal::NotFound)
     }
 
     /// O histórico guardado ainda alcança quem recebeu até `seen`?
@@ -438,11 +451,7 @@ impl Room {
     /// Prazos. Devolve `false` quando a sala acabou.
     pub fn tick(&mut self, now: Instant) -> bool {
         self.now = now;
-        let grace = match (self.started, self.public) {
-            (true, _) => MATCH_GRACE,
-            (false, true) => PUBLIC_GRACE,
-            (false, false) => PRIVATE_GRACE,
-        };
+        let grace = self.grace();
         // Antes de os prazos de queda vencerem: quem cai agora ainda conta
         // como presente para a guarda da mesa reservada.
         let kept = self.kept(now);

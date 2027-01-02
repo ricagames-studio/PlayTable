@@ -76,8 +76,7 @@ impl Room {
     // Os jogos sociais já projetam a mesa inteira. Nos demais a cena
     // reaplica só a rodada corrente, sempre filtrada pela cadeira.
     pub(crate) fn reopen(&mut self, token: &str, link: u64, tx: Tx, now: Instant) -> Result<Pass, Refusal> {
-        let seat = self.members.iter().position(|m| !m.gone && m.token == token)
-            .ok_or(Refusal::NotFound)?;
+        let seat = self.returning_seat(token, now)?;
         let live = self.live.as_ref().ok_or(Refusal::NotFound)?;
         let mut view = self.view(seat);
         view["r"] = json!(live.round);
