@@ -209,7 +209,7 @@ func _messages() -> bool:
 	return true
 
 
-## Os 17 jogos e nenhum outro, com as listas de quem projeta.
+## Os 18 jogos e nenhum outro, com as listas de quem projeta.
 func _visual_messages() -> bool:
 	var sims: Array = protocol.KINDS.values().map(func(kind: int) -> String: return protocol.sim_of(kind))
 	var table: GDScript = load("res://core/spectator/TVSimTable.gd")
@@ -220,7 +220,7 @@ func _visual_messages() -> bool:
 		theirs.sort()
 		same(ours, theirs, "mesmos jogos de quem projeta")
 	var all: Array = sims + protocol.SOLO.values()
-	same(all.size(), 17, "dezessete jogos")
+	same(all.size(), 18, "dezoito jogos")
 	for id: String in all:
 		same(protocol.hello_visual(id), _hello_text(id), "aceite de " + id)
 	for bad: String in ["", "quatro_em_linha", "poker", "blackjack", "playtable/keno", "KENO", "keno "]:

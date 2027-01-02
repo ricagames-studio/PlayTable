@@ -50,7 +50,7 @@ def catalog():
     source = (ROOT / "core/configs/GameCatalog.gd").read_text()
     rows = re.findall(r'GameDefinition\.create\([^\n]*res://games/(\w+)/[^\n]*&"(\w+)"[^\n]*\n([^\n]*)', source)
     modes = {"playtable/" + game: ".networked(" in line for game, _, line in rows}
-    assert len(modes) == 45 and sum(modes.values()) == 28, modes
+    assert len(modes) == 46 and sum(modes.values()) == 28, modes
     return modes
 
 

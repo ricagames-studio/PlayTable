@@ -84,7 +84,7 @@ try {
         await delay(50);
     }
     for (const engine of process.argv.slice(3).length ? process.argv.slice(3) : ['chromium']) await check(engine);
-    assert.equal(Object.keys(data).length,45);
+    assert.equal(Object.keys(data).length,46);
     if (failures.length) {
         console.error(JSON.stringify([...new Set(failures.map(f=>JSON.stringify(f)))]));
         process.exitCode=1;

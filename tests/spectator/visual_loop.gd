@@ -17,7 +17,7 @@ func _run() -> void:
 		quit(2)
 		return
 	var cases: Array = JSON.parse_string(FileAccess.get_file_as_string(folder + "/input.json"))
-	if cases.size() != 17:
+	if cases.size() != 18:
 		quit(3)
 		return
 	for i in cases.size():

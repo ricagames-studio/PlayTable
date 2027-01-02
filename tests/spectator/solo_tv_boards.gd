@@ -14,7 +14,7 @@ class CrossTable extends Node:
 
 func cases() -> Array[Callable]:
 	return [_coverage, _refusals, _peg, _mines, _mines_end, _sudoku, _words, _words_duel,
-		_cross, _cross_secret, _cross_refusals, _cross_engine, _hanoi, _path, _path_codes]
+		_cross, _cross_secret, _cross_refusals, _cross_engine, _express, _hanoi, _path, _path_codes]
 
 
 ## A lista é a do catálogo: jogo sem rede que conta para o progresso. Os
@@ -28,7 +28,7 @@ func _coverage() -> bool:
 	wanted.sort()
 	ours.sort()
 	same(ours, wanted, "os jogos solo do catálogo")
-	same(ours.size(), 10, "dez jogos")
+	same(ours.size(), 11, "onze jogos")
 	return true
 
 
@@ -44,6 +44,46 @@ func _refusals() -> bool:
 	table.free()
 	var scene: Node = await open("res://games/solitario/PegSolitaireGame.tscn")
 	same(solo.project("sudoku", scene), {}, "cena de outro jogo")
+	scene.free()
+	return true
+
+
+## A grade pública não revela nem as respostas do motor nem as letras digitadas.
+func _express() -> bool:
+	if not ClassDB.class_exists("PlayTableExpress"):
+		check(false, "o motor da Cruzadinha Express precisa estar carregado")
+		return false
+	var scene: Node = await open("res://games/cruzadinha_express/ExpressGame.tscn")
+	scene._choose("mini")
+	scene._play("clear")
+	var first := see(scene)
+	same([first.rows, first.cols, first.scores], [5, 6, [0, 4, 100]], "mini sem resposta")
+	scene._play("type", 90)
+	var typed := see(scene)
+	same(typed.cells.count(3), 1, "uma casa preenchida sem a letra")
+	scene._play("check")
+	same(see(scene).cells.count(4), 1, "marca o erro")
+	scene._play("hint")
+	var hint := see(scene)
+	same(hint.cells.count(1), 1, "dica sem expor a letra")
+	for i in 30:
+		if scene.state.finished:
+			break
+		scene._play("hint")
+	var last := see(scene)
+	check(last.finished and last.scores[0] == 4, "fim do desafio")
+	var table := CrossTable.new()
+	table.game_id = "cruzadinha_express"
+	table.state = scene.state.duplicate(true)
+	table.state.letters = "Z".repeat(30)
+	table.state.words[0].clue = "texto privado"
+	table.state.words[0].answer = "resposta privada"
+	same(solo.project(table.game_id, table), last, "o conteúdo privado não altera a projeção")
+	for bad in [["marks", "X".repeat(30)], ["letters", ""], ["width", 9], ["solved", 5], ["score", 101]]:
+		table.state = scene.state.duplicate(true)
+		table.state[bad[0]] = bad[1]
+		same(solo.project(table.game_id, table), {}, "recusa %s" % bad[0])
+	table.free()
 	scene.free()
 	return true
 

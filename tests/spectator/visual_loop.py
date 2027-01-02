@@ -56,7 +56,7 @@ def main(path):
             frames.append(last)
         assert len(frames) >= 2, game
         cases.append((game.removeprefix("playtable/"), frames))
-    assert len(cases) == 17
+    assert len(cases) == 18
     number = str(port())
     base = "http://127.0.0.1:" + number
     with tempfile.TemporaryDirectory() as tmp:

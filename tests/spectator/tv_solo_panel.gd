@@ -1,6 +1,6 @@
 extends "res://tests/spectator/tv_private_scenes.gd"
 
-## Convite por link nas dez cenas individuais de verdade.
+## Convite por link nas onze cenas individuais de verdade.
 ##
 ##   PLAYTABLE_TV_BASE=http://127.0.0.1:8094 \
 ##   PLAYTABLE_CASINO_URL=http://127.0.0.1:8076 \
@@ -12,7 +12,7 @@ extends "res://tests/spectator/tv_private_scenes.gd"
 
 const PEG := "res://games/solitario/PegSolitaireGame.tscn"
 const NATIVE := {"caca_palavras": "PlayTableWordSearch", "palavras_cruzadas": "PlayTableCrosswords",
-	"onde_esta_as": "SocialMatch"}
+	"cruzadinha_express": "PlayTableExpress", "onde_esta_as": "SocialMatch"}
 
 var solo_script: GDScript
 var net: FakeRoom

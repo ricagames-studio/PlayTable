@@ -1,4 +1,4 @@
-// Percorre os 45 jogos pela página real de quem assiste, /tv/p/<id>, em loopback.
+// Percorre os 46 jogos pela página real de quem assiste, /tv/p/<id>, em loopback.
 //
 // Uso, no diretório do PlayTable, com Node 22, Playwright e ws 8 no NODE_PATH
 //   cargo build --locked --manifest-path ../RicaGames/rust/tv/Cargo.toml
@@ -9,7 +9,7 @@
 // O serviço sobe em porta livre, só para este processo, e termina com ele.
 // As 28 modalidades de sala usam concessões de teste. O aceite de cada
 // participante é conferido em tests/net/tv_consent.gd, não aqui.
-// As 17 por convite abrem a sessão v2 com o aceite explícito do protocolo.
+// As 18 por convite abrem a sessão v2 com o aceite explícito do protocolo.
 // A página só é lida. Nenhum dado do DOM é alterado e nenhum banco é usado.
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -31,7 +31,7 @@ const RENEW = 2_500;
 // A raiz da mesa montada pelo leitor da TV.
 const TABLE = '.watch-mount > *';
 const INVITE_ONLY = new Set([
-    'solitario', 'campo_minado', 'sudoku', 'caca_palavras', 'palavras_cruzadas', 'hanoi',
+    'solitario', 'campo_minado', 'sudoku', 'caca_palavras', 'palavras_cruzadas', 'cruzadinha_express', 'hanoi',
     'caminho_numerico', 'paciencia', 'paciencia_spider', 'onde_esta_as',
     'roleta_americana', 'keno', 'baccarat', 'caca_niqueis', 'roda_da_fortuna',
     'dragon_tiger', 'video_poker',
@@ -47,8 +47,8 @@ const WebSocket = createRequire(import.meta.url)('ws');
 
 const samples = JSON.parse(readFileSync(input, 'utf8'));
 const games = Object.keys(samples);
-assert.equal(games.length, 45, 'O arquivo precisa ter os 45 jogos');
-assert.equal(games.filter(game => INVITE_ONLY.has(game)).length, 17, 'Faltam jogos só por convite');
+assert.equal(games.length, 46, 'O arquivo precisa ter os 46 jogos');
+assert.equal(games.filter(game => INVITE_ONLY.has(game)).length, 18, 'Faltam jogos só por convite');
 
 const playwright = createRequire(import.meta.url)('playwright');
 const secret = randomBytes(32).toString('hex');
