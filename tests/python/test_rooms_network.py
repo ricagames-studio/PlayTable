@@ -49,6 +49,17 @@ class VerdictTests(unittest.TestCase):
         self.assertTrue(consistent_verdicts("pife", [self.loss] * 3))
         self.assertFalse(consistent_verdicts("pife", [self.loss] * 4))
 
+    def test_batalha_dados_com_tres_cadeiras(self):
+        game = "batalha_dados"
+        board = {"score": [15, 8, 17]}
+        self.assertTrue(consistent_verdicts(game, [self.loss, self.loss], board))
+        self.assertTrue(consistent_verdicts(game, [self.loss, self.loss, self.win], board))
+        self.assertFalse(consistent_verdicts(game, [self.win, self.loss], board))
+        board = {"score": [17, 8, 17]}
+        self.assertTrue(consistent_verdicts(game, [self.tie, self.loss], board))
+        self.assertFalse(consistent_verdicts(game, [self.loss, self.loss], board))
+        self.assertFalse(consistent_verdicts(game, [self.tie, self.loss], {"score": [17, 8]}))
+
     def test_ludo_com_vitoria_da_quarta_cor(self):
         board = {"pawns": [[32, 32, 32, 9], [31, -1, -1, -1], [-1, 31, 32, 32], [32] * 4]}
         self.assertTrue(consistent_verdicts("ludo", [self.loss] * 2, board))

@@ -172,6 +172,15 @@ def consistent_verdicts(game, results, table=None):
         # Cada cadeira disputa com a banca, inclusive quando todas perdem.
         expected = ["player" if won else "draw" if draw else "dealer" for won, draw in results]
         return expected == [hand["winner"] for hand in table["results"]]
+    if game == "batalha_dados":
+        # A terceira cadeira é da máquina quando só há dois aparelhos.
+        scores = table["score"]
+        if len(scores) != 3 or len(results) not in (2, 3):
+            return False
+        best = max(scores)
+        tied = scores.count(best) > 1
+        return results == [(score == best and not tied, score == best and tied)
+                           for score in scores[:len(results)]]
     if game == "ludo":
         # O tabuleiro sempre tem quatro cores, mesmo com apenas dois aparelhos.
         leaders = [i for i, pawns in enumerate(table["pawns"]) if pawns == [32] * 4]
