@@ -1,5 +1,5 @@
-//! Importação única. A chave privada do diário permanece no dispositivo.
-//! A origem é o histórico autenticado local, nunca o saldo do save ou da nuvem.
+//! Credencial local da instalação. A reprodução do protocolo antigo só
+//! existe nos testes de compatibilidade dos diários.
 use super::*;
 use sha2::Digest;
 
@@ -149,7 +149,7 @@ impl Wallet {
         })
     }
 
-    /// Só para o diretório temporário do servidor. Nunca sobre perfis ativados.
+    #[cfg(test)]
     pub fn replay_batch(&mut self, batch: Batch) -> Result<bool> {
         if batch.start != self.status().revision || batch.rows.len() > PAGE {
             return Err(Error::Stale);

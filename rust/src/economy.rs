@@ -611,6 +611,7 @@ impl Wallet {
         Some(Proof { index, result, tag })
     }
 
+    #[cfg(test)]
     pub fn import_report(&mut self, proof: Proof, secret: &str) -> Result<()> {
         authenticate(proof.index, &proof.result, secret)
             .ok_or(Error::Invalid)?

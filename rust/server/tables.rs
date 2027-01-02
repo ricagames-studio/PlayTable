@@ -61,6 +61,12 @@ pub struct Command {
     pub revision: Option<u64>,
 }
 
+impl Command {
+    pub fn is_client_report(&self) -> bool {
+        self.proof.is_some() || self.batch.is_some() || self.action == "install"
+    }
+}
+
 #[derive(Serialize, Deserialize)]
 enum Event {
     Join {
@@ -472,7 +478,7 @@ impl Casino {
         })
     }
     pub fn request(&mut self, user: &str, mut cmd: Command, now: u64) -> Result<Value> {
-        if cmd.proof.is_some() || cmd.batch.is_some() || cmd.action == "install" {
+        if cmd.is_client_report() {
             return Err("proof");
         }
         self.tick(now)?;

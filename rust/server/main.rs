@@ -96,7 +96,7 @@ impl Service {
         }
         self.now = self.now.max(clock());
         // Uma assinatura criada no dispositivo não comprova a partida.
-        if cmd.proof.is_some() || cmd.batch.is_some() || cmd.action == "install" {
+        if cmd.is_client_report() {
             return Err(Code::FORBIDDEN);
         }
         if installation {
