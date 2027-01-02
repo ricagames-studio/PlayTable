@@ -75,6 +75,7 @@ impl Engine for Keno {
         Ok(score(picks, drawn))
     }
 
+    #[cfg(test)]
     fn reconstruct(picks: &[u8], result: &Value) -> Result<Outcome> {
         let drawn: [u8; DRAW] =
             serde::Deserialize::deserialize(&result["drawn"]).map_err(|_| Error::Invalid)?;

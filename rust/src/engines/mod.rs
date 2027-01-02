@@ -22,6 +22,7 @@ trait Engine {
     fn validate(bets: &Bets, picks: &[u8]) -> Result<()>;
     fn generate(picks: &[u8]) -> Result<Self::Output>;
     /// Reconstrói o resultado só a partir das cartas, números ou símbolos sorteados.
+    #[cfg(test)]
     fn reconstruct(picks: &[u8], result: &Value) -> Result<Self::Output>;
     /// Retorno bruto em centésimos de moeda virtual, sem arredondamento.
     fn payout_cents(bets: &Bets, outcome: &Self::Output) -> u64;
@@ -52,6 +53,7 @@ pub(crate) struct Game {
     config: fn() -> Value,
     pub validate: fn(&Bets, &[u8]) -> Result<()>,
     pub run: Run,
+    #[cfg(test)]
     replay: fn(&Bets, &[u8], &Value) -> Result<u64>,
 }
 
@@ -67,6 +69,7 @@ const fn game<E: Engine>() -> Game {
             let result = E::generate(picks)?;
             Ok((json!(result), E::payout_cents(bets, &result)))
         },
+        #[cfg(test)]
         replay: |bets, picks, result| {
             let outcome = E::reconstruct(picks, result)?;
             if result != &json!(outcome) {
@@ -97,6 +100,7 @@ impl Engine for Roulette {
     fn generate(_: &[u8]) -> Result<Self::Output> {
         crate::economy::random_pocket()
     }
+    #[cfg(test)]
     fn reconstruct(_: &[u8], result: &Value) -> Result<Self::Output> {
         let pocket = result.as_str().ok_or(Error::Invalid)?;
         crate::roulette::POCKETS
@@ -127,6 +131,7 @@ pub(crate) fn find(id: &str) -> Option<&'static Game> {
 
 /// Após Wallet::validate_play, confere o recibo histórico e recalcula o
 /// retorno bruto em centésimos, sem sortear de novo nem consultar o saldo.
+#[cfg(test)]
 pub(crate) fn replay(game: &str, bets: &Bets, picks: &[u8], result: &Value) -> Result<u64> {
     let engine = find(game).ok_or(Error::Invalid)?;
     (engine.replay)(bets, picks, result)

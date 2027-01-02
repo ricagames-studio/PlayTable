@@ -55,6 +55,7 @@ impl Engine for DragonTiger {
         Ok(deal(dragon, tiger))
     }
 
+    #[cfg(test)]
     fn reconstruct(_: &[u8], result: &Value) -> Result<Deal> {
         Ok(deal(
             Card::read(&result["left"][0])?,

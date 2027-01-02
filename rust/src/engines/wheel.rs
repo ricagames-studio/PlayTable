@@ -42,6 +42,7 @@ impl Engine for Wheel {
         Ok(Stop::at(random_index(SEGMENTS.len())?))
     }
 
+    #[cfg(test)]
     fn reconstruct(_: &[u8], result: &Value) -> Result<Stop> {
         let segment: usize =
             serde::Deserialize::deserialize(&result["segment"]).map_err(|_| Error::Invalid)?;

@@ -88,6 +88,7 @@ impl Engine for Slots {
         CLASSIC.draw()
     }
 
+    #[cfg(test)]
     fn reconstruct(_: &[u8], result: &Value) -> Result<Spin> {
         let symbols: [&str; 3] =
             serde::Deserialize::deserialize(&result["symbols"]).map_err(|_| Error::Invalid)?;

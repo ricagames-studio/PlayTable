@@ -9,6 +9,7 @@ pub(super) struct Card {
     pub suit: char,
 }
 
+#[cfg(test)]
 impl Card {
     pub fn read(value: &serde_json::Value) -> Result<Self> {
         let card: Self = serde::Deserialize::deserialize(value).map_err(|_| Error::Invalid)?;
