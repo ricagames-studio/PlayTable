@@ -6,7 +6,8 @@ extends GutTest
 const SERVICE := preload("res://core/services/ChampionshipService.gd")
 const TEXT := preload("res://core/telas/ChampionshipText.gd")
 const BASE := "https://games.ricasolucoes.com.br/api/v1/championships"
-const TOKEN := "abcdefgh01234567abcdefgh01234567abcdefgh01234567abcdefgh01234567"
+const SEGMENT := "abcdefgh01234567"
+const TOKEN := SEGMENT + SEGMENT + SEGMENT + SEGMENT
 const GET := HTTPClient.METHOD_GET
 const POST := HTTPClient.METHOD_POST
 

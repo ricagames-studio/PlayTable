@@ -26,6 +26,8 @@ use tokio_tungstenite::{MaybeTlsStream, WebSocketStream, connect_async, tungsten
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
 
 const SECRET: &str = "segredo-de-teste";
+const TICKET_DOMAIN: &str = "champ-ticket.v1.";
+const RECORD_DOMAIN: &str = "champ-record.v1.";
 const GAME: &str = "quatro_em_linha";
 /// Inscrições dos lugares 1 e 2.
 const ANA: &str = "01jinscricao00000000000ana";
@@ -61,9 +63,7 @@ fn mac(secret: &str, domain: &str, body: &str) -> Hmac<Sha256> {
 
 fn sign(secret: &str, claims: &Value) -> String {
     let body = URL_SAFE_NO_PAD.encode(claims.to_string());
-    let seal = mac(secret, "champ-ticket.v1.", &body)
-        .finalize()
-        .into_bytes();
+    let seal = mac(secret, TICKET_DOMAIN, &body).finalize().into_bytes();
     format!("{body}.{}", URL_SAFE_NO_PAD.encode(seal))
 }
 
@@ -148,7 +148,7 @@ fn read(answer: &Value) -> Value {
     let sealed = answer["record"].as_str().unwrap();
     assert!(sealed.len() <= 64 * 1024);
     let (body, seal) = sealed.split_once('.').unwrap();
-    mac(SECRET, "champ-record.v1.", body)
+    mac(SECRET, RECORD_DOMAIN, body)
         .verify_slice(&URL_SAFE_NO_PAD.decode(seal).unwrap())
         .expect("assinatura do registro");
     let json = URL_SAFE_NO_PAD.decode(body).unwrap();

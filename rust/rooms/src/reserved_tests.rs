@@ -9,6 +9,9 @@ use tokio::sync::mpsc::{Receiver, channel};
 
 const S: Duration = Duration::from_secs(1);
 const SECRET: &str = "segredo-de-teste";
+const TICKET_DOMAIN: &str = "champ-ticket.v1.";
+const RECORD_DOMAIN: &str = "champ-record.v1.";
+const OTHER_VERSION: &str = "champ-ticket.v2.";
 const TABLE: &str = "01jmesa0000000000000000001-1";
 const GAME: &str = "quatro_em_linha";
 /// Inscrições, não contas: é o que o bilhete traz.
@@ -45,7 +48,7 @@ fn claims(seat: usize, reg: &str, exp: u64) -> Value {
 }
 
 fn signed(claims: &Value) -> String {
-    sign(SECRET, "champ-ticket.v1.", &claims.to_string())
+    sign(SECRET, TICKET_DOMAIN, &claims.to_string())
 }
 
 fn raw_ticket(seat: usize, reg: &str, exp: u64) -> String {
@@ -96,7 +99,7 @@ fn read(record: &str) -> Value {
     assert!(record.len() <= 64 * 1024, "{} bytes", record.len());
     let (body, seal) = record.split_once('.').unwrap();
     let mut mac = Hmac::<Sha256>::new_from_slice(SECRET.as_bytes()).unwrap();
-    mac.update(b"champ-record.v1.");
+    mac.update(RECORD_DOMAIN.as_bytes());
     mac.update(body.as_bytes());
     mac.verify_slice(&URL_SAFE_NO_PAD.decode(seal).unwrap())
         .expect("assinatura do registro");
@@ -287,11 +290,11 @@ fn a_ticket_needs_the_right_mac_domain_expiry_and_shape() {
 
     let body = claims(2, BIA, UNIX + 120).to_string();
     let forged = [
-        sign("outro-segredo", "champ-ticket.v1.", &body),
+        sign("outro-segredo", TICKET_DOMAIN, &body),
         // O mesmo segredo assinando outra coisa: registro, passe de amigos.
-        sign(SECRET, "champ-record.v1.", &body),
+        sign(SECRET, RECORD_DOMAIN, &body),
         sign(SECRET, "", &body),
-        sign(SECRET, "champ-ticket.v2.", &body),
+        sign(SECRET, OTHER_VERSION, &body),
         format!("{good}A"),
         good.replacen('e', "f", 1),
         good.replace('.', ""),
@@ -340,7 +343,7 @@ fn a_ticket_needs_the_right_mac_domain_expiry_and_shape() {
             })
             .to_string(),
         ),
-        sign(SECRET, "champ-ticket.v1.", "[1,2,3]"),
+        sign(SECRET, TICKET_DOMAIN, "[1,2,3]"),
         // Maior do que o RicaGames emite.
         bent(|c| c["names"] = json!(["a".repeat(600), "b".repeat(600)])),
     ];
