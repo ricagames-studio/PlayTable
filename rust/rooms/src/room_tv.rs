@@ -1,9 +1,7 @@
 //! O aceite da TV dentro da sala. Só existe transmissão com o sim de toda
 //! cadeira ocupada por gente, e nada daqui entra na ordem das jogadas.
 //!
-//! O servidor não abre as jogadas, então não vê a revanche: quem encerra a
-//! transmissão no fim da partida é o aparelho, retirando o aceite. Encerrar
-//! apaga o aceite de todos, e a próxima partida precisa de outro.
+//! A revanche cancela a transmissão e exige consentimento de novo.
 use super::{Out, Pass, Room};
 use crate::{
     tv::{Answer, Courier, Grant, LEASE, RENEW, hex},
@@ -15,37 +13,6 @@ use std::{
     time::{Duration, Instant},
 };
 
-/// Os jogos em rede do catálogo, iguais aos de `GameDefinition.TV_GAMES`.
-pub(super) const GAMES: &[&str] = &[
-    "quatro_em_linha",
-    "jogo_da_velha",
-    "nim",
-    "damas",
-    "xadrez",
-    "reversi",
-    "mancala",
-    "ludo",
-    "gamao",
-    "senet",
-    "batalha_dados",
-    "domino",
-    "batalha_naval",
-    "memoria",
-    "unolike",
-    "poker",
-    "truco_paulista",
-    "truco_mineiro",
-    "dados_blefe",
-    "stop",
-    "sinuca",
-    "blackjack",
-    "fodinha",
-    "buraco",
-    "cacheta",
-    "pife",
-    "sete_e_meio",
-    "purrinha",
-];
 const SINCE_VERSION: u32 = 3;
 /// Ligar e desligar sem parar não pode virar uma enxurrada no serviço de TV.
 const MINT_GAP: Duration = Duration::from_secs(1);
@@ -78,7 +45,7 @@ pub(super) struct Stage {
 impl Room {
     /// Chamar antes de alguém entrar, para a primeira visão já anunciar.
     pub fn offer_tv(&mut self, courier: &Arc<Courier>) {
-        if self.version >= SINCE_VERSION && GAMES.contains(&self.game.as_str()) {
+        if self.version >= SINCE_VERSION && crate::matches::capacity(&self.game).is_some() {
             self.tv.courier = Some(courier.clone());
         }
     }

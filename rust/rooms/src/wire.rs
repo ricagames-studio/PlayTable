@@ -1,8 +1,7 @@
 //! O que viaja no socket.
 //!
-//! Controle é texto (JSON) e jogada é binário. O servidor nunca abre a jogada:
-//! lê só os cinco bytes da frente, que têm o mesmo tamanho nos dois sentidos,
-//! e por isso reaproveita o próprio quadro recebido.
+//! Controle é texto. Na v4, o quadro binário leva uma intenção JSON.
+//! A resposta é uma visão do servidor, individual por cadeira.
 //!
 //! ```text
 //! sobe:  [para: u8] [n: u32 LE]   [carga]
@@ -25,10 +24,9 @@ use axum::extract::ws::{Message, Utf8Bytes};
 use bytes::{Bytes, BytesMut};
 use serde::{Deserialize, Serialize};
 
-/// A versão atual do contrato e das regras. Durante uma atualização das lojas o
-/// servidor atende também a anterior, e cada sala só recebe quem tem a dela.
-pub const PROTOCOL: u32 = 3;
-pub const OLDEST_PROTOCOL: u32 = 2;
+/// A v3 só continua disponível para o registro assinado de campeonato.
+pub const PROTOCOL: u32 = 4;
+pub const OLDEST_PROTOCOL: u32 = 3;
 pub const MAX_SEATS: usize = 8;
 pub const HEADER: usize = 5;
 pub const EVERYONE: u8 = 255;
@@ -43,6 +41,8 @@ pub enum Hello {
         v: u32,
         game: String,
         name: String,
+        #[serde(default)]
+        profile: String,
         seats: usize,
         #[serde(default = "two")]
         min: usize,
@@ -53,6 +53,8 @@ pub enum Hello {
         v: u32,
         game: String,
         name: String,
+        #[serde(default)]
+        profile: String,
         seats: usize,
         #[serde(default = "two")]
         min: usize,
@@ -61,11 +63,21 @@ pub enum Hello {
         v: u32,
         code: String,
         name: String,
+        #[serde(default)]
+        profile: String,
     },
     Resume {
         v: u32,
         code: String,
         token: String,
+        #[serde(default)]
+        seen: u32,
+    },
+    /// Lugar de mesa reservada. Quem diz a mesa, o jogo e o lugar é o bilhete.
+    Seat {
+        v: u32,
+        ticket: String,
+        /// Zero quando o aparelho não tem nada da partida.
         #[serde(default)]
         seen: u32,
     },
@@ -81,7 +93,8 @@ impl Hello {
             Self::Create { v, .. }
             | Self::Quick { v, .. }
             | Self::Join { v, .. }
-            | Self::Resume { v, .. } => *v,
+            | Self::Resume { v, .. }
+            | Self::Seat { v, .. } => *v,
         }
     }
 }
@@ -97,6 +110,8 @@ pub enum Control {
         #[serde(default)]
         listed: bool,
     },
+    /// Pede o registro assinado da mesa. Só vale em sala com `reserved`.
+    Record,
 }
 
 /// Fechamento definitivo.
@@ -114,6 +129,14 @@ pub enum Refusal {
     Desync,
     Busy,
     Rate,
+    /// Bilhete de mesa reservada com assinatura errada, vencido ou torto.
+    Ticket,
+    /// Primeira entrada de um lugar de mesa reservada depois do prazo.
+    Late,
+    /// Quadro acima do teto da prova de uma mesa reservada.
+    Flood,
+    /// Mesa reservada que teve partida e já não guarda o registro.
+    Closed,
 }
 
 impl Refusal {
@@ -127,6 +150,10 @@ impl Refusal {
             Self::Desync => "desync",
             Self::Busy => "busy",
             Self::Rate => "rate",
+            Self::Ticket => "ticket",
+            Self::Late => "late",
+            Self::Flood => "flood",
+            Self::Closed => "closed",
         }
     }
 }
@@ -164,8 +191,7 @@ pub fn clean_name(raw: &str) -> String {
     kept.trim().to_owned()
 }
 
-/// Id do jogo é o nome da pasta em `games/`. O servidor não guarda lista: jogo
-/// novo não pede servidor novo.
+/// Sintaxe do filtro. A abertura também exige um motor registrado.
 pub fn valid_game(id: &str) -> bool {
     (1..=32).contains(&id.len())
         && id

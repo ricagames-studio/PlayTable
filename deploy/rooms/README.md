@@ -31,7 +31,7 @@ Os limites por endereço dependem de `X-Real-IP` trazer o jogador, e não a bord
 
 Reiniciar encerra as partidas em andamento. Os aparelhos recebem o código 1012, tentam voltar e, como a sala não existe mais, mostram que a conexão se perdeu. Veja `playing` no `/health` e escolha um horário vazio.
 
-Mudança de contrato ou de regra de jogo aumenta `PROTOCOL` em `core/net/RoomWire.gd` e em `rust/rooms/src/wire.rs`. Mantenha `OLDEST_PROTOCOL` na versão que ainda está nas lojas; o que for mais antigo recebe `version` e avisa que os aparelhos precisam da mesma versão.
+As salas comuns exigem o protocolo 4 no servidor e nos aplicativos. Clientes anteriores recebem `version`. Planeje a atualização em conjunto e encerre as mesas em andamento antes de reiniciar. O protocolo dos bilhetes assinados de campeonato é independente. Para compilar o serviço, mantenha o pacote Rust pai ao lado de `rust/rooms`. O servidor usa os motores compartilhados com a extensão Godot desativada.
 
 ## Reverter
 

@@ -1,11 +1,12 @@
 //! Salas online do PlayTable. Uma conexão WebSocket por aparelho faz tudo:
 //! abre ou encontra a sala, joga e volta depois de uma queda.
 //!
-//! O servidor ordena e entrega. As regras ficam nos aparelhos, com o de quem
-//! abriu a sala respondendo pelas cadeiras da máquina.
+//! A sala é a autoridade sobre sorteios, turnos e resultados.
 pub mod friends;
 pub mod hub;
+mod matches;
 pub mod room;
+pub use room::reserved;
 pub mod tv;
 pub mod wire;
 
@@ -49,6 +50,7 @@ const FLUSH_WAIT: Duration = Duration::from_secs(10);
 #[derive(Clone, Debug)]
 pub struct Config {
     pub max_rooms: usize,
+    pub progress: Option<playtable_casino::verified::Channel>,
     pub max_links: usize,
     /// Operadoras de celular põem muita gente atrás do mesmo endereço.
     pub links_per_ip: usize,
@@ -62,12 +64,19 @@ pub struct Config {
     /// Serviço de TV em loopback. Zero, ou segredo vazio, desliga a TV.
     pub tv_port: u16,
     pub tv_secret: tv::Secret,
+    /// O mesmo `CHAMPIONSHIPS_SECRET` do RicaGames. Vazio desliga as mesas
+    /// reservadas de campeonato.
+    pub championships_secret: reserved::Secret,
+    /// Mesas reservadas vivas ao mesmo tempo, contando as que só guardam a
+    /// prova de uma partida encerrada.
+    pub max_tables: usize,
 }
 
 impl Default for Config {
     fn default() -> Self {
         Self {
             max_rooms: 10_000,
+            progress: None,
             max_links: 20_000,
             links_per_ip: 256,
             hellos_per_minute: 240,
@@ -77,6 +86,8 @@ impl Default for Config {
             friend_calls_per_minute: 1_200,
             tv_port: 0,
             tv_secret: tv::Secret::default(),
+            championships_secret: reserved::Secret::default(),
+            max_tables: reserved::MAX_TABLES,
         }
     }
 }
@@ -93,6 +104,7 @@ pub struct App {
     config: Config,
     links: AtomicUsize,
     visitors: Mutex<HashMap<IpAddr, Visitor>>,
+    workers: Arc<tokio::sync::Semaphore>,
     boot: Instant,
     stop: watch::Sender<bool>,
 }
@@ -101,7 +113,9 @@ impl App {
     pub fn new(config: Config) -> Arc<Self> {
         Arc::new(Self {
             hub: Hub::new(config.max_rooms)
-                .with_tv(tv::Courier::new(config.tv_port, config.tv_secret.clone())),
+                .with_progress(config.progress.clone())
+                .with_tv(tv::Courier::new(config.tv_port, config.tv_secret.clone()))
+                .with_reserved(&config.championships_secret, config.max_tables),
             friends: Friends::new(
                 &config.friends_secret,
                 config.max_people,
@@ -110,6 +124,9 @@ impl App {
             config,
             links: AtomicUsize::new(0),
             visitors: Mutex::default(),
+            workers: Arc::new(tokio::sync::Semaphore::new(
+                std::thread::available_parallelism().map_or(1, usize::from),
+            )),
             boot: Instant::now(),
             stop: watch::channel(false).0,
         })
@@ -199,7 +216,12 @@ pub async fn keep_time(app: Arc<App>) {
     clock.set_missed_tick_behavior(MissedTickBehavior::Delay);
     loop {
         clock.tick().await;
-        app.hub.sweep(Instant::now());
+        if app.config.progress.is_some() {
+            let copy = app.clone();
+            let _ = tokio::task::spawn_blocking(move || copy.hub.sweep(Instant::now())).await;
+        } else {
+            app.hub.sweep(Instant::now());
+        }
         app.friends.sweep(Instant::now());
     }
 }
@@ -331,9 +353,13 @@ async fn serve(mut socket: WebSocket, link: Link) {
         _ => return,
     };
     let (tx, rx) = mpsc::channel(QUEUE);
+    // Relógio quebrado vence todo bilhete, em vez de aceitar um vencido.
+    let unix = SystemTime::UNIX_EPOCH
+        .elapsed()
+        .map_or(u64::MAX, |d| d.as_secs());
     let entered = hello
         .ok_or(Refusal::BadRequest)
-        .and_then(|hello| link.app.hub.enter(hello, tx, Instant::now()));
+        .and_then(|hello| link.app.hub.enter(hello, tx, Instant::now(), unix));
     match entered {
         Ok(session) => {
             let end = talk(&mut socket, rx, &session, &link.app).await;
@@ -386,7 +412,15 @@ async fn talk(
         tokio::select! {
             biased;
             // O bloco solta a trava do aviso antes de qualquer outra espera.
-            () = async { let _ = stop.wait_for(|stop| *stop).await; } => return End::Stopping,
+            () = async { let _ = stop.wait_for(|stop| *stop).await; } => {
+                // Em mesa reservada o registro sai antes do aviso de reinício:
+                // depois dele a prova da partida não existe mais.
+                if let Some(record) = session.parting(Instant::now()) {
+                    let _ = timeout(FLUSH_WAIT, socket.send(record)).await;
+                    tokio::time::sleep(reserved::LAST_WORD).await;
+                }
+                return End::Stopping
+            }
             out = rx.recv() => {
                 // Canal solto: outra conexão assumiu este lugar, ou a sala fechou.
                 let Some(first) = out else { return End::Lost };
@@ -409,7 +443,7 @@ async fn talk(
                     Some(Ok(Message::Binary(frame))) => {
                         if !budget.spend(frame.len(), now) { return End::Refused(Refusal::Rate) }
                         if frame.len() < HEADER { return End::Refused(Refusal::BadRequest) }
-                        if let Err(refusal) = session.forward(frame, now) {
+                        if let Err(refusal) = session.process(frame, &app.workers).await {
                             return End::Refused(refusal);
                         }
                         app.hub.moves.fetch_add(1, Relaxed);
@@ -421,6 +455,11 @@ async fn talk(
                             Ok(Control::Leave) => return End::Left,
                             Ok(Control::Tv { allow, listed }) => {
                                 if let Err(refusal) = session.consent(allow, listed, now) {
+                                    return End::Refused(refusal);
+                                }
+                            }
+                            Ok(Control::Record) => {
+                                if let Err(refusal) = session.record(now) {
                                     return End::Refused(refusal);
                                 }
                             }
@@ -455,6 +494,10 @@ async fn write(
             }
             Out::End(reason) => {
                 socket.flush().await?;
+                // Este fim vem logo atrás do registro final da mesa reservada.
+                if reason == reserved::CLOSED {
+                    tokio::time::sleep(reserved::LAST_WORD).await;
+                }
                 return Ok(Some(reason));
             }
         }

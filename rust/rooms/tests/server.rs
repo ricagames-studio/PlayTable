@@ -100,21 +100,32 @@ impl Phone {
         }
     }
 
+    async fn play(&mut self, revision: u32, index: u32) {
+        let command = json!({"r":1,"s":revision,"p":{"idx":index}});
+        self.say(255, command.to_string().as_bytes()).await;
+    }
+
+    async fn event(&mut self) -> (u32, Value) {
+        let (from, seq, body) = self.heard().await;
+        assert_eq!(from, 0);
+        (seq, serde_json::from_slice(&body).unwrap())
+    }
+
     fn resume(&self, seen: u32) -> Value {
-        json!({"op":"resume","v":3,"code":self.room["code"],"token":self.room["token"],"seen":seen})
+        json!({"op":"resume","v":4,"code":self.room["code"],"token":self.room["token"],"seen":seen})
     }
 }
 
 fn create(seats: usize) -> Value {
-    json!({"op":"create","v":3,"game":"ludo","name":"Ana","seats":seats})
+    json!({"op":"create","v":4,"game":if seats == 8 {"sinuca"} else {"jogo_da_velha"},"name":"Ana","seats":seats})
 }
 
 fn join(room: &Value, name: &str) -> Value {
-    json!({"op":"join","v":3,"code":room["code"],"name":name})
+    json!({"op":"join","v":4,"code":room["code"],"name":name})
 }
 
 fn quick(seats: usize) -> Value {
-    json!({"op":"quick","v":3,"game":"ludo","name":"Q","seats":seats})
+    json!({"op":"quick","v":4,"game":"ludo","name":"Q","seats":seats})
 }
 
 async fn get(at: SocketAddr, path: &str) -> String {
@@ -143,7 +154,7 @@ async fn eight_phones_share_one_table() {
         phone.control("room").await;
         phones.push(phone);
     }
-    let mut seeds = vec![];
+    let mut tables = vec![];
     for (i, phone) in phones.iter_mut().enumerate() {
         let room = if phone.room["started"] == true {
             phone.room.clone()
@@ -151,29 +162,18 @@ async fn eight_phones_share_one_table() {
             phone.started().await
         };
         assert_eq!(room["seat"], i + 1);
-        seeds.push(room["seed"].clone());
+        assert!(room.get("seed").is_none());
+        assert_eq!(room["authority"], true);
+        tables.push(room["state"]["tables"].clone());
     }
-    assert!(seeds.windows(2).all(|w| w[0] == w[1]));
-
-    for (i, phone) in phones.iter_mut().enumerate() {
-        phone.say(0, &[i as u8]).await;
+    assert!(tables.windows(2).all(|w| w[0] == w[1]));
+    assert_eq!(tables[0].as_array().unwrap().len(), 4);
+    for phone in &mut phones {
+        phone.say(255, br#"{"r":1,"s":0,"p":{"winner":1}}"#).await;
     }
-    // Todos veem a mesma ordem, cada um sem a própria jogada.
-    let mut orders = vec![];
-    for (i, phone) in phones.iter_mut().enumerate() {
-        let mut order = vec![None; 8];
-        for _ in 0..7 {
-            let (from, seq, load) = phone.heard().await;
-            assert_eq!(load, [from - 1]);
-            assert_ne!(from as usize, i + 1);
-            order[seq as usize - 1] = Some(from);
-        }
-        orders.push(order);
-    }
-    for position in 0..8 {
-        let seen: Vec<_> = orders.iter().filter_map(|o| o[position]).collect();
-        assert_eq!(seen.len(), 7);
-        assert!(seen.windows(2).all(|w| w[0] == w[1]));
+    for phone in &mut phones {
+        let (_, event) = phone.event().await;
+        assert_eq!(event, json!({"op":"denied","n":1}));
     }
 }
 
@@ -185,21 +185,27 @@ async fn a_dropped_phone_comes_back_without_losing_moves() {
     let mut guest = Phone::open(at, join(&room, "Bia")).await;
     guest.started().await;
     host.started().await;
-    host.say(0, b"one").await;
-    assert_eq!(guest.heard().await.1, 1);
-
+    host.play(0, 0).await;
+    assert_eq!(guest.event().await.0, 1);
+    assert_eq!(host.event().await.0, 1);
+    guest.play(1, 1).await;
+    assert_eq!(host.event().await.0, 2);
     let resume = guest.resume(1);
-    drop(guest); // sem despedida, como num celular que perde o sinal
+    drop(guest);
     assert_eq!(host.control("seat").await["on"], false);
-    host.say(0, b"two").await;
-    host.say(0, b"three").await;
+    host.play(2, 2).await;
+    assert_eq!(host.event().await.0, 3);
     let mut back = Phone::open(at, resume).await;
     assert_eq!(back.control("room").await["seat"], 2);
-    assert_eq!(back.heard().await, (1, 2, b"two".to_vec()));
-    assert_eq!(back.heard().await, (1, 3, b"three".to_vec()));
+    for (seq, rev) in [(2, 2), (3, 3)] {
+        let (seen, event) = back.event().await;
+        assert_eq!((seen, &event["s"]), (seq, &json!(rev)));
+        assert_eq!(event["p"]["idx"], rev - 1);
+    }
     assert_eq!(host.control("seat").await["on"], true);
-    back.say(0, b"four").await;
-    assert_eq!(host.heard().await.2, b"four");
+    back.n = 1;
+    back.play(3, 3).await;
+    assert_eq!(host.event().await.1["p"]["idx"], 3);
 }
 
 #[tokio::test]
@@ -216,8 +222,11 @@ async fn a_second_connection_replaces_the_first() {
         while let Some(Ok(_)) = guest.ws.next().await {}
     });
     end.await.expect("conexão antiga encerrada");
-    again.say(0, b"alive").await;
-    assert_eq!(host.heard().await.2, b"alive");
+    host.play(0, 4).await;
+    assert_eq!(again.event().await.1["p"]["idx"], 4);
+    assert_eq!(host.event().await.0, 1);
+    again.play(1, 5).await;
+    assert_eq!(host.event().await.1["p"]["idx"], 5);
 }
 
 #[tokio::test]
@@ -230,7 +239,7 @@ async fn refusals_name_the_reason() {
     let cases = [
         (join(&room, "Late"), "room_started"),
         (
-            json!({"op":"join","v":3,"code":"ZZZZZ","name":"x"}),
+            json!({"op":"join","v":4,"code":"ZZZZZ","name":"x"}),
             "room_not_found",
         ),
         (
@@ -240,12 +249,12 @@ async fn refusals_name_the_reason() {
         (create(9), "bad_request"),
         (create(1), "bad_request"),
         (
-            json!({"op":"create","v":3,"game":"../etc","name":"x","seats":2}),
+            json!({"op":"create","v":4,"game":"../etc","name":"x","seats":2}),
             "bad_request",
         ),
         (json!({"op":"explode"}), "bad_request"),
         (
-            json!({"op":"resume","v":3,"code":room["code"],"token":"x","seen":0}),
+            json!({"op":"resume","v":4,"code":room["code"],"token":"x","seen":0}),
             "room_not_found",
         ),
     ];
@@ -288,22 +297,22 @@ async fn the_list_shows_only_public_tables_with_room() {
     let hidden = hidden.control("room").await["code"].clone();
     let mut open = Phone::open(
         at,
-        json!({"op":"create","v":3,"game":"ludo","name":"Ana","seats":4,"public":true}),
+        json!({"op":"create","v":4,"game":"ludo","name":"Ana","seats":4,"public":true}),
     )
     .await;
     let code = open.control("room").await["code"].clone();
-    let page = get(at, "/api/v2/rooms?v=3&game=ludo").await;
+    let page = get(at, "/api/v2/rooms?v=4&game=ludo").await;
     assert!(page.starts_with("HTTP/1.1 200"), "{page}");
     assert!(page.contains(code.as_str().unwrap()));
     assert!(!page.contains(hidden.as_str().unwrap()));
     assert!(!page.contains("token"));
     let mut other = Phone::open(
         at,
-        json!({"op":"create","v":3,"game":"damas","name":"Bia","seats":2,"public":true}),
+        json!({"op":"create","v":4,"game":"damas","name":"Bia","seats":2,"public":true}),
     )
     .await;
     let newer = other.control("room").await["code"].clone();
-    let page = get(at, "/api/v2/rooms?v=3").await;
+    let page = get(at, "/api/v2/rooms?v=4").await;
     let place = |code: &serde_json::Value| page.find(code.as_str().unwrap());
     assert!(
         place(&newer).is_some() && place(&newer) < place(&code),
@@ -311,7 +320,7 @@ async fn the_list_shows_only_public_tables_with_room() {
     );
     assert!(place(&hidden).is_none());
     assert!(
-        get(at, "/api/v2/rooms?v=3&game=%2e%2e")
+        get(at, "/api/v2/rooms?v=4&game=%2e%2e")
             .await
             .contains(r#"{"rooms":[]}"#)
     );
@@ -324,13 +333,13 @@ async fn a_flood_ends_only_the_flooder() {
     let room = host.control("room").await;
     let mut guest = Phone::open(at, join(&room, "Bia")).await;
     guest.started().await;
-    let load = vec![1; 64];
+    let load = br#"{"r":1,"s":0,"p":{"idx":2}}"#;
     let mut cut = false;
     for _ in 0..400 {
         guest.n += 1;
-        let mut frame = vec![0];
+        let mut frame = vec![255];
         frame.extend(guest.n.to_le_bytes());
-        frame.extend(&load);
+        frame.extend(load);
         if guest.ws.send(Message::binary(frame)).await.is_err() {
             cut = true;
             break;
@@ -348,7 +357,8 @@ async fn a_flood_ends_only_the_flooder() {
     });
     end.await.expect("quem inunda perde a conexão");
     assert!(cut || app.links() == 1);
-    host.say(0, b"still here").await;
+    host.play(0, 0).await;
+    assert_eq!(host.event().await.1["op"], "play");
     assert!(get(at, "/health").await.contains(r#""status":"ok""#));
 }
 
@@ -421,25 +431,15 @@ async fn a_ping_before_the_hello_is_not_a_bad_request() {
 
 /// A versão que ainda está nas lojas joga entre si durante a atualização.
 #[tokio::test]
-async fn versions_play_side_by_side_and_never_mix() {
+async fn a_downgrade_cannot_reopen_the_relay() {
     let (at, _) = server(Config::default()).await;
-    let open = |v: u32| json!({"op":"quick","v":v,"game":"ludo","name":"Q","seats":4});
-    let mut old = Phone::open(at, open(2)).await;
-    let old_code = old.control("room").await["code"].clone();
-    let mut new = Phone::open(at, open(3)).await;
-    let new_code = new.control("room").await["code"].clone();
-    assert_ne!(old_code, new_code);
-    let mut again = Phone::open(at, open(2)).await;
-    assert_eq!(again.control("room").await["code"], old_code);
-    let has = |page: &str, code: &Value| page.contains(code.as_str().unwrap());
-    let page = get(at, "/api/v2/rooms").await;
-    assert!(has(&page, &old_code) && !has(&page, &new_code));
-    let page = get(at, "/api/v2/rooms?v=3").await;
-    assert!(has(&page, &new_code) && !has(&page, &old_code));
-    let crossed = json!({"op":"join","v":2,"code":new_code,"name":"x"});
-    let mut phone = Phone::open(at, crossed).await;
-    let Message::Close(Some(end)) = phone.next().await else {
-        panic!("fechamento esperado")
-    };
-    assert_eq!(end.reason.as_str(), "version");
+    for v in [2, 3, 5] {
+        let mut hello = quick(4);
+        hello["v"] = v.into();
+        let mut phone = Phone::open(at, hello).await;
+        let Message::Close(Some(end)) = phone.next().await else {
+            panic!("fechamento esperado")
+        };
+        assert_eq!(end.reason.as_str(), "version");
+    }
 }

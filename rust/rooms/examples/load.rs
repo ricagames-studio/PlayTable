@@ -22,6 +22,7 @@ async fn main() {
             .map_or(default, |v| v.parse().expect("número"))
     };
     let (tables, seats, seconds, rate) = (arg(1, 250), arg(2, 4), arg(3, 10), arg(4, 2));
+    assert!((2..=4).contains(&seats) && (1..=30).contains(&rate) && seconds > 0 && tables > 0);
     if let Ok(raw) = std::env::var("LOAD_SERVER") {
         let at: SocketAddr = raw.parse().expect("endereço");
         assert!(at.ip().is_loopback(), "só loopback");
@@ -78,6 +79,7 @@ async fn measure(at: SocketAddr, tables: usize, seats: usize, seconds: usize, ra
     while let Some(part) = reports.recv().await {
         all.extend(part);
     }
+    assert_eq!(all.len(), tables * seconds * rate, "partidas incompletas");
     all.sort_by(f32::total_cmp);
     let at = |q: f32| all[((all.len() - 1) as f32 * q) as usize];
     println!(
@@ -103,36 +105,42 @@ async fn table(
     for i in 0..seats {
         let (mut ws, _) = connect_async(&url).await.unwrap();
         let hello = if i == 0 {
-            json!({"op":"create","v":3,"game":"load","name":"h","seats":seats})
+            json!({"op":"create","v":4,"game":"memoria","name":"h","seats":seats})
         } else {
-            json!({"op":"join","v":3,"code":code,"name":"g"})
+            json!({"op":"join","v":4,"code":code,"name":"g"})
         };
         ws.send(Message::text(hello.to_string())).await.unwrap();
-        while code.is_empty() {
-            if let Some(Ok(Message::Text(t))) = ws.next().await {
-                let v: Value = serde_json::from_str(&t).unwrap();
-                code = v["code"].as_str().unwrap().to_owned();
+        // Esperar o lugar impede que duas conexões cheguem em ordem
+        // inversa e que a primeira intenção anteceda o início da partida.
+        loop {
+            let response = tokio::time::timeout(Duration::from_secs(10), ws.next())
+                .await
+                .expect("entrada demorou")
+                .expect("sala fechada")
+                .unwrap();
+            let Message::Text(t) = response else {
+                panic!("entrada recusada: {response:?}")
+            };
+            let view: Value = serde_json::from_str(&t).unwrap();
+            assert_eq!(view["seat"], i + 1);
+            code = view["code"].as_str().unwrap().to_owned();
+            if i + 1 < seats || view["started"] == true {
+                break;
             }
         }
         phones.push(ws);
     }
     tokio::spawn(async move {
-        let origin = Instant::now();
-        let (got, mut gets) = mpsc::unbounded_channel::<f32>();
-        let mut host = phones.remove(0);
-        for mut phone in phones {
-            let got = got.clone();
-            tokio::spawn(async move {
-                while let Some(Ok(m)) = phone.next().await {
-                    if let Message::Binary(b) = m {
-                        let sent = u64::from_le_bytes(b[5..13].try_into().unwrap());
-                        let now = origin.elapsed().as_nanos() as u64;
-                        let _ = got.send((now - sent) as f32 / 1e6);
-                    }
-                }
-            });
-        }
-        drop(got);
+        // Joga Memória com lances válidos. As primeiras 30 viradas percorrem
+        // o tabuleiro. Depois só escolhemos pares que já apareceram em público.
+        let mut numbers = vec![0u32; seats];
+        let mut turn = 0;
+        let mut round = 1;
+        let mut revision = 0;
+        let mut first = None;
+        let mut symbols = [None; 30];
+        let mut matched = [false; 30];
+        let mut over = false;
         // Começo espalhado: mesas de verdade não jogam todas no mesmo instante.
         let spread = std::process::id() as u64
             ^ at.port() as u64
@@ -140,18 +148,73 @@ async fn table(
         tokio::time::sleep(Duration::from_millis(spread % 1000)).await;
         let mut clock = tokio::time::interval(Duration::from_millis(1000 / rate as u64));
         let mut worst = vec![];
-        for n in 1..=(seconds * rate) as u32 {
+        for _ in 0..seconds * rate {
             clock.tick().await;
-            let mut frame = vec![0];
-            frame.extend(n.to_le_bytes());
-            frame.extend((origin.elapsed().as_nanos() as u64).to_le_bytes());
-            frame.extend([0; 48]);
-            host.send(Message::binary(frame)).await.unwrap();
-            let mut last = 0f32;
-            for _ in 1..seats {
-                last = last.max(gets.recv().await.expect("jogada perdida"));
+            let action = if over {
+                json!({"restart":true})
+            } else {
+                let card = symbols
+                    .iter()
+                    .position(Option::is_none)
+                    .or_else(|| {
+                        (0..30).find(|&i| {
+                            !matched[i]
+                                && first.is_none_or(|j: usize| j != i && symbols[i] == symbols[j])
+                        })
+                    })
+                    .unwrap();
+                json!({"card":card})
+            };
+            let mut frame = vec![255];
+            numbers[turn] += 1;
+            frame.extend(numbers[turn].to_le_bytes());
+            frame.extend(
+                json!({"r":round,"s":revision,"p":action})
+                    .to_string()
+                    .as_bytes(),
+            );
+            let sent = Instant::now();
+            phones[turn].send(Message::binary(frame)).await.unwrap();
+            let mut event = Value::Null;
+            for phone in &mut phones {
+                loop {
+                    match tokio::time::timeout(Duration::from_secs(10), phone.next())
+                        .await
+                        .expect("jogada sem resposta")
+                        .expect("conexão fechada")
+                        .unwrap()
+                    {
+                        Message::Binary(b) => {
+                            event = serde_json::from_slice(&b[5..]).unwrap();
+                            assert_eq!(event["op"], if over { "round" } else { "play" });
+                            break;
+                        }
+                        Message::Close(reason) => panic!("sala encerrada: {reason:?}"),
+                        _ => {}
+                    }
+                }
             }
-            worst.push(last);
+            worst.push(sent.elapsed().as_secs_f32() * 1000.);
+            if over {
+                first = None;
+                symbols.fill(None);
+                matched.fill(false);
+            } else {
+                let i = event["p"]["card"].as_u64().unwrap() as usize;
+                symbols[i] = event["p"]["symbol"].as_u64();
+                if let Some(j) = first.take() {
+                    if symbols[i] == symbols[j] {
+                        matched[i] = true;
+                        matched[j] = true;
+                    }
+                } else {
+                    first = Some(i);
+                }
+            }
+            round = event["r"].as_u64().unwrap();
+            revision = event["s"].as_u64().unwrap();
+            turn = event["state"]["turn"].as_u64().unwrap() as usize;
+            over = event["state"]["won"].is_boolean();
         }
         let _ = report.send(worst);
     });

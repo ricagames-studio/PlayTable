@@ -9,6 +9,8 @@ description = "Salas e partidas online do PlayTable, de 2 a 8 aparelhos, em mem√
 [workspace]
 
 [dependencies]
+playtable_casino = { path = "..", default-features = false, features = ["rooms"] }
+cozy-chess = "0.3.4"
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
 base64 = { version = "0.22", default-features = false, features = ["alloc"] }
 bytes = "1"

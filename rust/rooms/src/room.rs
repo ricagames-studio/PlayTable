@@ -68,8 +68,10 @@ pub struct Room {
     fill_at: Option<Instant>,
     members: Vec<Member>,
     started: bool,
-    /// Sorteio da partida, igual para todos e escolhido por quem não joga.
-    seed: u32,
+    live: Option<authority::Live>,
+    pub(crate) progress: Option<std::sync::Arc<playtable_casino::verified::Channel>>,
+    // O vínculo permanece com a pessoa quando a ordem do saguão muda.
+    identities: std::collections::HashMap<u64, String>,
     closed: bool,
     seq: u32,
     log: VecDeque<Entry>,
@@ -77,6 +79,8 @@ pub struct Room {
     touched: Instant,
     now: Instant,
     tv: room_tv::Stage,
+    /// Presente só nas mesas de campeonato.
+    reserved: Option<reserved::Reserved>,
 }
 
 /// Quem sou eu nesta sala. É o que a conexão guarda.
@@ -101,7 +105,9 @@ impl Room {
             fill_at: None,
             members: Vec::with_capacity(cap),
             started: false,
-            seed: 0,
+            live: None,
+            progress: None,
+            identities: Default::default(),
             closed: false,
             seq: 0,
             log: VecDeque::new(),
@@ -109,6 +115,7 @@ impl Room {
             touched: now,
             now,
             tv: room_tv::Stage::default(),
+            reserved: None,
         }
     }
 
@@ -134,6 +141,7 @@ impl Room {
     pub fn close(&mut self) {
         self.closed = true;
         self.members.clear();
+        self.live = None;
         self.log.clear();
         self.reset_tv();
     }
@@ -161,7 +169,26 @@ impl Room {
     // ----------------------------------------------------------- entradas
 
     pub fn join(&mut self, name: String, link: u64, tx: Tx, now: Instant) -> Result<Pass, Refusal> {
-        if self.closed {
+        self.join_profile(name, None, link, tx, now)
+    }
+
+    pub(crate) fn join_profile(
+        &mut self,
+        name: String,
+        user: Option<String>,
+        link: u64,
+        tx: Tx,
+        now: Instant,
+    ) -> Result<Pass, Refusal> {
+        if self.progress.is_some() != user.is_some()
+            || user
+                .as_ref()
+                .is_some_and(|id| self.identities.values().any(|other| other == id))
+        {
+            return Err(Refusal::Ticket);
+        }
+        // Em mesa reservada só se entra com bilhete, e o código não a revela.
+        if self.closed || self.reserved.is_some() {
             return Err(Refusal::NotFound);
         }
         if self.started {
@@ -171,6 +198,9 @@ impl Room {
             return Err(Refusal::Full);
         }
         let member = rand::random();
+        if let Some(id) = user {
+            self.identities.insert(member, id);
+        }
         self.members.push(Member {
             id: member,
             token: format!("{:032x}", rand::random::<u128>()),
@@ -209,10 +239,25 @@ impl Room {
         else {
             return Err(Refusal::NotFound);
         };
-        let oldest = self.log.front().map_or(self.seq + 1, |e| e.seq);
-        if seen > self.seq || seen + 1 < oldest {
+        if !self.covers(seen) {
             return Err(Refusal::Desync);
         }
+        let pass = self.rebind(seat, seen, link, tx, now);
+        self.begin_reserved(now);
+        Ok(pass)
+    }
+
+    /// O histórico guardado ainda alcança quem recebeu até `seen`?
+    fn covers(&self, seen: u32) -> bool {
+        let oldest = self.log.front().map_or(self.seq + 1, |e| e.seq);
+        seen <= self.seq && seen + 1 >= oldest
+    }
+
+    /// Liga uma conexão nova a um lugar que já tem dono e manda o que faltou.
+    fn rebind(&mut self, seat: usize, seen: u32, link: u64, tx: Tx, now: Instant) -> Pass {
+        self.touched = now;
+        self.now = now;
+        self.displace(seat);
         let member = {
             let m = &mut self.members[seat];
             // Soltar o canal antigo encerra a conexão que ele servia.
@@ -220,8 +265,6 @@ impl Room {
             m.lost_at = None;
             m.id
         };
-        self.touched = now;
-        self.now = now;
         let mut batch = vec![text(&self.view(seat))];
         batch.extend(
             self.log
@@ -232,14 +275,16 @@ impl Room {
         batch.extend(self.tv_status(seat).map(|status| text(&status)));
         let _ = tx.try_send(Out::Many(batch));
         self.presence(seat, true);
-        Ok(Pass { member, link })
+        Pass { member, link }
     }
 
     // ------------------------------------------------------------ partida
 
     pub fn start(&mut self, pass: Pass, now: Instant) {
         let host = self.host();
-        if self.seat_of(pass) == host && !self.started && self.members.len() >= self.min {
+        // Mesa reservada começa sozinha, com os dois presentes.
+        let manual = self.reserved.is_none();
+        if manual && self.seat_of(pass) == host && !self.started && self.members.len() >= self.min {
             self.begin(now);
         }
     }
@@ -249,7 +294,10 @@ impl Room {
         self.fill_at = None;
         self.touched = now;
         self.now = now;
-        self.seed = rand::random_range(1..=u32::MAX);
+        if self.reserved.is_none() && !self.open_game(1) {
+            self.close();
+            return;
+        }
         self.announce();
     }
 
@@ -269,9 +317,16 @@ impl Room {
         if n <= got {
             return Ok(()); // reenvio de algo que já tinha chegado
         }
-        if n != got + 1 {
+        if got.checked_add(1) != Some(n) {
             return Err(Refusal::Desync);
         }
+        if self.reserved.is_none() {
+            if to != EVERYONE {
+                return Err(Refusal::BadRequest);
+            }
+            return self.command(from, n, &frame[HEADER..], now);
+        }
+        self.admit(from, &frame, now)?;
         self.members[from].got = n;
         self.touched = now;
         self.now = now;
@@ -300,6 +355,7 @@ impl Room {
     fn record(&mut self, from: u8, mask: u8, frame: Bytes) {
         self.seq += 1;
         let frame = stamp(frame, from, self.seq);
+        self.keep_frame(from, mask, &frame);
         for seat in 0..self.members.len() {
             if mask & (1 << seat) != 0 {
                 self.push(seat, Message::Binary(frame.clone()));
@@ -335,6 +391,7 @@ impl Room {
             m.link = None;
             m.lost_at = Some(now);
             self.presence(seat, false);
+            self.note("left", seat);
         }
     }
 
@@ -344,6 +401,7 @@ impl Room {
             m.gone = true;
             m.link = None;
             m.lost_at = None;
+            self.note("gone", seat);
             let host = self.host().map_or(0, |h| h + 1);
             // A saída entra na ordem das jogadas: a máquina assume o lugar no
             // mesmo ponto da partida em todos os aparelhos.
@@ -353,16 +411,22 @@ impl Room {
             let mask = self.present();
             if mask != 0 {
                 self.record(0, mask, frame.into());
+                self.vacate_game(seat);
             }
             // Mudou quem está à mesa: o aceite de antes não vale mais.
             self.reset_tv();
+            self.tell_record();
+        } else if self.reserved.is_some() {
+            self.vacate(seat);
         } else {
             // Antes de começar os lugares se reacomodam, sem buraco no meio.
-            self.members.remove(seat);
+            let old = self.members.remove(seat);
+            self.identities.remove(&old.id);
             self.arm_fill();
             self.announce();
         }
-        if self.members.iter().all(|m| m.gone) {
+        // A mesa reservada fica, vazia, enquanto guarda a prova.
+        if self.reserved.is_none() && self.members.iter().all(|m| m.gone) {
             self.close();
         }
     }
@@ -375,6 +439,9 @@ impl Room {
             (false, true) => PUBLIC_GRACE,
             (false, false) => PRIVATE_GRACE,
         };
+        // Antes de os prazos de queda vencerem: quem cai agora ainda conta
+        // como presente para a guarda da mesa reservada.
+        let kept = self.kept(now);
         while let Some(seat) = self.members.iter().position(|m| {
             m.lost_at
                 .is_some_and(|t| now.saturating_duration_since(t) >= grace)
@@ -385,7 +452,11 @@ impl Room {
             self.begin(now);
         }
         let ttl = if self.started { IDLE_TTL } else { LOBBY_TTL };
-        if !self.closed && now.saturating_duration_since(self.touched) >= ttl {
+        let expired = match kept {
+            Some(kept) => !kept,
+            None => now.saturating_duration_since(self.touched) >= ttl,
+        };
+        if !self.closed && expired {
             for m in &self.members {
                 if let Some((_, tx)) = &m.link {
                     let _ = tx.try_send(Out::End("idle"));
@@ -394,6 +465,7 @@ impl Room {
             self.close();
         }
         if !self.closed {
+            self.automatic();
             self.tick_tv();
         }
         !self.closed
@@ -403,6 +475,10 @@ impl Room {
 
     /// Quem abriu a sala. Se saiu, o primeiro lugar que ainda tem gente.
     fn host(&self) -> Option<usize> {
+        // Em mesa reservada o anfitrião é o lugar 1 até o fim.
+        if self.reserved.is_some() && !self.members.is_empty() {
+            return Some(0);
+        }
         self.members.iter().position(|m| !m.gone)
     }
 
@@ -424,7 +500,7 @@ impl Room {
         let mut view = json!({
             "op": "room", "code": self.code, "game": self.game,
             "cap": self.cap, "min": self.min, "public": self.public,
-            "started": self.started, "seed": self.seed, "seat": seat + 1, "token": me.token, "got": me.got,
+            "started": self.started, "seat": seat + 1, "token": me.token, "got": me.got,
             "host": self.host().map_or(0, |h| h + 1),
             "wait": self.fill_at.map(|at| at.saturating_duration_since(self.now).as_secs()),
             "players": self.members.iter().map(|m| json!({
@@ -434,6 +510,19 @@ impl Room {
         // Sala sem TV continua com a mesma visão de sempre, sem o campo.
         if self.tv_supported() {
             view["tv_supported"] = true.into();
+        }
+        if self.reserved.is_some() {
+            view["reserved"] = true.into();
+            // Marcador legado dos dois duelos determinísticos de campeonato.
+            view["seed"] = 1.into();
+        } else {
+            view["authority"] = true.into();
+            if self.progress.is_some() {
+                view["ranked"] = true.into();
+            }
+            if let Some(live) = &self.live {
+                view["state"] = live.initial(seat);
+            }
         }
         view
     }
@@ -467,12 +556,19 @@ impl Room {
         {
             m.link = None;
             m.lost_at = Some(self.now);
+            self.note("left", seat);
         }
     }
 }
 
 #[path = "room_tv.rs"]
 mod room_tv;
+
+#[path = "authority.rs"]
+mod authority;
+
+#[path = "reserved.rs"]
+pub mod reserved;
 
 #[cfg(test)]
 #[path = "room_tests.rs"]

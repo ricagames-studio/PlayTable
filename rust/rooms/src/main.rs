@@ -31,6 +31,7 @@ async fn run() -> io::Result<()> {
     let tv_port: u16 = setting("TV_PORT", 0);
     let default = Config::default();
     let app = App::new(Config {
+        progress: playtable_casino::verified::Channel::configured()?,
         max_rooms: setting("ROOMS_MAX_ROOMS", default.max_rooms),
         max_links: setting("ROOMS_MAX_LINKS", default.max_links),
         links_per_ip: setting("ROOMS_LINKS_PER_IP", default.links_per_ip),
@@ -44,6 +45,8 @@ async fn run() -> io::Result<()> {
         ),
         tv_port,
         tv_secret: setting("TV_INTERNAL_SECRET", String::new()).into(),
+        championships_secret: setting("CHAMPIONSHIPS_SECRET", String::new()).into(),
+        max_tables: setting("ROOMS_MAX_TABLES", default.max_tables),
     });
     if tv_port != 0 && app.hub.tv().is_none() {
         eprintln!("TV_PORT sem TV_INTERNAL_SECRET utilizável: TV desligada");

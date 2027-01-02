@@ -116,24 +116,26 @@ fn only_a_supported_game_and_version_offers_tv() {
 
 #[test]
 fn every_networked_game_airs_under_its_own_name() {
-    // O aplicativo e a sala guardam a mesma lista, cada um na sua língua.
+    // Cada entrada do aplicativo deve abrir no registro único da sala.
     let app = include_str!("../../../core/configs/GameDefinition.gd");
     let mut listed: Vec<_> = app
         .lines()
-        .filter_map(|line| line.trim().strip_suffix("\",")?.split_once("\": \"playtable/"))
+        .filter_map(|line| {
+            line.trim()
+                .strip_suffix("\",")?
+                .split_once("\": \"playtable/")
+        })
         .map(|(id, name)| {
             assert_eq!(id.trim_start_matches('"'), name);
             name
         })
         .collect();
-    let mut games = room_tv::GAMES.to_vec();
     listed.sort_unstable();
-    games.sort_unstable();
-    assert_eq!(games, listed);
-    games.dedup();
-    assert_eq!(games.len(), 28);
-    for game in games {
-        let mut t = table(game, 3, 2);
+    listed.dedup();
+    assert_eq!(listed.len(), 28);
+    for game in listed {
+        assert!(crate::matches::capacity(game).is_some());
+        let mut t = table(game, PROTOCOL, 2);
         let grant = t.go_live();
         assert!(grant.active && grant.game == game);
         assert_eq!(t.g[0].status(), "live", "{game}");
@@ -219,7 +221,7 @@ fn one_no_ends_the_show_and_the_next_needs_everyone_and_a_new_address() {
 
 #[test]
 fn a_brief_drop_keeps_the_show_and_a_departure_ends_it() {
-    let mut t = table("quatro_em_linha", 3, 3);
+    let mut t = table("ludo", 4, 3);
     let token = t.g[0].texts()[0]["token"].as_str().unwrap().to_owned();
     let grant = t.go_live();
     t.room.lost(t.g[0].pass, t.now);
@@ -290,7 +292,7 @@ fn a_refusal_turns_tv_off_without_touching_the_match() {
     let grant = t.only_grant();
     t.room.tv_answer(grant.id, Answer::Refused, t.now);
     assert_eq!(t.g[0].status(), "off");
-    let frame = Bytes::from_static(&[0, 1, 0, 0, 0, 7]);
+    let frame = Bytes::from_static(b"\xff\x01\0\0\0{\"r\":1,\"s\":0,\"p\":{\"col\":1}}");
     t.room.forward(t.g[0].pass, frame, t.now).unwrap();
     assert!(matches!(
         t.g[1].rx.try_recv(),

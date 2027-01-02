@@ -140,15 +140,23 @@ async fn duel(at: SocketAddr, game: &str, v: u32) -> (Phone, Phone, Value) {
     (host, guest, room)
 }
 
-async fn plays(from: &mut Phone, to: &mut Phone, n: u8) {
-    from.0
-        .send(Message::binary(vec![0, n, 0, 0, 0, 42]))
-        .await
-        .unwrap();
-    loop {
-        if let Message::Binary(frame) = to.next().await {
-            assert_eq!(frame.last(), Some(&42));
-            return;
+async fn plays(from: &mut Phone, to: &mut Phone, n: u8, seat: u8) {
+    let turn = 2 * (n - 1) + seat - 1;
+    let mut frame = vec![255, n, 0, 0, 0];
+    frame.extend(
+        json!({"r":1,"s":turn,"p":{"col":turn/6}})
+            .to_string()
+            .as_bytes(),
+    );
+    from.0.send(Message::binary(frame)).await.unwrap();
+    for player in [from, to] {
+        loop {
+            if let Message::Binary(frame) = player.next().await {
+                let event: Value = serde_json::from_slice(&frame[5..]).unwrap();
+                assert_eq!(event["op"], "play");
+                assert_eq!(event["s"], turn + 1);
+                break;
+            }
         }
     }
 }
@@ -161,7 +169,7 @@ fn yes() -> Value {
 async fn a_show_is_granted_renewed_revoked_and_reborn_elsewhere() {
     let (port, mut grants) = tv_service().await;
     let (at, app) = server(port).await;
-    let (mut host, mut guest, room) = duel(at, "quatro_em_linha", 3).await;
+    let (mut host, mut guest, room) = duel(at, "quatro_em_linha", 4).await;
     assert_eq!(room["tv_supported"], true);
 
     host.tell(yes()).await;
@@ -212,7 +220,7 @@ async fn other_games_are_granted_under_their_own_name() {
     let (port, mut grants) = tv_service().await;
     let (at, _) = server(port).await;
     for game in ["sinuca", "poker", "purrinha"] {
-        let (mut host, mut guest, room) = duel(at, game, 3).await;
+        let (mut host, mut guest, room) = duel(at, game, 4).await;
         assert_eq!(room["tv_supported"], true, "{game}");
         host.tell(yes()).await;
         guest.tell(yes()).await;
@@ -228,7 +236,7 @@ async fn other_games_are_granted_under_their_own_name() {
 async fn leaving_the_table_revokes() {
     let (port, mut grants) = tv_service().await;
     let (at, _) = server(port).await;
-    let (mut host, mut guest, _) = duel(at, "quatro_em_linha", 3).await;
+    let (mut host, mut guest, _) = duel(at, "quatro_em_linha", 4).await;
     host.tell(yes()).await;
     guest.tell(yes()).await;
     host.tv("live").await;
@@ -248,14 +256,14 @@ async fn the_match_goes_on_when_the_service_is_down_or_stuck() {
     drop(gone);
     for port in [stuck_port, gone_port] {
         let (at, _) = server(port).await;
-        let (mut host, mut guest, _) = duel(at, "quatro_em_linha", 3).await;
+        let (mut host, mut guest, _) = duel(at, "quatro_em_linha", 4).await;
         host.tell(yes()).await;
         guest.tell(yes()).await;
         guest.tv("waiting").await;
         let quick = timeout(Duration::from_secs(1), async {
             for n in 1..=5 {
-                plays(&mut host, &mut guest, n).await;
-                plays(&mut guest, &mut host, n).await;
+                plays(&mut host, &mut guest, n, 1).await;
+                plays(&mut guest, &mut host, n, 2).await;
             }
         });
         quick.await.expect("a TV atrasou a partida");
@@ -264,22 +272,17 @@ async fn the_match_goes_on_when_the_service_is_down_or_stuck() {
 
 #[tokio::test]
 async fn rooms_without_tv_stay_exactly_as_they_were() {
-    let (port, mut grants) = tv_service().await;
-    let (with_tv, _) = server(port).await;
-    let (without, _) = server(0).await;
-    for (at, game, v) in [
-        (with_tv, "quatro_em_linha", 2),
-        (with_tv, "hanoi", 3),
-        (without, "quatro_em_linha", 3),
-    ] {
+    let (at, _) = server(0).await;
+    for (game, v) in [("quatro_em_linha", 4), ("jogo_da_velha", 4)] {
         let (mut host, mut guest, room) = duel(at, game, v).await;
         assert!(room.get("tv_supported").is_none(), "{game} v{v}");
-        plays(&mut host, &mut guest, 1).await;
+        if game == "quatro_em_linha" {
+            plays(&mut host, &mut guest, 1, 1).await;
+        }
         host.tell(yes()).await;
         let Message::Close(Some(end)) = host.next().await else {
             panic!("fechamento esperado: {game} v{v}")
         };
         assert_eq!(end.reason.as_str(), "bad_request");
     }
-    assert!(grants.try_recv().is_err());
 }
