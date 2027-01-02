@@ -35,6 +35,10 @@ func _run() -> void:
 	_net.peer_left.connect(func() -> void: _note({"event": "peer_left", "why": _net.end_reason_key}))
 	_net.player_left.connect(func(who: int) -> void: _note({"event": "player_left", "seat": who}))
 	_net.link_changed.connect(func(on: bool) -> void: _note({"event": "link", "on": on, "ms": Time.get_ticks_msec()}))
+	if seat == 1 and _env("MENU") == "1":
+		_net.players_changed.connect(func() -> void:
+			if _net.is_active():
+				_note({"event": "peer", "on": _net.is_online(2)}))
 
 	for game_id in _env("GAME").split(","):
 		_game = game_id
@@ -106,19 +110,22 @@ func _match(game_id: String, seat: int, people: int) -> void:
 	var quits_at := int(_env("QUIT_AFTER"))   # sai de propósito depois de N jogadas
 	var cuts_at := int(_env("CUT_AFTER"))     # perde a conexão depois de N jogadas
 	var plays := 0
+	var stress := _env("STRESS") == "1"
+	var threshold := 0 if game_id == "blackjack" else maxi(1, int(_env("AFTER")))
 	for number in range(1, int(_env("ROUNDS")) + 1):
 		await _until(func() -> bool: return _net.round_number == number and (not table.game_over or
 			(_net.authoritative() and _net.server_view.get("won") is bool)), "rodada %d" % number)
 		while not table.game_over:
 			if _late():
 				return _fail("parou: %s" % JSON.stringify(pilot.describe()))
-			if _env("STRESS") == "1" and (_net.server_revision > 0 or game_id == "blackjack" or _env("REOPEN") == "1") and not FileAccess.file_exists(_out + "/released"):
+			if stress and (_net.server_revision >= threshold or _env("REOPEN") == "1"):
 				await _until(func() -> bool: return not _net.awaiting_reply() and _net._inbox.is_empty() and not table.net_busy(), "reprodução da mesa")
 				_note({"event": "paused", "revision": _net.server_revision, "seat": seat})
 				Engine.max_fps = 15
 				await _until(func() -> bool: return FileAccess.file_exists(_out + "/released"), "falhas de rede")
 				Engine.max_fps = 60
 				Engine.time_scale = 6.0
+				stress = false
 				continue
 			if not _net.awaiting_reply() and pilot.my_turn() and not table.net_busy():
 				pilot.play()
@@ -157,6 +164,8 @@ func _match(game_id: String, seat: int, people: int) -> void:
 				table.restart_game()
 	await _until(func() -> bool: return _all_done(int(_env("ROUNDS"))), "todos no fim")
 	_note({"event": "end", "plays": plays})
+	if _env("STRESS") == "1" and FileAccess.file_exists(_net.RETURN_FILE):
+		return _fail("a credencial da partida encerrada permaneceu no perfil")
 	_net.leave()
 	# O teste acelera a partida, mas a saída de áudio usa tempo real.
 	# Pare os efeitos de resultado antes dos quadros finais de limpeza.

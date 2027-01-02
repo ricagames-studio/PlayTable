@@ -43,12 +43,11 @@ class Bridge:
             rx.setblocking(False)
             while data := await reader.read(1200):
                 if self.slow:
-                    self.packets += 1
-                    drop = self.packets % 4 == 0
                     await asyncio.sleep(0.220)
                     await loop.sock_sendto(tx, data, rx.getsockname())
                     packet, _ = await loop.sock_recvfrom(rx, 1200)
-                    if drop:
+                    self.packets += 1
+                    if self.packets % 4 == 0:
                         self.lost += 1
                         await asyncio.sleep(0.250)
                         await loop.sock_sendto(tx, data, rx.getsockname())
@@ -128,13 +127,16 @@ async def play(game, godot, root, options):
     def client(seat, name, reopen=False):
         home = root / f"home-{seat}"
         home.mkdir(exist_ok=reopen)
-        spawn(name, [godot, "--headless", "--path", str(ROOT), "-s", "tests/net/client.gd"],
+        command = [godot, "--headless", "--path", str(ROOT)]
+        if name != "menu":
+            command.extend(["-s", "tests/net/client.gd"])
+        spawn(name, command,
               HOME=str(home), CFFIXED_USER_HOME=str(home), XDG_DATA_HOME=str(home),
               PLAYTABLE_API=f"http://{HOST}:{port if seat == 1 else proxy_port}/api/v2",
               NETTEST_OUT=str(root), NETTEST_GAME=game, NETTEST_DOOR="server", NETTEST_SEAT=str(seat),
               NETTEST_LIMIT_MS=str((options.limit + 150) * 1000), NETTEST_PEOPLE="2", NETTEST_CAP="2",
               NETTEST_SEED="7", NETTEST_ROUNDS="1", NETTEST_STAY="1,2", NETTEST_STRESS="1",
-              NETTEST_REOPEN=str(int(reopen)))
+              NETTEST_REOPEN=str(int(reopen)), NETTEST_MENU=str(int(options.menu)), NETTEST_AFTER=str(options.after))
 
     async def stop(name, graceful=False):
         process = processes[name]
@@ -152,7 +154,17 @@ async def play(game, godot, root, options):
         await server("server")
         client(1, "one")
         client(2, "two")
-        await until("primeira jogada", lambda: notes("one", "paused") and notes("two", "paused"))
+        def ready():
+            return all(notes(n, "paused") for n in ("one", "two")) or (
+                game == "blackjack" and all(notes(n, "round") for n in ("one", "two")))
+
+        await until("primeira jogada", ready)
+        if game == "blackjack" and not notes("one", "paused"):
+            # A banca pode receber 21 na distribuição e encerrar sem nenhuma
+            # decisão dos jogadores. Essa mão não exercita uma queda em jogo.
+            if all(notes(n, "round")[0]["revision"] == 0 for n in ("one", "two")):
+                return None
+            raise RuntimeError("Blackjack terminou antes da interrupção")
         before = notes("two", "paused")[0]["revision"]
         if not bridge.lost:
             raise RuntimeError("nenhum pacote descartado")
@@ -164,7 +176,16 @@ async def play(game, godot, root, options):
         await until("reconexão", lambda: links("two")[-2:] == [False, True])
         if options.outage >= 10 and not bridge.refused:
             raise RuntimeError("nenhuma tentativa durante a queda")
+        if options.menu:
+            await until("presença após reconexão", lambda: notes("one", "peer")[-1]["on"])
         await stop("two")
+        if options.menu:
+            # Abertura normal pelo MainMenu, sem script de teste no segundo Godot.
+            await until("aplicativo fechado", lambda: not notes("one", "peer")[-1]["on"])
+            client(2, "menu", True)
+            await until("retomada pelo menu inicial", lambda: notes("one", "peer")[-1]["on"])
+            await stop("menu")
+            await until("segundo fechamento", lambda: not notes("one", "peer")[-1]["on"])
         client(2, "back", True)
         await until("reabertura", lambda: notes("back", "paused"))
         if notes("back", "paused")[0]["revision"] < before:
@@ -208,11 +229,13 @@ async def main():
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--outage", type=int, default=30)
+    parser.add_argument("--menu", action="store_true", help="também abre o aplicativo pelo menu normal")
+    parser.add_argument("--after", type=int, default=1, help="revisão mínima para iniciar a queda, exceto Blackjack")
     parser.add_argument("--limit", type=int, default=420)
     args = parser.parse_args()
     known = catalog()
     games = list(known) if args.all else args.games
-    if not games or set(games) - known.keys() or min(args.jobs, args.outage, args.limit) < 1:
+    if not games or set(games) - known.keys() or min(args.jobs, args.outage, args.limit, args.after) < 1:
         parser.error("Informe jogos válidos ou --all e parâmetros positivos")
     godot = subprocess.check_output([ROOT / "scripts/godot_bin.sh"], text=True).strip()
     subprocess.run(["cargo", "build", "--locked", "--manifest-path", "rust/rooms/Cargo.toml"], cwd=ROOT, check=True)
@@ -221,14 +244,19 @@ async def main():
     async def run(game):
         async with limit:
             start = time.monotonic()
-            with tempfile.TemporaryDirectory() as tmp:
-                try:
-                    result = await play(game, godot, Path(tmp), args)
-                except Exception as error:
-                    print(f"FALHA {game} {error}", flush=True)
-                    return False
-                print(f"OK {game} {result} {time.monotonic() - start:.1f}s", flush=True)
-                return True
+            for _ in range(4):
+                with tempfile.TemporaryDirectory() as tmp:
+                    try:
+                        result = await play(game, godot, Path(tmp), args)
+                    except Exception as error:
+                        print(f"FALHA {game} {error}", flush=True)
+                        return False
+                    if result is not None:
+                        print(f"OK {game} {result} {time.monotonic() - start:.1f}s", flush=True)
+                        return True
+                    print(f"{game} sem jogada possível na distribuição inicial", flush=True)
+            print(f"FALHA {game} sem mão jogável", flush=True)
+            return False
 
     results = await asyncio.gather(*(run(game) for game in games))
     print(f"{sum(results)}/{len(games)} partidas completas, queda de {args.outage}s")

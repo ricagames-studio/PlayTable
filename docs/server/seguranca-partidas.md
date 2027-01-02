@@ -92,6 +92,7 @@ para interromper a conexão de um deles depois de duas jogadas.
 
 ```sh
 python3 tests/run_rooms_resilience.py --all --jobs 3
+python3 tests/run_rooms_resilience.py jogo_da_velha --after 4 --outage 65 --menu
 ```
 
 Cada partida usa dois processos Godot com perfis temporários e um servidor Rust
@@ -107,6 +108,13 @@ sala, jogo, cadeira e revisão. Em seguida encerra o servidor por SIGTERM,
 abre outro na mesma porta e exige que ambos reconectem. Os pilotos voltam
 a jogar até o veredito. O teste compara a revisão, o resumo da mesa e os
 resultados individuais. Consulte [recuperação e limites](salas.md#quedas).
+
+O segundo comando interrompe o Jogo da Velha na quarta jogada durante 65 s.
+Também abre um processo Godot sem piloto pelo menu inicial. O primeiro jogador
+precisa observar a volta da cadeira antes que o teste feche o aplicativo de
+novo e retome a partida com o piloto. No Blackjack a interrupção ocorre após
+a distribuição, antes da primeira escolha. Mãos encerradas na distribuição
+não contam como teste de reconexão.
 
 ### Queda e reconexão nos outros 24 jogos
 
