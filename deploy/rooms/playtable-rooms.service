@@ -9,11 +9,15 @@ DynamicUser=yes
 ExecStart=/usr/local/bin/playtable-rooms
 Environment=ROOMS_HOST=127.0.0.1 ROOMS_PORT=8092 ROOMS_WORKERS=1 ROOMS_TRUST_PROXY=1
 Environment=ROOMS_MAX_ROOMS=2000 ROOMS_MAX_LINKS=3000
+RuntimeDirectory=playtable-rooms
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+Environment=ROOMS_RESTART_DIR=/run/playtable-rooms
 # FRIENDS_SECRET=..., o mesmo do .env do RicaGames. Sem o arquivo, a presença fica desligada.
 EnvironmentFile=-/etc/playtable-rooms.env
 Restart=on-failure
 RestartSec=2
-TimeoutStopSec=8
+TimeoutStopSec=30
 LimitNOFILE=16384
 MemoryHigh=112M
 MemoryMax=128M

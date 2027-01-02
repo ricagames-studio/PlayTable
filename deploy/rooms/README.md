@@ -29,9 +29,11 @@ Os limites por endereço dependem de `X-Real-IP` trazer o jogador, e não a bord
 
 ## Atualizar
 
-Reiniciar encerra as partidas em andamento. Os aparelhos recebem o código 1012, tentam voltar e, como a sala não existe mais, mostram que a conexão se perdeu. Veja `playing` no `/health` e escolha um horário vazio.
+O modelo de unidade deste diretório reserva `/run/playtable-rooms` em modo 0700. Em um `systemctl restart playtable-rooms`, o processo anterior recebe SIGTERM, avisa os aparelhos com 1012 e entrega as partidas comuns ao sucessor. O novo processo lê e remove o arquivo privado antes de aceitar as conexões. A janela de retorno é de 90 segundos desde a queda de cada cliente. Veja [recuperação das salas](../../docs/server/salas.md#quedas).
 
-As salas comuns exigem o protocolo 4 no servidor e nos aplicativos. Clientes anteriores recebem `version`. Planeje a atualização em conjunto e encerre as mesas em andamento antes de reiniciar. O protocolo dos bilhetes assinados de campeonato é independente. Para compilar o serviço, mantenha o pacote Rust pai ao lado de `rust/rooms`. O servidor usa os motores compartilhados com a extensão Godot desativada.
+Na primeira instalação desta mudança, espere `playing` chegar a zero em `/health`. A versão antiga não entrega as mesas. Repita esse cuidado em mudanças de regras, com campeonatos ativos ou para parar o serviço em definitivo. A entrega não sobrevive a SIGKILL, travamento ou reinício da máquina. Não copie o arquivo para logs, backups ou pastas públicas. Ele contém credenciais de cadeira e dados privados da rodada.
+
+As salas comuns exigem o protocolo 4 no servidor e nos aplicativos. Clientes anteriores recebem `version`. Publique o servidor com suporte a `reopen` antes dos aplicativos que usam a retomada após fechar o processo. O protocolo dos bilhetes assinados de campeonato é independente. Para compilar o serviço, mantenha o pacote Rust pai ao lado de `rust/rooms`. O servidor usa os motores compartilhados com a extensão Godot desativada.
 
 ## Reverter
 

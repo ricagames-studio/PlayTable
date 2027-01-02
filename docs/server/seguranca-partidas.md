@@ -88,6 +88,26 @@ o placar do STOP e da Batalha de Dados, os palitos restantes na Purrinha e
 o estado final da mesa de Poker entre os três clientes. Acrescente `--cut 2`
 para interromper a conexão de um deles depois de duas jogadas.
 
+### Falhas de rede e reinício nos 28 jogos
+
+```sh
+python3 tests/run_rooms_resilience.py --all --jobs 3
+```
+
+Cada partida usa dois processos Godot com perfis temporários e um servidor Rust
+local. Uma ponte na conexão do segundo jogador acrescenta 220 ms por sentido
+na abertura e nas primeiras mensagens. Ela descarta um a cada quatro datagramas
+e retransmite em ordem após 250 ms. É uma simulação de perda com retransmissão
+entre as duas pontas TCP, restrita ao teste.
+
+Os pilotos param de enviar jogadas enquanto a ponte corta o segundo cliente
+por 30 s. O relógio do servidor continua. Após confirmar a reconexão, o teste
+encerra o segundo processo Godot, abre outro com o mesmo perfil e verifica
+sala, jogo, cadeira e revisão. Em seguida encerra o servidor por SIGTERM,
+abre outro na mesma porta e exige que ambos reconectem. Os pilotos voltam
+a jogar até o veredito. O teste compara a revisão, o resumo da mesa e os
+resultados individuais. Consulte [recuperação e limites](salas.md#quedas).
+
 ### Queda e reconexão nos outros 24 jogos
 
 Na verificação local de 02/01/2027, os cinco lotes abaixo completaram

@@ -72,7 +72,11 @@ Depois do começo, o quadro binário leva um cabeçalho de cinco bytes e JSON em
 
 ## Quedas
 
-O lugar fica guardado por 90 s na partida. Antes do começo são 5 min em sala por código, porque quem abriu sai do aplicativo para mandar o código, e 20 s em sala pública. Quem volta diz o último `seq` que recebeu; a sala devolve o que faltou e, em `got`, o último `n` que recebeu dele, para o aparelho reenviar o resto. Nada se perde nem se repete.
+O lugar fica guardado por 90 s na partida. Antes do começo são 5 min em sala por código e 20 s em sala pública. Com o aplicativo aberto, quem volta diz o último `seq` que recebeu. A sala devolve o que faltou e, em `got`, o último `n` que recebeu dele. O aparelho reenvia só as intenções ainda pendentes.
+
+Ao abrir de novo o aplicativo, a sala comum já iniciada usa `{"op":"reopen","v":4,"code":"ABCDE","token":"…"}`. O aparelho guarda em `user://room-return.json` o endereço da API, o jogo, o código e a credencial da cadeira. Só tenta a mesma API. A saída voluntária e o veredito apagam a credencial. Uma intenção que nunca chegou ao servidor precisa ser feita de novo após fechar o processo.
+
+O servidor recupera a cadeira pelo token, confere o prazo e informa a rodada `r`. No Stop e nos jogos sociais manda a visão privada atual com a revisão `s`. Nos demais manda a visão inicial da rodada e os eventos destinados à cadeira. O cliente espera receber até `through`, começando em `seen`, e aplicar a fila antes de jogar. Uma conexão anterior da mesma cadeira perde a vez de enviar comandos.
 
 O histórico guarda até 2048 mensagens ou 256 KiB. Uma queda que passe disso encerra o lugar com `desync`.
 
@@ -240,8 +244,11 @@ cargo run --manifest-path rust/rooms/Cargo.toml
 | `ROOMS_TRUST_PROXY` | `0` | `1` atrás do Nginx, que preenche `X-Real-IP` |
 | `ROOMS_MAX_ROOMS`, `ROOMS_MAX_LINKS` | `10000`, `20000` | |
 | `ROOMS_LINKS_PER_IP`, `ROOMS_HELLOS_PER_MINUTE` | `256`, `240` | |
+| `ROOMS_RESTART_DIR` | desligado sem configuração | diretório exclusivo da instância, modo 0700, já criado pela unidade systemd do projeto |
 
-Reiniciar o serviço encerra as partidas em andamento, porque elas só existem em memória. A publicação está em `deploy/rooms/README.md`.
+Com `ROOMS_RESTART_DIR`, SIGTERM ou Ctrl+C entrega as rodadas das salas comuns ao processo seguinte. O serviço grava `rooms-v4.handoff` com modo 0600, por troca atômica. O arquivo inclui credenciais, comandos, sorteios já consumidos, prazos e o histórico filtrado por lugar. O sucessor reconstrói a partida, confere a visão de cada cadeira, desconta o tempo de parada e remove o arquivo. Esse material é privado do servidor e não deve ser publicado.
+
+Salas de espera e campeonatos ficam fora da entrega. A sala também é descartada se a reprodução divergir, se o registro da rodada superar 8192 ações ou 512 KiB de orçamento, se o modo de progresso mudar ou se a parada durar 90 s. Sem o diretório, com encerramento forçado do servidor ou perda da máquina, a partida em memória se perde. Consulte a [unidade de serviço](../../deploy/rooms/README.md).
 
 ### Medida
 
