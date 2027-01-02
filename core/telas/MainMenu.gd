@@ -17,6 +17,8 @@ const MENU_CARTAS := "res://core/telas/MenuCartas.tscn"
 const MENU_FESTA := "res://core/telas/MenuFesta.tscn"
 const MENU_CASSINO := "res://core/telas/MenuCassino.tscn"
 const LOBBY := "res://core/telas/LobbyScreen.tscn"
+const CHAMPIONSHIPS := "res://core/telas/ChampionshipScreen.tscn"
+const CHAMPIONSHIP_SERVICE := preload("res://core/services/ChampionshipService.gd")
 
 const CASINO_UI := preload("res://core/telas/CasinoUI.gd")
 const CARD := preload("res://core/telas/GameCard.gd")
@@ -126,6 +128,8 @@ func _montar() -> void:
 
 	var doors := UIKit.vbox(16)
 	doors.add_child(_porta_online())
+	if CHAMPIONSHIP_SERVICE.enabled():
+		doors.add_child(_porta_campeonatos())
 	if WalletService.is_available():
 		doors.add_child(_secao_cassino())
 	var quests := _desafios()
@@ -362,6 +366,22 @@ func _porta_online() -> Button:
 	row.add_child(texts)
 	row.add_child(UI.icon(Glyph.NEXT, 28))
 	UI.fill(host, row, "%s. %s" % [tr("HUB_PLAY_ONLINE"), tr("HUB_ONLINE_LINE")])
+	return host
+
+
+func _porta_campeonatos() -> Button:
+	var host := UI.pressable(_ir.bind(CHAMPIONSHIPS), 20)
+	host.name = "BtnCampeonatos"
+	var row := UIKit.hbox(20)
+	row.add_child(UI.icon(Glyph.CROWN, 64, UI.ACCENT))
+	var texts := UIKit.vbox(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	texts.add_child(UI.trimmed(tr("CHAMP_TITLE"), UI.FONT_SECTION))
+	texts.add_child(UI.paragraph(tr("CHAMP_DOOR_LINE")))
+	row.add_child(texts)
+	row.add_child(UI.icon(Glyph.NEXT, 28))
+	UI.fill(host, row, "%s. %s" % [tr("CHAMP_TITLE"), tr("CHAMP_DOOR_LINE")])
 	return host
 
 

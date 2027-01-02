@@ -7,6 +7,7 @@ const GAMES := "res://core/telas/MenuJogos.tscn"
 const CARDS := "res://core/telas/MenuCartas.tscn"
 const PROFILE := "res://core/telas/PerfilScreen.tscn"
 const LOBBY := "res://core/telas/LobbyScreen.tscn"
+const CHAMPIONSHIPS := "res://core/telas/ChampionshipScreen.tscn"
 const CHESS := "res://games/xadrez/ChessGame.tscn"
 const SHEET := preload("res://core/telas/HubSheet.gd")
 const GAME_SHEET := preload("res://core/telas/GameSheet.gd")
@@ -122,9 +123,15 @@ func test_layout_em_todas_as_telas() -> void:
 
 func _measure(sizes: Dictionary, failures: Array[String]) -> void:
 	for extent: Vector2i in sizes:
-		for path: String in [HOME, GAMES, PROFILE, LOBBY]:
+		for path: String in [HOME, GAMES, PROFILE, LOBBY, CHAMPIONSHIPS]:
 			var screen := await _mount(path, extent)
 			failures.append_array(_inspect(screen, "%s em %s" % [path.get_file(), sizes[extent]]))
+			if path == CHAMPIONSHIPS:
+				# Dados de ensaio: a tela de verdade depende do servidor.
+				for view in ["list", "detail", "bracket", "standings", "match"]:
+					await screen.rehearse(view, "table_ready")
+					await wait_process_frames(2)
+					failures.append_array(_inspect(screen, "campeonatos/%s em %s" % [view, sizes[extent]]))
 			if path == PROFILE:
 				for tab in ["mastery", "achievements", "quests", "collection"]:
 					screen._trocar_aba(tab)

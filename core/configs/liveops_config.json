@@ -8,6 +8,7 @@
     "streaks": true,
     "social_challenges": false,
     "friends": true,
+    "championships": false,
     "new_rewards": true,
     "leagues": true,
     "collections": true,
