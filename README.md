@@ -8,6 +8,7 @@ O PlayTable reúne jogos de tabuleiro, cartas, festa e um cassino simulado. Os c
 
 - **Jogar.** Em **Jogos**, procure uma modalidade e abra sua ficha. No [Caça-Palavras](docs/gameplay/caca-palavras.md) você pode arrastar, tocar nas duas pontas ou disputar a grade com Clara.
 - **Giro de Palavras.** Ligue letras para preencher [21.000 cruzadas em português](docs/gameplay/giro-de-palavras.md). Consulte as definições e retome a fase mesmo sem internet.
+- **Cruzadinha Express.** Resolva a [cruzadinha de hoje](docs/gameplay/cruzadinha-express.md) ou escolha Futebol, Comida, Cinema ou Brasil. Jogue sozinho ou em dupla no mesmo aparelho.
 - **Sinuca e Xadrez.** Consulte os [controles da Sinuca e as regras da Copa](docs/gameplay/sinuca.md) e [como configurar o adversário no Xadrez](docs/gameplay/xadrez.md).
 - **Acompanhar o progresso.** Em **Perfil → Resumo → Treine seu cérebro**, veja a meta do dia e os jogos participantes. O [guia de gamificação](docs/GAMIFICACAO.md) explica o que vale treino, XP, maestria, classificação e moedas.
 - **Jogar com outras pessoas.** Consulte [salas locais e pela internet](docs/server/salas.md), [Amigos](docs/server/amigos.md) e [jogos sociais](docs/server/jogos-sociais.md).

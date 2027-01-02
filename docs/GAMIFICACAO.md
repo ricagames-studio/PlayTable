@@ -34,6 +34,7 @@ O perfil mostra **hoje / 100**, total acumulado, melhor treino em uma partida e 
 |---|---|
 | [Caça-Palavras](gameplay/caca-palavras.md) | Ao concluir a grade com placar positivo, some o placar pessoal, limitado a 200, mais 2 por nível jogado e 10 pela vitória. Desconte 2 por erro, até 20. O mínimo é 1. Duelo também pontua em empate ou derrota, sem o bônus de vitória. |
 | [Giro de Palavras](gameplay/giro-de-palavras.md) | Usa a fórmula do Caça-Palavras. A dificuldade de treino vai de 1 a 7 e equivale à quantidade de palavras da grade menos duas. O saldo de dicas pertence apenas à campanha. |
+| [Cruzadinha Express](gameplay/cruzadinha-express.md) | Usa a fórmula do Caça-Palavras com nível igual ao número de palavras menos sete. A grade começa com 100 pontos e cada letra revelada custa 5. A miniatura e as partidas com placar zerado não rendem treino. |
 | [Sudoku](../games/sudoku/), [Memória](../games/memoria/), [Campo Minado](../games/campo_minado/) e [Caminho Numérico](../games/caminho_numerico/) | Vitória vale 30 mais 2 por nível jogado. Acrescente 10 quando a modalidade enviar `perfect`. Outros resultados valem zero. |
 
 O filtro em `training_points()` aceita `solo` e `ai`, considera `solo` quando o modo falta e exclui `abandoned` ou `assisted`. A dica normal do Caça-Palavras reduz o valor da palavra e impede uma partida perfeita. Ela ainda permite pontuar. A fórmula usa `training_level` da grade quando disponível, ou recupera o nível jogado por `difficulty - difficulty_delta`.

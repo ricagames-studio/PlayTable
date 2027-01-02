@@ -25,6 +25,7 @@ Consulte [o verificador](../tools/check_docs.py) para obter o total de jogos e s
 | [Sudoku](../games/sudoku/) | — | Grade 9 × 9, anotações e dificuldade progressiva. |
 | [Caça-Palavras](../games/caca_palavras/) | — | Solo e duelo com Clara. [Temas, dicas e retomada](gameplay/caca-palavras.md). |
 | [Giro de Palavras](../games/palavras_cruzadas/) | — | [21.000 cruzadas](gameplay/giro-de-palavras.md) em português com dicionário offline. |
+| [Cruzadinha Express](../games/cruzadinha_express/) | — | [Grade diária e quatro pacotes](gameplay/cruzadinha-express.md) com pistas em português. Solo ou dupla no mesmo aparelho. |
 | [Dominó](../games/domino/) | 2–4 | Duplo seis, compra e encaixe nas pontas. |
 | [Torres de Hanói](../games/hanoi/) | — | Transferência de discos, desfazer e demonstração. |
 | [Nim](../games/nim/) | 2 | Pilhas nos modos normal e misère. |
