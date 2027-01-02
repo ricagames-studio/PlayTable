@@ -34,7 +34,8 @@ impl Table {
         let n = self.room.members[seat].got + 1;
         let mut bytes = vec![EVERYONE];
         bytes.extend(n.to_le_bytes());
-        let cmd = json!({"r":1,"s":revision,"p":action});
+        let round = self.room.live.as_ref().unwrap().round;
+        let cmd = json!({"r":round,"s":revision,"p":action});
         serde_json::to_writer(&mut bytes, &cmd).unwrap();
         self.room.forward(*pass, bytes.into(), self.now).unwrap();
         let mut last = None;
@@ -88,6 +89,17 @@ fn restart_keeps_the_private_view_of_each_game_and_its_credentials() {
         assert_eq!(restored.online(), 0);
         assert!(Room::restore(&image, t.now, MATCH_GRACE, false).is_none());
         assert!(Room::restore(&image, t.now, Duration::ZERO, true).is_none());
+        let (tx, _rx) = mpsc::channel(8);
+        let expired = t.now + MATCH_GRACE;
+        let token = &t.room.members[0].token;
+        assert_eq!(
+            restored.resume(token, 0, 90, tx.clone(), expired),
+            Err(Refusal::NotFound)
+        );
+        assert_eq!(
+            restored.reopen(token, 90, tx, expired),
+            Err(Refusal::NotFound)
+        );
         for (i, member) in t.room.members.iter().enumerate() {
             let (tx, mut rx) = mpsc::channel(8);
             let pass = restored
@@ -111,6 +123,41 @@ fn restart_keeps_the_private_view_of_each_game_and_its_credentials() {
             assert!(!welcome.contains(&t.room.members[(i + 1) % t.seats.len()].token));
         }
     }
+}
+
+#[test]
+fn reopening_a_rematch_replays_only_its_own_moves() {
+    let mut t = Table::new("jogo_da_velha", 2);
+    for (n, cell) in [0, 3, 1, 4, 2].into_iter().enumerate() {
+        t.send(n % 2, json!({"idx":cell}), n as u32);
+    }
+    assert_eq!(t.send(1, json!({"restart":true}), 5)["op"], "round");
+    let start = t.room.seq;
+    let step = t.send(1, json!({"idx":8}), 0);
+    assert_eq!(step["op"], "play");
+    let image = t.room.handoff(t.now).unwrap();
+    let mut room = Room::restore(&image, t.now, Duration::ZERO, false).unwrap();
+    let (tx, mut rx) = mpsc::channel(8);
+    let token = &t.room.members[1].token;
+    room.reopen(token, 100, tx, t.now).unwrap();
+    let Out::Many(frames) = rx.try_recv().unwrap() else {
+        panic!()
+    };
+    assert_eq!(frames.len(), 2);
+    let Message::Text(welcome) = &frames[0] else {
+        panic!()
+    };
+    let info: Value = serde_json::from_str(welcome).unwrap();
+    assert_eq!(info["r"], 2);
+    assert_eq!(info["seen"], start);
+    assert_eq!(info["through"], room.seq);
+    let Message::Binary(replay) = &frames[1] else {
+        panic!()
+    };
+    assert_eq!(
+        serde_json::from_slice::<Value>(&replay[HEADER..]).unwrap(),
+        step
+    );
 }
 
 #[test]
@@ -390,6 +437,15 @@ fn neither_a_reconnect_nor_a_replay_exposes_an_opponents_fleet() {
     assert_eq!(replay["state"]["ready"], true);
     assert!(replay["state"]["proposal"].is_null());
     assert!(replay["state"].get("ships").is_none());
+    let image = t.room.handoff(t.now).unwrap();
+    let mut room = Room::restore(&image, t.now, Duration::ZERO, false).unwrap();
+    let (tx, mut rx) = mpsc::channel(8);
+    room.reopen(&token, 101, tx, t.now).unwrap();
+    let Out::Many(cold) = rx.try_recv().unwrap() else {
+        panic!()
+    };
+    assert_eq!(cold.len(), 2);
+    assert_eq!(cold[1], batch[1]);
 }
 
 #[test]

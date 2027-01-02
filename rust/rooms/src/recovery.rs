@@ -64,6 +64,12 @@ struct Image {
     version: u32,
     code: String,
     game: String,
+    #[serde(default)]
+    public: bool,
+    #[serde(default)]
+    cap: Option<usize>,
+    #[serde(default)]
+    min: Option<usize>,
     seats: Vec<Seat>,
     users: HashMap<u64, String>,
     seq: u32,
@@ -131,6 +137,9 @@ impl Room {
             version: PROTOCOL,
             code: self.code.clone(),
             game: self.game.clone(),
+            public: self.public,
+            cap: Some(self.cap),
+            min: Some(self.min),
             seats: self
                 .members
                 .iter()
@@ -211,7 +220,14 @@ impl Room {
         if image.views.len() != n || (0..n).any(|i| game.view(i) != image.views[i]) {
             return None;
         }
-        let mut room = Self::new(image.code, image.game, n, 2, now);
+        let mut room = Self::new(
+            image.code,
+            image.game,
+            image.cap.unwrap_or(n),
+            image.min.unwrap_or(2),
+            now,
+        );
+        room.public = image.public;
         room.started = true;
         room.identities = image.users;
         for seat in image.seats {
