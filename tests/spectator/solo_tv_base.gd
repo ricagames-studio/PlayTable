@@ -53,6 +53,13 @@ func _run() -> void:
 		check(done == true, "%s chegou ao fim" % test.get_method())
 		print("%s %s" % ["ok  " if failures == before else "FAIL", test.get_method()])
 	same([profile.lifetime_xp, profile.per_game], progress, "progresso inalterado")
+	# A última cena pode fechar no mesmo quadro em que dispara um efeito.
+	# Aguarde a parada do mixer como na suíte GUT.
+	for player in root.get_node("AudioManager").sfx_players:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
+	await create_timer(0.25).timeout
 	print("SOLO_TV %d verificações, %d falhas" % [checks, failures])
 	quit(1 if failures or checks < 2 else 0)
 
