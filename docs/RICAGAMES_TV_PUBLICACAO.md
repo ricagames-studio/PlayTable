@@ -72,14 +72,14 @@ Os testes dos links em três páginas e três idiomas com a TV ligada e desligad
 
 ## Desempenho e recuperação
 
-O [ensaio comparativo](../tests/spectator/measure.py) usa os binários Rust de desenvolvimento, dois clientes sintéticos, uma sala e 160 mensagens a 5 Hz em loopback. O segundo caso repete o tráfego com 20 leitores. Os percentis medem a chegada da mensagem ao segundo jogador. A CPU é o tempo acumulado do processo até o encerramento. O pico de memória é residente.
+Em 02/01/2027, o [ensaio comparativo](../tests/spectator/measure.py) usou dois clientes sintéticos, uma sala do protocolo 4 e os binários Rust de desenvolvimento em loopback. Cada execução fez 160 jogadas de Quatro em Linha a 5 Hz. Os dois clientes conferiram a confirmação da sala. Cada revanche com TV exigiu dois novos aceites e outro convite. Os percentis medem o tempo desde o envio até a confirmação no aparelho adversário. A CPU é o tempo acumulado do processo até o encerramento. O pico de memória é residente.
 
 | Cenário | Duração | P50 / P95 / P99 do jogador em ms | CPU das salas | Pico das salas | CPU da TV | Pico da TV |
 |---|---:|---|---:|---:|---:|---:|
-| Sem TV | 32,00 s | 1,118 / 12,094 / 58,350 | 62,10 ms | 4.432 KiB | — | — |
-| Com TV | 32,01 s | 0,660 / 5,433 / 11,475 | 71,09 ms | 4.480 KiB | 267,86 ms | 8.096 KiB |
+| Sem TV | 32,01 s | 1,236 / 14,186 / 52,702 | 104,76 ms | 6.176 KiB | — | — |
+| Com TV | 32,01 s | 0,914 / 6,748 / 66,057 | 117,92 ms | 6.224 KiB | 400,82 ms | 9.632 KiB |
 
-A TV entregou 3.200 de 3.200 estados, com 602.640 bytes de conteúdo e média de 18.829 bytes/s, sem cabeçalhos. O P95 até o último dos 20 leitores foi 15,405 ms. Depois de desligar a TV, as 16 mensagens seguintes da sala chegaram na ordem esperada. A máquina estava sob carga variável. A diferença de latência entre as duas rodadas não demonstra melhoria. Faltam o orçamento prévio e o ensaio em aparelhos para o aceite definitivo.
+A TV entregou 3.200 de 3.200 estados, com 599.360 bytes de conteúdo e média de 18.727 bytes/s, sem cabeçalhos. O P95 até o último dos 20 leitores foi 16,961 ms. Depois de desligar a TV, as 16 jogadas seguintes da sala chegaram na ordem esperada. A máquina estava sob carga variável. A diferença de latência entre as duas rodadas não demonstra melhoria. Faltam o orçamento prévio e o ensaio em aparelhos para o aceite definitivo.
 
 Em `RicaGames/rust`, `node tests/tv/loopback.mjs --capacity` entregou os 89.008 estados esperados, somando grupos de 1, 5, 20, 100, 1.000 e 10.000 leitores. No último grupo, cinco transmissões simultâneas entregaram 80.000 estados com P95 entre 568,350 e 767,618 ms por mesa. O pico residente de 1.361.412.096 bytes inclui o gerador. O teste ocorreu fora do ambiente público.
 

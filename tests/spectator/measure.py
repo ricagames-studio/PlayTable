@@ -1,7 +1,7 @@
 """Compare the same synthetic room traffic with TV off and with 20 readers.
 
 Run with python3 -B tests/spectator/measure.py. Uses local debug binaries.
-Measures relay latency, not the rendering time of a phone or a television.
+Measures server-confirmed moves and delivery to all readers in protocol 4.
 """
 from contextlib import ExitStack
 import json
@@ -69,12 +69,13 @@ def run(count):
             tv = start(TV, f"{tp}/api/tv/v1/live")
         rooms = start(ROOMS, f"{rp}/health")
         host, guest = (open_socket(f"{rp}/api/v2/rooms/play") for _ in range(2))
-        host.send(json.dumps(dict(op="create", v=3, game="quatro_em_linha", name="A", seats=2)))
+        host.send(json.dumps(dict(op="create", v=4, game="quatro_em_linha", name="A", seats=2)))
         code = receive(host, "op", "room")["code"]
-        guest.send(json.dumps(dict(op="join", v=3, name="B", code=code)))
+        guest.send(json.dumps(dict(op="join", v=4, name="B", code=code)))
         for client in (host, guest):
-            receive(client, "started", True)
-        if count:
+            assert receive(client, "started", True)["authority"]
+
+        def broadcast():
             yes = json.dumps(dict(op="tv", allow=True, listed=False))
             host.send(yes)
             receive(host, "status", "waiting")
@@ -85,29 +86,55 @@ def run(count):
             source = open_socket(path + "/publish")
             source.send(json.dumps(dict(publisher=grant["publisher"])))
             readers = [open_socket(path + "/watch") for _ in range(count)]
+            return source, readers, grant["generation"]
+
+        sent = [0, 0]
+
+        def action(seat, game, revision, payload):
+            sent[seat] += 1
+            command = json.dumps(dict(r=game, s=revision, p=payload)).encode()
+            before = time.monotonic()
+            clients = (host, guest)
+            clients[seat].send(bytes([255]) + sent[seat].to_bytes(4, "little") + command)
+            for peer in (clients[1 - seat], clients[seat]):
+                while isinstance(packet := peer.recv(timeout=5), str):
+                    pass
+                if peer is clients[1 - seat]:
+                    elapsed = (time.monotonic() - before) * 1000
+                event = json.loads(packet[5:])
+                assert packet[0] == 0 and event["from"] == seat + 1
+                if "restart" in payload:
+                    assert (event["op"], event["r"], event["s"]) == ("round", game + 1, 0)
+                else:
+                    assert (event["op"], event["r"], event["s"]) == ("play", game, revision + 1)
+                    assert event["p"] == payload
+            return elapsed
 
         def relay(n):
-            before = time.monotonic()
-            host.send(bytes([0]) + n.to_bytes(4, "little") + bytes([42]))
-            for _ in range(24):
-                packet = guest.recv(timeout=5)
-                if isinstance(packet, bytes):
-                    assert len(packet) == 6 and packet[5] == 42
-                    assert int.from_bytes(packet[1:5], "little") == n
-                    return (time.monotonic() - before) * 1000
-            raise AssertionError("move lost")
+            # Three full columns and one red disk in the fourth win in 19 moves.
+            game, revision = divmod(n - 1, 19)
+            if game and not revision:
+                action(0, game, 19, {"restart": True})
+            elapsed = action((game + revision) % 2, game + 1, revision, {"col": revision // 6})
+            return elapsed, revision
 
         times, audience, size = [], [], 0
         start_time = time.monotonic()
         for n in range(1, SAMPLES + 1):
-            times.append(relay(n))
+            elapsed, revision = relay(n)
+            times.append(elapsed)
             if count:
-                # An unchanged position with a fresh sequence isolates fan-out cost.
-                frame = dict(v=1, game="playtable/quatro_em_linha", seq=n, generation=1,
-                             board=[0] * 42, turn=1, result="playing")
+                if revision == 0:
+                    # A rematch always requires fresh consent and a new invitation.
+                    source, readers, generation = broadcast()
+                    board = [0] * 42
+                board[(5 - revision % 6) * 7 + revision // 6] = 1 + revision % 2
+                frame = dict(v=1, game="playtable/quatro_em_linha", seq=revision + 1, generation=generation,
+                             board=board, turn=0 if revision == 18 else 2 - revision % 2,
+                             result="red" if revision == 18 else "playing")
                 before = time.monotonic()
                 source.send(json.dumps(frame, separators=(",", ":")))
-                assert json.loads(source.recv(timeout=5))["ack"] == n
+                assert json.loads(source.recv(timeout=5))["ack"] == revision + 1
                 for reader in readers:
                     raw = reader.recv(timeout=5)
                     assert json.loads(raw) == frame
@@ -122,7 +149,7 @@ def run(count):
             data["all_readers_ms"] = percentiles(audience)
             data["tv"] = measure_child(tv)
         # Same additional room traffic in both profiles, after TV shutdown in B.
-        data["after_ms"] = percentiles([relay(n) for n in range(SAMPLES + 1, SAMPLES + 17)])
+        data["after_ms"] = percentiles([relay(n)[0] for n in range(SAMPLES + 1, SAMPLES + 17)])
         for client in (guest, host):
             client.send('{"op":"leave"}')
             client.close()
