@@ -391,7 +391,10 @@ impl Rummy {
             .unwrap_or(0);
         self.log[since..]
             .iter()
-            .map(|l| self.crew.fill(if l.seat == me { &l.mine } else { &l.others }, me))
+            .map(|l| {
+                self.crew
+                    .fill(if l.seat == me { &l.mine } else { &l.others }, me)
+            })
             .collect::<Vec<_>>()
             .join(" ")
     }
@@ -492,10 +495,7 @@ impl Match for Rummy {
                 .iter()
                 .enumerate()
                 .all(|(i, c)| self.hands[seat].contains(c) && !cards[..i].contains(c));
-            let Some(play) = owned
-                .then(|| self.play_for(seat, &cards, target))
-                .flatten()
-            else {
+            let Some(play) = owned.then(|| self.play_for(seat, &cards, target)).flatten() else {
                 return false;
             };
             self.lay(seat, play);
@@ -566,8 +566,8 @@ impl Match for Rummy {
         };
         let over = self.phase == Phase::Over;
         let counts: Vec<_> = self.crew.around(me).map(|s| self.hands[s].len()).collect();
-        let turn = matches!(self.phase, Phase::Draw | Phase::Play)
-            .then(|| self.crew.from(self.turn, me));
+        let turn =
+            matches!(self.phase, Phase::Draw | Phase::Play).then(|| self.crew.from(self.turn, me));
         let mut view = json!({
             "names": self.crew.names(me), "turn": turn, "counts": counts,
             "rules":self.rules(me), "score":score, "status":status,

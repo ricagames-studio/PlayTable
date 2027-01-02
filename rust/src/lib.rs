@@ -16,13 +16,13 @@ mod engines;
 #[cfg(any(feature = "client", feature = "server", test))]
 pub mod ledger;
 pub mod pool;
+#[cfg(any(feature = "server", test))]
+pub mod progress;
 #[cfg(any(feature = "client", feature = "server", test))]
 pub mod roulette;
 pub mod social;
 #[cfg(any(feature = "server", feature = "rooms", test))]
 pub mod verified;
-#[cfg(any(feature = "server", test))]
-pub mod progress;
 
 /// Um baralho francês, sem curingas. Valores de 2 a 14 (ás) e naipes
 /// copas, ouros, paus e espadas. Cada mesa cuida do próprio embaralhamento.

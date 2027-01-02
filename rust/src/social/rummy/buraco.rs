@@ -359,8 +359,8 @@ impl Rummy {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{Crew, Match};
     use super::super::tests::touch;
+    use super::super::{Crew, Match};
     use super::*;
 
     #[test]

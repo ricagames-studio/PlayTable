@@ -189,7 +189,8 @@ impl Game {
             "POOL_RAIL"
         } else {
             ""
-        }.to_owned();
+        }
+        .to_owned();
         if let Some(&(_, hole)) = eight {
             if opening {
                 self.spot(8)

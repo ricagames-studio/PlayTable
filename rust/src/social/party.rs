@@ -63,7 +63,6 @@ impl Ace {
         }
         order
     }
-
 }
 
 impl Match for Ace {

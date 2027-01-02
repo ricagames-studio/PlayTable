@@ -132,7 +132,6 @@ impl Forecast {
             Phase::EndHand
         };
     }
-
 }
 
 impl Match for Forecast {

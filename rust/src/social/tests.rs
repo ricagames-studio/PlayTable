@@ -71,7 +71,11 @@ fn offers(id: &str, view: &Value) -> Vec<String> {
             if !view["picks"].is_null() {
                 all.push("next".into());
             } else if view["pick"].is_null() {
-                all.extend(list(&view["available"][0]).iter().map(|n| format!("choose/{n}")));
+                all.extend(
+                    list(&view["available"][0])
+                        .iter()
+                        .map(|n| format!("choose/{n}")),
+                );
             }
         }
         "stop" => match view["stage"].as_str().unwrap() {
@@ -86,8 +90,15 @@ fn offers(id: &str, view: &Value) -> Vec<String> {
             if view["result"].is_array() {
                 all.push("next".into());
             } else if view["turn"] == view["me"] {
-                let (n, f) = (view["bid"][0].as_u64().unwrap_or(0), view["bid"][1].as_u64().unwrap_or(6));
-                all.push(if f < 6 { format!("bid/{n}/{}", f + 1) } else { format!("bid/{}/1", n + 1) });
+                let (n, f) = (
+                    view["bid"][0].as_u64().unwrap_or(0),
+                    view["bid"][1].as_u64().unwrap_or(6),
+                );
+                all.push(if f < 6 {
+                    format!("bid/{n}/{}", f + 1)
+                } else {
+                    format!("bid/{}/1", n + 1)
+                });
                 all.push("doubt".into());
             } else {
                 all.push("bot".into());
@@ -138,11 +149,19 @@ fn play_out(id: &str, seed: u64, people: usize, quits: usize) {
                     continue;
                 }
                 let theirs = without_desk(phone.game.view(seat));
-                assert_eq!(theirs, without_desk(view.clone()), "{id} passo {step} cadeira {seat}");
+                assert_eq!(
+                    theirs,
+                    without_desk(view.clone()),
+                    "{id} passo {step} cadeira {seat}"
+                );
             }
         }
         for view in &views {
-            assert_eq!(view["names"].as_array().map(|n| n.len() >= people), Some(true), "{id}");
+            assert_eq!(
+                view["names"].as_array().map(|n| n.len() >= people),
+                Some(true),
+                "{id}"
+            );
             assert_eq!(view["won"].is_null(), !over(view), "{id}: {view}");
         }
         if over(&views[0]) {
@@ -157,7 +176,11 @@ fn play_out(id: &str, seed: u64, people: usize, quits: usize) {
                 choices.extend(offers(id, view).into_iter().map(|a| (seat, a)));
             }
         }
-        assert!(!choices.is_empty(), "{id} passo {step}: ninguém pode jogar\n{}", views[0]);
+        assert!(
+            !choices.is_empty(),
+            "{id} passo {step}: ninguém pode jogar\n{}",
+            views[0]
+        );
         let (seat, touch) = &choices[split_mix(&mut dice) as usize % choices.len()];
         let action = match phones[*seat].run(|g| g.intent(*seat, touch)) {
             Intent::Act(action) => action,
@@ -214,7 +237,10 @@ fn nobody_acts_for_another_seat_or_sees_hidden_cards() {
             .unwrap();
         let action = offers(id, &phone.game.view(turn))[0].clone();
         for other in (0..6).filter(|&s| s != turn) {
-            assert!(!phone.run(|g| g.act(other, &action)), "{id} cadeira {other}");
+            assert!(
+                !phone.run(|g| g.act(other, &action)),
+                "{id} cadeira {other}"
+            );
         }
         assert!(phone.run(|g| g.act(turn, &action)), "{id} {action}");
     }

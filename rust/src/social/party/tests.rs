@@ -114,10 +114,10 @@ fn stop_hides_entries_until_review_and_scores_every_round_once() {
             } else {
                 format!("{letter}a ")
             };
-            assert!(game.act(0, &format!(
-                "send/{}",
-                json!([word, "X", "", format!("{letter}{i}")])
-            )));
+            assert!(game.act(
+                0,
+                &format!("send/{}", json!([word, "X", "", format!("{letter}{i}")]))
+            ));
         }
         assert_eq!(game.view(0)["answers"][0]["points"], 5);
         assert!(game.act(0, "toggle/1"));

@@ -273,7 +273,11 @@ impl Match for Stop {
     fn act(&mut self, seat: usize, action: &str) -> bool {
         let (verb, arg) = action.split_once('/').unwrap_or((action, ""));
         let n = arg.parse::<usize>().unwrap_or(usize::MAX);
-        if self.apart.as_ref().is_some_and(|c| seat >= c.len() || c.bot(seat)) {
+        if self
+            .apart
+            .as_ref()
+            .is_some_and(|c| seat >= c.len() || c.bot(seat))
+        {
             return false;
         }
         match (&self.step, verb) {

@@ -133,12 +133,19 @@ pub fn deal(id: &str, people: Option<Vec<String>>) -> Option<Box<dyn Match>> {
         None => Crew::solo(low),
         Some(names) => Crew::table(names.clone(), names.len().clamp(low, high)),
     };
-    if people.as_ref().is_some_and(|p| p.is_empty() || p.len() > seats(id)) {
+    if people
+        .as_ref()
+        .is_some_and(|p| p.is_empty() || p.len() > seats(id))
+    {
         return None;
     }
     Some(match id {
         "dados_blefe" => {
-            let crew = if people.is_none() { crew(3, 3) } else { crew(2, 6) };
+            let crew = if people.is_none() {
+                crew(3, 3)
+            } else {
+                crew(2, 6)
+            };
             Box::new(bluff::Local::new(crew))
         }
         "buraco" | "cacheta" | "pife" => Box::new(rummy::Rummy::new(id, crew(4, 4))),
@@ -184,7 +191,13 @@ impl SocialMatch {
 
     /// Partida em rede. `seat` começa em 1, como na sala.
     #[func]
-    fn start_table(&mut self, id: GString, seed: i64, seat: i32, names: PackedStringArray) -> GString {
+    fn start_table(
+        &mut self,
+        id: GString,
+        seed: i64,
+        seat: i32,
+        names: PackedStringArray,
+    ) -> GString {
         let people: Vec<String> = names.as_slice().iter().map(|n| n.to_string()).collect();
         self.me = usize::try_from(seat - 1).unwrap_or(usize::MAX);
         if self.me >= people.len() {
@@ -282,7 +295,11 @@ impl SocialMatch {
 
 /// Resultado para quem lê: `won` é nulo enquanto a partida corre.
 fn verdict(view: &mut Value, over: bool, won: bool, draw: bool) {
-    view["won"] = if over { json!(won && !draw) } else { Value::Null };
+    view["won"] = if over {
+        json!(won && !draw)
+    } else {
+        Value::Null
+    };
     view["draw"] = json!(over && draw);
 }
 

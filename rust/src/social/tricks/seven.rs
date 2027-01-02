@@ -141,7 +141,11 @@ impl Match for Seven {
         let won = self.score[me][0] == if solo { GOAL } else { best };
         let tied = !solo && self.score.iter().filter(|s| s[0] == best).count() > 1;
         let (status, buttons) = if over && solo {
-            let end = if won { "Você venceu!" } else { "A banca venceu" };
+            let end = if won {
+                "Você venceu!"
+            } else {
+                "A banca venceu"
+            };
             (end.to_owned(), vec![])
         } else if over {
             let winners: Vec<_> = self
@@ -188,7 +192,9 @@ impl Match for Seven {
                 self.crew.name(seat, me),
                 points(total(&self.hands[seat]))
             );
-            rows.push(json!({"title":title, "cards":display_cards(&self.hands[seat], false, false)}));
+            rows.push(
+                json!({"title":title, "cards":display_cards(&self.hands[seat], false, false)}),
+            );
         }
         rows.push(json!({"title":format!("Sua soma · {}", points(mine)), "cards":[]}));
         let score = if solo {

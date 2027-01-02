@@ -45,7 +45,11 @@ impl Crew {
     }
 
     pub fn name(&self, seat: usize, me: usize) -> &str {
-        if seat == me { "Você" } else { &self.names[seat] }
+        if seat == me {
+            "Você"
+        } else {
+            &self.names[seat]
+        }
     }
 
     /// Os nomes a partir de quem lê: o índice 0 é sempre você.

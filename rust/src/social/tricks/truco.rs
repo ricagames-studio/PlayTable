@@ -104,7 +104,10 @@ impl Truco {
             self.tell("Mão de ferro! Escolha sem olhar.");
         } else if let Some(team) = self.special {
             self.phase = Phase::Special;
-            let ours = format!("Confira a mão de {{partner}}. Jogar vale {}.", self.values()[1]);
+            let ours = format!(
+                "Confira a mão de {{partner}}. Jogar vale {}.",
+                self.values()[1]
+            );
             self.tell_each(team, ours, "{r} estão decidindo.".into());
         }
     }
@@ -210,7 +213,10 @@ impl Truco {
         self.level += 1;
         self.last_raise = Some(caller % 2);
         self.phase = Phase::Play;
-        self.tell(&format!("Pedido aceito. Vale {}.", self.values()[self.level]));
+        self.tell(&format!(
+            "Pedido aceito. Vale {}.",
+            self.values()[self.level]
+        ));
     }
 
     /// A máquina joga até depender de uma pessoa.
@@ -403,7 +409,12 @@ impl Match for Truco {
             "hand":display_cards(&self.table.hands[me], self.phase == Phase::Play && mine, self.blind),
             "buttons":buttons, "over":self.phase == Phase::Over,
         });
-        verdict(&mut view, self.phase == Phase::Over, self.score[team] >= 12, false);
+        verdict(
+            &mut view,
+            self.phase == Phase::Over,
+            self.score[team] >= 12,
+            false,
+        );
         view
     }
 }
@@ -439,7 +450,10 @@ mod tests {
             game.score = [game.target(), 0];
             game.deal();
             assert!(game.phase == Phase::Special);
-            assert_eq!(game.view(0)["rows"][2]["cards"].as_array().unwrap().len(), 3);
+            assert_eq!(
+                game.view(0)["rows"][2]["cards"].as_array().unwrap().len(),
+                3
+            );
             assert!(!game.act(0, "raise"));
             assert!(game.act(0, "fold"));
             assert_eq!(game.score[1], game.values()[0]);
