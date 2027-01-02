@@ -19,8 +19,10 @@ fn main() {
         }
         let m = if ms.is_some() {
             chess::choose_timed(fen, &history, 10, pending.take(), ms, threads)
-        } else {
+        } else if pending.is_some() {
             chess::choose_warm(fen, &history, 10, pending.take())
+        } else {
+            chess::choose(fen, &history, 10)
         };
         println!("{}", m.as_deref().unwrap_or("0000"));
     }
