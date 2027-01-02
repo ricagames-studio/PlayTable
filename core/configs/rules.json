@@ -58,6 +58,20 @@
       ],
       "tip": "RULES_BLACKJACK_TIP"
     },
+    "cruzadinha_express": {
+      "goal": "RULES_CE_GOAL",
+      "sections": [
+        {
+          "title": "RULES_CE_PLAY",
+          "items": ["RULES_CE_TYPE", "RULES_CE_CHECK"]
+        },
+        {
+          "title": "RULES_CE_DAILY",
+          "items": ["RULES_CE_SCORE", "RULES_CE_PACKS"]
+        }
+      ],
+      "tip": "RULES_CE_TIP"
+    },
     "palavras_cruzadas": {
       "goal": "RULES_CW_GOAL",
       "sections": [

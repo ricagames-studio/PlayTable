@@ -228,6 +228,8 @@ func _matches(game: GameDefinition, query: String) -> bool:
 	var text := _plain(game.display_name() + " " + tr(game.genre))
 	if game.title == "GAME_CROSSWORDS":
 		text += " wow palavras cruzadas cruzadinha crossword crucigrama"
+	if game.title == "GAME_EXPRESS":
+		text += " palavras cruzadas cruzadinha express crossword crucigrama " + _plain(tr("TRAINING_TITLE"))
 	for word in query.split(" ", false):
 		if not text.contains(word):
 			return false

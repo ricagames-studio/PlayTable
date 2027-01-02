@@ -26,6 +26,7 @@ const JOGOS_DE_TABULEIRO := [
 	"res://games/sudoku/SudokuGame.tscn",
 	"res://games/caca_palavras/WordSearchGame.tscn",
 	"res://games/palavras_cruzadas/CrosswordsGame.tscn",
+	"res://games/cruzadinha_express/ExpressGame.tscn",
 	"res://games/caminho_numerico/NumberPathGame.tscn",
 ]
 
@@ -89,10 +90,10 @@ func test_os_quatro_autoloads_estao_vivos() -> void:
 # ------------------------------------------------------------------- Catalogo
 
 func test_catalogo_lista_todos_os_jogos() -> void:
-	assert_eq(GameCatalog.get_board_games().size(), 20, "20 jogos de tabuleiro")
+	assert_eq(GameCatalog.get_board_games().size(), 21, "21 jogos de tabuleiro")
 	assert_eq(GameCatalog.get_card_games().size(), 13, "13 jogos de cartas")
 	assert_eq(GameCatalog.get_party_games().size(), 5, "5 jogos de festa")
-	assert_eq(GameCatalog.get_all_games().size(), 38, "38 fora do cassino")
+	assert_eq(GameCatalog.get_all_games().size(), 39, "39 fora do cassino")
 
 
 func test_catalogo_bate_com_os_arquivos_esperados() -> void:
@@ -279,7 +280,7 @@ func test_cada_jogo_volta_para_o_menu_da_sua_categoria() -> void:
 	for definicao in GameCatalog.get_party_games():
 		esperado[definicao.scene_path] = BaseGame.MENU_FESTA
 	esperado["res://games/video_poker/VideoPokerGame.tscn"] = BaseGame.MENU_CASSINO
-	assert_eq(esperado.size(), 39, "os 38 jogos do catalogo e o Video Poker")
+	assert_eq(esperado.size(), 40, "os 39 jogos do catalogo e o Video Poker")
 
 	for caminho in esperado:
 		var jogo: Node = add_child_autofree((load(caminho) as PackedScene).instantiate())
@@ -327,6 +328,7 @@ func test_o_voltar_do_aparelho_nao_fecha_o_aplicativo() -> void:
 		"res://core/telas/MenuFesta.tscn": "menu de festa",
 		"res://core/telas/PerfilScreen.tscn": "perfil",
 		"res://core/telas/LobbyScreen.tscn": "sala de rede",
+		"res://core/telas/ChampionshipScreen.tscn": "campeonatos",
 	}
 	for caminho in telas:
 		var tela: Node = add_child_autofree((load(caminho) as PackedScene).instantiate())
