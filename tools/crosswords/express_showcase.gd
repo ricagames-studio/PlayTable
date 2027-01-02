@@ -19,6 +19,20 @@ func _initialize() -> void:
 	root.add_child(viewport)
 	await process_frame
 	TranslationServer.set_locale("pt_BR")
+	var menu = load("res://core/telas/MenuTreino.tscn").instantiate()
+	viewport.add_child(menu)
+	await _frames(8)
+	await _shot("categoria", 720, 1280)
+	menu.queue_free()
+	await _frames(3)
+	var profile = load("res://core/telas/PerfilScreen.tscn").instantiate()
+	viewport.add_child(profile)
+	await _frames(8)
+	profile._training_games()
+	await create_timer(0.35).timeout
+	await _shot("treino", 720, 1280)
+	profile.queue_free()
+	await _frames(3)
 	game = load(SCENE).instantiate()
 	viewport.add_child(game)
 	await _frames(12)
@@ -59,9 +73,22 @@ func _initialize() -> void:
 	game.voltar_do_aparelho()
 	game._choose("dia")
 	await _frames(6)
-	for i in 5:
-		game._play("hint")
+	var oracle = ClassDB.instantiate("PlayTableExpress")
+	oracle.start(game._today(), game._engine.checkpoint())
+	for i in 81:
+		oracle.play("hint", 0)
+	var solved: Dictionary = JSON.parse_string(oracle.snapshot())
+	game._play("hint")
+	for i in 12:
+		await _type(solved.letters[int(game.state.cursor)])
 	await _shot("diaria", 720, 1280)
+	for i in 81:
+		if game.game_over:
+			break
+		game._play("type", solved.letters.unicode_at(int(game.state.cursor)))
+	# Aguarde os avisos de conquistas para mostrar a sequência e a pontuação juntas.
+	await create_timer(8.0).timeout
+	await _shot("conclusao", 720, 1280)
 	viewport.queue_free()
 	await _frames(4)
 	quit()
@@ -85,6 +112,6 @@ func _shot(id: String, w: int, h: int) -> void:
 	RenderingServer.force_draw(false)
 	var file := output.path_join(id + ".png")
 	var error := viewport.get_texture().get_image().save_png(file)
-	print(id, " ", error, " ", game.state.solved, " ", game.state.letters)
+	print(id, " ", error, " ", viewport.size)
 	if error != OK:
 		quit(1)

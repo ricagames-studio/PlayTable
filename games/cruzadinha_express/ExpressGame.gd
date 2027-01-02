@@ -170,6 +170,10 @@ func _play(action: String, index := 0) -> void:
 	if _rollover() or (game_over and action not in ["cell", "word", "duo"]):
 		return
 	var before := state
+	# O toque em um cruzamento já confirmado serve para escolher a pista.
+	# A primeira tecla digitada vai para a próxima casa livre dessa palavra.
+	if action == "type" and state.marks[int(state.cursor)] in ["+", "?"]:
+		_engine.play("word", int(state.word))
 	_engine.play(action, index)
 	_read()
 	if state.finished and not before.finished:
@@ -350,7 +354,10 @@ func _input(event: InputEvent) -> void:
 			if dx == 0 or (p % int(state.width) + dx) in range(int(state.width)):
 				_play("cell", p + dx + dy * int(state.width))
 		_:
-			var letter := GameMenu._plain(String.chr(event.unicode)).to_upper()
+			var letter := String.chr(event.unicode).to_upper()
+			var accent := "ÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇ".find(letter)
+			if accent >= 0:
+				letter = "AAAAAEEEEIIIIOOOOOUUUUC"[accent]
 			if letter.length() != 1 or letter < "A" or letter > "Z":
 				return
 			_play("type", letter.unicode_at(0))

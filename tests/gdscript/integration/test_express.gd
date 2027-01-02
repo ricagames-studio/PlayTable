@@ -58,6 +58,57 @@ func _type(word: String) -> void:
 		vp.push_input(key, true)
 
 
+func test_category_and_back_destination() -> void:
+	assert_eq(GameCatalog.categoria(game.game_id), &"training")
+	assert_eq(game.menu_scene_path, "res://core/telas/MenuTreino.tscn")
+	var menu = load(game.menu_scene_path).instantiate()
+	vp.add_child(menu)
+	await wait_process_frames(5)
+	assert_not_null(menu.find_child("Jogo_cruzadinha_express", true, false))
+	var tab := menu.find_child("Categoria_training", true, false) as Button
+	var strip := tab.get_parent().get_parent() as ScrollContainer
+	assert_true(strip.get_global_rect().encloses(tab.get_global_rect()),
+		"A aba de treino %s deve caber na faixa %s" % [tab.get_global_rect(), strip.get_global_rect()])
+	assert_eq(GameMenu.get_game_intro_path(GameCatalog.find_by_id(game.game_id)),
+		"res://games/cruzadinha_express/intro.jpg")
+
+
+func test_open_from_training_profile() -> void:
+	var profile = load("res://core/telas/PerfilScreen.tscn").instantiate()
+	vp.add_child(profile)
+	await wait_process_frames(6)
+	var training := profile.find_child("Training", true, false) as Control
+	assert_not_null(training)
+	if not training:
+		return
+	var games := training.find_children("*", "Button", true, false)
+	assert_eq(games.size(), 1)
+	if games.is_empty():
+		return
+	games[0].pressed.emit()
+	await wait_process_frames(5)
+	var row := profile.find_child("Trilha_cruzadinha_express", true, false) as Button
+	assert_not_null(row)
+	if not row:
+		return
+	assert_string_contains(row.accessibility_name, "Cruzadinha Express")
+	row.pressed.emit()
+	await wait_process_frames(5)
+	var play := profile.find_child("BtnJogar", true, false) as Button
+	assert_not_null(play)
+	if not play:
+		return
+	var previous := SceneManager.scene_swapper
+	var destinations := []
+	SceneManager.scene_swapper = func(scene: Node) -> void:
+		destinations.append(scene.scene_file_path)
+		scene.free()
+	play.pressed.emit()
+	await wait_until(func() -> bool: return not SceneManager.is_navigating(), 3.0)
+	SceneManager.scene_swapper = previous
+	assert_eq(destinations, [Scene.resource_path])
+
+
 func test_minigame_real_input_and_crossing() -> void:
 	assert_eq(game.game_id, "cruzadinha_express")
 	assert_has(GamificationManager.TRAINING_GAMES, game.game_id)
@@ -74,7 +125,8 @@ func test_minigame_real_input_and_crossing() -> void:
 	for n in [1, 0]:
 		Pointer.tap(vp, game.board.global_position + game.board.center_of(2), 1)
 		assert_eq(int(game.state.word), n)
-	game._step(1)
+	Pointer.tap(vp, game.board.global_position + game.board.center_of(2), 1)
+	assert_eq(int(game.state.word), 1)
 	game.show_rules()
 	_type("X")
 	assert_eq(game.state.letters[8], " ")
