@@ -16,12 +16,15 @@ var _tiles := {
 	"!": TableStyle.plate(Color("ffafa0"), Color("d4504a")),
 	"?": TableStyle.plate(Color("cfc5ff"), Color("9880dc")),
 }
+var _focus := TableStyle.plate(Color.TRANSPARENT, INK)
 var _bounce: Tween
 var _pulse := 0.0
 var _last := -1
 
 
 func _ready() -> void:
+	_focus.draw_center = false
+	_focus.shadow_size = 0
 	resized.connect(queue_redraw)
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
 
@@ -100,15 +103,17 @@ func _draw() -> void:
 		var edge := step * 0.932 * (1.0 + (_pulse if cell == _last else 0.0))
 		var rect := Rect2(at - Vector2.ONE * edge * 0.5, Vector2.ONE * edge)
 		var mark: String = state.marks[cell]
-		var active := not state.finished and state.cursor == cell
-		var selected := not state.finished and word.cells.has(float(cell))
+		var active: bool = not state.finished and state.cursor == cell
+		var selected: bool = not state.finished and word.cells.has(float(cell))
 		var tile := mark if mark != " " else ("word" if selected else "plain")
 		if active and mark == " ":
 			tile = "cursor"
 		draw_style_box(_tiles[tile], rect)
 		if active or selected and mark != " ":
-			var rim := rect.grow(-edge * 0.062)
-			draw_rect(rim, INK if active else Color("cd8428"), false, maxf(2.0, edge * 0.037))
+			_focus.border_color = INK if active else Color("cd8428")
+			_focus.set_border_width_all(maxi(2, roundi(edge * 0.038)))
+			_focus.set_corner_radius_all(roundi(edge * 0.093))
+			draw_style_box(_focus, rect.grow(-edge * 0.044))
 		var small := maxi(14, roundi(edge * 0.23))
 		var inset := edge * (0.135 if active else 0.095)
 		var base := rect.position + Vector2(inset, inset + font.get_ascent(small) * 0.84)
@@ -116,8 +121,8 @@ func _draw() -> void:
 		if mark == "!" or mark == "?":
 			draw_string(font, base, "X" if mark == "!" else "?", HORIZONTAL_ALIGNMENT_RIGHT,
 				edge - 2.0 * inset, small, Color("a21d29") if mark == "!" else Color("5035a7"))
-		var px := roundi(edge * 0.56)
-		var y := at.y + (font.get_ascent(px) - font.get_descent(px)) * 0.5 + edge * 0.04
+		var px := roundi(edge * 0.54)
+		var y := at.y + (font.get_ascent(px) - font.get_descent(px)) * 0.5 + edge * 0.075
 		draw_string(font, Vector2(rect.position.x, y), state.letters[cell],
 			HORIZONTAL_ALIGNMENT_CENTER, edge, px, INK)
 		if active and state.letters[cell] == " ":

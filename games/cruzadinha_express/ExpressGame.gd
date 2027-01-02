@@ -17,9 +17,10 @@ var _reset: Button
 @onready var board := Board.new()
 @onready var _toolbar := UIKit.hbox(10)
 @onready var _heading := UI.trimmed("", 30)
+@onready var _streak := UI.trimmed("", 26, Color("b9dfcf"))
 @onready var _ribbon := PanelContainer.new()
 @onready var _index := UI.label("", 26, TableStyle.GOLD)
-@onready var _clue := UI.paragraph("", 28, TableStyle.CREAM)
+@onready var _clue := UI.paragraph("", 26, TableStyle.CREAM)
 @onready var _actions := UIKit.hbox(10)
 @onready var _keys := Control.new()
 @onready var _scroll := UIKit.rolagem()
@@ -28,12 +29,13 @@ var _reset: Button
 @onready var _summary := UIKit.vbox(10)
 @onready var _result := UI.label("", 31, TableStyle.CREAM)
 @onready var _gain := UI.label("", 27, TableStyle.GREEN)
+@onready var _note := UI.label("", 26, Controls.LIGHT)
 @onready var _continue := UI.button("", _more, UI.Look.PRIMARY)
 
 
 func _ready() -> void:
 	uses_result_panel = false
-	use_room(TableRoom.FELT_TEAL)
+	use_room(Color("123f38")).room_share = 0.0
 	if not ClassDB.class_exists("PlayTableExpress"):
 		var error := UI.paragraph(tr("WS_UNAVAILABLE"), 30)
 		add_child(error)
@@ -72,14 +74,23 @@ func _rollover() -> bool:
 
 
 func _build() -> void:
+	var shade := ColorRect.new()
+	shade.color = Color("07242073")
+	shade.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(shade)
+	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	for node in [board, _toolbar, _ribbon, _actions, _keys, _scroll, _feedback, _summary]:
 		add_child(node)
 	board.name = "Grade"
 	board.picked.connect(func(p: int) -> void: _play("cell", p))
 	_toolbar.name = "Rodada"
-	_heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_heading.size_flags_stretch_ratio = 1.65
-	_toolbar.add_child(_heading)
+	var caption := UIKit.vbox(-5)
+	caption.size_flags_horizontal = SIZE_EXPAND_FILL
+	caption.size_flags_stretch_ratio = 1.72
+	caption.alignment = BoxContainer.ALIGNMENT_CENTER
+	caption.add_child(_heading)
+	caption.add_child(_streak)
+	_toolbar.add_child(caption)
 	var packs := Controls.button(tr("CE_THEMES"), _themes, Controls.PURPLE)
 	packs.name = "Temas"
 	_toolbar.add_child(packs)
@@ -88,7 +99,7 @@ func _build() -> void:
 	_clues.size_flags_stretch_ratio = 1.22
 	_toolbar.add_child(_clues)
 	_ribbon.name = "PistaAtual"
-	_ribbon.add_theme_stylebox_override("panel", UI.box(Color("102f2f"), 18, 6))
+	_ribbon.add_theme_stylebox_override("panel", UI.ring(UI.box(Color("102f2f"), 18, 6), Color("377669"), 2))
 	var row := UIKit.hbox(6)
 	_ribbon.add_child(row)
 	for direction in [-1, 1]:
@@ -127,7 +138,7 @@ func _build() -> void:
 	_feedback.timeout.connect(_show_clue)
 	_summary.name = "Resultado"
 	_summary.alignment = BoxContainer.ALIGNMENT_CENTER
-	for line: Label in [_result, _gain]:
+	for line: Label in [_result, _gain, _note]:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_summary.add_child(line)
 	_summary.add_child(_continue)
@@ -177,8 +188,8 @@ func _play(action: String, index := 0) -> void:
 
 func _refresh(changed := false, typed := false) -> void:
 	board.refresh(state, typed)
-	set_counters([{"value": int(state.score), "label": "SCORE_POINTS"},
-			{"value": int(state.streak), "label": "CE_ONE_DAY" if state.streak == 1 else "CE_DAYS"}])
+	set_counter(int(state.score), "SCORE_POINTS")
+	_streak.text = "%d %s" % [state.streak, tr("CE_ONE_DAY" if state.streak == 1 else "CE_DAYS").to_lower()]
 	var title := tr("CE_" + state.pack.to_upper())
 	if state.pack == "dia":
 		var date := Time.get_date_dict_from_system()
@@ -196,9 +207,9 @@ func _refresh(changed := false, typed := false) -> void:
 	_show_clue()
 	if changed:
 		for i in state.words.size():
-			Controls.update_clue(_list.get_child(i), state.words[i], i == state.word)
-		if _scroll.visible:
-			_scroll.ensure_control_visible.call_deferred(_list.get_child(int(state.word)))
+			var row := _list.get_child(i) as Button
+			row.visible = i != state.word
+			Controls.update_clue(row, state.words[i], false)
 	_actions.visible = not game_over
 	_keys.visible = not game_over
 	_summary.visible = game_over
@@ -207,6 +218,14 @@ func _refresh(changed := false, typed := false) -> void:
 		_gain.visible = _training_points > 0
 		_gain.text = tr("TRAINING_GAIN") % _training_points
 		var levels: Array = state.levels[state.pack]
+		_note.text = ""
+		if state.pack == "dia":
+			_note.text = tr("CE_TOMORROW")
+		elif state.pack == "mini":
+			_note.text = tr("CE_TRAIN")
+		elif levels[0] == levels[1]:
+			_note.text = tr("CE_FINISH_PACK")
+		_note.visible = not _note.text.is_empty()
 		_continue.text = tr("CE_THEMES" if state.pack == "dia" else ("CE_REPLAY" if levels[0] == levels[1] else "CE_MORE"))
 	_arrange()
 
@@ -216,16 +235,11 @@ func _show_clue() -> void:
 	var text := Controls.code(word) + "   ·   " + tr("CE_LENGTH") % word.cells.size()
 	if state.duo and not game_over:
 		text += "   ·   " + tr("CE_TURN") % (int(state.solved) % 2 + 1)
-	_index.text = tr("CE_DONE") if game_over else text
-	_clue.text = word.clue if word.answer == "" else "%s  ·  %s" % [word.answer, word.clue]
+	if word.answer != "":
+		text = Controls.code(word) + "   ·   " + word.answer
+	_index.text = tr("CE_DONE") + "   ·   " + text if game_over else text
+	_clue.text = word.clue
 	_clue.add_theme_color_override("font_color", TableStyle.CREAM)
-	if game_over:
-		if state.pack == "dia":
-			_clue.text = tr("CE_TOMORROW")
-		elif state.pack == "mini":
-			_clue.text = tr("CE_TRAIN")
-		elif state.levels[state.pack][0] == state.levels[state.pack][1]:
-			_clue.text = tr("CE_FINISH_PACK")
 
 
 func _complete() -> void:
@@ -359,7 +373,7 @@ func _arrange() -> void:
 	var area := mobile_hud_metrics.content_rect.grow(-14)
 	area.size.y -= 12
 	var wide := area.size.x > area.size.y * 1.08
-	var gap := 12.0
+	var gap := 10.0
 	var panel := area
 	var grid := area
 	if wide:
@@ -369,11 +383,11 @@ func _arrange() -> void:
 		panel.position.x = grid.end.x + gap * 2
 		panel.size.x = span - grid.size.x - gap * 2
 	var height := panel.size.y
-	var toolbar := clampf(height * 0.10, 68, 88)
-	var ribbon := clampf(height * 0.15, 120, 142)
-	var actions := clampf(height * 0.105, 68, 88)
-	var keyboard := clampf(height * 0.27, 180, 288)
-	var bottom := 218.0 if game_over else keyboard + actions + gap
+	var toolbar := clampf(height * 0.065, 74, 88)
+	var ribbon := 126.0
+	var actions := clampf(height * 0.068, 72, 88)
+	var keyboard := clampf(height * (0.27 if wide else 0.19), 180, 288)
+	var bottom := maxf(220, _summary.get_combined_minimum_size().y) if game_over else keyboard + actions + gap
 	_place(_toolbar, Rect2(panel.position, Vector2(panel.size.x, toolbar)))
 	var start := _toolbar.position.y + toolbar + gap
 	var stop := panel.end.y - bottom
@@ -381,11 +395,11 @@ func _arrange() -> void:
 		grid.position.y = start
 		grid.size.y = minf(area.size.x * state.height / state.width, stop - start - ribbon - gap * 2)
 		start = grid.end.y + gap
+	_place(board, grid)
 	var extra := stop - start - ribbon - gap * 2
-	_scroll.visible = extra >= 110
+	_scroll.visible = extra >= 172
 	if _scroll.visible:
-		_place(_scroll, Rect2(panel.position.x, start, panel.size.x, extra))
-		start += extra + gap
+		_place(_scroll, Rect2(panel.position.x, start + ribbon + gap, panel.size.x, extra))
 	else:
 		start += maxf(0, extra * 0.5)
 	_place(_ribbon, Rect2(panel.position.x, start, panel.size.x, ribbon))
