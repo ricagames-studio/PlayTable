@@ -218,12 +218,8 @@ func test_um_toque_de_ios_emite_uma_acao_sem_duplicar_o_mouse_emulado() -> void:
 
 func test_um_toque_curto_no_cartao_de_categoria_dispara_a_navegacao() -> void:
 	var tela := await _montar(MENU_PRINCIPAL)
-	var cartao: Button = null
-	for no in _controles(tela):
-		if no is Button and is_equal_approx((no as Button).custom_minimum_size.y, 200.0):
-			cartao = no as Button
-			break
-	assert_not_null(cartao, "o menu principal tem um cartao de categoria")
+	var cartao := tela.find_child("Categoria_training", true, false) as Button
+	assert_not_null(cartao, "o menu principal tem o cartao training")
 	if cartao == null:
 		return
 
@@ -237,18 +233,14 @@ func test_um_toque_curto_no_cartao_de_categoria_dispara_a_navegacao() -> void:
 		SceneManager.scene_changing.disconnect(ao_mudar)
 	SceneManager.scene_swapper = Callable()
 
-	assert_eq(destinos, ["res://core/telas/MenuTabuleiro.tscn"],
-		"um toque no cartao abre o menu de tabuleiro")
+	assert_eq(destinos, ["res://core/telas/MenuTreino.tscn"],
+		"um toque no cartao abre o menu de treino")
 
 
 func test_um_toque_de_tela_pura_no_cartao_de_categoria_dispara_a_navegacao() -> void:
 	var tela := await _montar(MENU_PRINCIPAL)
-	var cartao: Button = null
-	for no in _controles(tela):
-		if no is Button and is_equal_approx((no as Button).custom_minimum_size.y, 200.0):
-			cartao = no as Button
-			break
-	assert_not_null(cartao, "o menu principal tem um cartao de categoria")
+	var cartao := tela.find_child("Categoria_board", true, false) as Button
+	assert_not_null(cartao, "o menu principal tem o cartao board")
 	if cartao == null:
 		return
 
